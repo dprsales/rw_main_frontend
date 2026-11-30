@@ -57,11 +57,22 @@ export default function Seo({ route, title, description, image, noindex, jsonLd 
     setMeta('meta[property="og:url"]', { property: 'og:url' }, canonical)
     setMeta('meta[property="og:site_name"]', { property: 'og:site_name' }, SITE.name)
     setMeta('meta[property="og:locale"]', { property: 'og:locale' }, locale)
-    setMeta(
-      'meta[property="og:image"]',
-      { property: 'og:image' },
-      resolvedImage?.startsWith('http') ? resolvedImage : SITE.url + resolvedImage,
-    )
+    const imageUrl = resolvedImage?.startsWith('http') ? resolvedImage : SITE.url + resolvedImage
+    setMeta('meta[property="og:image"]', { property: 'og:image' }, imageUrl)
+    setMeta('meta[property="og:image:secure_url"]', { property: 'og:image:secure_url' }, imageUrl)
+    if (config?.ogImageWidth) {
+      setMeta('meta[property="og:image:width"]', { property: 'og:image:width' }, config.ogImageWidth)
+    }
+    if (config?.ogImageHeight) {
+      setMeta('meta[property="og:image:height"]', { property: 'og:image:height' }, config.ogImageHeight)
+    }
+    if (config?.ogImageType) {
+      setMeta('meta[property="og:image:type"]', { property: 'og:image:type' }, config.ogImageType)
+    }
+    if (config?.ogImageAlt) {
+      setMeta('meta[property="og:image:alt"]', { property: 'og:image:alt' }, config.ogImageAlt)
+    }
+    setMeta('meta[name="twitter:image"]', { name: 'twitter:image' }, imageUrl)
 
     setMeta('meta[name="twitter:card"]', { name: 'twitter:card' }, 'summary_large_image')
     setMeta('meta[name="twitter:title"]', { name: 'twitter:title' }, resolvedTitle)

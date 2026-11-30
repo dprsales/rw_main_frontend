@@ -16,6 +16,11 @@
   # (and the KRISAH result routes) to index.html ahead of any folder check.
   DirectorySlash Off
 
+  # Link previews (WhatsApp, LinkedIn, iMessage) do not run JavaScript. Serve
+  # route-specific Open Graph HTML for Happening Hyderabad only.
+  RewriteCond %{HTTP_USER_AGENT} (facebookexternalhit|WhatsApp|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot) [NC]
+  RewriteRule ^happeninghyderabad/?$ /happeninghyderabad-crawler.html [L]
+
   # Live app routes - these always render the SPA, even if a folder with the
   # same name exists in the web root:
   RewriteRule ^coaching/?$ /index.html [L]

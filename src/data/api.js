@@ -164,6 +164,10 @@ export const submitBrandConsultingEnquiry = (data) =>
 export const submitSocialMediaEnquiry = (data) =>
   request('/social-media-enquiry', { method: 'POST', body: data })
 
+/** HH LinkedIn feature landing. Own collection (not leads). Emails the team. */
+export const submitHappeningHyderabadEnquiry = (data) =>
+  request('/happening-hyderabad-enquiry', { method: 'POST', body: data })
+
 /** Published team stills for the Gallery page. */
 export const fetchGalleryPhotos = () => request('/gallery-photos')
 

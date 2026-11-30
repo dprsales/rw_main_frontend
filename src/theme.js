@@ -40,8 +40,8 @@ export const PHONE = { label: '+91 95495 46568', href: 'tel:+919549546568' }
 /* WhatsApp deep link on the primary number. Append `?text=…` for a prefilled message. */
 export const WHATSAPP = 'https://wa.me/+919549546568'
 
-/* HH - Happening Hyderabad, linked out to its LinkedIn company page. */
-export const HH_LINK = { label: 'Happening Hyderabad ↗', href: 'https://www.linkedin.com/company/hyderabad1st/', external: true, muted: true }
+/* HH feature landing on www (LinkedIn profile stays in SOCIAL_LINKS / page CTAs). */
+export const HH_LINK = { label: 'Happening Hyderabad', to: '/happeninghyderabad', muted: true }
 
 /* Social profiles shown in every footer. No YouTube row yet - the live site has no channel handle to point at. */
 export const SOCIAL_LINKS = [

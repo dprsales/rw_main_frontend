@@ -63,6 +63,16 @@ export const ROUTE_SEO = {
     description:
       'Our social media management for Hyderabad developers: Instagram, Facebook, YouTube, LinkedIn, X, Threads, creatives, ads, plus SEO and local visibility add-ons.',
   },
+  '/happeninghyderabad': {
+    title: 'Happening Hyderabad | Feature Your Business',
+    description:
+      "Put your brand beside Hyderabad's trusted city stories. Feature your business on Happening Hyderabad.",
+    ogImage: '/happeninghyderabad/og.jpg',
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageType: 'image/jpeg',
+    ogImageAlt: 'Happening Hyderabad, city stories from Team RW',
+  },
   /* Legacy paths; app redirects to /brandconsulting. */
   '/brandingconsulting': {
     title: 'Brand Consulting for Real Estate Developers | Rajiv Williams',

@@ -157,6 +157,12 @@ const ICONS = {
       <circle cx="10" cy="9" r="1.6" />
     </Icon>
   ),
+  happening: (
+    <Icon>
+      <path d="M10 3.5 14 16.5H6L10 3.5Z" />
+      <path d="M8 13h4M9.2 10h1.6" />
+    </Icon>
+  ),
 }
 
 const WORK_LINKS = [
@@ -175,6 +181,7 @@ const EXPLORE_LINKS = [
   { labelKey: 'nav.partners', to: '/partner', icon: 'partners' },
   { labelKey: 'footer.vendor', to: '/vendorpartner', icon: 'vendor' },
   { labelKey: 'nav.gallery', to: '/gallery', icon: 'gallery' },
+  { labelKey: 'nav.happeningHyderabad', to: '/happeninghyderabad', icon: 'happening' },
   { labelKey: 'nav.contentLibrary', to: '/content-library', icon: 'library' },
   { labelKey: 'nav.articles', to: '/articles', icon: 'articles' },
   { labelKey: 'nav.faqs', to: '/faqs', icon: 'faqs' },

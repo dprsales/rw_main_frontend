@@ -39,6 +39,7 @@ import Gallery from './pages/Gallery'
 import BrandConsulting from './pages/BrandConsulting'
 import BrandConsultingChecklist from './pages/BrandConsultingChecklist'
 import SocialMedia from './pages/SocialMedia'
+import HappeningHyderabad from './pages/HappeningHyderabad'
 
 const ListPropertyPage = lazy(() => import('./listings/pages/ListPropertyPage'))
 const DashboardPage = lazy(() => import('./listings/pages/DashboardPage'))
@@ -139,6 +140,7 @@ export default function App() {
           {/* Clean shareable URLs (same style as /vendorpartner, /brandconsultingchecklist). */}
           <Route path="/brandconsulting" element={<BrandConsulting />} />
           <Route path="/socialmedia" element={<SocialMedia />} />
+          <Route path="/happeninghyderabad" element={<HappeningHyderabad />} />
           <Route path="/investmentadvisory" element={<ProjectHyderabad />} />
           <Route path="/realty" element={<Realty />} />
           <Route path="/careers" element={<Careers />} />
