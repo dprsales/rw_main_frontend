@@ -225,9 +225,6 @@ function missingForStep(step, form) {
       missing.push({ id: 'extrasOther', label: 'Other note detail' })
     }
   }
-  if (step === 4) {
-    if (!form.privacyConsent) missing.push({ id: 'privacyConsent', label: 'Privacy consent' })
-  }
   return missing
 }
 
@@ -382,9 +379,10 @@ export default function SocialMedia() {
     }
   }
 
-  const validate = () => {
+  /** Steps 0–3 only. Privacy consent is checked on final submit, not when moving between steps. */
+  const validateBrief = () => {
     const missing = []
-    for (let i = 0; i <= STEP_LAST; i += 1) missing.push(...missingForStep(i, form))
+    for (let i = 0; i < STEP_LAST; i += 1) missing.push(...missingForStep(i, form))
     setFieldErrors(missing)
     return missing
   }
@@ -491,11 +489,19 @@ export default function SocialMedia() {
       goNext()
       return
     }
-    const missing = validate()
+    const missing = validateBrief()
+    if (!form.privacyConsent) {
+      missing.push({ id: 'privacyConsent', label: 'Privacy consent' })
+    }
     if (missing.length) {
+      setFieldErrors(missing)
       setStatus('error')
-      setError('Please fill the highlighted required fields.')
-      for (let i = 0; i <= STEP_LAST; i += 1) {
+      setError(
+        !form.privacyConsent && missing.length === 1
+          ? 'Please agree to the Privacy Policy before you submit.'
+          : 'Please fill the highlighted required fields.',
+      )
+      for (let i = 0; i < STEP_LAST; i += 1) {
         if (missingForStep(i, form).length) {
           moveToStep(i)
           break
