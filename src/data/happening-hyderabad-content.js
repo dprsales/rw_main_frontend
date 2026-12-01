@@ -19,10 +19,8 @@ export const HH_STATS = {
 }
 
 export const HH_HERO = {
-  eyebrow: 'HAPPENING HYDERABAD',
-  heading: "Hyderabad's stories, curated. Your business, featured.",
-  subtext:
-    "Happening Hyderabad is the city's go-to LinkedIn page for news, growth & pride. Feature your business where Hyderabad's professionals come to know what's next.",
+  title: 'Happening\u00a0Hyderabad',
+  subheading: "Hyderabad's stories, curated. Your business, featured.",
   primaryCta: 'Feature your business',
   secondaryCta: 'Follow on LinkedIn',
 }

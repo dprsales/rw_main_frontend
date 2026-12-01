@@ -12,6 +12,7 @@
   height: 48px;
   padding: 0;
   box-sizing: border-box;
+  /* Solid border is the no-WebGL fallback. When .is-fx is on, canvas draws the rim instead. */
   border: 1px solid rgba(195, 155, 83, 0.35);
   margin: 0;
   font-family: inherit;
@@ -93,4 +94,8 @@
 .specular-button__label {
   position: relative;
   z-index: 2;
+}
+
+.specular-button.is-fx {
+  border-color: transparent;
 }

@@ -1,4 +1,4 @@
-/* Happening Hyderabad: site tokens only. Jost for reading, Poppins for labels. No display serif. */
+/* Happening Hyderabad: Jost body, Poppins labels. Hero title uses Cinzel (project tagline). */
 
 .rw-hh-page {
   background: var(--bg);
@@ -6,6 +6,44 @@
   font-family: 'Jost', system-ui, -apple-system, sans-serif;
   font-size: 17px;
   line-height: 1.58;
+}
+
+/* Match header shell: 1320 max, 40px side gutters (same steps as .rw-pad / header row). */
+.rw-hh-page.rw-pad {
+  box-sizing: border-box;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 40px !important;
+  padding-right: 40px !important;
+}
+
+@media (max-width: 1200px) {
+  .rw-hh-page.rw-pad {
+    padding-left: 32px !important;
+    padding-right: 32px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .rw-hh-page.rw-pad {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .rw-hh-page.rw-pad {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .rw-hh-page.rw-pad {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
 }
 
 .rw-hh-page button,
@@ -17,24 +55,25 @@
 
 .rw-hh-hero {
   position: relative;
-  padding: calc(var(--rw-header-h, 74px) + 48px) 0 56px;
+  padding: calc(var(--rw-header-h, 74px) + 28px) 0 40px;
   border-bottom: 1px solid var(--line);
 }
 
 .rw-hh-hero-inner {
-  max-width: 1120px;
-  margin: 0 auto;
+  width: 100%;
   display: grid;
-  grid-template-columns: 1fr minmax(200px, 320px);
-  gap: 40px;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 220px);
+  grid-template-areas: 'copy logo';
+  gap: 24px 40px;
   align-items: center;
 }
 
 .rw-hh-hero-logo {
+  grid-area: logo;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px 24px;
+  padding: 14px 16px;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -42,42 +81,60 @@
 
 .rw-hh-logo {
   width: 100%;
-  max-width: 240px;
+  max-width: 156px;
   height: auto;
   display: block;
 }
 
-.rw-hh-eyebrow {
-  font-family: 'Poppins', system-ui, sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+.rw-hh-hero-title {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: clamp(32px, 3.8vw, 48px);
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--copper);
-  margin: 0 0 14px;
+  margin: 0 0 12px;
+  white-space: nowrap;
 }
 
-.rw-hh-h1 {
+.rw-hh-hero-copy {
+  grid-area: copy;
+  min-width: 0;
+}
+
+.rw-hh-hero-sub {
   font-family: 'Jost', system-ui, sans-serif;
   font-weight: 500;
-  font-size: clamp(32px, 4.2vw, 48px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
   color: var(--ink);
-  margin: 0 0 16px;
-}
-
-.rw-hh-lede {
-  font-size: 17px;
-  line-height: 1.6;
-  color: rgba(242, 239, 233, 0.88);
-  max-width: 54ch;
-  margin: 0 0 28px;
+  max-width: 34ch;
+  margin: 0 0 18px;
 }
 
 .rw-hh-cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
+  align-items: center;
+}
+
+.rw-hh-cta-linkedin .specular-button__label,
+.rw-hh-cta-linkedin-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.rw-hh-li-icon {
+  display: block;
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  color: currentColor;
 }
 
 /* Outline CTA uses site-wide uppercase on .rw-specular-cta; match gold button sentence case here. */
@@ -96,8 +153,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  max-width: 1120px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .rw-hh-stat {
@@ -152,6 +208,15 @@
 }
 
 /* Top stories (WhatsApp-style link cards) */
+.rw-hh-eyebrow {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--copper);
+  margin: 0 0 14px;
+}
+
 .rw-hh-top-stories-eyebrow {
   text-align: center;
   margin-bottom: 8px;
@@ -162,8 +227,8 @@
   flex-wrap: wrap;
   gap: 10px;
   justify-content: center;
-  margin: 0 auto 28px;
-  max-width: 1120px;
+  margin: 0 0 28px;
+  width: 100%;
 }
 
 .rw-hh-tabs button {
@@ -200,8 +265,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  max-width: 1120px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .rw-hh-story-card {
@@ -341,8 +405,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
-  max-width: 1120px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .rw-hh-way {
@@ -680,11 +743,29 @@
 @media (max-width: 900px) {
   .rw-hh-hero-inner {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      'logo'
+      'copy';
+    gap: 18px;
+    justify-items: center;
+  }
+  .rw-hh-hero-copy {
+    text-align: center;
+  }
+  .rw-hh-hero-title {
+    white-space: normal;
+    font-size: clamp(28px, 8vw, 40px);
+  }
+  .rw-hh-hero-sub {
+    max-width: 36ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .rw-hh-cta-row {
+    justify-content: center;
   }
   .rw-hh-hero-logo {
-    order: -1;
-    max-width: 220px;
-    margin: 0 auto;
+    width: min(100%, 220px);
   }
   .rw-hh-stats-grid {
     grid-template-columns: repeat(2, 1fr);

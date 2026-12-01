@@ -124,6 +124,8 @@ const SpecularButton = forwardRef(({
     }
 
     liveContexts += 1
+    // Canvas draws the gold rim; hide the CSS border so the two do not stack as a double outline.
+    btn.classList.add('is-fx')
     let raf = 0
     let ro = null
     let cleanup = null
@@ -247,11 +249,13 @@ const SpecularButton = forwardRef(({
         window.removeEventListener('pointermove', onPointerMove)
         if (gl.canvas.parentNode === fx) fx.removeChild(gl.canvas)
         gl.getExtension('WEBGL_lose_context')?.loseContext()
+        btn.classList.remove('is-fx')
         liveContexts -= 1
       }
     } catch (err) {
       if (gl.canvas.parentNode === fx) fx.removeChild(gl.canvas)
       gl.getExtension('WEBGL_lose_context')?.loseContext()
+      btn.classList.remove('is-fx')
       liveContexts -= 1
       return
     }

@@ -57,6 +57,25 @@ function syncUtmFromSearch(search) {
   return next
 }
 
+/** Official LinkedIn mark (Simple Icons path), square “in” badge. */
+function LinkedInIcon({ size = 16 }) {
+  return (
+    <svg
+      className="rw-hh-li-icon"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      aria-hidden
+      focusable="false"
+    >
+      <path
+        fill="currentColor"
+        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+      />
+    </svg>
+  )
+}
+
 function MonogramCredit() {
   const [hideImg, setHideImg] = useState(false)
 
@@ -89,10 +108,9 @@ export default function HappeningHyderabad() {
       <main className="rw-hh-page rw-pad">
         <section className="rw-hh-hero">
           <div className="rw-hh-hero-inner">
-            <div>
-              <p className="rw-hh-eyebrow">{HH_HERO.eyebrow}</p>
-              <h1 className="rw-hh-h1">{HH_HERO.heading}</h1>
-              <p className="rw-hh-lede">{HH_HERO.subtext}</p>
+            <div className="rw-hh-hero-copy">
+              <h1 className="rw-hh-hero-title">{HH_HERO.title}</h1>
+              <p className="rw-hh-hero-sub">{HH_HERO.subheading}</p>
               <div className="rw-hh-cta-row">
                 <CtaButton type="button" onClick={() => scrollToId('enquire')}>
                   {HH_HERO.primaryCta}
@@ -102,8 +120,12 @@ export default function HappeningHyderabad() {
                   href={HH_LINKEDIN_COMPANY}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="rw-hh-cta-linkedin"
                 >
-                  {HH_HERO.secondaryCta}
+                  <span className="rw-hh-cta-linkedin-inner">
+                    <LinkedInIcon size={15} />
+                    <span>{HH_HERO.secondaryCta}</span>
+                  </span>
                 </CtaButton>
               </div>
             </div>
@@ -112,8 +134,8 @@ export default function HappeningHyderabad() {
                 className="rw-hh-logo"
                 src="/happeninghyderabad/hh-logo.png"
                 alt="Happening Hyderabad logo with Charminar line art"
-                width={280}
-                height={280}
+                width={200}
+                height={200}
                 fetchPriority="high"
               />
             </div>
