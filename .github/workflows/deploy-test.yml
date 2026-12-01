@@ -16,7 +16,8 @@ env:
   SSH_HOST: 147.93.100.104
   SSH_PORT: 65002
   SSH_USER: u168180064
-  REMOTE_DIR: ~/domains/test.rajivwilliams.com/public_html
+  # Hostinger file manager: public_html/test (under the main domain)
+  REMOTE_DIR: ~/domains/rajivwilliams.com/public_html/test
 
 jobs:
   deploy:
