@@ -39,6 +39,11 @@ jobs:
       - name: Build the project
         run: npm run build
 
+      - name: Confirm build has index.html
+        run: |
+          test -f dist/index.html
+          ls -la dist | head -40
+
       - name: Set up SSH key
         run: |
           mkdir -p ~/.ssh
@@ -74,14 +79,15 @@ jobs:
             -i ~/.ssh/deploy-key -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
             "mkdir -p $REMOTE_DIR"
 
-      # scp only adds/overwrites files, never deletes anything already in public_html.
+      # Use dist/. so hidden files (.htaccess) upload too. dist/* skips them.
       - name: Upload build to Hostinger (test)
         run: |
           scp -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 \
-            -i ~/.ssh/deploy-key -P "$SSH_PORT" -r dist/* "$SSH_USER@$SSH_HOST:$REMOTE_DIR/"
+            -i ~/.ssh/deploy-key -P "$SSH_PORT" -r dist/. "$SSH_USER@$SSH_HOST:$REMOTE_DIR/"
 
-      - name: Fix file permissions
+      # Hostinger parks new folders with default.php (Coming soon). Remove it so index.html wins.
+      - name: Remove Coming soon default.php and fix permissions
         run: |
           ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 \
             -i ~/.ssh/deploy-key -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
-            "cd $REMOTE_DIR && chmod 755 assets fonts 2>/dev/null || true; chmod 644 assets/* fonts/* index.html robots.txt sitemap.xml 2>/dev/null || true"
+            "cd $REMOTE_DIR && rm -f default.php && test -f index.html && echo 'index.html OK' && ls -la | head -40 && chmod 755 assets fonts 2>/dev/null || true; chmod 644 assets/* fonts/* index.html robots.txt sitemap.xml .htaccess 2>/dev/null || true"
