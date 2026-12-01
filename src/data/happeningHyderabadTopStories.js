@@ -1,8 +1,8 @@
 /** LinkedIn export 30 Nov 2025 to 28 Nov 2026. Do not invent numbers or URLs. */
 
 export const HH_TOP_STORIES_COPY = {
-  eyebrow: 'TOP STORIES',
-  heading: 'Stories that travelled',
+  eyebrow: 'Explore content',
+  heading: 'Stories from Hyderabad',
   subtext:
     'A mix of recent high-reach posts and the page\'s biggest stories from the last year, so you can see what a feature sits beside.',
   tabTrending: 'Trending now',
