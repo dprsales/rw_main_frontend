@@ -77,6 +77,11 @@ export const PROJECT_SLUGS = {
   'Auro Anantha': 'auro-anantha',
   'Anantha': 'auro-anantha',
   'Auro Realty Raidurg': 'auro-anantha',
+  'Som Boulevard': 'som-boulevard',
+  'SSI Som Boulevard': 'som-boulevard',
+  'ONE OAK': 'one-oak',
+  'One Oak': 'one-oak',
+  'Tar One Oak': 'one-oak',
 }
 
 /** Resolve a CDN path (or absolute URL) from the API to a loadable image URL. */
