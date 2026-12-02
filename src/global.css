@@ -529,7 +529,8 @@ a:hover { color: var(--ink, #12100D); }
   margin: 0 6px 0 0;
   order: -1;
 }
-.rw-hero-sign .rw-realty-signature-reveal { width: 148px; }
+/* gold2 is name-only (no CCR line). Keep it compact in the trust strip. */
+.rw-hero-sign .rw-realty-signature-reveal { width: 160px; }
 .rw-hero-sign .rw-realty-signature,
 .rw-portrait-sign .rw-realty-signature {
   filter: brightness(1.35) saturate(1.15) drop-shadow(0 0 6px rgba(232, 201, 122, .35));
