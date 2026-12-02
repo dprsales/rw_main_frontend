@@ -415,15 +415,22 @@
 /* Beats */
 .rw-hh-beat {
   display: grid;
-  grid-template-columns: 34px minmax(260px, 1.1fr) minmax(200px, 1fr);
+  grid-template-columns: 34px minmax(max-content, 1.1fr) minmax(160px, 1fr);
   column-gap: 28px;
   align-items: center;
   padding: 26px 4px;
   border-bottom: 1px solid var(--hh-line);
   color: var(--hh-paper);
+  transition: transform 0.4s ease, color 0.4s ease;
 }
 
-.rw-hh-beat:hover h3 {
+.rw-hh-beat:hover {
+  transform: translateX(18px);
+  color: var(--hh-gold-bright);
+}
+
+.rw-hh-beat:hover h3,
+.rw-hh-beat:hover p {
   color: var(--hh-gold-bright);
 }
 
@@ -537,7 +544,7 @@
 
 .rw-hh-stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1px;
   border-radius: 24px;
   overflow: hidden;
@@ -550,7 +557,8 @@
   background: #0a0806;
 }
 
-.rw-hh-stat strong {
+.rw-hh-stat strong,
+.rw-hh-stat strong span {
   display: block;
   font-family: var(--hh-display);
   font-size: 46px;
@@ -558,17 +566,17 @@
   letter-spacing: -0.04em;
   color: var(--hh-gold);
   line-height: 1;
+  margin-top: 0;
 }
 
-.rw-hh-stat--accent strong {
-  color: var(--hh-gold-bright);
-}
-
-.rw-hh-stat span {
+.rw-hh-stat > span {
   display: block;
   margin-top: 8px;
   color: var(--hh-paper);
   font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-family: var(--hh-body, inherit);
 }
 
 .rw-hh-stat--accent span {

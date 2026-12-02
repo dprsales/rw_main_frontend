@@ -7,7 +7,8 @@ import HappeningHyderabadBriefForm from '../components/HappeningHyderabadBriefFo
 import HhBeats from '../components/hh/HhBeats'
 import HhClose from '../components/hh/HhClose'
 import HhHero from '../components/hh/HhHero'
-import HhPartner from '../components/hh/HhPartner'
+// Temporary: partnerships pricing is hidden.
+// import HhPartner from '../components/hh/HhPartner'
 import HhProcess from '../components/hh/HhProcess'
 import HhStats from '../components/hh/HhStats'
 import HhStories from '../components/hh/HhStories'
@@ -95,7 +96,9 @@ export default function HappeningHyderabad() {
         <HhBeats />
         <HhProcess />
         <HhStats />
+        {/* Temporary: hide partnerships pricing.
         <HhPartner onEnquire={goForm} />
+        */}
         <HhClose onFeature={goForm} />
 
         <section id="enquire" className="rw-hh-form-section rw-form">

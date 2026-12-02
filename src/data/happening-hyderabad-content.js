@@ -103,10 +103,9 @@ export const HH_PROCESS = {
 }
 
 export const HH_STATS = [
-  { value: '87,789', label: 'Followers on LinkedIn' },
-  { value: '523,522', label: 'Organic impressions (90 days)' },
-  { value: '7 days', label: 'A week of fresh city stories' },
-  { value: '2.8%', label: 'Weighted engagement rate', accent: true },
+  { to: 88, suffix: 'k+', label: 'Followers on LinkedIn' },
+  { to: 523522, label: 'Organic impressions (90 days)' },
+  { to: 7, suffix: ' days', label: 'A week of fresh city stories' },
 ]
 
 export const HH_PARTNER = {
