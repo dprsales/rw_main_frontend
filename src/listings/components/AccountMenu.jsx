@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useLang } from '../../i18n/LangProvider'
+import { formPathForRoute } from '../../data/booking'
+import { useSmoothScroll } from '../../hooks/useSmoothScroll'
 import { useListingAuth } from '../AuthContext'
 
 function initials(user) {
@@ -9,16 +12,18 @@ function initials(user) {
 }
 
 /**
- * Header account control — one action only.
- * Logged out: gold CTA to list (auth happens on that path). Avoids a generic "Log in" that feels odd on a marketing site.
- * Logged in: compact avatar menu.
+ * Header account control.
+ * Logged out: Book a strategy call (Revamap Day 1). Listings stay in Services mega / footer.
+ * Logged in: compact avatar menu for listings account.
  */
 export default function AccountMenu() {
+  const { t } = useLang()
   const { user, ready, logout } = useListingAuth()
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const navigate = useNavigate()
+  const scrollToId = useSmoothScroll()
 
   useEffect(() => { setOpen(false) }, [pathname])
 
@@ -34,23 +39,35 @@ export default function AccountMenu() {
     }
   }, [open])
 
+  const goBookStrategy = () => {
+    const target = formPathForRoute(pathname)
+    if (target.includes('#')) {
+      const [path, id] = target.split('#')
+      if (!path || path === pathname) {
+        scrollToId(id)
+        return
+      }
+    }
+    navigate(target, { state: { from: `${pathname}${search}` } })
+  }
+
   if (!ready) {
     return (
       <span className="rw-cta rw-header-login" style={{ opacity: 0.35, pointerEvents: 'none' }} aria-hidden>
-        List a property
+        {t('cta.bookStrategy')}
       </span>
     )
   }
 
   if (!user) {
     return (
-      <Link
-        to="/listings/login?next=%2Flistings"
+      <button
+        type="button"
         className="rw-cta rw-header-login"
-        aria-label="List a property"
+        onClick={goBookStrategy}
       >
-        List a property
-      </Link>
+        {t('cta.bookStrategy')}
+      </button>
     )
   }
 

@@ -6,7 +6,6 @@ import './fonts.css'
 import './global.css'
 /* Listing Tailwind + .sy-root components — after global.css so @apply rules win the cascade. */
 import './listings/listings.css'
-import './kenyt-delay.js'
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import heroImage from '../assets/site/hero-rajiv.webp'
-import heroCoaching from '../assets/site/hero-slider-coaching.jpeg'
-import heroConsulting from '../assets/site/hero-slider-consulting.png'
-import heroRealty from '../assets/site/hero-slider-realty.png'
 import { Lottie } from 'lottie-react'
 import peopleGrowthLottie from '../utils/people-growth.json'
 import salesSystemLottie from '../utils/sales-system.json'
@@ -19,7 +16,6 @@ import Seo from '../components/Seo'
 import Header from '../components/Header'
 import { Skeleton } from 'boneyard-js/react'
 import { BookButton } from '../components/BookingModal'
-import CtaButton from '../components/CtaButton'
 import LogoLoop from '../components/LogoLoop'
 import Reveal from '../components/Reveal'
 import FoldText from '../components/FoldText'
@@ -36,7 +32,7 @@ import { useLang } from '../i18n/LangProvider'
 import { HOME_FEATURED, featureFirst, fetchBlogsOnce } from '../data/blogs'
 import { HOME_FOOTER_LINKS, jost, mono, serif, text } from '../theme'
 import { fs,
-  body, container, ctaCopper, ctaInk, ctaInline,
+  body, container, ctaCopper, ctaInline,
   sectionRule,
 } from '../styles'
 
@@ -265,218 +261,89 @@ function FounderSignature() {
   )
 }
 
-/* Service plates: coaching boardroom, consulting session, golden-hour towers. */
-const HERO_SLIDES = [
-  {
-    id: 'lead',
-    image: heroImage,
-    alt: 'Rajiv Williams',
-    imgClass: 'rw-hero-img--lead',
-  },
-  {
-    id: 'coaching',
-    image: heroCoaching,
-    alt: 'Coach presenting a sales-progress pipeline to a luxury boardroom',
-    imgClass: 'rw-hero-img--coaching',
-    eyebrow: 'FOR DEVELOPERS · SALES LEADERSHIP · TOP CLOSERS',
-    line1: 'Sales',
-    line2: 'Coaching',
-    lede: '1,200 professionals coached. Value your team as much as your customers.',
-    to: '/coaching',
-    cta: 'Explore Sales Coaching',
-  },
-  {
-    id: 'consulting',
-    image: heroConsulting,
-    alt: 'Consultant presenting sales performance to a developer leadership pair',
-    imgClass: 'rw-hero-img--bridge',
-    eyebrow: 'FOR DEVELOPERS · SALES LEADERSHIP · TOP CLOSERS',
-    line1: 'Sales',
-    line2: 'Consulting',
-    lede: '₹2,700+ Cr sold, quietly. Built for absorption, not brochures.',
-    to: '/consulting',
-    cta: 'Explore Sales Consulting',
-  },
-  {
-    id: 'realty',
-    image: heroRealty,
-    alt: 'Young family receiving house keys from a salesperson at a luxury villa',
-    imgClass: 'rw-hero-img--sky',
-    eyebrow: 'END-TO-END SALES MANDATE',
-    line1: 'Sales',
-    line2: 'Mandates',
-    lede: 'We take ownership of the sale, from strategy to closure.',
-    to: '/realty',
-    cta: 'Explore Sales Mandate',
-  },
-]
-
+/** Static hero: one message, two journey buttons (Revamap Day 1). */
 function HeroCinematic() {
   const { lang, t } = useLang()
   const { targetRef, targetStyle, container: parallax } = useParallax()
-  const [active, setActive] = useState(0)
-  const [reduced, setReduced] = useState(false)
-  const [paused, setPaused] = useState(false)
-  const touchX = useRef(null)
-  const total = HERO_SLIDES.length
-  const slide = HERO_SLIDES[active]
-  const go = (n) => setActive((n + total) % total)
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const sync = () => setReduced(mq.matches)
-    sync()
-    mq.addEventListener('change', sync)
-    return () => mq.removeEventListener('change', sync)
-  }, [])
-
-  useEffect(() => {
-    if (reduced || paused) return
-    // First slide stays longer on load so visitors can read it before the carousel moves.
-    const delay = active === 0 ? 9000 : 5000
-    const timer = setTimeout(() => go(active + 1), delay)
-    return () => clearTimeout(timer)
-  }, [active, reduced, paused])
 
   return (
     <section
       id="home"
-      className={`rw-hero${active > 0 ? ' rw-hero--night' : ''}`}
-      aria-roledescription="carousel"
+      className="rw-hero"
       aria-label={t('home.heroAria')}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false)
-      }}
-      onTouchStart={(e) => { touchX.current = e.changedTouches[0].clientX }}
-      onTouchEnd={(e) => {
-        const start = touchX.current
-        if (start == null) return
-        const dx = e.changedTouches[0].clientX - start
-        if (Math.abs(dx) > 48) go(active + (dx < 0 ? 1 : -1))
-        touchX.current = null
-      }}
     >
       <div className="rw-hero-media" {...parallax}>
-        <div ref={targetRef} className="rw-hero-photo rw-hero-photo-stack" style={targetStyle}>
-          {HERO_SLIDES.map((item, i) => (
-            <picture
-              key={item.id}
-              className={`rw-hero-img ${item.imgClass} ${i === active ? 'is-on' : ''}`}
-            >
-              <img
-                src={item.image}
-                alt={t(`home.alt.${item.id}`)}
-                width={item.id === 'lead' ? 1179 : 3840}
-                height={item.id === 'lead' ? 717 : 2160}
-                sizes="100vw"
-                loading={i === 0 ? 'eager' : 'lazy'}
-                decoding={i === 0 ? 'sync' : 'async'}
-                fetchPriority={i === 0 ? 'high' : 'low'}
-              />
-            </picture>
-          ))}
+        <div ref={targetRef} className="rw-hero-photo" style={targetStyle}>
+          <picture className="rw-hero-img rw-hero-img--lead is-on">
+            <img
+              src={heroImage}
+              alt={t('home.alt.lead')}
+              width={1179}
+              height={717}
+              sizes="100vw"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
+            />
+          </picture>
         </div>
         <div aria-hidden className="rw-hero-scrim" />
         <div aria-hidden className="rw-hero-fade" />
       </div>
 
       <div className="rw-hero-copy">
-        <div className={`rw-hero-panel ${active === 0 ? 'is-on' : ''}`}>
-        <FoldText
+        <div className="rw-hero-panel is-on">
+          <FoldText
             key={lang}
             text={t('home.eyebrow')}
-          splitBy="word"
-          hinge="top"
-          trigger="mount"
-          duration={0.6}
-          stagger={0.06}
-          fontSize={15}
-          fontWeight={400}
-          color="var(--copper)"
-          className="rw-hero-eyebrow"
-          style={{ fontFamily: mono, letterSpacing: '.3em', marginBottom: 30 }}
-        />
+            splitBy="word"
+            hinge="top"
+            trigger="mount"
+            duration={0.6}
+            stagger={0.06}
+            fontSize={15}
+            fontWeight={400}
+            color="var(--copper)"
+            className="rw-hero-eyebrow"
+            style={{ fontFamily: mono, letterSpacing: '.3em', marginBottom: 30 }}
+          />
 
-        <h1 style={{ fontFamily: serif, lineHeight: .98, letterSpacing: '-.01em' }}>
+          <h1 style={{ fontFamily: serif, lineHeight: .98, letterSpacing: '-.01em' }}>
             <HeroTitle lang={lang} t={t} />
-        </h1>
+          </h1>
 
           <p style={{ ...body, margin: '32px 0 0', maxWidth: '34em', fontSize: fs('clamp(16px,1.6vw,19px)'), lineHeight: 1.6, color: 'rgba(234,241,249,.82)' }}>
             {t('home.lede')}
           </p>
 
           <div className="rw-hero-actions">
-            <BookButton to="/form" className="rw-cta" style={ctaCopper}>{t('cta.enquireNow')}</BookButton>
-            <Link to="/about" className="rw-inline-cta" style={{ ...ctaInline, color: '#F2EFE9' }}>
-              {t('home.story')}
-          </Link>
+            <BookButton to="/realty#enquire" className="rw-cta" style={ctaCopper}>
+              {t('cta.bookStrategy')}
+            </BookButton>
+            <Link to="/assessment" className="rw-inline-cta" style={{ ...ctaInline, color: '#F2EFE9' }}>
+              {t('cta.takeAssessment')}
+            </Link>
           </div>
 
           <div className="rw-hero-meta" style={{ marginTop: 40, paddingTop: 24, borderTop: '1px solid rgba(234,241,249,.22)', display: 'flex', alignItems: 'center', gap: 20, fontFamily: mono, fontSize: fs('11px'), letterSpacing: '.14em', color: 'rgba(234,241,249,.7)', flexWrap: 'wrap' }}>
             <span>{t('home.tgrera')}</span>
-          <span className="rw-hero-meta-sep" style={{ opacity: 0.5 }}>|</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 14 }}>
+            <span className="rw-hero-meta-sep" style={{ opacity: 0.5 }}>|</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 14 }}>
               {t('home.member')}
-            <img
-              src={hraLogo}
+              <img
+                src={hraLogo}
                 alt={t('home.alt.hra')}
-              style={{ height: 26, width: 'auto', objectFit: 'contain', filter: 'brightness(0) invert(1)', opacity: 1, alignSelf: 'center' }}
-            />
-            <img
-              src={narLogo}
+                style={{ height: 26, width: 'auto', objectFit: 'contain', filter: 'brightness(0) invert(1)', opacity: 1, alignSelf: 'center' }}
+              />
+              <img
+                src={narLogo}
                 alt={t('home.alt.nar')}
-              style={{ height: 26, width: 'auto', objectFit: 'contain', filter: 'brightness(0) invert(1)', opacity: 1, alignSelf: 'center' }}
-            />
-          </span>
-          <FounderSignature />
+                style={{ height: 26, width: 'auto', objectFit: 'contain', filter: 'brightness(0) invert(1)', opacity: 1, alignSelf: 'center' }}
+              />
+            </span>
+            <FounderSignature />
           </div>
         </div>
-
-        <div className={`rw-hero-panel ${active > 0 ? 'is-on' : ''}`}>
-          {active > 0 && (
-            <>
-              <p className="rw-hero-eyebrow" style={{ fontFamily: mono, letterSpacing: '.3em', marginBottom: 30, color: 'var(--copper)' }}>
-                {t(`home.slide.${slide.id}.eyebrow`)}
-              </p>
-              <h2 style={{ fontFamily: serif, lineHeight: .98, letterSpacing: '-.01em' }}>
-                <HeroTitle lang={lang} t={t} slide={slide} />
-              </h2>
-              <p style={{ ...body, margin: '32px 0 0', maxWidth: '34em', fontSize: fs('clamp(16px,1.6vw,19px)'), lineHeight: 1.6, color: 'rgba(234,241,249,.82)' }}>
-                {t(`home.slide.${slide.id}.lede`)}
-              </p>
-              <div className="rw-hero-actions">
-                <BookButton
-                  to={slide.id === 'coaching' ? '/coaching#enquire' : slide.id === 'consulting' ? '/consulting#enquire' : '/realty#enquire'}
-                  className="rw-cta"
-                  style={ctaCopper}
-                >
-                  {t(`home.slide.${slide.id}.book`)}
-                </BookButton>
-                <CtaButton to={slide.to} variant="secondary" arrow="→" className="rw-hero-explore">{t(`home.slide.${slide.id}.cta`)}</CtaButton>
-              </div>
-            </>
-          )}
-        </div>
-      </div>
-
-      <div className="rw-hero-slider" role="group" aria-label={t('home.slidesAria')}>
-        <button type="button" className="rw-hero-slider-btn" aria-label={t('home.prevSlide')} onClick={() => go(active - 1)}>‹</button>
-        <div className="rw-hero-slider-dots">
-          {HERO_SLIDES.map((item, i) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`rw-hero-slider-dot${i === active ? ' is-on' : ''}`}
-              aria-label={t('home.goSlide', { n: i + 1 })}
-              aria-current={i === active ? 'true' : undefined}
-              onClick={() => go(i)}
-            />
-          ))}
-        </div>
-        <button type="button" className="rw-hero-slider-btn" aria-label={t('home.nextSlide')} onClick={() => go(active + 1)}>›</button>
       </div>
     </section>
   )

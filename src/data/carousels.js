@@ -359,32 +359,7 @@ export const CAROUSELS = [
   //   "size": 2777332,
   //   "sizeLabel": "2.6 MB"
   // },
-  {
-    "id": "2026-11/01-2026-11-03-start-asking-questions",
-    "month": "2026-11",
-    "date": "2026-11-03",
-    "title": "Start Asking Questions",
-    "name": "01-2026-11-03-start-asking-questions.zip",
-    "slug": "01-2026-11-03-start-asking-questions",
-    "coverUrl": "https://dprstorage.b-cdn.net/carousel/2026-11/01-2026-11-03-start-asking-questions/slide-01.png",
-    "downloadUrl": "https://dprstorage.b-cdn.net/carousel/2026-11/01-2026-11-03-start-asking-questions/pack.zip",
-    "slideCount": 6,
-    "size": 2197904,
-    "sizeLabel": "2.1 MB"
-  },
-  {
-    "id": "2026-11/02-2026-11-05-4-channel-partner-myths",
-    "month": "2026-11",
-    "date": "2026-11-05",
-    "title": "4 Channel Partner Myths",
-    "name": "02-2026-11-05-4-channel-partner-myths.zip",
-    "slug": "02-2026-11-05-4-channel-partner-myths",
-    "coverUrl": "https://dprstorage.b-cdn.net/carousel/2026-11/02-2026-11-05-4-channel-partner-myths/slide-01.png",
-    "downloadUrl": "https://dprstorage.b-cdn.net/carousel/2026-11/02-2026-11-05-4-channel-partner-myths/pack.zip",
-    "slideCount": 6,
-    "size": 2354237,
-    "sizeLabel": "2.2 MB"
-  },
+  // Nov re-uploads of Oct "Start Asking Questions" and "4 Channel Partner Myths" removed (Revamap Day 1).
   {
     "id": "2026-11/03-2026-11-06-blaming-team-check-leader-habits-first",
     "month": "2026-11",

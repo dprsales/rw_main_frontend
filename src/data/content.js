@@ -33,21 +33,22 @@ export const WAYS = [
   { k: 'III', kicker: 'Sales Mandate', title: 'You build. We sell, end to end.', line: 'We own sales strategy, put a dedicated team onsite, and run the funnel to closure.', to: '/realty' },
 ]
 
+/** Master attribution for home voices. Must match PORTFOLIO_TESTIMONIALS for shared quotes. */
 export const HOME_TESTIMONIALS = [
   {
     name: 'SUMANTH REDDY',
-    role: 'Chairman, National Association of Realtors India',
+    role: 'Chairman, NAR India',
   },
   {
     name: 'ARUN K GATTU',
-    role: 'VP Sales & Marketing',
+    role: 'VP, Sales & Marketing',
   },
   {
     name: 'AMARJEET JAT',
-    role: 'AGM Sales, Urbanrise',
+    role: 'AGM Sales & Hospitality, Moonglade',
   },
   {
-    name: 'BRIGADIER (DR) INDER SETHI',
+    name: 'ARUN KUMAR ADGAPURAM',
     role: 'Head of Direct Sales, Zuari Infra',
   },
   {

@@ -40,6 +40,7 @@ import BrandConsulting from './pages/BrandConsulting'
 import BrandConsultingChecklist from './pages/BrandConsultingChecklist'
 import SocialMedia from './pages/SocialMedia'
 import HappeningHyderabad from './pages/HappeningHyderabad'
+import WhatsAppFloat from './components/WhatsAppFloat'
 
 const ListPropertyPage = lazy(() => import('./listings/pages/ListPropertyPage'))
 const DashboardPage = lazy(() => import('./listings/pages/DashboardPage'))
@@ -122,6 +123,7 @@ export default function App() {
           <MetaPageView />
           <ScrollProgress />
           <HiringModal />
+          <WhatsAppFloat />
           <Suspense fallback={<div style={{ minHeight: '100vh', background: 'var(--bg)' }} />}>
           <Routes>
           <Route path="/" element={<Home />} />

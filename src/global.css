@@ -1856,7 +1856,7 @@ a.rw-panel-link:hover .rw-panel-chevron { color: var(--copper); transform: trans
 }
 .rw-dnav-book:hover { background: color-mix(in srgb, var(--copper) 16%, transparent); }
 
-/* Listing Log in — gold pill, clamp sizing so it stays crisp from phone to desktop. */
+/* Header Book a strategy call (and logged-in account). Gold pill, clamp sizing. */
 .rw-header-login.rw-cta {
   display: inline-flex;
   align-items: center;
@@ -1878,7 +1878,35 @@ a.rw-panel-link:hover .rw-panel-chevron { color: var(--copper); transform: trans
   background: var(--gold-gradient);
   border: 0 solid transparent;
   border-radius: 999px;
+  cursor: pointer;
   box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+
+/* Single floating WhatsApp (Revamap Day 1). Replaces Kenyt stack. */
+.rw-wa-float {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #fff;
+  background: #25d366;
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, .55);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.rw-wa-float:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, .6);
+  color: #fff;
+}
+.rw-wa-float:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
 }
 .rw-header-account {
   display: inline-flex; align-items: center; flex-shrink: 0; white-space: nowrap; text-decoration: none;

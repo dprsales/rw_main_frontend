@@ -39,7 +39,7 @@ const SITE_NAV = [
   { key: 'nav.faqs', label: 'FAQs', to: '/faqs' },
   { key: 'nav.partners', label: 'Channel Partners', to: '/partner' },
   { key: 'nav.krisah', label: 'KRISAH Assessment', to: '/assessment' },
-  { key: 'nav.bookCall', label: 'Book a call', book: true },
+  { key: 'nav.bookCall', label: 'Book a strategy call', book: true },
 ]
 
 /**
@@ -584,7 +584,7 @@ function MenuIcon({ open }) {
 }
 
 /** Wordmark + menu button; nav lives in the wheel menu (SITE_NAV).
- *  Listing Log in / account sits where Book a call used to. */
+ *  Header CTA is Book a strategy call (listings account only when logged in). */
 export default function Header() {
   const { t } = useLang()
   const scrollToId = useSmoothScroll()
