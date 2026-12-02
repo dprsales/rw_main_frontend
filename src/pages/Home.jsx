@@ -273,7 +273,8 @@ function HeroCinematic() {
       aria-label={t('home.heroAria')}
     >
       <div className="rw-hero-media" {...parallax}>
-        <div ref={targetRef} className="rw-hero-photo" style={targetStyle}>
+        {/* Keep photo-stack so cover-fill CSS still applies with a single static plate. */}
+        <div ref={targetRef} className="rw-hero-photo rw-hero-photo-stack" style={targetStyle}>
           <picture className="rw-hero-img rw-hero-img--lead is-on">
             <img
               src={heroImage}
@@ -325,23 +326,21 @@ function HeroCinematic() {
             </Link>
           </div>
 
-          <div className="rw-hero-meta" style={{ marginTop: 40, paddingTop: 24, borderTop: '1px solid rgba(234,241,249,.22)', display: 'flex', alignItems: 'center', gap: 20, fontFamily: mono, fontSize: fs('11px'), letterSpacing: '.14em', color: 'rgba(234,241,249,.7)', flexWrap: 'wrap' }}>
+          <div className="rw-hero-meta">
+            <FounderSignature />
             <span>{t('home.tgrera')}</span>
-            <span className="rw-hero-meta-sep" style={{ opacity: 0.5 }}>|</span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 14 }}>
+            <span className="rw-hero-meta-sep" aria-hidden>|</span>
+            <span className="rw-hero-meta-member">
               {t('home.member')}
               <img
                 src={hraLogo}
                 alt={t('home.alt.hra')}
-                style={{ height: 26, width: 'auto', objectFit: 'contain', filter: 'brightness(0) invert(1)', opacity: 1, alignSelf: 'center' }}
               />
               <img
                 src={narLogo}
                 alt={t('home.alt.nar')}
-                style={{ height: 26, width: 'auto', objectFit: 'contain', filter: 'brightness(0) invert(1)', opacity: 1, alignSelf: 'center' }}
               />
             </span>
-            <FounderSignature />
           </div>
         </div>
       </div>

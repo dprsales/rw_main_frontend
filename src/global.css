@@ -519,29 +519,25 @@ a:hover { color: var(--ink, #12100D); }
 }
 
 /* --- Founder signature in the Home hero ----------------------------------- */
-/* Reuses the Realty reveal (.rw-realty-signature-reveal/-signature) for the draw
-   animation. Sits as the last item of the hero meta row, vertically centred with
-   the HRA/NAR logos, so it is on the first screen without scrolling. When the
-   meta row stacks (mobile) it simply becomes the last line. */
+/* Reuses the Realty reveal. Stays in the trust strip next to HRA/NAR, not
+   flung into empty photo space on the far right. */
 .rw-hero-sign {
   display: inline-flex;
   align-items: center;
   pointer-events: none;
+  flex: 0 0 auto;
+  margin: 0 6px 0 0;
+  order: -1;
 }
-/* Desktop: pushed to the far right end of the row, like a badge on the chest. */
-.rw-hero-sign { margin-left: auto; }
-/* The signature (66px) is taller than the logos (26px); negative block margins stop it
-   stretching the row, so the hero keeps its original spacing. */
-/* translateY lifts the name (the image carries a tagline below it) level with the logos. */
-@media (min-width: 1041px) { .rw-hero-sign { margin-block: -24px; transform: translateY(-6px); } }
-.rw-hero-sign .rw-realty-signature-reveal { width: 200px; }
-/* Brighter gold plus a soft glow so the signature reads clearly over the photo. */
+.rw-hero-sign .rw-realty-signature-reveal { width: 148px; }
 .rw-hero-sign .rw-realty-signature,
-.rw-portrait-sign .rw-realty-signature { filter: brightness(1.35) saturate(1.15) drop-shadow(0 0 6px rgba(232, 201, 122, .35)); }
+.rw-portrait-sign .rw-realty-signature {
+  filter: brightness(1.35) saturate(1.15) drop-shadow(0 0 6px rgba(232, 201, 122, .35));
+}
 .rw-portrait-sign .rw-realty-signature-reveal { width: min(62%, 240px); }
-@media (max-width: 1040px) {
-  .rw-hero-sign { margin-left: 0; margin-right: 0; }
-  .rw-hero-sign .rw-realty-signature-reveal { width: 130px; }
+@media (max-width: 760px) {
+  .rw-hero-sign { margin: 0; width: 100%; order: 0; }
+  .rw-hero-sign .rw-realty-signature-reveal { width: 120px; }
 }
 
 /* Realty's "Why it works" - a barely-there gold-on-dark skyline watermark, rather than a photo competing with the copy. */
@@ -4375,19 +4371,17 @@ html[lang="te"] .rw-contact-row {
   height: 100%;
   max-width: none;
   object-fit: cover;
+  /* Bias toward the subject so the right edge stays filled, not empty black. */
+  object-position: 78% 32%;
 }
 
 .rw-hero-img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  /* The source is 16:9 with the subject right of centre. Slightly above centre so the
-     crop on wide screens falls on the jacket rather than the top of the head. */
-  object-position: 72% 35%;
 }
 .rw-hero-img--lead,
-.rw-hero-img--lead img { object-position: 72% 35%; }
+.rw-hero-img--lead img { object-position: 78% 32%; }
 .rw-hero-img--sky,
 .rw-hero-img--sky img { object-position: 70% 32%; }
 .rw-hero-img--coaching,
@@ -4520,7 +4514,8 @@ html[lang="te"] .rw-contact-row {
     justify-content: center;
   }
   .rw-hero-img--lead,
-  .rw-hero-img--lead img { object-position: 72% 24%; }
+  .rw-hero-img--lead img,
+  .rw-hero-photo-stack .rw-hero-img--lead img { object-position: 80% 24%; }
   .rw-hero-img--coaching,
   .rw-hero-img--coaching img { object-position: 54% 30%; }
   .rw-hero-img--bridge,
@@ -4561,7 +4556,8 @@ html[lang="te"] .rw-contact-row {
     justify-content: flex-start;
   }
   .rw-hero-img--lead,
-  .rw-hero-img--lead img { object-position: 72% 20%; }
+  .rw-hero-img--lead img,
+  .rw-hero-photo-stack .rw-hero-img--lead img { object-position: 82% 20%; }
   .rw-hero-img--coaching,
   .rw-hero-img--coaching img { object-position: 52% 26%; }
   .rw-hero-img--bridge,
@@ -4622,6 +4618,36 @@ html[lang="te"] .rw-contact-row {
   padding: clamp(36px, 5vh, 72px) 40px;
   text-align: left;
   box-sizing: border-box;
+}
+
+/* Trust strip: credentials + logos + signature as one compact group under CTAs. */
+.rw-hero-meta {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(234,241,249,.22);
+  display: flex;
+  align-items: center;
+  gap: 14px 18px;
+  flex-wrap: wrap;
+  max-width: 42rem;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: clamp(10px, 1.05vw, 11px);
+  letter-spacing: .14em;
+  color: rgba(234,241,249,.7);
+}
+.rw-hero-meta-sep { opacity: 0.5; }
+.rw-hero-meta-member {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.rw-hero-meta-member img {
+  height: 26px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 1;
+  align-self: center;
 }
 @media (min-width: 761px) {
   .rw-hero-copy {
