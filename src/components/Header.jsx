@@ -37,7 +37,7 @@ const SITE_NAV = [
   { key: 'nav.articles', label: 'Articles', to: '/articles' },
   { key: 'nav.contentLibrary', label: 'Content Library', to: '/content-library' },
   { key: 'nav.faqs', label: 'FAQs', to: '/faqs' },
-  { key: 'nav.partners', label: 'Channel Partners', to: '/partner' },
+  { key: 'nav.partners', label: 'Channel Partners', to: '/channelpartner' },
   { key: 'nav.krisah', label: 'KRISAH Assessment', to: '/assessment' },
   { key: 'nav.bookCall', label: 'Book a call', book: true },
 ]
@@ -77,7 +77,7 @@ const MEGA_GROWTH_ITEMS = [
 
 const MEGA_START_ITEMS = [
   { key: 'nav.krisah', label: 'KRISAH Assessment', to: '/assessment', descKey: 'mega.krisahDesc', icon: Target, featured: true },
-  { key: 'nav.partners', label: 'Channel Partners', to: '/partner', descKey: 'mega.partnerDesc', icon: Handshake, compact: true },
+  { key: 'nav.partners', label: 'Channel Partners', to: '/channelpartner', descKey: 'mega.partnerDesc', icon: Handshake, compact: true },
   { key: 'mega.vendors', label: 'Vendors / Partners', to: '/vendorpartner', descKey: 'mega.vendorDesc', icon: Package, compact: true },
 ]
 

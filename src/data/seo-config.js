@@ -138,6 +138,11 @@ export const ROUTE_SEO = {
     description:
       'Vendors share a profile photo, what they offer, and links to their work. We review every submission.',
   },
+  '/channelpartner': {
+    title: 'Channel Partners, Sell Luxury Inventory | Rajiv Williams',
+    description:
+      'Exclusive RW Realty mandates, golden-rate commissions, in-house sales training and warm leads. Apply to become a channel partner with us.',
+  },
   '/partner': {
     title: 'Channel Partners, Sell Luxury Inventory | Rajiv Williams',
     description:
@@ -182,6 +187,11 @@ export const ROUTE_SEO = {
     title: 'Terms of Use | Team RW · Rajiv Williams',
     description:
       'Terms of Use for the Team RW website, including forms, assessments, chat widgets and related online tools.',
+  },
+  '/channelpartner/terms': {
+    title: 'Channel Partner Terms | Team RW · Rajiv Williams',
+    description:
+      'Terms for Team RW channel partner applications: eligibility, documents, review, commissions and how a partnership starts.',
   },
   '/partner/terms': {
     title: 'Channel Partner Terms | Team RW · Rajiv Williams',

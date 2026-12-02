@@ -367,6 +367,7 @@ const SEO_ROUTES = {
   '/careers/apply': 'careersApply',
   '/assessment': 'assessment',
   '/assessment/result': 'assessmentResult',
+  '/channelpartner': 'partner',
   '/partner': 'partner',
   '/vendorpartner': 'vendor',
   '/start': 'start',

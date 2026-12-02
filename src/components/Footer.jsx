@@ -178,7 +178,7 @@ const WORK_LINKS = [
 const EXPLORE_LINKS = [
   { labelKey: 'nav.portfolio', to: '/about', icon: 'about' },
   { labelKey: 'nav.careers', to: '/careers', icon: 'careers' },
-  { labelKey: 'nav.partners', to: '/partner', icon: 'partners' },
+  { labelKey: 'nav.partners', to: '/channelpartner', icon: 'partners' },
   { labelKey: 'footer.vendor', to: '/vendorpartner', icon: 'vendor' },
   { labelKey: 'nav.gallery', to: '/gallery', icon: 'gallery' },
   { labelKey: 'nav.happeningHyderabad', to: '/happeninghyderabad', icon: 'happening' },
@@ -190,7 +190,7 @@ const EXPLORE_LINKS = [
 const LEGAL_LINKS = [
   { labelKey: 'footer.privacy', to: '/privacy-policy' },
   { labelKey: 'footer.terms', to: '/terms' },
-  { labelKey: 'footer.partnerTerms', to: '/partner/terms' },
+  { labelKey: 'footer.partnerTerms', to: '/channelpartner/terms' },
 ]
 
 function FooterSocialIcons() {

@@ -25,12 +25,12 @@ const CRAWLABLE_LINKS = [
   { label: 'Why Team RW', to: '/about#why-team-rw' },
   { label: 'Privacy Policy', to: '/privacy-policy' },
   { label: 'Terms of Use', to: '/terms' },
-  { label: 'Channel Partner Terms', to: '/partner/terms' },
+  { label: 'Channel Partner Terms', to: '/channelpartner/terms' },
   { label: 'Gallery', to: '/gallery' },
   { label: 'Articles', to: '/articles' },
   { label: 'Content Library', to: '/content-library' },
   { label: 'FAQs', to: '/faqs' },
-  { label: 'Channel partner applications', to: '/partner' },
+  { label: 'Channel partner applications', to: '/channelpartner' },
   { label: 'AI assessment', to: '/assessment' },
 ]
 

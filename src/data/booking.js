@@ -133,6 +133,7 @@ const PAGE_AREAS = [
   [/^\/project-hyderabad/, 'Investment Advisory'],
   [/^\/hiring/, 'Careers'],
   [/^\/careers/, 'Careers'],
+  [/^\/channelpartner/, 'Partner'],
   [/^\/partner/, 'Partner'],
   [/^\/templates/, 'Templates'],
   [/^\/content-library/, 'Content Library'],
