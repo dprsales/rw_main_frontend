@@ -60,7 +60,7 @@
 }
 
 .rw-vp-title {
-  margin: clamp(18px, 2.4vw, 26px) 0 0;
+  margin: 0;
   max-width: 15em;
   font-weight: 400;
   font-size: clamp(2.15rem, 5.2vw, 4.2rem);
