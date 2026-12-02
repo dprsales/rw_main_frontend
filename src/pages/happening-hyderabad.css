@@ -240,10 +240,13 @@
 
 .rw-hh-word {
   display: inline-block;
-  min-width: 150px;
+  min-width: 7.4em;
+  padding: 0 0.2em 1px;
+  text-align: center;
   color: var(--hh-paper);
   font-weight: 600;
   border-bottom: 1px solid var(--hh-gold);
+  text-transform: capitalize;
 }
 
 .rw-hh-hero-actions {
@@ -266,9 +269,10 @@
 
 .rw-hh-ticker-track {
   display: flex;
-  gap: 56px;
+  align-items: center;
+  gap: 48px;
   width: max-content;
-  padding: 18px 0;
+  padding: 16px 0;
   font-family: var(--hh-display);
   font-size: 15px;
   color: #c9c1b8;
@@ -279,15 +283,10 @@
 .rw-hh-ticker-item {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
-.rw-hh-ticker-item::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--hh-gold);
+.rw-hh-ticker-item .rw-hh-live-dot {
   flex-shrink: 0;
 }
 
@@ -553,7 +552,12 @@
 }
 
 .rw-hh-stat {
-  padding: 38px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 38px 24px;
   background: #0a0806;
 }
 

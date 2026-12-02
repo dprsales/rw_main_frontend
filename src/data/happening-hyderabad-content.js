@@ -20,7 +20,7 @@ export const HH_HERO = {
   titleAccent: 'happening.',
   subBefore: "We decode Hyderabad's",
   subAfter: 'into sharp, visual stories so the people building this city never miss what moves it.',
-  words: ['infrastructure', 'real estate', 'business', 'policy', 'city life'],
+  words: ['Infrastructure', 'Real Estate', 'Business', 'Policy', 'City Life'],
   primaryCta: "Read today's stories",
   secondaryCta: 'Feature your brand',
 }
