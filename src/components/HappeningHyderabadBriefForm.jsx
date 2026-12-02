@@ -406,16 +406,25 @@ export default function HappeningHyderabadBriefForm({ utm = {} }) {
         <div className="rw-hh-brief-panel">
           <h3 className="rw-hh-brief-step-title">4. Director / founder intake</h3>
           <p className="rw-hh-brief-hint">Complete if a person is to be featured. You can skip this step if not needed.</p>
-          <label className="rw-contact-field rw-hh-check-line">
-            <input
-              type="checkbox"
-              checked={form.includeDirector}
-              onChange={(e) => setValue('includeDirector', e.target.checked)}
-            />
-            <span>Include a director or founder feature</span>
-          </label>
+          <div className="rw-hh-brief-stack">
+            <label className="rw-contact-field rw-hh-check-line">
+              <input
+                type="checkbox"
+                checked={form.includeDirector}
+                onChange={(e) => setValue('includeDirector', e.target.checked)}
+              />
+              <span>Include a director or founder feature</span>
+            </label>
+            <label className="rw-contact-field">
+              <span>Whom to tag on the post</span>
+              <input
+                value={form.tagOnPost}
+                onChange={set('tagOnPost')}
+                placeholder="LinkedIn names or @handles to tag"
+              />
+            </label>
           {form.includeDirector ? (
-            <div className="rw-hh-brief-stack">
+            <>
               <label className="rw-contact-field">
                 <span>Person to feature *</span>
                 <input value={form.directorName} onChange={set('directorName')} />
@@ -481,8 +490,9 @@ export default function HappeningHyderabadBriefForm({ utm = {} }) {
                 <span>In your own words: what should a reader think, feel, or do?</span>
                 <textarea rows={3} value={form.successInOwnWords} onChange={set('successInOwnWords')} />
               </label>
-            </div>
+            </>
           ) : null}
+          </div>
         </div>
       )}
 
@@ -561,6 +571,11 @@ export default function HappeningHyderabadBriefForm({ utm = {} }) {
             <ReviewRow
               label="Director feature"
               value={form.includeDirector ? form.directorName || 'Yes' : 'Not included'}
+              onEdit={() => goToStep(3)}
+            />
+            <ReviewRow
+              label="Tag on post"
+              value={form.tagOnPost || 'Not set'}
               onEdit={() => goToStep(3)}
             />
             <ReviewRow label="Tone" value={form.tone || form.toneOther} onEdit={() => goToStep(4)} />

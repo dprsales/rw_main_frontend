@@ -966,15 +966,29 @@
   margin-top: 8px;
 }
 
-.rw-hh-check-line {
+.rw-hh-page .rw-contact-field.rw-hh-check-line {
+  display: flex;
   flex-direction: row;
   align-items: center;
   gap: 10px;
 }
 
-.rw-hh-check-line input {
+.rw-hh-page .rw-contact-field.rw-hh-check-line input[type='checkbox'] {
   width: auto;
+  height: auto;
   flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--hh-gold);
+}
+
+.rw-hh-page .rw-contact-field.rw-hh-check-line > span {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 14px;
+  color: var(--hh-paper);
 }
 
 .rw-hh-review-list {

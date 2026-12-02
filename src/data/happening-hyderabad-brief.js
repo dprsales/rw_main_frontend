@@ -105,6 +105,7 @@ export const emptyHappeningHyderabadBrief = () => ({
   directorTopics: '',
   directorVoice: '',
   directorAvailability: '',
+  tagOnPost: '',
 
   tone: '',
   toneOther: '',
@@ -250,6 +251,7 @@ export function buildHappeningHyderabadBriefPayload(form) {
       directorTopics: trim(rest.directorTopics),
       directorVoice: rest.directorVoice,
       directorAvailability: trim(rest.directorAvailability),
+      tagOnPost: trim(rest.tagOnPost),
     },
     communication: {
       tone: rest.tone,
