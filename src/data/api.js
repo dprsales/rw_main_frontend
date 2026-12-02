@@ -168,6 +168,10 @@ export const submitSocialMediaEnquiry = (data) =>
 export const submitHappeningHyderabadEnquiry = (data) =>
   request('/happening-hyderabad-enquiry', { method: 'POST', body: data })
 
+/** Close-section email. Sends the person the brief link. */
+export const requestIntroHappeningHyderabad = (data) =>
+  request('/happening-hyderabad-enquiry/intro', { method: 'POST', body: data })
+
 /** Published team stills for the Gallery page. */
 export const fetchGalleryPhotos = () => request('/gallery-photos')
 

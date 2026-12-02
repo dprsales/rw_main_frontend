@@ -73,6 +73,16 @@ export const ROUTE_SEO = {
     ogImageType: 'image/jpeg',
     ogImageAlt: 'Happening Hyderabad, city stories from Team RW',
   },
+  '/happeninghyderabad/form': {
+    title: 'Feature brief | Happening Hyderabad',
+    description:
+      'Share your Happening Hyderabad feature brief. Eight short steps, then the team replies by email.',
+    ogImage: '/happeninghyderabad/og.jpg',
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageType: 'image/jpeg',
+    ogImageAlt: 'Happening Hyderabad, city stories from Team RW',
+  },
   /* Legacy paths; app redirects to /brandconsulting. */
   '/brandingconsulting': {
     title: 'Brand Consulting for Real Estate Developers | Rajiv Williams',
@@ -103,7 +113,7 @@ export const ROUTE_SEO = {
   '/listings': {
     title: 'Upload Your Property Free | RW Realty',
     description:
-      'Upload your Hyderabad property free. We market it. 3% professional fee only when the sale closes with us.',
+      'Upload your Hyderabad property for free. We verify it and show it to serious buyers.',
   },
   '/listings/login': {
     title: 'Listing Login | RW Realty',

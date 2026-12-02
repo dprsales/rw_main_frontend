@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import Seo from '../components/Seo'
-import HappeningHyderabadBriefForm from '../components/HappeningHyderabadBriefForm'
 import HhBeats from '../components/hh/HhBeats'
 import HhClose from '../components/hh/HhClose'
 import HhHero from '../components/hh/HhHero'
@@ -13,10 +12,8 @@ import HhProcess from '../components/hh/HhProcess'
 import HhStats from '../components/hh/HhStats'
 import HhStories from '../components/hh/HhStories'
 import HhTicker from '../components/hh/HhTicker'
-import { HH_FORM } from '../data/happening-hyderabad-content'
 import { FOOTER_LINKS } from '../theme'
 import { useSmoothScroll } from '../hooks/useSmoothScroll'
-import '../form/form.css'
 import './happening-hyderabad.css'
 
 const UTM_STORAGE_KEY = 'rw_hh_utm'
@@ -77,12 +74,13 @@ function useHappeningHyderabadFonts() {
 
 export default function HappeningHyderabad() {
   const scrollToId = useSmoothScroll()
+  const navigate = useNavigate()
   const pageRef = useRef(null)
   const { search } = useLocation()
-  const utm = useMemo(() => syncUtmFromSearch(search), [search])
+  useMemo(() => syncUtmFromSearch(search), [search])
   useHappeningHyderabadFonts()
 
-  const goForm = () => scrollToId('enquire')
+  const goForm = () => navigate({ pathname: '/happeninghyderabad/form', search })
   const goStories = () => scrollToId('stories')
 
   return (
@@ -100,16 +98,6 @@ export default function HappeningHyderabad() {
         <HhPartner onEnquire={goForm} />
         */}
         <HhClose onFeature={goForm} />
-
-        <section id="enquire" className="rw-hh-form-section rw-form">
-          <div className="rw-hh-shell">
-            <div className="rw-hh-form-wrap rw-hh-form-wrap--stepper rw-hh-form-stage">
-              <h2 className="rw-hh-display">{HH_FORM.heading}</h2>
-              <p className="rw-hh-form-note">{HH_FORM.note}</p>
-              <HappeningHyderabadBriefForm utm={utm} />
-            </div>
-          </div>
-        </section>
       </main>
       <Footer links={FOOTER_LINKS} />
     </>

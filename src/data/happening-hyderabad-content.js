@@ -144,6 +144,9 @@ export const HH_CLOSE = {
   headingAccent: 'Neither should you.',
   lede: 'Get the partnership deck, or just follow along. The next big story drops tomorrow morning.',
   emailPlaceholder: 'you@company.com',
+  getInTouch: 'Get in touch',
+  sending: 'Sending...',
+  sent: 'Check your inbox. The brief link is on its way.',
   cta: 'Start the brief',
   stroke: 'HAPPENING HYD',
 }
