@@ -9,10 +9,10 @@ import PageIntro from '../components/PageIntro'
 import BorderGlow from '../components/BorderGlow'
 import { submitBooking, CAREERS_INTEREST, isValidPhone } from '../data/booking'
 import { CAREER_CATEGORIES, CAREER_ROLES } from '../data/content'
-import { careerRolePath, careerRoleSlug, fetchRoles, findRoleBySlug, roleWorkMode } from '../data/jobs'
+import { careerRolePath, careerRoleSlug, fetchRoles, findRoleBySlug, isSalesCareerRole, roleWorkMode } from '../data/jobs'
 import { track } from '../data/analytics'
 import {
-  ANSWER_MAX, CHARACTER_QUESTIONS, LIKERT, likertLabel, HEXACO_TRAITS, HEXACO_STATEMENT_IDS,
+  ANSWER_MAX, characterQuestionsForRole, LIKERT, likertLabel, HEXACO_TRAITS, HEXACO_STATEMENT_IDS,
 } from '../data/careersApplication'
 import {
   readDraft, writeDraft, clearDraft, hasDraftContent, readResumeFile, saveResumeFile, deleteResumeFile,
@@ -93,7 +93,7 @@ const INITIAL = {
   role: '', experience: '', experienceCustom: '', linkedinUrl: '', portfolioUrl: '',
   currentCtc: '', expectedCtc: '', currentLocation: '', noticePeriod: '', relocation: '', workMode: '',
   applicationSource: '', referredBy: '', applicationSourceOther: '',
-  qImpact: '', qDuties: '', qMotivation: '', qIntegrity: '', qSetback: '', qLoyalty: '', qFlexibility: '',
+  qImpact: '', qDuties: '', qMotivation: '', qIntegrity: '', qSetback: '', qLoyalty: '', qFlexibility: '', qIndependence: '',
   ref1Name: '', ref1Number: '', ref1Relationship: '', ref2Name: '', ref2Number: '', ref2Relationship: '',
   message: '', privacyConsent: false, disclaimerRead: false,
   socialMediaSavvy: false, aiTools: [], aiToolsOther: '',
@@ -699,10 +699,16 @@ export default function CareersApply() {
   }, [presetRole])
 
   const workMode = roleWorkMode(values.role, openRoles)
+  const salesRole = isSalesCareerRole(values.role, openRoles)
+  const characterQuestions = useMemo(() => characterQuestionsForRole(salesRole), [salesRole])
   useEffect(() => {
     if (!values.role || values.workMode === workMode.value) return
     setValues((prev) => ({ ...prev, workMode: workMode.value }))
   }, [values.role, values.workMode, workMode.value])
+  useEffect(() => {
+    if (salesRole || !String(values.qIndependence || '').trim()) return
+    setValues((prev) => ({ ...prev, qIndependence: '' }))
+  }, [salesRole, values.qIndependence])
 
   useEffect(() => {
     const source = values.applicationSource
@@ -869,7 +875,7 @@ export default function CareersApply() {
       }
     }
     if (i === 2) {
-      for (const q of CHARACTER_QUESTIONS) {
+      for (const q of characterQuestionsForRole(isSalesCareerRole(values.role, openRoles))) {
         if (!String(values[q.id] || '').trim()) return { field: q.id, message: t('apply.err.answer', { label: t(`apply.q.${q.id}.label`) }) }
       }
     }
@@ -1149,7 +1155,7 @@ export default function CareersApply() {
 
               {step === 2 && (
                 <Section key="questions" panel={dir} eyebrow={t('apply.words')} title={t('apply.words.title')}>
-                  {CHARACTER_QUESTIONS.map((q) => {
+                  {characterQuestions.map((q) => {
                     const val = values[q.id] || ''
                     const qLabel = t(`apply.q.${q.id}.label`)
                     return (

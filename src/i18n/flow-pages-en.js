@@ -184,6 +184,8 @@ export default {
   "apply.q.qLoyalty.ph": "Be honest about what makes you stay, what would make you leave, and your reason for the current move.",
   "apply.q.qFlexibility.label": "A time your plans or team changed with little warning, and how you adapted",
   "apply.q.qFlexibility.ph": "What changed, how you responded, and the outcome.",
+  "apply.q.qIndependence.label": "Do you need a supervisor to bring out your best, or are you an independent player?",
+  "apply.q.qIndependence.ph": "State your answer in your own words. Not a one-word yes or no. Share a past example if you have one.",
   "apply.err.need": "Please provide {label}.",
   "apply.err.phone": "Please enter a valid 10-digit phone number.",
   "apply.err.exp": "Please describe your experience.",
