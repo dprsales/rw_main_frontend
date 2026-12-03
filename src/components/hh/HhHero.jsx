@@ -46,12 +46,17 @@ export default function HhHero({ onFeature, onExplore }) {
             {HH_HERO.live}
           </div>
           <h1 className="rw-hh-hero-title rw-hh-up rw-hh-up-2">
-            {HH_HERO.titleLead}
-            <br />
-            {HH_HERO.titleMid} <em>{HH_HERO.titleAccent}</em>
+            <span className="rw-hh-hero-line">{HH_HERO.titleLead}</span>
+            <span className="rw-hh-hero-line rw-hh-hero-line--2">
+              {HH_HERO.titleMid}{' '}
+              <span className="rw-hh-hero-accent">{HH_HERO.titleAccent}</span>
+            </span>
           </h1>
           <p className="rw-hh-hero-sub rw-hh-up rw-hh-up-3">
-            {HH_HERO.subBefore} <span className="rw-hh-word">{word}</span> {HH_HERO.subAfter}
+            <span className="rw-hh-hero-sub-line">
+              {HH_HERO.subBefore} <span className="rw-hh-word">{word}</span> {HH_HERO.subMid}
+            </span>
+            <span className="rw-hh-hero-sub-line">{HH_HERO.subAfter}</span>
           </p>
           <div className="rw-hh-hero-actions rw-hh-up rw-hh-up-4">
             <button type="button" className="rw-hh-btn rw-hh-btn--solid" onClick={onExplore}>

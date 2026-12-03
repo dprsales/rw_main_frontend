@@ -25,7 +25,7 @@ export default function HhClose({ onFeature }) {
   }
 
   return (
-    <section className="rw-hh-close">
+    <section id="contact" className="rw-hh-close">
       <div className="rw-hh-close-glow" aria-hidden />
       <div className="rw-hh-close-copy">
         <h2 className="rw-hh-close-title">

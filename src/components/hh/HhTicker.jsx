@@ -8,7 +8,7 @@ export default function HhTicker() {
       <div className="rw-hh-ticker-track">
         {items.map((item, index) => (
           <span key={`${item}-${index}`} className="rw-hh-ticker-item">
-            <span className="rw-hh-live-dot" aria-hidden />
+            <span className="rw-hh-diamond" aria-hidden />
             {item}
           </span>
         ))}

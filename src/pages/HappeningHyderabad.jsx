@@ -5,13 +5,17 @@ import Header from '../components/Header'
 import Seo from '../components/Seo'
 import HhBeats from '../components/hh/HhBeats'
 import HhClose from '../components/hh/HhClose'
+import HhFaq from '../components/hh/HhFaq'
+import HhFormats from '../components/hh/HhFormats'
 import HhHero from '../components/hh/HhHero'
-// Temporary: partnerships pricing is hidden.
-// import HhPartner from '../components/hh/HhPartner'
+import HhMap from '../components/hh/HhMap'
+import HhPartner from '../components/hh/HhPartner'
 import HhProcess from '../components/hh/HhProcess'
+import HhQuote from '../components/hh/HhQuote'
 import HhStats from '../components/hh/HhStats'
 import HhStories from '../components/hh/HhStories'
 import HhTicker from '../components/hh/HhTicker'
+import HhTopics from '../components/hh/HhTopics'
 import { FOOTER_LINKS } from '../theme'
 import { useSmoothScroll } from '../hooks/useSmoothScroll'
 import './happening-hyderabad.css'
@@ -82,21 +86,26 @@ export default function HappeningHyderabad() {
 
   const goForm = () => navigate({ pathname: '/happeninghyderabad/form', search })
   const goStories = () => scrollToId('stories')
+  const goPartner = () => scrollToId('partner')
+  const goContact = () => scrollToId('contact')
 
   return (
     <>
       <Seo route="/happeninghyderabad" />
       <Header />
       <main ref={pageRef} className="rw-hh-page">
-        <HhHero onFeature={goForm} onExplore={goStories} />
+        <HhHero onFeature={goPartner} onExplore={goStories} />
         <HhTicker />
         <HhStories />
+        <HhTopics />
         <HhBeats />
+        <HhMap />
+        <HhFormats />
         <HhProcess />
         <HhStats />
-        {/* Temporary: hide partnerships pricing.
-        <HhPartner onEnquire={goForm} />
-        */}
+        <HhQuote />
+        <HhPartner onEnquire={goContact} />
+        <HhFaq />
         <HhClose onFeature={goForm} />
       </main>
       <Footer links={FOOTER_LINKS} />
