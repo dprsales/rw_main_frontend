@@ -77,7 +77,7 @@ export default function HappeningHyderabadForm() {
               <Link className="rw-hh-form-back" to="/happeninghyderabad">
                 Back to Happening Hyderabad
               </Link>
-              <p className="rw-hh-kicker">Feature brief</p>
+              <p className="rw-hh-kicker">Happening Hyderabad</p>
               <h1 className="rw-hh-display">{HH_FORM.heading}</h1>
               <p className="rw-hh-form-note">{HH_FORM.note}</p>
               <HappeningHyderabadBriefForm utm={utm} />

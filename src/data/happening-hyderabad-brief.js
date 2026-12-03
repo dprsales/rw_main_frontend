@@ -1,19 +1,14 @@
 /**
- * Happening Hyderabad requirement gathering form (CapSight pack structure).
- * One step visible at a time via BriefStepper.
+ * Happening Hyderabad public brief: qualify + story only.
+ * Logos, bios, shoot details and rights are collected after the team accepts.
  */
 
 import { isValidPhone } from './booking'
 
 export const HH_BRIEF_STEPS = [
-  { id: 'brand', label: 'Brand' },
-  { id: 'about', label: 'About' },
+  { id: 'who', label: 'Who' },
   { id: 'feature', label: 'Feature' },
-  { id: 'director', label: 'Director' },
-  { id: 'comms', label: 'Comms' },
-  { id: 'inputs', label: 'Inputs' },
-  { id: 'timeline', label: 'Timeline' },
-  { id: 'review', label: 'Review' },
+  { id: 'story', label: 'Story' },
 ]
 
 export const HH_FEATURE_TYPES = [
@@ -24,118 +19,32 @@ export const HH_FEATURE_TYPES = [
   'Interview',
 ]
 
-export const HH_FEATURE_PURPOSE = [
-  'Brand awareness',
-  'Business visibility',
-  'Launch / event promotion',
-  'Lead or demo enquiries',
-]
-
-export const HH_BRAND_TONES = ['Corporate', 'Premium', 'Casual', 'Professional']
-
-export const HH_ATTACH_OPTIONS = [
-  'Brand photos / videos',
-  'Company profile or brochure',
-  'Logo pack and brand kit',
-  'Director photographs',
-  'Sales or product deck',
-  'Legal or disclaimer lines',
-  'Product screens or demo recording (cleared for public)',
-]
-
-export const HH_FOUNDER_GOALS = [
-  'Introduce the brand clearly to Hyderabad business readers',
-  'Build the founder or director profile',
-  'Follow through on a recent Hyderabad launch moment',
-  'Help the right buyers understand the product',
-  'Start conversations, demos or serious enquiries',
-]
-
-export const HH_PRODUCTION_ROUTES = [
-  'On-camera in Bengaluru',
-  'On-camera in Hyderabad',
-  'Remote',
-  'Screen-led',
-  'A mix',
-  'Not sure',
-]
-
-export const HH_YES_NO_LATER = ['Yes', 'No', 'To follow', 'Discuss later']
+const FOUNDER_TYPE = 'Founder / director feature'
 
 const trim = (v) => String(v || '').trim()
 
+export function wantsFounderFeature(form) {
+  return (form.featureTypes || []).includes(FOUNDER_TYPE)
+}
+
 export const emptyHappeningHyderabadBrief = () => ({
   brandName: '',
-  legalEntityName: '',
-  industry: '',
   contactPerson: '',
-  designation: '',
   phone: '+91 ',
   email: '',
-  approvalsContact: '',
-  linkedIn: '',
-  socialHandles: '',
   websiteUrl: '',
-  businessLocation: '',
-
-  aboutBrand: '',
-  productsServices: '',
-  uniqueValue: '',
-  audienceFirst: '',
-  primaryOffer: '',
+  linkedIn: '',
 
   whyFeature: '',
   featureTypes: [],
   featureTypesOther: '',
-  featurePurpose: [],
-  featurePurposeOther: '',
-  scopeConfirm: '',
-  scopeDifferent: '',
-  appearLinkedIn: true,
-  appearOther: '',
-
-  includeDirector: false,
+  tagOnPost: '',
   directorName: '',
   directorDesignation: '',
-  directorBio: '',
-  directorIntro: '',
-  directorAchievements: '',
-  directorQuotes: '',
-  directorPhotos: '',
-  directorTopics: '',
-  directorVoice: '',
-  directorAvailability: '',
-  tagOnPost: '',
 
-  tone: '',
-  toneOther: '',
-  wordsUse: '',
-  wordsAvoid: '',
-  ctaUrl: '',
-  approvalProcess: '',
-  brandKitAttached: '',
-
-  keyMessage: '',
-  upcomingLaunch: '',
-  assetsAttach: [],
-  landingUrl: '',
-
+  aboutBrand: '',
   preferredTimeline: '',
-  programme75Days: '',
-  timelineNotes: '',
-  interviewAvailability: '',
-
   additionalNotes: '',
-  productionRoute: '',
-  productionVendors: '',
-  filmLocations: '',
-  languagesRights: '',
-  paidAmplify: '',
-  collateralNotes: '',
-
-  founderGoals: [],
-  founderGoalsOther: '',
-  successInOwnWords: '',
 
   website: '',
   privacyConsent: false,
@@ -153,138 +62,79 @@ export function missingForBriefStep(stepIndex, form) {
       push('email', 'Enter a valid email address.')
     }
     if (!isValidPhone(form.phone)) push('phone', 'Enter a valid 10-digit phone number.')
+    if (!trim(form.websiteUrl) && !trim(form.linkedIn)) {
+      push('websiteUrl', 'Add a website or LinkedIn link.')
+    }
   }
 
   if (stepIndex === 1) {
-    if (!trim(form.aboutBrand)) push('aboutBrand', 'Tell us about your brand.')
-    if (!trim(form.productsServices)) push('productsServices', 'Describe products or services.')
-  }
-
-  if (stepIndex === 2) {
     if (!trim(form.whyFeature)) push('whyFeature', 'Tell us why you want to be featured.')
     if (!form.featureTypes?.length && !trim(form.featureTypesOther)) {
       push('featureTypes', 'Pick at least one feature type.')
     }
-    if (!form.featurePurpose?.length && !trim(form.featurePurposeOther)) {
-      push('featurePurpose', 'Pick at least one purpose.')
-    }
-    if (!form.scopeConfirm) push('scopeConfirm', 'Confirm or amend the programme scope.')
-    if (form.scopeConfirm === 'different' && !trim(form.scopeDifferent)) {
-      push('scopeDifferent', 'Describe the mix you prefer.')
+    if (wantsFounderFeature(form)) {
+      if (!trim(form.directorName)) push('directorName', 'Enter the person to feature.')
+      if (!trim(form.directorDesignation)) push('directorDesignation', 'Enter their designation.')
     }
   }
 
-  if (stepIndex === 3 && form.includeDirector) {
-    if (!trim(form.directorName)) push('directorName', 'Enter the person to feature.')
-    if (!trim(form.directorDesignation)) push('directorDesignation', 'Enter designation and on-screen company name.')
-  }
-
-  if (stepIndex === 4) {
-    if (!form.tone && !trim(form.toneOther)) push('tone', 'Choose a tone or add Other.')
+  if (stepIndex === 2) {
+    if (!trim(form.aboutBrand)) push('aboutBrand', 'Add a short line about the brand.')
   }
 
   return rows
 }
 
+/** Map feature type chips to API promoteGoal enum (legacy top-level field). */
+const FEATURE_TO_PROMOTE_GOAL = {
+  'Brand feature': 'Brand awareness',
+  'Founder / director feature': 'Business visibility',
+  'Launch feature': 'Launch / event promotion',
+  'Event coverage': 'Event',
+  Interview: 'Brand awareness',
+}
+
 export function promoteGoalFromBrief(form) {
-  if (form.featurePurpose?.length) return form.featurePurpose[0]
-  if (trim(form.featurePurposeOther)) return `Other: ${trim(form.featurePurposeOther).slice(0, 80)}`
+  const type = form.featureTypes?.[0]
+  if (type && FEATURE_TO_PROMOTE_GOAL[type]) return FEATURE_TO_PROMOTE_GOAL[type]
+  if (trim(form.featureTypesOther)) return 'Other'
   return 'Other'
 }
 
 /** Nested brief for API (excludes honeypot and consent flags). */
 export function buildHappeningHyderabadBriefPayload(form) {
-  const {
-    website,
-    privacyConsent,
-    phone,
-    email,
-    contactPerson,
-    brandName,
-    preferredTimeline,
-    additionalNotes,
-    ...rest
-  } = form
+  const founder = wantsFounderFeature(form)
 
   return {
     brandDetails: {
-      brandName: trim(brandName),
-      legalEntityName: trim(rest.legalEntityName),
-      industry: trim(rest.industry),
-      contactPerson: trim(contactPerson),
-      designation: trim(rest.designation),
-      email: trim(email),
-      phone,
-      approvalsContact: trim(rest.approvalsContact),
-      linkedIn: trim(rest.linkedIn),
-      socialHandles: trim(rest.socialHandles),
-      websiteUrl: trim(rest.websiteUrl),
-      businessLocation: trim(rest.businessLocation),
+      brandName: trim(form.brandName),
+      contactPerson: trim(form.contactPerson),
+      email: trim(form.email),
+      phone: form.phone,
+      linkedIn: trim(form.linkedIn),
+      websiteUrl: trim(form.websiteUrl),
     },
     about: {
-      aboutBrand: trim(rest.aboutBrand),
-      productsServices: trim(rest.productsServices),
-      uniqueValue: trim(rest.uniqueValue),
-      audienceFirst: trim(rest.audienceFirst),
-      primaryOffer: trim(rest.primaryOffer),
+      aboutBrand: trim(form.aboutBrand),
     },
     feature: {
-      whyFeature: trim(rest.whyFeature),
-      featureTypes: rest.featureTypes || [],
-      featureTypesOther: trim(rest.featureTypesOther),
-      featurePurpose: rest.featurePurpose || [],
-      featurePurposeOther: trim(rest.featurePurposeOther),
-      scopeConfirm: rest.scopeConfirm,
-      scopeDifferent: trim(rest.scopeDifferent),
-      appearLinkedIn: !!rest.appearLinkedIn,
-      appearOther: trim(rest.appearOther),
+      whyFeature: trim(form.whyFeature),
+      featureTypes: form.featureTypes || [],
+      featureTypesOther: trim(form.featureTypesOther),
+      tagOnPost: trim(form.tagOnPost),
+      appearLinkedIn: true,
     },
     director: {
-      includeDirector: !!rest.includeDirector,
-      directorName: trim(rest.directorName),
-      directorDesignation: trim(rest.directorDesignation),
-      directorBio: trim(rest.directorBio),
-      directorIntro: trim(rest.directorIntro),
-      directorAchievements: trim(rest.directorAchievements),
-      directorQuotes: trim(rest.directorQuotes),
-      directorPhotos: rest.directorPhotos,
-      directorTopics: trim(rest.directorTopics),
-      directorVoice: rest.directorVoice,
-      directorAvailability: trim(rest.directorAvailability),
-      tagOnPost: trim(rest.tagOnPost),
-    },
-    communication: {
-      tone: rest.tone,
-      toneOther: trim(rest.toneOther),
-      wordsUse: trim(rest.wordsUse),
-      wordsAvoid: trim(rest.wordsAvoid),
-      ctaUrl: trim(rest.ctaUrl),
-      approvalProcess: trim(rest.approvalProcess),
-      brandKitAttached: rest.brandKitAttached,
-    },
-    keyInputs: {
-      keyMessage: trim(rest.keyMessage),
-      upcomingLaunch: trim(rest.upcomingLaunch),
-      assetsAttach: rest.assetsAttach || [],
-      landingUrl: trim(rest.landingUrl),
+      includeDirector: founder,
+      directorName: founder ? trim(form.directorName) : '',
+      directorDesignation: founder ? trim(form.directorDesignation) : '',
+      tagOnPost: trim(form.tagOnPost),
     },
     timeline: {
-      preferredTimeline: trim(preferredTimeline),
-      programme75Days: rest.programme75Days,
-      timelineNotes: trim(rest.timelineNotes),
-      interviewAvailability: trim(rest.interviewAvailability),
+      preferredTimeline: trim(form.preferredTimeline),
     },
     additional: {
-      additionalNotes: trim(additionalNotes),
-      productionRoute: rest.productionRoute,
-      productionVendors: trim(rest.productionVendors),
-      filmLocations: trim(rest.filmLocations),
-      languagesRights: trim(rest.languagesRights),
-      paidAmplify: rest.paidAmplify,
-      collateralNotes: trim(rest.collateralNotes),
-      founderGoals: rest.founderGoals || [],
-      founderGoalsOther: trim(rest.founderGoalsOther),
-      successInOwnWords: trim(rest.successInOwnWords),
+      additionalNotes: trim(form.additionalNotes),
     },
   }
 }

@@ -342,12 +342,12 @@ export const HH_CLOSE = {
 }
 
 export const HH_FORM = {
-  heading: 'Requirement gathering form',
+  heading: 'Feature brief',
   note:
-    "Eight short steps, one screen at a time. Matches Happening Hyderabad's feature pack. Share what you can here; we will follow up for files and approvals.",
-  thanks: 'Thank you. Your requirement pack is with our team.',
+    'Three short steps: who you are, what to feature, and a short story line. Logos, bios and production details come later if we go ahead.',
+  thanks: 'Thank you. Your brief is with our team.',
   whatsappLabel: 'Chat on WhatsApp',
-  send: 'Send enquiry',
+  send: 'Send brief',
   sending: 'Sending...',
 }
 
