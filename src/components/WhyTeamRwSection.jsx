@@ -3,7 +3,7 @@ import { useLang } from '../i18n/LangProvider'
 import { mono, text } from '../theme'
 import { fs, container, eyebrow, sectionHeading, sectionRule } from '../styles'
 
-const WHY_POINTS = 10
+const WHY_POINTS = 6
 
 /** Practice-wide reasons to work with us. Lives on the About page. */
 export default function WhyTeamRwSection() {

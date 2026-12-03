@@ -14,6 +14,7 @@ import Footer from '../components/Footer'
 import Header from '../components/Header'
 import LogoLoop from '../components/LogoLoop'
 import Seo from '../components/Seo'
+import ServiceFaqLink from '../components/ServiceFaqLink'
 import CtaButton from '../components/CtaButton'
 import Reveal from '../components/Reveal'
 import RiseText from '../components/RiseText'
@@ -278,6 +279,7 @@ export default function Realty() {
         </div>
       </section>
 
+      <ServiceFaqLink section="realty" />
       <Footer chip links={FOOTER_LINKS} />
     </>
   )

@@ -16,18 +16,17 @@ import { useSmoothScroll } from '../hooks/useSmoothScroll'
 import { mono } from '../theme'
 import {
   ArrowRight, BookOpen, Building2, ChartNoAxesColumnIncreasing, ChevronDown, ChevronRight, CircleHelp,
-  FileSignature, Film, Gem, Handshake, House, Layers, Library, Package, Target, Users,
+  Film, Gem, Handshake, House, Layers, Library, Package, Target, Users,
 } from 'lucide-react'
 
-// Wheel: Realty holds Mandate + Advisory; Branding under Consulting; programmes under Coaching.
+// Wheel: Sales Mandate holds Advisory + listings; Branding under Consulting; programmes under Coaching.
 const SITE_NAV = [
   { key: 'nav.home', label: 'Home', to: '/' },
   { key: 'nav.coaching', label: 'Sales Coaching', to: '/coaching' },
   { key: 'nav.consulting', label: 'Sales Consulting', to: '/consulting' },
   { key: 'nav.brandConsulting', label: 'Branding & Marketing', to: '/brandconsulting' },
   { key: 'nav.socialMedia', label: 'Social Media Management', to: '/socialmedia' },
-  { key: 'nav.realty', label: 'Realty', to: '/realty' },
-  { key: 'nav.mandate', label: 'Sales Mandate', to: '/realty' },
+  { key: 'nav.realty', label: 'Sales Mandate', to: '/realty' },
   { key: 'nav.advisory', label: 'Investment Advisory', to: '/investmentadvisory' },
   { key: 'mega.listProperty', label: 'Buy, Sell, Rent', to: '/listings' },
   { key: 'nav.portfolio', label: 'About', to: '/about' },
@@ -44,7 +43,7 @@ const SITE_NAV = [
 
 /**
  * Services mega: Grow your sales | hover submenu | Links.
- * Coaching programmes, Consulting → Branding, Realty → Mandate + Advisory.
+ * Coaching programmes, Consulting → Branding, Sales Mandate → Advisory + listings.
  */
 const MEGA_GROWTH_ITEMS = [
   {
@@ -65,10 +64,9 @@ const MEGA_GROWTH_ITEMS = [
     ],
   },
   {
-    key: 'nav.realty', label: 'Realty', to: '/realty', descKey: 'mega.realtyDesc',
+    key: 'nav.realty', label: 'Sales Mandate', to: '/realty', descKey: 'mega.realtyDesc',
     panelTitleKey: 'mega.realtyPanelTitle', panelDescKey: 'mega.realtyPanelDesc', icon: Building2,
     children: [
-      { key: 'nav.mandate', label: 'Sales Mandate', to: '/realty', descKey: 'mega.mandateDesc', icon: FileSignature },
       { key: 'nav.advisory', label: 'Investment Advisory', to: '/investmentadvisory', descKey: 'mega.advisoryDesc', icon: Target },
       { key: 'mega.listProperty', label: 'Buy, Sell, Rent', to: '/listings', descKey: 'mega.listDesc', icon: House },
     ],

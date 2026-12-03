@@ -9,6 +9,7 @@ import hydMark from '../assets/site/hyd-03.svg'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import Seo from '../components/Seo'
+import ServiceFaqLink from '../components/ServiceFaqLink'
 import { BookButton } from '../components/BookingModal'
 import CtaButton from '../components/CtaButton'
 import Reveal from '../components/Reveal'
@@ -251,30 +252,53 @@ export default function Coaching() {
 
           <Reveal as="h1" delay={80} className="rw-coaching-hero-title" style={{ fontFamily: serif }}>
             <span className="rw-coaching-hero-title-gold">{t('coach.hero.title.1')}</span>
-            <span className="rw-coaching-hero-title-gold">{t('coach.hero.title.2')}</span>
-            <span>{t('coach.hero.title.3')}</span>
+            <span className="rw-coaching-hero-title-sub">{t('coach.hero.title.2')}</span>
           </Reveal>
 
           <Reveal as="p" delay={150} className="rw-coaching-hero-lede" style={{ fontFamily: text }}>
             {t('coach.hero.lede')}
           </Reveal>
 
-          <Reveal delay={220} className="rw-coaching-hero-outcomes">
+          <Reveal delay={200} className="rw-coach-offer" aria-label="Coaching offer">
+            <div className="rw-coach-offer-row">
+              <span className="rw-coach-offer-label" style={{ fontFamily: mono }}>{t('coach.offer.format.label')}</span>
+              <span className="rw-coach-offer-value" style={{ fontFamily: text }}>{t('coach.offer.format.value')}</span>
+            </div>
+            <div className="rw-coach-offer-row">
+              <span className="rw-coach-offer-label" style={{ fontFamily: mono }}>{t('coach.offer.duration.label')}</span>
+              <span className="rw-coach-offer-value" style={{ fontFamily: text }}>{t('coach.offer.duration.value')}</span>
+            </div>
+            <div className="rw-coach-offer-row">
+              <span className="rw-coach-offer-label" style={{ fontFamily: mono }}>{t('coach.offer.price.label')}</span>
+              <span className="rw-coach-offer-value" style={{ fontFamily: text }}>{t('coach.offer.price.value')}</span>
+            </div>
+            <div className="rw-coach-offer-row">
+              <span className="rw-coach-offer-label" style={{ fontFamily: mono }}>{t('coach.offer.included.label')}</span>
+              <span className="rw-coach-offer-value" style={{ fontFamily: text }}>{t('coach.offer.included.value')}</span>
+            </div>
+          </Reveal>
+
+          <Reveal delay={260} className="rw-coaching-hero-actions">
+            <CtaButton
+              to="/assessment"
+              className="rw-cta rw-coaching-hero-book"
+              style={ctaCopper}
+              onClick={() => track('assessment_page_click', { location: 'coaching-hero' })}
+            >
+              {t('coach.hero.book')} <span className="rw-cta-arrow">→</span>
+            </CtaButton>
+            <BookButton to="/coaching#enquire" interest="Coaching" className="rw-coaching-hero-explore">
+              {t('cta.bookStrategy')}
+            </BookButton>
+          </Reveal>
+
+          <Reveal delay={320} className="rw-coaching-hero-outcomes">
             {outcomes.map(({ Icon, lines }) => (
               <div key={lines[0]} className="rw-coaching-hero-outcome">
                 <Icon aria-hidden="true" />
-                <span style={{ fontFamily: text }}>{lines[0]}<br />{lines[1]}</span>
+                <span style={{ fontFamily: text }}>{lines[0]} {lines[1]}</span>
               </div>
             ))}
-          </Reveal>
-
-          <Reveal delay={300} className="rw-coaching-hero-actions">
-            <BookButton to="/coaching#enquire" interest="Coaching" className="rw-cta rw-coaching-hero-book" style={ctaCopper}>
-              {t('coach.hero.book')} <span className="rw-cta-arrow">→</span>
-            </BookButton>
-            <button type="button" onClick={() => scrollToId('premium-programs')} className="rw-coaching-hero-explore">
-              {t('coach.hero.explore')} <span aria-hidden="true">→</span>
-            </button>
           </Reveal>
         </div>
       </section>
@@ -391,6 +415,7 @@ export default function Coaching() {
         </div>
       </section>
 
+      <ServiceFaqLink section="coaching" />
       <Footer links={FOOTER_LINKS} />
     </>
   )

@@ -4794,76 +4794,137 @@ html[lang="te"] .rw-contact-row {
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
+  /* Wide enough for the gold headline on one row. */
+  --rw-coach-col: min(40rem, 100%);
 }
-/* One rhythm between the blocks. Tighter under the headline, then the same step before the outcomes and the actions. */
-.rw-coaching-hero-copy > * + * { margin-top: 22px; }
-.rw-coaching-hero-copy > .rw-coaching-hero-title { margin-top: 16px; }
+/* Shared vertical rhythm. Title sits closer under eyebrow; CTAs after offer. */
+.rw-coaching-hero-copy > * {
+  width: min(100%, var(--rw-coach-col));
+  box-sizing: border-box;
+}
+.rw-coaching-hero-copy > * + * { margin-top: 18px; }
+.rw-coaching-hero-copy > .rw-coaching-hero-title { margin-top: 14px; }
 .rw-coaching-hero-copy > .rw-coaching-hero-lede { margin-top: 12px; }
+.rw-coaching-hero-copy > .rw-coach-offer { margin-top: 18px; }
+.rw-coaching-hero-copy > .rw-coaching-hero-actions { margin-top: 22px; }
+.rw-coaching-hero-copy > .rw-coaching-hero-outcomes { margin-top: 20px; }
 .rw-coaching-hero-eyebrow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  max-width: 40rem;
   margin: 0;
   color: var(--copper);
-  font-size: calc(var(--rw-fs, 1) * var(--rw-te, 1) * 12px);
+  font-size: calc(var(--rw-fs, 1) * var(--rw-te, 1) * 11px);
   font-weight: 400;
-  letter-spacing: .14em;
-  line-height: 1.4;
+  letter-spacing: .16em;
+  line-height: 1.45;
+  text-transform: uppercase;
 }
 .rw-coaching-hero-break { display: none; }
 .rw-coaching-hero-arrow { color: var(--copper); font-size: 1em; line-height: 1; }
 .rw-coaching-hero-dot {
   display: inline-block;
   flex: none;
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
   background: var(--copper);
+  opacity: .85;
 }
 .rw-coaching-hero-title {
-  max-width: 12em;
+  max-width: 100%;
   margin: 0;
   color: #fff;
-  font-size: calc(var(--rw-fs, 1) * var(--rw-te-display, 1) * clamp(32px, 2.6vw + 16px, 60px));
+  /* Sized so the gold line stays one row on typical desktops. */
+  font-size: calc(var(--rw-fs, 1) * var(--rw-te-display, 1) * clamp(28px, 2.1vw + 14px, 48px));
   font-style: italic;
   font-weight: 400;
   letter-spacing: -.015em;
-  line-height: 1.12;
+  line-height: 1.14;
 }
-.rw-coaching-hero-title span { display: block; text-wrap: balance; }
+.rw-coaching-hero-title span { display: block; }
 .rw-coaching-hero-title-gold {
   color: var(--copper);
+  max-width: none;
+  white-space: nowrap;
+}
+.rw-coaching-hero-title-sub {
+  margin-top: 0.22em;
+  color: rgba(242, 239, 233, .92);
+  font-size: 0.62em;
+  font-style: normal;
+  letter-spacing: -.01em;
+  line-height: 1.3;
+  white-space: normal;
+}
+@media (max-width: 560px) {
+  /* Phones: allow wrap so the line does not overflow the viewport. */
+  .rw-coaching-hero-title-gold { white-space: normal; text-wrap: balance; }
 }
 .rw-coaching-hero-lede {
-  max-width: 28em;
   margin: 0;
+  max-width: 36em;
   color: rgba(255,255,255,.78);
-  font-size: calc(var(--rw-fs, 1) * var(--rw-te, 1) * clamp(16px, 0.35vw + 14px, 18px));
+  font-size: calc(var(--rw-fs, 1) * var(--rw-te, 1) * clamp(15px, 0.3vw + 14px, 17px));
   font-weight: 400;
+  line-height: 1.55;
+}
+/* Offer facts: fixed label column so values share one left edge. */
+.rw-coach-offer {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid rgba(234, 241, 249, .14);
+  border-radius: 10px;
+  background: rgba(11, 10, 9, .48);
+}
+.rw-coach-offer-row {
+  display: grid;
+  grid-template-columns: 5.75rem minmax(0, 1fr);
+  gap: 8px 16px;
+  align-items: start;
+}
+.rw-coach-offer-label {
+  padding-top: 2px;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--copper);
+  line-height: 1.3;
+}
+.rw-coach-offer-value {
+  font-size: clamp(13px, 1.2vw, 15px);
   line-height: 1.45;
+  color: rgba(234, 241, 249, .9);
+}
+@media (max-width: 560px) {
+  .rw-coach-offer-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
 }
 .rw-coaching-hero-outcomes {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  width: auto;
-  max-width: 40rem;
-  margin-bottom: 0;
-  gap: 0;
+  gap: 10px 18px;
+  margin: 0;
+  padding-top: 4px;
+  border-top: 1px solid rgba(242, 239, 233, .14);
 }
 .rw-coaching-hero-outcome {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   min-width: 0;
-  gap: 10px;
-  padding: 0 22px 0 0;
-  margin-right: 22px;
-  border-right: 1px solid rgba(242,239,233,.22);
-  color: rgba(255,255,255,.94);
-  font-size: calc(var(--rw-fs, 1) * var(--rw-te, 1) * 15px);
-  line-height: 1.3;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  color: rgba(255,255,255,.78);
+  font-size: calc(var(--rw-fs, 1) * var(--rw-te, 1) * 13px);
+  line-height: 1.35;
 }
 .rw-coaching-hero-outcome:last-child {
   padding-right: 0;
@@ -4872,13 +4933,13 @@ html[lang="te"] .rw-contact-row {
 }
 .rw-coaching-hero-outcome svg {
   flex: none;
-  width: 32px;
-  height: 32px;
-  padding: 6px;
-  border: 1px solid rgba(195,155,83,.62);
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border: 1px solid rgba(195,155,83,.5);
   border-radius: 50%;
   color: var(--copper);
-  filter: drop-shadow(0 0 8px rgba(195,155,83,.18));
+  filter: none;
   stroke-width: 1.45;
 }
 /* Action row. Shared by the Coaching and Consulting heroes so the two read as one
@@ -4892,16 +4953,25 @@ html[lang="te"] .rw-contact-row {
   gap: 14px 16px;
 }
 .rw-coaching-hero .rw-coaching-hero-actions {
-  flex-wrap: nowrap;
-  width: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
   max-width: 100%;
+  gap: 12px;
 }
 .rw-coaching-hero-actions .rw-cta,
 .rw-coaching-hero-actions .rw-coaching-hero-explore,
 .rw-coaching-hero-actions .rw-cta-secondary {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  max-width: 100%;
   padding-left: 16px;
   padding-right: 16px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  min-height: 48px;
+  height: auto;
 }
 .rw-hero-actions { margin-top: 32px; }
 .rw-hero-book,
@@ -7983,4 +8053,54 @@ a.rw-contact-value:focus-visible {
   .rw-yt-grid { grid-template-columns: 1fr; }
   .rw-yt-featured { max-width: none; }
   .rw-yt-play { width: 50px; height: 50px; }
+}
+
+/* Service page FAQ + case jump (Revamap Day 3) */
+.rw-service-faq {
+  border-top: 1px solid var(--line);
+  background: var(--chip);
+}
+.rw-service-faq-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(36px, 5vw, 56px) 40px;
+  text-align: center;
+}
+.rw-service-faq-lede {
+  margin: 0 auto;
+  max-width: 34em;
+  font-weight: 300;
+  font-size: clamp(15px, 1.6vw, 17px);
+  line-height: 1.55;
+  color: var(--faded);
+}
+.rw-service-faq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 28px;
+  margin-top: 22px;
+}
+.rw-service-faq-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--copper);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: border-color .25s, color .25s;
+}
+.rw-service-faq-link:hover {
+  color: var(--ink);
+  border-bottom-color: var(--copper);
+}
+.rw-service-faq-link.is-quiet {
+  color: var(--faded);
+}
+.rw-service-faq-link.is-quiet:hover {
+  color: var(--ink);
 }

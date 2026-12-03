@@ -67,6 +67,7 @@ export const MARQUEE_ITEMS = [
 
 /* Urgent-hiring rail on `/careers` only (not home). Rows past `until` (inclusive, local date)
    hide themselves. Add another object to rotate; empty the array to take the rail down. */
+/* Careers urgent rail: live roles only. Expired rows removed (Revamap Day 2). */
 export const HIRING_CAMPAIGNS = [
   {
     title: 'Social Media Manager',
@@ -88,20 +89,6 @@ export const HIRING_CAMPAIGNS = [
     line: 'Call and qualify leads. Site visits. CRM follow-up.',
     until: '2026-12-31',
     poster: 'presales',
-  },
-  {
-    title: 'Finance & Account Manager',
-    location: 'Hyderabad',
-    line: 'Billing, payroll, P&L, and the books.',
-    until: '2026-11-30',
-    poster: 'finance',
-  },
-  {
-    title: 'Management Trainee',
-    location: 'Hyderabad',
-    line: 'Ops, sales support, and real estate training.',
-    until: '2026-11-30',
-    poster: 'trainee',
   },
 ]
 
@@ -342,7 +329,7 @@ export const TEAM_CHROMA = TEAM.map((member) => ({
   gradient: 'linear-gradient(165deg, rgba(195,155,83,.22), #0B0A09 62%)',
 }))
 
-export const CREDENTIALS = ['TGRERA Licensed Realtor', "Member, Hyderabad Realtors' Association", '130+ written recommendations', 'Founder, Design Sharks, Happening hyderabad']
+export const CREDENTIALS = ['TGRERA Licensed Realtor', "Member, Hyderabad Realtors' Association", '130+ written recommendations', 'Also founded Design Sharks and Happening Hyderabad']
 
 /* Careers - copy for /careers. */
 

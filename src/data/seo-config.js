@@ -85,7 +85,7 @@ export const ROUTE_SEO = {
       '16 years in Hyderabad inventory. Our brand consulting helps developers sell with the right brand language and buyer psychology.',
   },
   '/realty': {
-    title: 'RW Realty | Exclusive Luxury Sales Mandates, Hyderabad',
+    title: 'Sales Mandate | Exclusive Luxury Project Sales, Hyderabad',
     description:
       'We take full ownership of sales strategy, a dedicated onsite team, and end-to-end funnel management for luxury residential projects across Hyderabad.',
   },

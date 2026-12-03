@@ -6,6 +6,7 @@ import hydMark from '../assets/site/hyd-04.svg'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import Seo from '../components/Seo'
+import ServiceFaqLink from '../components/ServiceFaqLink'
 import { BookButton } from '../components/BookingModal'
 import CtaButton from '../components/CtaButton'
 import Reveal from '../components/Reveal'
@@ -251,6 +252,7 @@ export default function Consulting() {
         </div>
       </section>
 
+      <ServiceFaqLink section="consulting" />
       <Footer links={FOOTER_LINKS} />
     </>
   )

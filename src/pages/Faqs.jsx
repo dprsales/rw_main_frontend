@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import Seo from '../components/Seo'
@@ -16,6 +16,7 @@ const FAQ_COUNTS = Object.fromEntries(FAQ_SECTIONS.map((s) => [s.id, s.items.len
 
 export default function Faqs() {
   const { t } = useLang()
+  const location = useLocation()
   const sections = useMemo(() => FAQ_SECTIONS.map((section) => ({
     ...section,
     nav: t(`faq.${section.id}.nav`),
@@ -51,10 +52,27 @@ export default function Faqs() {
   const [waVisible, setWaVisible] = useState(true)
   const sectionRefs = useRef({})
 
+  const goTo = (id) => {
+    const el = document.getElementById(id)
+    if (!el) return
+    setActive(id)
+    const extra = window.matchMedia('(max-width: 1023px)').matches ? 56 : 46
+    const y = el.getBoundingClientRect().top + window.scrollY - headerOffset() - extra
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' })
+  }
+
   useEffect(() => {
     document.body.classList.add('rw-faqs-page')
     return () => document.body.classList.remove('rw-faqs-page')
   }, [])
+
+  // Deep links from service pages: /faqs#coaching | #consulting | #realty
+  useEffect(() => {
+    const id = String(location.hash || '').replace(/^#/, '')
+    if (!id || !FAQ_COUNTS[id]) return
+    const timer = window.setTimeout(() => goTo(id), 60)
+    return () => window.clearTimeout(timer)
+  }, [location.hash])
 
   useEffect(() => {
     const nodes = sections.map((s) => sectionRefs.current[s.id]).filter(Boolean)
@@ -78,15 +96,6 @@ export default function Faqs() {
     observer.observe(footer)
     return () => observer.disconnect()
   }, [])
-
-  const goTo = (id) => {
-    const el = document.getElementById(id)
-    if (!el) return
-    setActive(id)
-    const extra = window.matchMedia('(max-width: 1023px)').matches ? 56 : 46
-    const y = el.getBoundingClientRect().top + window.scrollY - headerOffset() - extra
-    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' })
-  }
 
   return (
     <>

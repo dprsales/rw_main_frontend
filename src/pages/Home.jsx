@@ -387,25 +387,7 @@ export default function Home() {
 
       <HeroCinematic />
 
-
-      {/* Philosophy */}
-      {/* <section style={{ ...sectionRule, borderBottom: '1px solid var(--line)', background: 'var(--chip)' }}>
-        <div className="rw-pad" style={{ maxWidth: 1000, margin: '0 auto', padding: 'var(--rw-sy-lg) 40px', textAlign: 'center' }}>
-          <Reveal as="h2" style={{ ...sectionHeadingLg, fontSize: fs('clamp(30px,4.2vw,56px)'), lineHeight: 1.1 }}>
-He helps developers and their sales teams<br />
-            <span style={{ fontStyle: 'italic', color: 'var(--copper)' }}>sell homes in Hyderabad.</span>
-          </Reveal>
-          <Reveal as="p" delay={160} style={{ ...body, margin: '34px auto 0', fontSize: fs('19px'), lineHeight: 1.65, maxWidth: '44em' }}>
-            That is the work. He has done it for years, and he gives each developer and each team the same attention.
-          </Reveal>
-        </div>
-      </section> */}
-
-      {/* Guided finder sits at the decision point: right before the three service cards it chooses between.
-          The same questions also open first inside the booking modal, so every lead is qualified either way. */}
-      <GuidedFinder variant="inline" location="home" className="rw-finder--home" />
-
-      {/* Three ways in */}
+      {/* Three ways sit directly under the hero (Revamap Day 3). Finder follows as the decide-next step. */}
       <section id="services" className="rw-ways-section" style={sectionRule}>
         <div className="rw-pad" style={{ ...container, paddingTop: 'clamp(40px, 5vw, 64px)' }}>
           <SectionHead
@@ -449,6 +431,9 @@ He helps developers and their sales teams<br />
           </div>
         </div>
       </section>
+
+      {/* Guided finder after the three services so visitors see the paths first. */}
+      <GuidedFinder variant="inline" location="home" className="rw-finder--home" />
 
       {/* Organisations / partners trust strip (same logos as About). */}
       <section id="organisations" className="rw-home-orgs rw-band" style={sectionRule}>
