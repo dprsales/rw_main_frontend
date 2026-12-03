@@ -1099,7 +1099,56 @@
 @media (max-width: 720px) {
   .rw-hh-shell { padding-left: 20px; padding-right: 20px; }
 
-  .rw-hh-close-cta .rw-hh-btn { flex: 1 1 100%; }
+  .rw-hh-close {
+    padding: 88px 16px 40px;
+  }
+
+  .rw-hh-close-title {
+    font-size: clamp(36px, 11vw, 52px);
+    line-height: 1.05;
+  }
+
+  .rw-hh-close-lede {
+    margin-top: 18px;
+    padding: 0 4px;
+    font-size: 15px;
+  }
+
+  .rw-hh-close-cta {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 28px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .rw-hh-close-email {
+    flex: none;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 14px;
+    font-size: 16px;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.28);
+  }
+
+  .rw-hh-close-cta .rw-hh-btn {
+    flex: none;
+    width: 100%;
+    min-height: 52px;
+    border-radius: 12px;
+  }
+
+  .rw-hh-close-direct {
+    margin-top: 18px;
+    padding: 8px 4px;
+  }
 
   .rw-hh-beat {
     grid-template-columns: 34px 1fr;
