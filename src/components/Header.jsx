@@ -9,101 +9,167 @@ import Wordmark from './Wordmark'
 import FontSizeControl from './FontSizeControl'
 import LangSwitch from './LangSwitch'
 import AccountMenu from '../listings/components/AccountMenu'
-import CtaButton from './CtaButton'
 import { formPathForRoute } from '../data/booking'
 import { useLang } from '../i18n/LangProvider'
 import { useSmoothScroll } from '../hooks/useSmoothScroll'
 import { mono } from '../theme'
-import {
-  ArrowRight, BookOpen, Building2, ChartNoAxesColumnIncreasing, ChevronDown, ChevronRight, CircleHelp,
-  Film, Gem, Handshake, House, Layers, Library, Package, Target, Users,
-} from 'lucide-react'
+import { ArrowRight, ChevronDown } from 'lucide-react'
 
-// Wheel: Sales Mandate holds Advisory + listings; Branding under Consulting; programmes under Coaching.
+/**
+ * Header: Buy, Areas, Sell, Developers, About, Contact.
+ * Areas is its own item. Nesting it under Buy hides how Hyderabad buyers actually search.
+ */
 const SITE_NAV = [
   { key: 'nav.home', label: 'Home', to: '/' },
-  { key: 'nav.coaching', label: 'Sales Coaching', to: '/coaching' },
-  { key: 'nav.consulting', label: 'Sales Consulting', to: '/consulting' },
-  { key: 'nav.brandConsulting', label: 'Branding & Marketing', to: '/brandconsulting' },
-  { key: 'nav.socialMedia', label: 'Social Media Management', to: '/socialmedia' },
-  { key: 'nav.realty', label: 'Sales Mandate', to: '/realty' },
-  { key: 'nav.advisory', label: 'Investment Advisory', to: '/investmentadvisory' },
-  { key: 'mega.listProperty', label: 'Buy, Sell, Rent', to: '/listings' },
-  { key: 'nav.portfolio', label: 'About', to: '/about' },
-  { key: 'nav.careers', label: 'Careers', to: '/careers' },
-  { key: 'nav.gallery', label: 'Gallery', to: '/gallery' },
+  { key: 'nav.buy', label: 'Buy', to: '/buy' },
+  { key: 'nav.areas', label: 'Areas', to: '/areas' },
+  { key: 'nav.sell', label: 'Sell', to: '/sell' },
+  { key: 'nav.developers', label: 'Developers', to: '/developers' },
+  { key: 'nav.aboutMenu', label: 'About', to: '/about' },
   { key: 'nav.contact', label: 'Contact', to: '/contact' },
-  { key: 'nav.articles', label: 'Articles', to: '/articles' },
-  { key: 'nav.contentLibrary', label: 'Content Library', to: '/content-library' },
-  { key: 'nav.faqs', label: 'FAQs', to: '/faqs' },
-  { key: 'nav.partners', label: 'Channel Partners', to: '/partner' },
-  { key: 'nav.krisah', label: 'KRISAH Assessment', to: '/assessment' },
   { key: 'nav.bookCall', label: 'Book a strategy call', book: true },
 ]
 
-/**
- * Services mega: Grow your sales | hover submenu | Links.
- * Coaching programmes, Consulting → Branding, Sales Mandate → Advisory + listings.
- */
-const MEGA_GROWTH_ITEMS = [
+const BUY_COLUMNS = [
   {
-    key: 'nav.coaching', label: 'Sales Coaching', to: '/coaching', descKey: 'mega.coachingDesc',
-    panelTitleKey: 'mega.coachingPanelTitle', panelDescKey: 'mega.coachingPanelDesc', icon: Users,
-    children: [
-      { key: 'nav.programOneToOne', label: 'One-to-One Mentoring', to: '/one-to-one', descKey: 'mega.programOneToOneDesc', icon: Users },
-      { key: 'nav.programMastery', label: 'Luxury Sales Mastery', to: '/luxarysales', descKey: 'mega.programMasteryDesc', icon: Gem },
-      { key: 'nav.programHighTicket', label: 'High Ticket Sales Mastery', to: '/highticketsales', descKey: 'mega.programHighTicketDesc', icon: Layers },
-    ],
-  },
-  {
-    key: 'nav.consulting', label: 'Sales Consulting', to: '/consulting', descKey: 'mega.consultingDesc',
-    panelTitleKey: 'mega.consultingPanelTitle', panelDescKey: 'mega.consultingPanelDesc', icon: ChartNoAxesColumnIncreasing,
-    children: [
-      { key: 'nav.brandConsulting', label: 'Branding & Marketing', to: '/brandconsulting', descKey: 'mega.brandConsultingDesc', icon: Library },
-      { key: 'nav.socialMedia', label: 'Social Media Management', to: '/socialmedia', descKey: 'mega.socialMediaDesc', icon: Film },
-    ],
-  },
-  {
-    key: 'nav.realty', label: 'Sales Mandate', to: '/realty', descKey: 'mega.realtyDesc',
-    panelTitleKey: 'mega.realtyPanelTitle', panelDescKey: 'mega.realtyPanelDesc', icon: Building2,
-    children: [
-      { key: 'nav.advisory', label: 'Investment Advisory', to: '/investmentadvisory', descKey: 'mega.advisoryDesc', icon: Target },
-      { key: 'mega.listProperty', label: 'Buy, Sell, Rent', to: '/listings', descKey: 'mega.listDesc', icon: House },
+    headingKey: 'mega.buyCol',
+    heading: 'Buy',
+    hubTo: '/buy',
+    hubKey: 'mega.viewBuy',
+    items: [
+      { key: 'nav.buyVillas', to: '/buy/luxury-villas-hyderabad' },
+      { key: 'nav.buyApartments', to: '/buy/luxury-apartments-hyderabad' },
+      { key: 'nav.buyPlots', to: '/buy/plots-hyderabad' },
+      { key: 'nav.buyNewLaunch', to: '/buy/new-launch-projects-hyderabad' },
+      { key: 'nav.buyNri', to: '/buy/nri-property-investment-hyderabad' },
+      { key: 'nav.projectsHub', to: '/projects' },
     ],
   },
 ]
 
-const MEGA_START_ITEMS = [
-  { key: 'nav.krisah', label: 'KRISAH Assessment', to: '/assessment', descKey: 'mega.krisahDesc', icon: Target, featured: true },
-  { key: 'nav.partners', label: 'Channel Partners', to: '/partner', descKey: 'mega.partnerDesc', icon: Handshake, compact: true },
-  { key: 'mega.vendors', label: 'Vendors / Partners', to: '/vendorpartner', descKey: 'mega.vendorDesc', icon: Package, compact: true },
+const AREA_COLUMNS = [
+  {
+    headingKey: 'mega.areasCol',
+    heading: 'Areas',
+    hubTo: '/areas',
+    hubKey: 'mega.viewAreas',
+    items: [
+      { key: 'nav.areaKokapet', to: '/areas/kokapet' },
+      { key: 'nav.areaFd', to: '/areas/financial-district-neopolis' },
+      { key: 'nav.areaNarsingi', to: '/areas/narsingi' },
+      { key: 'nav.areaGachibowli', to: '/areas/gachibowli' },
+      { key: 'nav.areaTellapur', to: '/areas/tellapur' },
+      { key: 'nav.areaKollur', to: '/areas/kollur' },
+      { key: 'nav.areaJubilee', to: '/areas/jubilee-hills' },
+      { key: 'nav.areaGandipet', to: '/areas/gandipet-mokila' },
+    ],
+  },
 ]
 
-const MEGA_COLUMNS = [
-  { headingKey: 'mega.salesGrowth', heading: 'Sales Growth', items: MEGA_GROWTH_ITEMS },
-  { headingKey: 'mega.getStarted', heading: 'Get Started', items: MEGA_START_ITEMS, book: true },
+const SELL_COLUMNS = [
+  {
+    headingKey: 'nav.sell',
+    heading: 'Sell',
+    hubTo: '/sell',
+    hubKey: 'mega.viewSell',
+    items: [
+      { key: 'mega.listProperty', to: '/listings' },
+      { key: 'nav.sellResale', to: '/sell/resale-villas-apartments' },
+      { key: 'nav.sellRent', to: '/sell/rent-lease' },
+    ],
+  },
 ]
+
+const DEVELOPER_COLUMNS = [
+  {
+    headingKey: 'mega.workWithRw',
+    heading: 'Work with RW',
+    hubTo: '/developers',
+    hubKey: 'mega.viewDev',
+    items: [
+      { key: 'nav.mandate', to: '/developers/sales-mandate' },
+      { key: 'nav.brandConsulting', to: '/brandconsulting' },
+      { key: 'nav.socialMedia', to: '/socialmedia' },
+      { key: 'nav.devConsulting', to: '/developers/sales-consulting' },
+      { key: 'nav.devTraining', to: '/developers/sales-training' },
+    ],
+  },
+  {
+    headingKey: 'mega.devMore',
+    heading: 'More',
+    items: [
+      { key: 'nav.advisory', to: '/developers/investment-advisory' },
+      { key: 'nav.happeningHyderabad', to: '/happeninghyderabad' },
+      { key: 'nav.devCases', to: '/developers/case-studies' },
+      { key: 'nav.partners', to: '/partner' },
+    ],
+  },
+]
+
+const ABOUT_COLUMNS = [
+  {
+    headingKey: 'mega.company',
+    heading: 'Company',
+    hubTo: '/about',
+    hubKey: 'mega.viewAbout',
+    items: [
+      { key: 'nav.team', to: '/about/team' },
+      { key: 'nav.reviews', to: '/reviews' },
+      { key: 'nav.careers', to: '/careers' },
+    ],
+  },
+  {
+    headingKey: 'mega.read',
+    heading: 'Read',
+    items: [
+      { key: 'nav.insights', to: '/insights' },
+      { key: 'nav.notes', to: '/notes' },
+      { key: 'nav.faqs', to: '/faqs' },
+      { key: 'nav.gallery', to: '/gallery' },
+      { key: 'nav.contentLibrary', to: '/content-library' },
+    ],
+  },
+]
+
+const TOP_MEGAS = [
+  {
+    id: 'buy',
+    key: 'nav.buy',
+    paths: ['/buy', '/projects'],
+    columns: BUY_COLUMNS,
+  },
+  {
+    id: 'areas',
+    key: 'nav.areas',
+    paths: ['/areas'],
+    columns: AREA_COLUMNS,
+  },
+  {
+    id: 'sell',
+    key: 'nav.sell',
+    paths: ['/sell', '/listings', '/list-property', '/realty/listings'],
+    columns: SELL_COLUMNS,
+  },
+  {
+    id: 'developers',
+    key: 'nav.developers',
+    paths: ['/developers', '/realty', '/consulting', '/coaching', '/brandconsulting', '/socialmedia', '/happeninghyderabad', '/investmentadvisory', '/partner', '/assessment'],
+    columns: DEVELOPER_COLUMNS,
+  },
+  {
+    id: 'about',
+    key: 'nav.aboutMenu',
+    paths: ['/about', '/reviews', '/gallery', '/insights', '/notes', '/articles', '/faqs', '/careers', '/content-library'],
+    columns: ABOUT_COLUMNS,
+  },
+]
+
 function collectMegaPaths(items) {
   return items.flatMap((item) => [
     item.to,
     ...(item.children ? collectMegaPaths(item.children) : []),
   ].filter(Boolean)).map((to) => String(to).split('#')[0])
 }
-const MEGA_PATHS = [...new Set(MEGA_COLUMNS.flatMap((col) => collectMegaPaths(col.items)))]
-
-const LEARN_COLUMNS = [
-  {
-    headingKey: 'mega.learn',
-    heading: 'Learn',
-    items: [
-      { key: 'nav.gallery', label: 'Gallery', to: '/gallery', descKey: 'mega.galleryDesc', desc: 'YouTube talks and our floor stills', icon: Film },
-      { key: 'nav.articles', label: 'Articles', to: '/articles', descKey: 'mega.articlesDesc', desc: 'Readings on luxury sales and teams', icon: BookOpen },
-      { key: 'nav.contentLibrary', label: 'Content Library', to: '/content-library', descKey: 'mega.contentLibraryDesc', desc: 'Sales carousels to preview and download', icon: Library },
-      { key: 'nav.faqs', label: 'FAQs', to: '/faqs', descKey: 'mega.faqsDesc', desc: 'Answers on coaching, consulting, mandates', icon: CircleHelp },
-    ],
-  },
-]
-const LEARN_PATHS = LEARN_COLUMNS.flatMap((col) => col.items.map((item) => item.to).filter(Boolean))
 
 function pathActive(pathname, to) {
   if (!to) return false
@@ -114,48 +180,28 @@ function pathActive(pathname, to) {
   return pathname === path || (path !== '/' && pathname.startsWith(`${path}/`))
 }
 
-function serviceKeyForPath(pathname) {
-  const match = MEGA_GROWTH_ITEMS.find((item) => (
-    collectMegaPaths([item]).some((p) => pathActive(pathname, p))
-  ))
-  return match?.key || MEGA_GROWTH_ITEMS[0].key
+function sectionActive(pathname, section) {
+  const itemPaths = section.columns.flatMap((col) => collectMegaPaths(col.items))
+  if (itemPaths.some((p) => pathActive(pathname, p))) return true
+  return (section.paths || []).some((p) => pathActive(pathname, p))
 }
 
-function renderMegaItemBody(item, t) {
-  const Icon = item.icon
-  return (
-    <>
-      {Icon && <Icon className="rw-mega-icon" size={22} strokeWidth={1.5} aria-hidden="true" />}
-      <span className="rw-mega-text">
-        <span className="rw-mega-title">{t(item.key)}</span>
-        {!item.compact && item.descKey && <span className="rw-mega-desc">{t(item.descKey)}</span>}
-      </span>
-    </>
-  )
-}
-
-function MegaLinkItem({ item, pathname, onClose, active = false, showGo = true }) {
+function MegaLinkItem({ item, pathname, onClose, active = false }) {
   const { t } = useLang()
-  if (item.soon) {
-    return (
-      <div className="rw-mega-item is-soon" aria-disabled="true">
-        {renderMegaItemBody(item, t)}
-      </div>
-    )
-  }
   return (
     <Link
       to={item.to}
       onClick={onClose}
-      className={`rw-mega-item${item.compact ? ' is-compact' : ''}${item.featured ? ' is-featured' : ''}${pathActive(pathname, item.to) || active ? ' is-active' : ''}`}
+      className={`rw-mega-item is-compact${pathActive(pathname, item.to) || active ? ' is-active' : ''}`}
     >
-      {renderMegaItemBody(item, t)}
-      {showGo && <ChevronRight className="rw-mega-go" size={16} strokeWidth={1.75} aria-hidden="true" />}
+      <span className="rw-mega-text">
+        <span className="rw-mega-title">{t(item.key)}</span>
+      </span>
     </Link>
   )
 }
 
-/** Keep the panel caret under the open Services / Learn trigger. */
+/** Keep the panel caret under the open trigger. */
 function useMegaCaret(triggerRef) {
   const shellRef = useRef(null)
   useEffect(() => {
@@ -176,8 +222,7 @@ function useMegaCaret(triggerRef) {
   return shellRef
 }
 
-/** Learn (and other flat megas): same quiet list as Services. */
-function FlatMegaPanel({ id, columns, pathname, onClose, onBook, triggerRef }) {
+function FlatMegaPanel({ id, columns, pathname, onClose, triggerRef }) {
   const { t } = useLang()
   const shellRef = useMegaCaret(triggerRef)
   const stackRef = useRef(null)
@@ -192,30 +237,30 @@ function FlatMegaPanel({ id, columns, pathname, onClose, onBook, triggerRef }) {
       gsap.fromTo(
         items,
         { opacity: 0.001, y: 10 },
-        { opacity: 1, y: 0, duration: 0.45, stagger: 0.05, ease: 'expo.out', overwrite: true },
+        { opacity: 1, y: 0, duration: 0.45, stagger: 0.04, ease: 'expo.out', overwrite: true },
       )
     })
     return () => mm.revert()
   }, [id])
 
+  const wide = columns.length > 1
+
   return (
-    <div id={id} ref={shellRef} className="rw-mega rw-mega-learn">
-      <div className={`rw-mega-panel is-learn${columns.length === 1 ? ' is-single' : ''}`}>
+    <div id={id} ref={shellRef} className={`rw-mega rw-mega-learn rw-mega-sitemap${wide ? ' is-wide' : ''}`}>
+      <div className={`rw-mega-panel is-learn${wide ? ' is-cols-2' : ' is-single'}`}>
         {columns.map((col) => (
           <div key={col.heading} className="rw-mega-col">
-            <p className="rw-mega-col-label">
-              {t(col.headingKey)}
-              {col.soon && <span className="rw-mega-soon">{t('mega.soon')}</span>}
-            </p>
+            <p className="rw-mega-col-label">{t(col.headingKey)}</p>
             <div ref={stackRef} className="rw-mega-stack">
               {col.items.map((item) => (
                 <MegaLinkItem key={item.key || item.to} item={item} pathname={pathname} onClose={onClose} />
               ))}
             </div>
-            {col.book && (
-              <CtaButton className="rw-mega-cta" onClick={() => { onClose(); onBook() }}>
-                {t('mega.bookStrategy')}
-              </CtaButton>
+            {col.hubTo && (
+              <Link to={col.hubTo} className="rw-mega-explore" onClick={onClose}>
+                {t(col.hubKey)}
+                <ArrowRight size={16} strokeWidth={1.6} aria-hidden="true" />
+              </Link>
             )}
           </div>
         ))}
@@ -224,215 +269,12 @@ function FlatMegaPanel({ id, columns, pathname, onClose, onBook, triggerRef }) {
   )
 }
 
-/** Prefer hover popovers on fine pointers; accordion on touch / coarse. */
-function useMegaHoverMode() {
-  const [hoverMode, setHoverMode] = useState(() => (
-    typeof window !== 'undefined'
-      && window.matchMedia('(hover: hover) and (pointer: fine)').matches
-  ))
-  useEffect(() => {
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
-    const sync = () => setHoverMode(mq.matches)
-    sync()
-    mq.addEventListener('change', sync)
-    return () => mq.removeEventListener('change', sync)
-  }, [])
-  return hoverMode
-}
-
-/**
- * One Services mega. Hover Coaching, Consulting, or Realty to swap the middle
- * column in place. No flyout to the right of the panel.
- */
-function ServicesMegaPanel({ id, pathname, onClose, onBook, triggerRef }) {
-  const { t } = useLang()
-  const hoverMode = useMegaHoverMode()
-  const shellRef = useMegaCaret(triggerRef)
-  const catsRef = useRef(null)
-  const nubRef = useRef(null)
-  const stackRef = useRef(null)
-  const nubReady = useRef(false)
-  const defaultKey = serviceKeyForPath(pathname)
-  const [activeKey, setActiveKey] = useState(defaultKey)
-  const panelId = `${id}-panel`
-  const active = MEGA_GROWTH_ITEMS.find((item) => item.key === activeKey) || MEGA_GROWTH_ITEMS[0]
-  const childItems = active.children || []
-
-  useEffect(() => {
-    setActiveKey(defaultKey)
-  }, [defaultKey, id])
-
-  useLayoutEffect(() => {
-    const cats = catsRef.current
-    const nub = nubRef.current
-    const row = cats?.querySelector('.rw-mega-cat.is-active')
-    if (!cats || !nub || !row) return undefined
-    const cr = cats.getBoundingClientRect()
-    const rr = row.getBoundingClientRect()
-    const y = rr.top - cr.top + cats.scrollTop
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!nubReady.current || reduced) {
-      gsap.set(nub, { y, height: rr.height })
-      nubReady.current = true
-      return undefined
-    }
-    gsap.to(nub, { y, height: rr.height, duration: 0.42, ease: 'expo.out', overwrite: true })
-    return undefined
-  }, [activeKey, hoverMode])
-
-  useLayoutEffect(() => {
-    const stack = stackRef.current
-    if (!stack || !hoverMode) return undefined
-    const items = stack.querySelectorAll('.rw-mega-item')
-    if (!items.length) return undefined
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo(
-        items,
-        { opacity: 0.001, y: 10 },
-        { opacity: 1, y: 0, duration: 0.45, stagger: 0.05, ease: 'expo.out', overwrite: true },
-      )
-    })
-    return () => mm.revert()
-  }, [activeKey, hoverMode])
-
-  const selectService = (key) => setActiveKey(key)
-
-  const onServiceKeyDown = (e, index) => {
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Home' && e.key !== 'End') return
-    e.preventDefault()
-    const last = MEGA_GROWTH_ITEMS.length - 1
-    let next = index
-    if (e.key === 'ArrowDown') next = index === last ? 0 : index + 1
-    if (e.key === 'ArrowUp') next = index === 0 ? last : index - 1
-    if (e.key === 'Home') next = 0
-    if (e.key === 'End') next = last
-    const nextKey = MEGA_GROWTH_ITEMS[next].key
-    selectService(nextKey)
-    document.getElementById(`${id}-svc-${nextKey}`)?.focus()
-  }
-
-  const serviceBody = (service) => {
-    const Icon = service.icon
-    return (
-      <>
-        {Icon && <Icon className="rw-mega-icon" size={18} strokeWidth={1.4} aria-hidden="true" />}
-        <span className="rw-mega-text">
-          <span className="rw-mega-title">{t(service.key)}</span>
-          <span className="rw-mega-desc">{t(service.descKey)}</span>
-        </span>
-        <ChevronRight className="rw-mega-go" size={15} strokeWidth={1.6} aria-hidden="true" />
-      </>
-    )
-  }
-
-  return (
-    <div
-      id={id}
-      ref={shellRef}
-      className={`rw-mega rw-mega-services${hoverMode ? '' : ' is-touch'}`}
-    >
-      <div className="rw-mega-panel is-services">
-        <div ref={catsRef} className="rw-mega-cats" role="none">
-          <p className="rw-mega-col-label">{t('mega.grow')}</p>
-          {hoverMode && <div ref={nubRef} className="rw-mega-cat-nub" aria-hidden="true" />}
-          {MEGA_GROWTH_ITEMS.map((service, index) => {
-            const isActive = service.key === active.key
-            const accId = `${id}-acc-${service.key}`
-            const catClass = `rw-mega-cat${isActive ? ' is-active' : ''}`
-            const catProps = {
-              id: `${id}-svc-${service.key}`,
-              className: catClass,
-              'aria-expanded': isActive,
-              'aria-controls': hoverMode ? panelId : accId,
-              onMouseEnter: () => { if (hoverMode) selectService(service.key) },
-              onFocus: () => selectService(service.key),
-              onKeyDown: (e) => onServiceKeyDown(e, index),
-            }
-            return (
-              <div key={service.key} className={`rw-mega-cat-block${isActive ? ' is-active' : ''}`}>
-                {hoverMode ? (
-                  <Link
-                    {...catProps}
-                    to={service.to}
-                    onClick={onClose}
-                  >
-                    {serviceBody(service)}
-                  </Link>
-                ) : (
-                  <button
-                    {...catProps}
-                    type="button"
-                    onClick={() => selectService(service.key)}
-                  >
-                    {serviceBody(service)}
-                  </button>
-                )}
-
-                {!hoverMode && isActive && (
-                  <div id={accId} className="rw-mega-accordion" role="region" aria-labelledby={`${id}-svc-${service.key}`}>
-                    {(service.children || []).map((item) => (
-                      <MegaLinkItem key={item.key || item.to} item={item} pathname={pathname} onClose={onClose} />
-                    ))}
-                    <Link to={service.to} className="rw-mega-explore" onClick={onClose}>
-                      {t('mega.explore')} {t(service.key)}
-                      <ArrowRight size={16} strokeWidth={1.6} aria-hidden="true" />
-                    </Link>
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-
-        {hoverMode && (
-          <div
-            id={panelId}
-            className="rw-mega-content"
-            role="region"
-            aria-labelledby={`${id}-svc-${active.key}`}
-            key={active.key}
-          >
-            <p className="rw-mega-col-label">{t(active.key)}</p>
-            <div ref={stackRef} className="rw-mega-stack">
-              {childItems.map((item) => (
-                <MegaLinkItem key={item.key || item.to} item={item} pathname={pathname} onClose={onClose} />
-              ))}
-            </div>
-          </div>
-        )}
-
-        <div className="rw-mega-start" role="none">
-          <p className="rw-mega-col-label">{t('mega.startHere')}</p>
-          <div className="rw-mega-start-list">
-            {MEGA_START_ITEMS.map((item) => (
-              <MegaLinkItem key={item.key || item.to} item={item} pathname={pathname} onClose={onClose} />
-            ))}
-          </div>
-          <CtaButton
-            className="rw-mega-cta"
-            onClick={() => { onClose(); onBook() }}
-          >
-            {t('mega.bookStrategy')}
-          </CtaButton>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function MegaPanel({ id, columns, pathname, onClose, onBook, triggerRef }) {
-  return <FlatMegaPanel id={id} columns={columns} pathname={pathname} onClose={onClose} onBook={onBook} triggerRef={triggerRef} />
-}
-
-/** Top bar: Home, About, Services, Learn, Careers, Contact. Gallery lives under Learn. */
-function DesktopNav({ pathname, onBook }) {
+/** Top bar: Buy, Areas, Sell, Developers, About, Contact. */
+function DesktopNav({ pathname }) {
   const { t } = useLang()
   const [open, setOpen] = useState(null)
-  const workRef = useRef(null)
-  const learnRef = useRef(null)
-  const workTriggerRef = useRef(null)
-  const learnTriggerRef = useRef(null)
+  const wrapRefs = useRef({})
+  const triggerRefs = useRef({})
   const hoverOpenedRef = useRef(false)
   const closeTimerRef = useRef(null)
   const openTimerRef = useRef(null)
@@ -445,10 +287,10 @@ function DesktopNav({ pathname, onBook }) {
 
   useEffect(() => {
     if (!open) return
-    const wraps = [workRef.current, learnRef.current].filter(Boolean)
+    const wraps = Object.values(wrapRefs.current).filter(Boolean)
     const onKey = (e) => {
       if (e.key !== 'Escape') return
-      const trigger = open === 'learn' ? learnTriggerRef.current : workTriggerRef.current
+      const trigger = triggerRefs.current[open]
       if (wraps.some((el) => el.contains(document.activeElement))) trigger?.focus()
       setOpen(null)
     }
@@ -478,80 +320,55 @@ function DesktopNav({ pathname, onBook }) {
     setOpen((was) => (was === id ? null : id))
   }
   const close = () => setOpen(null)
-  const megaOpen = open === 'work' || open === 'learn'
+  const megaOpen = Boolean(open)
   const linkClass = (to) => {
-    const current = pathname === to
+    const current = pathActive(pathname, to)
     return `rw-dnav-link${current ? ' is-current' : ''}${current && !megaOpen ? ' is-active' : ''}`
   }
-  const blurUnlessSibling = (e, selfRef) => {
+  const blurUnlessSibling = (e) => {
     const related = e.relatedTarget
     if (!related) return
-    const wraps = [workRef.current, learnRef.current]
+    const wraps = Object.values(wrapRefs.current)
     if (!wraps.some((el) => el?.contains(related))) setOpen(null)
-    else if (!selfRef.current?.contains(related)) {/* switching megas handled by enter */}
   }
-
-  const servicesActive = MEGA_PATHS.some((p) => pathActive(pathname, p))
-    || pathname.startsWith('/listings')
-    || pathname.startsWith('/list-property')
-    || pathname.startsWith('/realty/listings')
-    || pathname.startsWith('/projects/')
-    || pathname.startsWith('/realty/projects/')
-  const learnActive = LEARN_PATHS.includes(pathname)
 
   return (
     <nav className="rw-dnav" aria-label={t('ui.main')}>
-      <Link to="/" className={linkClass('/')}>{t('nav.home')}</Link>
+      {TOP_MEGAS.map((section) => {
+        const active = sectionActive(pathname, section)
+        const isOpen = open === section.id
+        return (
+          <div
+            key={section.id}
+            ref={(el) => { wrapRefs.current[section.id] = el }}
+            className={`rw-dnav-mega-wrap${isOpen ? ' is-open' : ''}`}
+            onMouseEnter={() => enter(section.id)}
+            onMouseLeave={leave}
+            onBlur={blurUnlessSibling}
+          >
+            <button
+              ref={(el) => { triggerRefs.current[section.id] = el }}
+              type="button"
+              className={`rw-dnav-link${active ? ' is-current' : ''}${isOpen || (active && !megaOpen) ? ' is-active' : ''}`}
+              aria-expanded={isOpen}
+              aria-controls={`rw-mega-${section.id}`}
+              onClick={() => toggle(section.id)}
+            >
+              {t(section.key)} <ChevronDown className="rw-dnav-caret" size={14} strokeWidth={1.75} aria-hidden="true" />
+            </button>
+            {isOpen && (
+              <FlatMegaPanel
+                id={`rw-mega-${section.id}`}
+                columns={section.columns}
+                pathname={pathname}
+                onClose={close}
+                triggerRef={{ current: triggerRefs.current[section.id] }}
+              />
+            )}
+          </div>
+        )
+      })}
 
-      <Link to="/about" className={linkClass('/about')}>{t('nav.portfolio')}</Link>
-
-      <div
-        ref={workRef}
-        className={`rw-dnav-mega-wrap${open === 'work' ? ' is-open' : ''}`}
-        onMouseEnter={() => enter('work')}
-        onMouseLeave={leave}
-        onBlur={(e) => blurUnlessSibling(e, workRef)}
-      >
-        <button
-          ref={workTriggerRef}
-          type="button"
-          className={`rw-dnav-link${servicesActive ? ' is-current' : ''}${open === 'work' || (servicesActive && !megaOpen) ? ' is-active' : ''}`}
-          aria-expanded={open === 'work'}
-          aria-controls="rw-mega"
-          onClick={() => toggle('work')}
-        >
-          {t('nav.services')} <ChevronDown className="rw-dnav-caret" size={14} strokeWidth={1.75} aria-hidden="true" />
-        </button>
-
-        {open === 'work' && (
-          <ServicesMegaPanel id="rw-mega" pathname={pathname} onClose={close} onBook={onBook} triggerRef={workTriggerRef} />
-        )}
-      </div>
-
-      <div
-        ref={learnRef}
-        className={`rw-dnav-mega-wrap${open === 'learn' ? ' is-open' : ''}`}
-        onMouseEnter={() => enter('learn')}
-        onMouseLeave={leave}
-        onBlur={(e) => blurUnlessSibling(e, learnRef)}
-      >
-                          <button
-          ref={learnTriggerRef}
-                            type="button"
-          className={`rw-dnav-link${learnActive ? ' is-current' : ''}${open === 'learn' || (learnActive && !megaOpen) ? ' is-active' : ''}`}
-          aria-expanded={open === 'learn'}
-          aria-controls="rw-learn-mega"
-          onClick={() => toggle('learn')}
-        >
-          {t('nav.learn')} <ChevronDown className="rw-dnav-caret" size={14} strokeWidth={1.75} aria-hidden="true" />
-                          </button>
-
-        {open === 'learn' && (
-          <MegaPanel id="rw-learn-mega" columns={LEARN_COLUMNS} pathname={pathname} onClose={close} triggerRef={learnTriggerRef} />
-        )}
-      </div>
-
-      <Link to="/careers" className={linkClass('/careers')}>{t('nav.careers')}</Link>
       <Link to="/contact" className={linkClass('/contact')}>{t('nav.contact')}</Link>
     </nav>
   )
@@ -640,7 +457,7 @@ export default function Header() {
   }, [open])
 
   // Opens the wheel on the current page's option; wheel takes labels, index maps back to SITE_NAV.
-  const currentIndex = Math.max(0, SITE_NAV.findIndex((item) => item.to === pathname))
+  const currentIndex = Math.max(0, SITE_NAV.findIndex((item) => item.to === pathname || (item.to && item.to !== '/' && pathname.startsWith(`${item.to}/`))))
 
   const goTo = (item) => {
     if (!item) return
@@ -668,6 +485,7 @@ export default function Header() {
     // flow so heroes start below it; do not add header-height padding on page heroes.
     <header ref={headerRef} className="rw-header">
       <HiringBanner />
+      <CrawlableNav />
       <div
         className="rw-pad"
         style={{
@@ -681,7 +499,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop/laptop only (CSS hides it below 1100px, where the wheel menu takes over). */}
-        <DesktopNav pathname={pathname} onBook={goBookStrategy} />
+        <DesktopNav pathname={pathname} />
 
         <div className="rw-header-tools" style={{ display: 'flex', alignItems: 'center', gap: 'clamp(12px,1.6vw,20px)' }}>
           <LangSwitch />

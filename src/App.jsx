@@ -41,6 +41,7 @@ import BrandConsultingChecklist from './pages/BrandConsultingChecklist'
 import SocialMedia from './pages/SocialMedia'
 import HappeningHyderabad from './pages/HappeningHyderabad'
 import WhatsAppFloat from './components/WhatsAppFloat'
+import SitemapHub from './pages/SitemapHub'
 
 const ListPropertyPage = lazy(() => import('./listings/pages/ListPropertyPage'))
 const DashboardPage = lazy(() => import('./listings/pages/DashboardPage'))
@@ -127,7 +128,45 @@ export default function App() {
           <Suspense fallback={<div style={{ minHeight: '100vh', background: 'var(--bg)' }} />}>
           <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/coaching" element={<Coaching />} />
+
+          {/* Local SEO sitemap hubs and leaves (stubs until full copy). */}
+          <Route path="/buy" element={<SitemapHub />} />
+          <Route path="/buy/luxury-villas-hyderabad" element={<SitemapHub />} />
+          <Route path="/buy/luxury-apartments-hyderabad" element={<SitemapHub />} />
+          <Route path="/buy/plots-hyderabad" element={<SitemapHub />} />
+          <Route path="/buy/new-launch-projects-hyderabad" element={<SitemapHub />} />
+          <Route path="/buy/nri-property-investment-hyderabad" element={<SitemapHub />} />
+          <Route path="/projects" element={<SitemapHub />} />
+          <Route path="/areas" element={<SitemapHub />} />
+          <Route path="/areas/kokapet" element={<SitemapHub />} />
+          <Route path="/areas/financial-district-neopolis" element={<SitemapHub />} />
+          <Route path="/areas/narsingi" element={<SitemapHub />} />
+          <Route path="/areas/gachibowli" element={<SitemapHub />} />
+          <Route path="/areas/tellapur" element={<SitemapHub />} />
+          <Route path="/areas/kollur" element={<SitemapHub />} />
+          <Route path="/areas/jubilee-hills" element={<SitemapHub />} />
+          <Route path="/areas/gandipet-mokila" element={<SitemapHub />} />
+          <Route path="/areas/banjara-hills" element={<SitemapHub />} />
+          <Route path="/areas/manikonda-puppalguda" element={<SitemapHub />} />
+          <Route path="/areas/shamshabad" element={<SitemapHub />} />
+          <Route path="/areas/mucherla-fourth-city" element={<SitemapHub />} />
+          <Route path="/sell" element={<SitemapHub />} />
+          <Route path="/sell/resale-villas-apartments" element={<SitemapHub />} />
+          <Route path="/sell/rent-lease" element={<SitemapHub />} />
+          <Route path="/developers" element={<SitemapHub />} />
+          <Route path="/developers/sales-mandate" element={<Realty />} />
+          <Route path="/developers/project-marketing" element={<BrandConsulting />} />
+          <Route path="/developers/sales-consulting" element={<Consulting />} />
+          <Route path="/developers/sales-training" element={<Coaching />} />
+          <Route path="/developers/investment-advisory" element={<ProjectHyderabad />} />
+          <Route path="/developers/case-studies" element={<SitemapHub />} />
+          <Route path="/insights" element={<SitemapHub />} />
+          <Route path="/insights/hyderabad-luxury-market-report" element={<SitemapHub />} />
+          <Route path="/notes" element={<SitemapHub />} />
+          <Route path="/about/team" element={<SitemapHub />} />
+          <Route path="/reviews" element={<SitemapHub />} />
+
+          <Route path="/coaching" element={<Navigate to="/developers/sales-training" replace />} />
           {/* Programme landings (Three Ways In). Spelling /luxarysales kept as the share URL. */}
           <Route path="/luxarysales" element={<CoachingProgram />} />
           <Route path="/luxurysales" element={<Navigate to="/luxarysales" replace />} />
@@ -138,13 +177,13 @@ export default function App() {
           <Route path="/coaching/result/:scenario" element={<CoachingResult />} />
           {/* Checkout: selection → details → review → purchase request (UI only, no gateway wired). */}
           <Route path="/coaching/purchase" element={<CoachingPurchase />} />
-          <Route path="/consulting" element={<Consulting />} />
+          <Route path="/consulting" element={<Navigate to="/developers/sales-consulting" replace />} />
           {/* Clean shareable URLs (same style as /vendorpartner, /brandconsultingchecklist). */}
           <Route path="/brandconsulting" element={<BrandConsulting />} />
           <Route path="/socialmedia" element={<SocialMedia />} />
           <Route path="/happeninghyderabad" element={<HappeningHyderabad />} />
-          <Route path="/investmentadvisory" element={<ProjectHyderabad />} />
-          <Route path="/realty" element={<Realty />} />
+          <Route path="/investmentadvisory" element={<Navigate to="/developers/investment-advisory" replace />} />
+          <Route path="/realty" element={<Navigate to="/developers/sales-mandate" replace />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/hiring" element={<Navigate to="/careers" replace />} />
           <Route path="/careers/apply" element={<CareersApply />} />
@@ -166,9 +205,9 @@ export default function App() {
           {/* /start is the guided finder on its own page; service pages link here with ?who= */}
           <Route path="/start" element={<Start />} />
           {/* Service forms live on landing pages at #enquire. Old /…/form URLs redirect there. */}
-          <Route path="/coaching/form" element={<Navigate to="/coaching#enquire" replace />} />
-          <Route path="/consulting/form" element={<Navigate to="/consulting#enquire" replace />} />
-          <Route path="/realty/form" element={<Navigate to="/realty#enquire" replace />} />
+          <Route path="/coaching/form" element={<Navigate to="/developers/sales-training#enquire" replace />} />
+          <Route path="/consulting/form" element={<Navigate to="/developers/sales-consulting#enquire" replace />} />
+          <Route path="/realty/form" element={<Navigate to="/developers/sales-mandate#enquire" replace />} />
           <Route path="/form" element={<Form />} />
           {/* Legacy /form/:track → landing #enquire (or track picker) */}
           <Route path="/form/:track" element={<Form />} />
@@ -187,7 +226,7 @@ export default function App() {
           <Route path="/social-media" element={<Navigate to="/socialmedia" replace />} />
           <Route path="/socialmediamanagement" element={<Navigate to="/socialmedia" replace />} />
           <Route path="/services/social-media" element={<Navigate to="/socialmedia" replace />} />
-          <Route path="/project-hyderabad" element={<Navigate to="/investmentadvisory" replace />} />
+          <Route path="/project-hyderabad" element={<Navigate to="/developers/investment-advisory" replace />} />
           {/* Project detail pages, keyed by API slug; both bare and realty-nested paths resolve here */}
           <Route path="/projects/:slug" element={<Project />} />
           <Route path="/realty/projects/:slug" element={<Project />} />
@@ -207,8 +246,8 @@ export default function App() {
           {/* Legacy URLs from the old site, still indexed — redirect to nearest live equivalent */}
           <Route path="/about-us" element={<Navigate to="/about" replace />} />
           <Route path="/services" element={<Navigate to="/" replace />} />
-          <Route path="/services/luxury-sales-coach" element={<Navigate to="/coaching" replace />} />
-          <Route path="/services/luxury-sales-consulting" element={<Navigate to="/consulting" replace />} />
+          <Route path="/services/luxury-sales-coach" element={<Navigate to="/developers/sales-training" replace />} />
+          <Route path="/services/luxury-sales-consulting" element={<Navigate to="/developers/sales-consulting" replace />} />
           <Route path="/services/branding" element={<Navigate to="/brandconsulting" replace />} />
           <Route path="/portfolio" element={<Navigate to="/about" replace />} />
           <Route path="/blogs" element={<Navigate to="/articles" replace />} />

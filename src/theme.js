@@ -77,7 +77,7 @@ const LEGAL_LINKS = [
 ]
 
 const VENDOR_PARTNER_LINK = { label: 'Vendor Partner', to: '/vendorpartner', muted: true }
-const MARKET_LINK = { label: 'Buy, Sell, Rent', to: '/listings', muted: true }
+const MARKET_LINK = { label: 'Owner listings', to: '/listings', muted: true }
 
 /** The interior pages - Coaching, Consulting, Realty, Careers, Portfolio. */
 export const FOOTER_LINKS = [
@@ -91,10 +91,13 @@ export const FOOTER_LINKS = [
 /** Home has no "back to home"; it leads on the email and points onward instead. */
 export const HOME_FOOTER_LINKS = [
   EMAIL_LINK, PHONE_LINK, HH_LINK, ...SOCIAL_LINKS,
-  { label: 'Sales Coaching →', to: '/coaching', muted: true },
-  { label: 'Sales Consulting →', to: '/consulting', muted: true },
-  { label: 'Sales Mandate →', to: '/realty', muted: true },
-  { ...MARKET_LINK, label: 'Buy, Sell, Rent →' },
+  { label: 'Buy →', to: '/buy', muted: true },
+  { label: 'Areas →', to: '/areas', muted: true },
+  { label: 'Sell →', to: '/sell', muted: true },
+  { label: 'Developers →', to: '/developers', muted: true },
+  { label: 'Insights →', to: '/insights', muted: true },
+  { label: "Rajiv's Notes →", to: '/notes', muted: true },
+  { label: 'About →', to: '/about', muted: true },
   { label: 'Careers →', to: '/careers', muted: true },
   { label: 'Channel Partners →', to: '/partner', muted: true },
   { ...VENDOR_PARTNER_LINK, label: 'Vendor Partner →' },
@@ -103,7 +106,7 @@ export const HOME_FOOTER_LINKS = [
 
 /** A project detail page goes back to the Hyderabad projects list. */
 export const PROJECT_FOOTER_LINKS = [
-  { label: '← Projects in Hyderabad', to: '/investmentadvisory' },
+  { label: '← Projects in Hyderabad', to: '/projects' },
   { label: 'About', to: '/about' },
   MARKET_LINK,
   ...FOOTER_CONTACT,

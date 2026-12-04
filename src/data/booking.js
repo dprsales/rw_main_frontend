@@ -2,11 +2,11 @@
 import { createApplication, submitLead } from './api'
 import { labelFor } from './guidance'
 
-/** Track → landing page form anchor (`/realty#enquire`). Old `/realty/form` redirects there. */
+/** Track → landing page form anchor. Canonical URLs follow the sitemap map. */
 export function formPathForTrack(track) {
-  if (track === 'coaching' || track === 'consulting' || track === 'realty') {
-    return `/${track}#enquire`
-  }
+  if (track === 'coaching') return '/developers/sales-training#enquire'
+  if (track === 'consulting') return '/developers/sales-consulting#enquire'
+  if (track === 'realty') return '/developers/sales-mandate#enquire'
   return '/form'
 }
 
@@ -32,6 +32,7 @@ export function formPathForRoute(pathname = '/') {
   ) return '/socialmedia#enquire'
   if (
     path.startsWith('/coaching')
+    || path.startsWith('/developers/sales-training')
     || path.startsWith('/assessment')
     || path.startsWith('/result')
     || path.startsWith('/luxarysales')
@@ -40,12 +41,16 @@ export function formPathForRoute(pathname = '/') {
     || path === '/one-to-one'
     || path.startsWith('/one-to-one/')
   ) return formPathForTrack('coaching')
-  if (path.startsWith('/consulting')) return formPathForTrack('consulting')
+  if (path.startsWith('/consulting') || path.startsWith('/developers/sales-consulting')) {
+    return formPathForTrack('consulting')
+  }
   if (
     path.startsWith('/realty')
+    || path.startsWith('/developers/sales-mandate')
     || path.startsWith('/project')
     || path.startsWith('/project-hyderabad')
     || path.startsWith('/investmentadvisory')
+    || path.startsWith('/developers/investment-advisory')
   ) return formPathForTrack('realty')
   return '/form'
 }
@@ -54,9 +59,9 @@ export function formPathForRoute(pathname = '/') {
 export function formReturnPath(track, from) {
   const origin = typeof from === 'string' ? from : ''
   if (origin && !/\/form\/?$/.test(origin) && !origin.includes('/form/')) return origin
-  if (track === 'coaching') return '/coaching'
-  if (track === 'consulting') return '/consulting'
-  if (track === 'realty') return '/realty'
+  if (track === 'coaching') return '/developers/sales-training'
+  if (track === 'consulting') return '/developers/sales-consulting'
+  if (track === 'realty') return '/developers/sales-mandate'
   return '/'
 }
 

@@ -165,26 +165,48 @@ const ICONS = {
   ),
 }
 
-const WORK_LINKS = [
-  { labelKey: 'nav.coaching', to: '/coaching', icon: 'coaching' },
-  { labelKey: 'nav.consulting', to: '/consulting', icon: 'consulting' },
-  { labelKey: 'nav.brandConsulting', to: '/brandconsulting', icon: 'consulting' },
-  { labelKey: 'nav.socialMedia', to: '/socialmedia', icon: 'library' },
-  { labelKey: 'nav.mandate', to: '/realty', icon: 'mandate' },
-  { labelKey: 'nav.advisory', to: '/investmentadvisory', icon: 'projects' },
-  { labelKey: 'footer.listProperty', to: '/listings', icon: 'market' },
+const BUYER_LINKS = [
+  { labelKey: 'nav.buy', to: '/buy', icon: 'market' },
+  { labelKey: 'nav.buyVillas', to: '/buy/luxury-villas-hyderabad', icon: 'market' },
+  { labelKey: 'nav.buyApartments', to: '/buy/luxury-apartments-hyderabad', icon: 'projects' },
+  { labelKey: 'nav.buyPlots', to: '/buy/plots-hyderabad', icon: 'place' },
+  { labelKey: 'nav.buyNewLaunch', to: '/buy/new-launch-projects-hyderabad', icon: 'projects' },
+  { labelKey: 'nav.buyNri', to: '/buy/nri-property-investment-hyderabad', icon: 'about' },
+  { labelKey: 'nav.projectsHub', to: '/projects', icon: 'projects' },
+  { labelKey: 'nav.areas', to: '/areas', icon: 'place' },
 ]
 
-const EXPLORE_LINKS = [
-  { labelKey: 'nav.portfolio', to: '/about', icon: 'about' },
-  { labelKey: 'nav.careers', to: '/careers', icon: 'careers' },
-  { labelKey: 'nav.partners', to: '/partner', icon: 'partners' },
-  { labelKey: 'footer.vendor', to: '/vendorpartner', icon: 'vendor' },
-  { labelKey: 'nav.gallery', to: '/gallery', icon: 'gallery' },
+const OWNER_LINKS = [
+  { labelKey: 'nav.sellHub', to: '/sell', icon: 'market' },
+  { labelKey: 'footer.listProperty', to: '/listings', icon: 'market' },
+  { labelKey: 'nav.sellResale', to: '/sell/resale-villas-apartments', icon: 'projects' },
+  { labelKey: 'nav.sellRent', to: '/sell/rent-lease', icon: 'market' },
+]
+
+const DEVELOPER_LINKS = [
+  { labelKey: 'nav.developers', to: '/developers', icon: 'mandate' },
+  { labelKey: 'nav.brandConsulting', to: '/brandconsulting', icon: 'consulting' },
+  { labelKey: 'nav.socialMedia', to: '/socialmedia', icon: 'library' },
+  { labelKey: 'nav.mandate', to: '/developers/sales-mandate', icon: 'mandate' },
+  { labelKey: 'nav.advisory', to: '/developers/investment-advisory', icon: 'projects' },
   { labelKey: 'nav.happeningHyderabad', to: '/happeninghyderabad', icon: 'happening' },
-  { labelKey: 'nav.contentLibrary', to: '/content-library', icon: 'library' },
-  { labelKey: 'nav.articles', to: '/articles', icon: 'articles' },
+  { labelKey: 'nav.coaching', to: '/developers/sales-training', icon: 'coaching' },
+  { labelKey: 'nav.consulting', to: '/developers/sales-consulting', icon: 'consulting' },
+  { labelKey: 'nav.devCases', to: '/developers/case-studies', icon: 'articles' },
+  { labelKey: 'nav.partners', to: '/partner', icon: 'partners' },
+]
+
+const COMPANY_LINKS = [
+  { labelKey: 'nav.portfolio', to: '/about', icon: 'about' },
+  { labelKey: 'nav.team', to: '/about/team', icon: 'partners' },
+  { labelKey: 'nav.reviews', to: '/reviews', icon: 'about' },
+  { labelKey: 'nav.insights', to: '/insights', icon: 'articles' },
+  { labelKey: 'nav.notes', to: '/notes', icon: 'articles' },
   { labelKey: 'nav.faqs', to: '/faqs', icon: 'faqs' },
+  { labelKey: 'nav.gallery', to: '/gallery', icon: 'gallery' },
+  { labelKey: 'nav.contentLibrary', to: '/content-library', icon: 'library' },
+  { labelKey: 'nav.careers', to: '/careers', icon: 'careers' },
+  { labelKey: 'footer.vendor', to: '/vendorpartner', icon: 'vendor' },
 ]
 
 const LEGAL_LINKS = [
@@ -247,9 +269,7 @@ function FooterNavList({ items, t }) {
 }
 
 /**
- * Site-wide footer. Multi-column layout (brand, work, explore, contact) with a
- * quiet legal bar. Optional `links` still accepted: a leading “← …” item becomes
- * a back crumb; other flat link lists are ignored in favour of the structure.
+ * Site-wide footer. Brand + contact, then buyers, owners, developers, company.
  */
 export default function Footer({ links = [], chip = false }) {
   const { t } = useLang()
@@ -282,17 +302,6 @@ export default function Footer({ links = [], chip = false }) {
               {t('footer.cta')}
             </BookButton>
             <FooterSocialIcons />
-          </div>
-
-          <FooterCol title={t('footer.col.work')}>
-            <FooterNavList items={WORK_LINKS} t={t} />
-          </FooterCol>
-
-          <FooterCol title={t('footer.col.explore')}>
-            <FooterNavList items={EXPLORE_LINKS} t={t} />
-          </FooterCol>
-
-          <FooterCol title={t('footer.col.contact')} className="rw-footer-col-contact">
             <ul className="rw-footer-list rw-footer-contact">
               <li>
                 <a href={PHONE.href}>
@@ -317,6 +326,22 @@ export default function Footer({ links = [], chip = false }) {
                 <span>{t('footer.place')}</span>
               </li>
             </ul>
+          </div>
+
+          <FooterCol title={t('footer.col.buyers')}>
+            <FooterNavList items={BUYER_LINKS} t={t} />
+          </FooterCol>
+
+          <FooterCol title={t('footer.col.owners')}>
+            <FooterNavList items={OWNER_LINKS} t={t} />
+          </FooterCol>
+
+          <FooterCol title={t('footer.col.developers')}>
+            <FooterNavList items={DEVELOPER_LINKS} t={t} />
+          </FooterCol>
+
+          <FooterCol title={t('footer.col.company')}>
+            <FooterNavList items={COMPANY_LINKS} t={t} />
           </FooterCol>
         </div>
 

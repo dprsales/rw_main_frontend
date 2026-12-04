@@ -1816,7 +1816,7 @@ a.rw-panel-link:hover .rw-panel-chevron { color: var(--copper); transform: trans
 /* Shown from 1100px up; below that the wheel menu (☰) is the only nav. */
 .rw-dnav, .rw-dnav-book { display: none; }
 @media (min-width: 1100px) {
-  .rw-dnav { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 28px); }
+  .rw-dnav { display: flex; align-items: center; gap: clamp(16px, 1.8vw, 28px); }
   .rw-dnav-book { display: inline-flex; }
   .rw-menu-btn.rw-menu-btn { display: none !important; }
 }
@@ -1972,8 +1972,8 @@ a.rw-panel-link:hover .rw-panel-chevron { color: var(--copper); transform: trans
 
 .rw-footer-grid {
   display: grid;
-  grid-template-columns: 1.35fr repeat(3, minmax(0, 1fr));
-  gap: clamp(36px, 4vw, 56px) clamp(28px, 3vw, 40px);
+  grid-template-columns: 1.2fr repeat(4, minmax(0, 1fr));
+  gap: clamp(28px, 3.2vw, 48px) clamp(18px, 2.2vw, 32px);
   align-items: start;
 }
 .rw-footer-brand-mark {
@@ -2036,6 +2036,9 @@ a.rw-panel-link:hover .rw-panel-chevron { color: var(--copper); transform: trans
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 26px;
+}
+.rw-footer-brand .rw-footer-contact {
+  margin-top: 22px;
 }
 .rw-footer-social-btn {
   width: 44px;
@@ -2137,10 +2140,15 @@ a.rw-panel-link:hover .rw-panel-chevron { color: var(--copper); transform: trans
 .rw-footer-legal a { color: var(--faded); }
 .rw-footer-legal a:hover { color: var(--ink); }
 
-/* Laptop / large tablet: keep 4 columns, tighten gaps. */
-@media (max-width: 1200px) {
+/* Laptop: brand on its own row so the four audience columns stay readable. */
+@media (max-width: 1240px) {
   .rw-footer-grid {
-    gap: 32px 28px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+  .rw-footer-brand {
+    grid-column: 1 / -1;
+    max-width: 40em;
   }
 }
 
@@ -2445,6 +2453,8 @@ html[lang="te"] .sy-root .btn-secondary {
 }
 .rw-mega-services { width: min(900px, calc(100vw - 40px)); }
 .rw-mega-learn { width: min(440px, calc(100vw - 40px)); }
+.rw-mega-sitemap { width: min(300px, calc(100vw - 40px)); }
+.rw-mega-sitemap.is-wide { width: min(560px, calc(100vw - 40px)); }
 /* Upward peak on the panel top edge, under the open trigger. */
 .rw-mega::before {
   content: "";
@@ -2498,7 +2508,10 @@ html[lang="te"] .sy-root .btn-secondary {
 }
 @keyframes rw-mega-services-in { from { translate: 0 -5px; } to { translate: 0 0; } }
 .rw-mega-panel.is-single { grid-template-columns: minmax(0, 1fr); width: min(420px, 100%); margin-inline: auto; }
+.rw-mega-panel.is-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
 .rw-mega-learn .rw-mega-panel.is-single { width: 100%; margin-inline: 0; }
+.rw-mega-sitemap .rw-mega-stack .rw-mega-item { min-height: 40px; padding: 8px 12px; }
+.rw-mega-sitemap .rw-mega-explore { margin: 8px 12px 4px; }
 .rw-mega-panel.is-learn {
   background:
     radial-gradient(ellipse 80% 70% at 0% 110%, color-mix(in srgb, var(--mega-gold) 8%, transparent), transparent 52%),
