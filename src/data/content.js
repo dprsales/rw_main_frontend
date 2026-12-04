@@ -1003,4 +1003,8 @@ export const PROJECTS = [
   { name: 'Trump Towers', area: 'Kokapet', status: 'Mandate' },
   { name: 'Western Marina', area: 'Puppalaguda', status: 'Mandate' },
   { name: 'Brigade Gateway', area: 'Neopolis, Kokapet', status: 'Mandate' },
+  { name: 'Godrej Epoque', area: 'Neopolis, Kokapet', status: 'Mandate' },
+  { name: 'Brigade Barcelona', area: 'Neopolis, Kokapet', status: 'Mandate' },
+  { name: 'The World', area: 'Jubilee Hills', status: 'Mandate' },
+  { name: 'My Home Avali', area: 'Tellapur, Gopanpally', status: 'Mandate' },
 ]

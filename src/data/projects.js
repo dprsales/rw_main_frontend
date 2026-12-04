@@ -77,6 +77,14 @@ export const PROJECT_SLUGS = {
   'Auro Anantha': 'auro-anantha',
   'Anantha': 'auro-anantha',
   'Auro Realty Raidurg': 'auro-anantha',
+  'Som Boulevard': 'som-boulevard',
+  'ONE OAK': 'one-oak',
+  'One Oak': 'one-oak',
+  'Godrej Epoque': 'godrej-epoque',
+  'Brigade Barcelona': 'brigade-barcelona',
+  'The World': 'the-world',
+  'My Home Avali': 'my-home-avali',
+  'Avali': 'my-home-avali',
 }
 
 /** Resolve a CDN path (or absolute URL) from the API to a loadable image URL. */
