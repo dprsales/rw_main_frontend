@@ -1,13 +1,12 @@
 /**
- * Temporary hub for Local SEO sitemap routes until full page copy ships.
+ * Coming-soon shell for Local SEO sitemap routes until full page copy ships.
+ * Type on these pages is Poppins only. No Cinzel, no Cormorant.
  */
 import { Link, useLocation } from 'react-router-dom'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
-import PageIntro from '../components/PageIntro'
 import Seo from '../components/Seo'
-import { FOOTER_LINKS, mono, text } from '../theme'
-import { container } from '../styles'
+import { FOOTER_LINKS } from '../theme'
 
 const HUBS = {
   '/buy': {
@@ -64,7 +63,7 @@ const HUBS = {
   },
   '/insights': {
     title: 'Insights',
-    lede: 'Property posts, market notes, and buyer–seller FAQs.',
+    lede: 'Property posts, market notes, and buyer and seller FAQs.',
     links: [
       { to: '/articles', label: 'Property posts' },
       { to: '/faqs', label: 'Buyer and seller FAQs' },
@@ -79,7 +78,7 @@ const HUBS = {
     title: 'All projects',
     lede: 'Live Hyderabad projects. Open a project page from advisory or area guides.',
     links: [
-      { to: '/investmentadvisory', label: 'Projects in Hyderabad' },
+      { to: '/developers/investment-advisory', label: 'Projects in Hyderabad' },
       { to: '/buy', label: 'Buy hub' },
       { to: '/areas', label: 'Areas hub' },
     ],
@@ -102,7 +101,7 @@ const HUBS = {
     lede: 'Anonymised absorption stories will land here once approved.',
     links: [
       { to: '/developers', label: 'Developer hub' },
-      { to: '/realty', label: 'Sales mandate' },
+      { to: '/developers/sales-mandate', label: 'Sales mandate' },
     ],
   },
   '/buy/luxury-villas-hyderabad': { title: 'Luxury villas in Hyderabad', parent: '/buy' },
@@ -134,8 +133,8 @@ function leafMeta(pathname) {
   const hub = HUBS[pathname]
   if (!hub) {
     return {
-      title: 'Coming soon',
-      lede: 'This page is on the new sitemap. Full copy is still being written.',
+      title: 'This page',
+      lede: 'Full copy for this sitemap URL is still being written.',
       links: [{ to: '/', label: 'Back to home' }],
     }
   }
@@ -143,7 +142,7 @@ function leafMeta(pathname) {
   const parent = hub.parent ? HUBS[hub.parent] : null
   return {
     title: hub.title,
-    lede: 'Full page copy for this sitemap URL is next. Use the links below meanwhile.',
+    lede: 'This guide is on the new sitemap. The full page is being written.',
     links: [
       ...(hub.parent ? [{ to: hub.parent, label: parent?.title || 'Section hub' }] : []),
       { to: '/contact', label: 'Contact' },
@@ -156,28 +155,21 @@ export default function SitemapHub() {
   const meta = leafMeta(pathname)
 
   return (
-    <div>
+    <div className="rw-soon">
       <Seo title={`${meta.title} | Rajiv Williams`} description={meta.lede} />
       <Header />
-      <PageIntro
-        eyebrow="SITEMAP"
-        headline={meta.title}
-        lede={meta.lede}
-      />
-      <section className="rw-pad" style={{ ...container, padding: '0 40px 72px' }}>
-        <p style={{ ...mono, fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', color: text.faint, marginBottom: 18 }}>
-          Related links
-        </p>
-        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 10, maxWidth: 420 }}>
+      <main className="rw-soon-stage" id="top">
+        <p className="rw-soon-kicker">{meta.title}</p>
+        <h1 className="rw-soon-word">Coming soon</h1>
+        <p className="rw-soon-lede">{meta.lede}</p>
+        <nav className="rw-soon-links" aria-label="Related pages">
           {(meta.links || []).map((link) => (
-            <li key={link.to}>
-              <Link to={link.to} style={{ color: 'var(--copper)', textDecoration: 'none', fontSize: 16 }}>
-                {link.label}
-              </Link>
-            </li>
+            <Link key={link.to} to={link.to} className="rw-soon-link">
+              {link.label}
+            </Link>
           ))}
-        </ul>
-      </section>
+        </nav>
+      </main>
       <Footer links={FOOTER_LINKS} />
     </div>
   )

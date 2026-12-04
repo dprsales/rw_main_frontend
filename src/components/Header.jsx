@@ -209,10 +209,18 @@ function useMegaCaret(triggerRef) {
     const trigger = triggerRef?.current
     if (!shell || !trigger) return undefined
     const sync = () => {
+      shell.style.left = '0px'
+      shell.style.right = 'auto'
+      shell.style.transform = 'none'
       const sr = shell.getBoundingClientRect()
       const tr = trigger.getBoundingClientRect()
       if (!sr.width) return
-      const x = Math.min(Math.max(tr.left + tr.width / 2 - sr.left, 18), sr.width - 18)
+      if (sr.right > window.innerWidth - 16) {
+        shell.style.left = 'auto'
+        shell.style.right = '0px'
+      }
+      const box = shell.getBoundingClientRect()
+      const x = Math.min(Math.max(tr.left + tr.width / 2 - box.left, 18), box.width - 18)
       shell.style.setProperty('--rw-mega-caret-x', `${Math.round(x)}px`)
     }
     sync()
@@ -269,15 +277,34 @@ function FlatMegaPanel({ id, columns, pathname, onClose, triggerRef }) {
   )
 }
 
+/** Fine mouse only. Touch / pens stay click. */
+function useFineHover() {
+  const [fine, setFine] = useState(() => (
+    typeof window !== 'undefined'
+    && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  ))
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const sync = () => setFine(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
+  return fine
+}
+
 /** Top bar: Buy, Areas, Sell, Developers, About, Contact. */
 function DesktopNav({ pathname }) {
   const { t } = useLang()
+  const fineHover = useFineHover()
   const [open, setOpen] = useState(null)
   const wrapRefs = useRef({})
   const triggerRefs = useRef({})
   const hoverOpenedRef = useRef(false)
   const closeTimerRef = useRef(null)
   const openTimerRef = useRef(null)
+  const openRef = useRef(null)
+  openRef.current = open
 
   useEffect(() => () => {
     clearTimeout(closeTimerRef.current)
@@ -304,19 +331,30 @@ function DesktopNav({ pathname }) {
   }, [open])
 
   const enter = (id) => {
+    if (!fineHover) return
     clearTimeout(closeTimerRef.current)
-    if (open === id) return
-    if (open) { hoverOpenedRef.current = true; setOpen(id); return }
-    openTimerRef.current = setTimeout(() => { hoverOpenedRef.current = true; setOpen(id) }, 120)
+    if (openRef.current === id) return
+    clearTimeout(openTimerRef.current)
+    const delay = openRef.current ? 140 : 280
+    openTimerRef.current = setTimeout(() => {
+      hoverOpenedRef.current = true
+      setOpen(id)
+    }, delay)
   }
   const leave = () => {
+    if (!fineHover) return
     clearTimeout(openTimerRef.current)
     hoverOpenedRef.current = false
     closeTimerRef.current = setTimeout(() => setOpen(null), 220)
   }
   const toggle = (id) => {
     clearTimeout(openTimerRef.current)
-    if (hoverOpenedRef.current && open === id) { hoverOpenedRef.current = false; return }
+    clearTimeout(closeTimerRef.current)
+    if (hoverOpenedRef.current && openRef.current === id) {
+      hoverOpenedRef.current = false
+      return
+    }
+    hoverOpenedRef.current = false
     setOpen((was) => (was === id ? null : id))
   }
   const close = () => setOpen(null)
