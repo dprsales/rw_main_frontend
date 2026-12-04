@@ -988,6 +988,8 @@ export const PROJECTS = [
   { name: 'DSR Altitudes', area: 'Osman Nagar, Tellapur', status: 'Mandate' },
   { name: 'Auro Anantha', area: 'Raidurg', status: 'Mandate' },
   { name: 'Som Boulevard', area: 'Mokila', status: 'Mandate' },
+  { name: 'Godrej Epoque', area: 'Neopolis, Kokapet', status: 'Mandate' },
+  { name: 'Brigade Barcelona', area: 'Neopolis, Kokapet', status: 'Mandate' },
   { name: 'Cascades', area: 'Neopolis', status: 'Mandate' },
   { name: 'Bliss in the Woods', area: 'Tukkuguda', status: 'Mandate' },
   { name: 'Mirai Mist', area: 'Gandipet', status: 'Mandate' },

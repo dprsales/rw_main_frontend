@@ -82,6 +82,9 @@ export const PROJECT_SLUGS = {
   'ONE OAK': 'one-oak',
   'One Oak': 'one-oak',
   'Tar One Oak': 'one-oak',
+  'Godrej Epoque': 'godrej-epoque',
+  'Epoque': 'godrej-epoque',
+  'Brigade Barcelona': 'brigade-barcelona',
 }
 
 /** Resolve a CDN path (or absolute URL) from the API to a loadable image URL. */
