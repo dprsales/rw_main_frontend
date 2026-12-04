@@ -165,14 +165,14 @@ const ICONS = {
   ),
 }
 
+/* Coaching / consulting can return here later when we want them in the footer again. */
 const WORK_LINKS = [
-  { labelKey: 'nav.coaching', to: '/coaching', icon: 'coaching' },
-  { labelKey: 'nav.consulting', to: '/consulting', icon: 'consulting' },
   { labelKey: 'nav.brandConsulting', to: '/brandconsulting', icon: 'consulting' },
   { labelKey: 'nav.socialMedia', to: '/socialmedia', icon: 'library' },
   { labelKey: 'nav.mandate', to: '/realty', icon: 'mandate' },
-  { labelKey: 'nav.advisory', to: '/investmentadvisory', icon: 'projects' },
   { labelKey: 'footer.listProperty', to: '/listings', icon: 'market' },
+  { labelKey: 'nav.advisory', to: '/investmentadvisory', icon: 'projects' },
+  { labelKey: 'nav.happeningHyderabad', to: '/happeninghyderabad', icon: 'happening' },
 ]
 
 const EXPLORE_LINKS = [
@@ -181,7 +181,6 @@ const EXPLORE_LINKS = [
   { labelKey: 'nav.partners', to: '/channelpartner', icon: 'partners' },
   { labelKey: 'footer.vendor', to: '/vendorpartner', icon: 'vendor' },
   { labelKey: 'nav.gallery', to: '/gallery', icon: 'gallery' },
-  { labelKey: 'nav.happeningHyderabad', to: '/happeninghyderabad', icon: 'happening' },
   { labelKey: 'nav.contentLibrary', to: '/content-library', icon: 'library' },
   { labelKey: 'nav.articles', to: '/articles', icon: 'articles' },
   { labelKey: 'nav.faqs', to: '/faqs', icon: 'faqs' },
