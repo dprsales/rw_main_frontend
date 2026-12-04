@@ -85,6 +85,9 @@ export const PROJECT_SLUGS = {
   'Godrej Epoque': 'godrej-epoque',
   'Epoque': 'godrej-epoque',
   'Brigade Barcelona': 'brigade-barcelona',
+  'The World': 'the-world',
+  'My Home Avali': 'my-home-avali',
+  'Avali': 'my-home-avali',
 }
 
 /** Resolve a CDN path (or absolute URL) from the API to a loadable image URL. */
