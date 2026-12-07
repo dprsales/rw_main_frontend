@@ -17,14 +17,17 @@ export default function HhStories() {
           {HH_STORIES.items.map((story) => (
             <a
               key={story.title}
-              className="rw-hh-story-card"
+              className={`rw-hh-story-card rw-hh-story-card--${story.tone || 'warm'}`}
               href={story.url}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <img className="rw-hh-story-photo" src={story.image} alt="" />
-              <div className="rw-hh-story-body">
+              {story.image ? <img className="rw-hh-story-photo" src={story.image} alt="" /> : null}
+              <div className="rw-hh-story-top">
                 <span className="rw-hh-story-tag">{story.tag}</span>
+                <span className="rw-hh-story-n">{story.n}</span>
+              </div>
+              <div className="rw-hh-story-body">
                 <h3>{story.title}</h3>
                 <p>{story.text}</p>
               </div>

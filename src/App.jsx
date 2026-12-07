@@ -40,6 +40,7 @@ import BrandConsulting from './pages/BrandConsulting'
 import BrandConsultingChecklist from './pages/BrandConsultingChecklist'
 import SocialMedia from './pages/SocialMedia'
 import HappeningHyderabad from './pages/HappeningHyderabad'
+import HappeningHyderabadForm from './pages/HappeningHyderabadForm'
 import WhatsAppFloat from './components/WhatsAppFloat'
 import SitemapHub from './pages/SitemapHub'
 
@@ -182,6 +183,7 @@ export default function App() {
           <Route path="/brandconsulting" element={<BrandConsulting />} />
           <Route path="/socialmedia" element={<SocialMedia />} />
           <Route path="/happeninghyderabad" element={<HappeningHyderabad />} />
+          <Route path="/happeninghyderabad/form" element={<HappeningHyderabadForm />} />
           <Route path="/investmentadvisory" element={<Navigate to="/developers/investment-advisory" replace />} />
           <Route path="/realty" element={<Navigate to="/developers/sales-mandate" replace />} />
           <Route path="/careers" element={<Careers />} />

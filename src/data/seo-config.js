@@ -64,9 +64,9 @@ export const ROUTE_SEO = {
       'Our social media management for Hyderabad developers: Instagram, Facebook, YouTube, LinkedIn, X, Threads, creatives, ads, plus SEO and local visibility add-ons.',
   },
   '/happeninghyderabad': {
-    title: 'Happening Hyderabad | Feature Your Business',
+    title: 'Happening Hyderabad | Reach the people who build the city',
     description:
-      "Put your brand beside Hyderabad's trusted city stories. Feature your business on Happening Hyderabad.",
+      '88k+ LinkedIn followers. 5 lakh+ organic impressions every 90 days. Feature your brand on Happening Hyderabad.',
     ogImage: '/happeninghyderabad/og.jpg',
     ogImageWidth: 1200,
     ogImageHeight: 630,
@@ -129,9 +129,14 @@ export const ROUTE_SEO = {
       'Apply for sales, business development, client relations and operations roles with Team RW in Hyderabad. Share your details and the role you want.',
   },
   '/happeninghyderabad/form': {
-    title: 'Feature Your Business on Happening Hyderabad | Brief',
+    title: 'Feature brief | Happening Hyderabad',
     description:
-      'Tell us who you are, what you want featured, and a short story. Three quick steps to pitch your brand to Happening Hyderabad.',
+      'Share your Happening Hyderabad feature brief. Eight short steps, then the team replies by email.',
+    ogImage: '/happeninghyderabad/og.jpg',
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageType: 'image/jpeg',
+    ogImageAlt: 'Happening Hyderabad, city stories from Team RW',
   },
   '/brandconsultingchecklist': {
     title: 'Branding Site-Visit Checklist | Rajiv Williams',
@@ -262,7 +267,7 @@ export const ROUTE_H1 = {
   '/developers/investment-advisory': 'Projects with clarity and trust.',
   '/brandconsulting': 'Brand consulting for developers who sell on trust',
   '/socialmedia': 'Social media that sells for Hyderabad real estate brands',
-  '/happeninghyderabad': 'The city is always happening.',
+  '/happeninghyderabad': 'Reach the people who build Hyderabad.',
   '/luxarysales': 'Luxury Sales Mastery',
   '/highticketsales': 'High Ticket Sales Mastery',
   '/one-to-one': 'One-to-One Mentoring',

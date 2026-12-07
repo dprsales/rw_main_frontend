@@ -2,12 +2,17 @@ import { useEffect, useState } from 'react'
 import { useInView } from '../hooks/useInView'
 
 /** Counts from 0 to `to` on first scroll into view, with an ease-out cubic curve. */
-export default function CountUp({ to, prefix = '', suffix = '', duration = 1600 }) {
+export default function CountUp({ to, prefix = '', suffix = '', duration = 1600, locale = 'en-IN' }) {
   const [ref, inView] = useInView()
   const [value, setValue] = useState(0)
 
   useEffect(() => {
     if (!inView) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) {
+      setValue(to)
+      return undefined
+    }
     let raf
     const start = performance.now()
 
@@ -22,5 +27,5 @@ export default function CountUp({ to, prefix = '', suffix = '', duration = 1600 
     return () => cancelAnimationFrame(raf)
   }, [inView, to, duration])
 
-  return <span ref={ref}>{prefix}{Math.round(value).toLocaleString('en-IN')}{suffix}</span>
+  return <span ref={ref}>{prefix}{Math.round(value).toLocaleString(locale)}{suffix}</span>
 }
