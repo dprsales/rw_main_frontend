@@ -136,7 +136,7 @@ export default function Consulting() {
 
   return (
     <>
-      <Seo route="/consulting" />
+      <Seo route="/developers/sales-consulting" />
       <Header />
 
       <section id="top" className="rw-consulting-hero">

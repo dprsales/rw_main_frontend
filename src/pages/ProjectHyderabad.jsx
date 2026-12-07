@@ -19,7 +19,7 @@ export default function ProjectHyderabad() {
 
   return (
     <>
-      <Seo route="/investmentadvisory" />
+      <Seo route="/developers/investment-advisory" />
       <Header />
 
       <div className="rw-advisory-intro">

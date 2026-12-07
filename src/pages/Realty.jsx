@@ -79,7 +79,7 @@ export default function Realty() {
 
   return (
     <>
-      <Seo route="/realty" />
+      <Seo route="/developers/sales-mandate" />
       <Header />
 
       <section id="top" className="rw-pad rw-realty-hero">

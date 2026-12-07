@@ -189,8 +189,10 @@ function ProjectHero({ hero, details, name }) {
               </div>
             )}
 
-            {/* Project Logo */}
+            {/* Project Logo. The logo is an image, so the page H1 (name + area) is screen-reader text. */}
             {logo ? (
+              <>
+              <h1 className="sr-only">{name}{(hero?.loc || details?.location) ? `, ${(hero?.loc || details?.location).trim()}` : ''}</h1>
               <div
                 className="rw-projx-in rw-projx-logo"
                 style={{
@@ -206,6 +208,7 @@ function ProjectHero({ hero, details, name }) {
                   className="rw-projx-logo-img"
                 />
               </div>
+              </>
             ) : (
               <h1
                 className="rw-projx-in"

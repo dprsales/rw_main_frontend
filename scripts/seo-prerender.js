@@ -1,0 +1,328 @@
+/**
+ * Build-time SEO pages for the SPA.
+ *
+ * The app sets title / description / canonical in the browser (Seo.jsx), but
+ * link previews (WhatsApp, LinkedIn) and many crawlers read only the raw HTML,
+ * which used to be index.html with the home page tags for every URL.
+ *
+ * After `vite build`, this writes one static copy of dist/index.html per route
+ * (dist/<route>.html, e.g. dist/developers/sales-training.html) with that
+ * route's title, description, canonical, Open Graph and Twitter tags, plus the
+ * page H1 and a short intro inside #root. React replaces #root on load, so
+ * visitors see the normal app. public/.htaccess serves <route>.html when it
+ * exists, before falling back to index.html.
+ *
+ * Project pages (/projects/:slug) and articles (/articles/:slug) are read from
+ * the live API at build time. If the API is down the build still succeeds;
+ * those pages just get the neutral shell.
+ *
+ * It also rewrites dist/sitemap.xml from the same list: every indexable page,
+ * project and article, at its canonical address. Careers role URLs are kept
+ * from public/sitemap.xml (their slugs live in content.js, which imports images).
+ *
+ * dist/app-shell.html is the untouched template with no canonical or og:url.
+ * .htaccess serves it for any route without a static page, so an unknown URL
+ * never claims to be the home page in its raw HTML.
+ */
+import fs from 'node:fs/promises'
+import path from 'node:path'
+import {
+  SITE,
+  ROUTE_SEO,
+  ROUTE_H1,
+  PRERENDER_SKIP,
+  ROUTE_ALIASES,
+  projectSeo,
+} from '../src/data/seo-config.js'
+import { HUB_ROUTES, leafMeta } from '../src/data/sitemap-hubs.js'
+
+const API_BASE = process.env.VITE_API_BASE_URL || 'https://api.rajivwilliams.com'
+const CDN_BASE = process.env.VITE_STORAGE_DN_URL || 'https://dprstorage.b-cdn.net'
+
+const esc = (value) =>
+  String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+
+/* Google shows about 155 characters; cut at a word and add an ellipsis. */
+const clip = (text, max = 158) => {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim()
+  if (clean.length <= max) return clean
+  return `${clean.slice(0, max).replace(/\s+\S*$/, '').replace(/[,;:.]$/, '')}…`
+}
+
+const absUrl = (value, base = SITE.url) => {
+  if (!value) return null
+  if (/^https?:\/\//.test(value)) return value
+  return base + (value.startsWith('/') ? value : `/${value}`)
+}
+
+/* Crawlable links in the static body: the main sections of the site. */
+const NAV_LINKS = [
+  ['/', 'Home'],
+  ['/buy', 'Buy'],
+  ['/areas', 'Areas'],
+  ['/sell', 'Sell'],
+  ['/developers', 'For developers'],
+  ['/developers/sales-mandate', 'Sales mandate'],
+  ['/developers/sales-consulting', 'Sales consulting'],
+  ['/developers/sales-training', 'Sales training'],
+  ['/developers/investment-advisory', 'Investment advisory'],
+  ['/about', 'About'],
+  ['/contact', 'Contact'],
+]
+
+/** Remove the head tags this script owns, so each page gets exactly one of each. */
+function stripHead(html, { replaceImage }) {
+  const patterns = [
+    /<title>[\s\S]*?<\/title>\s*/i,
+    /<meta\s+name="description"[^>]*>\s*/gi,
+    /<meta\s+name="robots"[^>]*>\s*/gi,
+    /<link\s+rel="canonical"[^>]*>\s*/gi,
+    /<meta\s+property="og:(title|description|url|locale)"[^>]*>\s*/gi,
+    /<meta\s+name="twitter:(title|description|card)"[^>]*>\s*/gi,
+  ]
+  if (replaceImage) {
+    patterns.push(/<meta\s+property="og:image[^"]*"[^>]*>\s*/gi, /<meta\s+name="twitter:image"[^>]*>\s*/gi)
+  }
+  return patterns.reduce((out, re) => out.replace(re, ''), html)
+}
+
+function headTags(page) {
+  const tags = [
+    `<title>${esc(page.title)}</title>`,
+    `<meta name="description" content="${esc(page.description)}">`,
+    `<meta name="robots" content="${page.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">`,
+    `<link rel="canonical" href="${esc(page.canonical)}">`,
+    `<meta property="og:title" content="${esc(page.title)}">`,
+    `<meta property="og:description" content="${esc(page.description)}">`,
+    `<meta property="og:url" content="${esc(page.canonical)}">`,
+    `<meta property="og:locale" content="${esc(SITE.locale)}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${esc(page.title)}">`,
+    `<meta name="twitter:description" content="${esc(page.description)}">`,
+  ]
+  if (page.image) {
+    tags.push(
+      `<meta property="og:image" content="${esc(page.image)}">`,
+      `<meta property="og:image:secure_url" content="${esc(page.image)}">`,
+      `<meta name="twitter:image" content="${esc(page.image)}">`,
+    )
+    if (page.imageAlt) tags.push(`<meta property="og:image:alt" content="${esc(page.imageAlt)}">`)
+  }
+  return tags.join('\n')
+}
+
+function bodyFallback(page) {
+  const links = NAV_LINKS.filter(([to]) => to !== page.route)
+    .map(([to, label]) => `<a href="${to}">${esc(label)}</a>`)
+    .join(' · ')
+  return (
+    `<main class="rw-prerender" style="max-width:760px;margin:0 auto;padding:140px 24px 80px;color:#F2EFE9;font-family:Poppins,system-ui,sans-serif">` +
+    `<h1 style="font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.1;margin:0 0 20px">${esc(page.h1)}</h1>` +
+    `<p style="opacity:.75;line-height:1.6;margin:0 0 28px">${esc(page.description)}</p>` +
+    `<nav aria-label="Site" style="font-size:14px;opacity:.6;line-height:2">${links}</nav>` +
+    `</main>`
+  )
+}
+
+function renderPage(template, page) {
+  let html = stripHead(template, { replaceImage: Boolean(page.image) })
+  html = html.replace(/(<meta\s+name="viewport"[^>]*>)/i, `$1\n${headTags(page)}`)
+  html = html.replace(/<div id="root"><\/div>/, `<div id="root">${bodyFallback(page)}</div>`)
+  return html
+}
+
+function routePages() {
+  const skip = new Set(PRERENDER_SKIP)
+  const pages = []
+
+  for (const [route, cfg] of Object.entries(ROUTE_SEO)) {
+    if (skip.has(route)) continue
+    pages.push({
+      route,
+      title: cfg.title,
+      description: cfg.description,
+      noindex: Boolean(cfg.noindex),
+      canonical: SITE.url + route,
+      image: cfg.ogImage ? absUrl(cfg.ogImage) : null,
+      imageAlt: cfg.ogImageAlt,
+      h1: ROUTE_H1[route] || cfg.title.split(' | ')[0],
+    })
+  }
+
+  for (const [alias, target] of Object.entries(ROUTE_ALIASES)) {
+    const main = pages.find((p) => p.route === target)
+    if (main) pages.push({ ...main, route: alias })
+  }
+
+  /* Coming-soon sitemap pages: real titles, kept out of the index until the copy ships. */
+  for (const route of HUB_ROUTES) {
+    const meta = leafMeta(route)
+    pages.push({
+      route,
+      title: `${meta.title} | Rajiv Williams`,
+      description: meta.lede,
+      noindex: true,
+      canonical: SITE.url + route,
+      image: null,
+      h1: meta.title,
+    })
+  }
+  return pages
+}
+
+async function fetchJson(url, timeoutMs = 15000) {
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs)
+  try {
+    const res = await fetch(url, { signal: ctrl.signal })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    return await res.json()
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+async function projectPages() {
+  let list
+  try {
+    const json = await fetchJson(`${API_BASE}/projects?page=1&limit=500`)
+    list = json?.projects || []
+  } catch (err) {
+    console.warn(`[seo-prerender] project list unavailable (${err.message}); project pages keep the shell.`)
+    return []
+  }
+
+  const pages = []
+  const queue = list.filter((p) => p?.slug)
+  const worker = async () => {
+    while (queue.length) {
+      const item = queue.shift()
+      let detail = null
+      try {
+        detail = await fetchJson(`${API_BASE}/projects/${encodeURIComponent(item.slug)}`)
+      } catch {
+        /* fall back to the list row */
+      }
+      const hero = detail?.herosection || {}
+      const details = detail?.projectdetails || {}
+      const name = (details.title || item.title || '').trim()
+      if (!name) continue
+      const area = (hero.loc || details.location || item.location || '').trim() || undefined
+      const seo = projectSeo({ title: name, area })
+      const description = (detail?.aboutsection?.des || details.description || seo.description).trim()
+      const image = hero.projectimage || item.projectimage
+      pages.push({
+        route: `/projects/${item.slug}`,
+        title: seo.title,
+        description: clip(description),
+        noindex: false,
+        canonical: `${SITE.url}/projects/${item.slug}`,
+        image: image ? absUrl(image, CDN_BASE) : null,
+        imageAlt: name,
+        h1: area ? `${name}, ${area}` : name,
+      })
+    }
+  }
+  await Promise.all(Array.from({ length: 6 }, worker))
+  return pages
+}
+
+async function articlePages() {
+  let blogs
+  try {
+    const json = await fetchJson(`${API_BASE}/blogs`)
+    blogs = json?.blogs || []
+  } catch (err) {
+    console.warn(`[seo-prerender] articles unavailable (${err.message}); article pages keep the shell.`)
+    return []
+  }
+  return blogs
+    .filter((post) => post?.slug && (post.metaTitle || post.title))
+    .map((post) => {
+      const title = (post.metaTitle || post.title).trim()
+      const description = (post.metaDescription || '').trim() || `${post.title}. Writing on luxury real estate sales from Rajiv Williams.`
+      return {
+        route: `/articles/${post.slug}`,
+        title: `${title} | Rajiv Williams`,
+        description: clip(description),
+        noindex: false,
+        canonical: `${SITE.url}/articles/${post.slug}`,
+        image: post.imageurl ? absUrl(post.imageurl, CDN_BASE) : null,
+        imageAlt: post.title,
+        h1: (post.title || title).trim(),
+      }
+    })
+}
+
+async function careerUrls(root) {
+  try {
+    const xml = await fs.readFile(path.join(root, 'public', 'sitemap.xml'), 'utf8')
+    return [...xml.matchAll(/<loc>([^<]*\/careers\/[^<]+)<\/loc>/g)].map((m) => m[1].trim())
+  } catch {
+    return []
+  }
+}
+
+function sitemapXml(urls) {
+  const today = new Date().toISOString().slice(0, 10)
+  const rows = urls.map((loc) => `  <url><loc>${esc(loc)}</loc><lastmod>${today}</lastmod></url>`)
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<!-- Generated at build by scripts/seo-prerender.js. Edit seo-config.js, not this file. -->',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...rows,
+    '</urlset>',
+    '',
+  ].join('\n')
+}
+
+export default function seoPrerender() {
+  let root = process.cwd()
+  let outDir = 'dist'
+  return {
+    name: 'rw-seo-prerender',
+    apply: 'build',
+    configResolved(config) {
+      root = config.root
+      outDir = path.resolve(config.root, config.build.outDir)
+    },
+    async closeBundle() {
+      const templatePath = path.join(outDir, 'index.html')
+      const template = await fs.readFile(templatePath, 'utf8')
+
+      /* Neutral shell for routes without a static page (see .htaccess). */
+      const shell = template.replace(/<meta\s+property="og:url"[^>]*>\s*/gi, '')
+      await fs.writeFile(path.join(outDir, 'app-shell.html'), shell)
+
+      /* Home stays at index.html; give it the shared home tags and H1 too. */
+      const [projects, articles] = await Promise.all([projectPages(), articlePages()])
+      const all = [...routePages(), ...projects, ...articles]
+      let written = 0
+      for (const page of all) {
+        const html = renderPage(template, page)
+        if (page.route === '/') {
+          await fs.writeFile(templatePath, html)
+        } else {
+          const file = path.join(outDir, `${page.route.replace(/^\//, '')}.html`)
+          await fs.mkdir(path.dirname(file), { recursive: true })
+          await fs.writeFile(file, html)
+        }
+        written += 1
+      }
+      /* Sitemap: indexable pages only, canonical addresses, no aliases or duplicates. */
+      const urls = new Set(
+        all.filter((p) => !p.noindex && !ROUTE_ALIASES[p.route] && p.canonical === SITE.url + (p.route === '/' ? '/' : p.route))
+          .map((p) => p.canonical),
+      )
+      for (const url of await careerUrls(root)) urls.add(url)
+      await fs.writeFile(path.join(outDir, 'sitemap.xml'), sitemapXml([...urls]))
+
+      console.log(`[seo-prerender] sitemap.xml lists ${urls.size} URLs.`)
+      console.log(`[seo-prerender] wrote ${written} pages with their own title, description, canonical and H1.`)
+    },
+  }
+}

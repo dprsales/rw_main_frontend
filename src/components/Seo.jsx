@@ -48,7 +48,7 @@ export default function Seo({ route, title, description, image, noindex, jsonLd 
     setMeta(
       'meta[name="robots"]',
       { name: 'robots' },
-      resolvedNoindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large',
+      resolvedNoindex ? 'noindex,follow' : 'index,follow,max-image-preview:large',
     )
 
     setMeta('meta[property="og:title"]', { property: 'og:title' }, resolvedTitle)

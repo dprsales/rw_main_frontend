@@ -234,7 +234,7 @@ export default function Coaching() {
 
   return (
     <>
-      <Seo route="/coaching" />
+      <Seo route="/developers/sales-training" />
       <Header />
 
       <section id="top" className="rw-coaching-hero">

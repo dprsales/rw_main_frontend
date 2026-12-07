@@ -17,7 +17,7 @@ export const ROUTE_SEO = {
     description:
       '₹2,700 Cr generated, 1,200 professionals coached, 16 years in Hyderabad luxury real estate. We coach, consult, and deliver sales mandates and brand work.',
   },
-  '/coaching': {
+  '/developers/sales-training': {
     title: 'Luxury Real Estate Sales Coaching in Hyderabad | Rajiv Williams',
     description:
       '1,200 sales professionals coached across 16 years. Luxury real estate sales coaching in Hyderabad for developers, sales leadership, and top closers.',
@@ -37,7 +37,7 @@ export const ROUTE_SEO = {
     description:
       'Personalised one-to-one mentoring for CXOs, senior leadership, and ambitious sales professionals.',
   },
-  '/investmentadvisory': {
+  '/developers/investment-advisory': {
     title: 'Investment Advisory | Projects in Hyderabad | Rajiv Williams',
     description:
       'Browse luxury and premium homes across Hyderabad by area. Open a project for a closer look, or talk to an expert.',
@@ -48,8 +48,8 @@ export const ROUTE_SEO = {
     description:
       'Browse luxury and premium homes across Hyderabad by area. Open a project for a closer look, or talk to an expert.',
   },
-  '/consulting': {
-    title: 'Real Estate Sales Consulting for Developers, senior sales leadership & top closers. | Rajiv Williams',
+  '/developers/sales-consulting': {
+    title: 'Real Estate Sales Consulting for Developers | Rajiv Williams',
     description:
       'Sales consulting: audit, process design, deployment support, and refinement so a developer sales operation converts without living on discounts.',
   },
@@ -84,7 +84,7 @@ export const ROUTE_SEO = {
     description:
       '16 years in Hyderabad inventory. Our brand consulting helps developers sell with the right brand language and buyer psychology.',
   },
-  '/realty': {
+  '/developers/sales-mandate': {
     title: 'Sales Mandate | Exclusive Luxury Project Sales, Hyderabad',
     description:
       'We take full ownership of sales strategy, a dedicated onsite team, and end-to-end funnel management for luxury residential projects across Hyderabad.',
@@ -122,6 +122,21 @@ export const ROUTE_SEO = {
     title: 'Free Realty Forms for Brokers, Hyderabad | Rajiv Williams',
     description:
       'Forms a Hyderabad channel partner or broker fills across the deal: lead intake, builder relations, inventory, closing, and compliance.',
+  },
+  '/careers/apply': {
+    title: 'Apply to Team RW | Real Estate Sales Jobs, Hyderabad',
+    description:
+      'Apply for sales, business development, client relations and operations roles with Team RW in Hyderabad. Share your details and the role you want.',
+  },
+  '/happeninghyderabad/form': {
+    title: 'Feature Your Business on Happening Hyderabad | Brief',
+    description:
+      'Tell us who you are, what you want featured, and a short story. Three quick steps to pitch your brand to Happening Hyderabad.',
+  },
+  '/brandconsultingchecklist': {
+    title: 'Branding Site-Visit Checklist | Rajiv Williams',
+    description: 'Internal site-visit checklist for our brand consulting team.',
+    noindex: true,
   },
   '/vendorpartner': {
     title: 'Vendor Partner | Share Your Work | Rajiv Williams',
@@ -185,6 +200,7 @@ export const ROUTE_SEO = {
   '/form': {
     title: 'Pre-Consultation Assessment | Rajiv Williams',
     description: 'A short assessment before we speak about coaching, developer consulting or an RW Realty mandate.',
+    noindex: true,
   },
   '/assessment': {
     title: 'Discover where you stand before your training begins | Rajiv Williams',
@@ -200,6 +216,7 @@ export const ROUTE_SEO = {
     title: 'Your Coaching Assessment Result and Recommended Coaching Areas | Rajiv Williams',
     description:
       'Your assessment score and five recommended coaching starting points, with personalised development areas and all coaching specialisations from Rajiv Williams.',
+    noindex: true,
   },
   '/coaching/purchase': {
     title: 'Buy Coaching Modules, 16 Areas with Live Pricing | Rajiv Williams',
@@ -231,3 +248,65 @@ export function projectSeo(project) {
 }
 
 export const DEFAULT_SEO = ROUTE_SEO['/']
+
+/**
+ * The page's visible H1, as React renders it. The build prerender writes this
+ * into each route's static HTML so crawlers that skip JavaScript still see the
+ * same heading. Keep it in step with the page when the hero copy changes.
+ */
+export const ROUTE_H1 = {
+  '/': 'We make luxury real estate sell faster.',
+  '/developers/sales-training': 'Break your ticket-size ceiling. Work your live pipeline with Rajiv.',
+  '/developers/sales-consulting': '₹2,700+ Cr sold, quietly. Built for absorption, not brochures.',
+  '/developers/sales-mandate': 'We take ownership of the sale.',
+  '/developers/investment-advisory': 'Projects with clarity and trust.',
+  '/brandconsulting': 'Brand consulting for developers who sell on trust',
+  '/socialmedia': 'Social media that sells for Hyderabad real estate brands',
+  '/happeninghyderabad': 'The city is always happening.',
+  '/luxarysales': 'Luxury Sales Mastery',
+  '/highticketsales': 'High Ticket Sales Mastery',
+  '/one-to-one': 'One-to-One Mentoring',
+  '/about': 'The practitioner behind the standard.',
+  '/contact': 'Write to us. We read every note.',
+  '/careers': 'Anyone can sell a flat. We are hiring people who can hold a room.',
+  '/careers/apply': 'Apply to Team RW.',
+  '/assessment': 'How ready are you for the interview?',
+  '/articles': 'Readings from a live market.',
+  '/content-library': 'Sales carousels to learn from.',
+  '/gallery': 'Talks from the sales floor.',
+  '/faqs': 'The questions people ask first.',
+  '/partner': 'Sell luxury inventory with the people who move it.',
+  '/vendorpartner': 'Tell us about your business.',
+  '/listings': 'Upload your property. 3% only when it sells.',
+  '/privacy-policy': 'Privacy Policy',
+  '/terms': 'Terms of Use',
+  '/partner/terms': 'Channel Partner Terms',
+}
+
+/**
+ * Routes the build does not write a static page for: old addresses the app
+ * redirects away from (their entries above stay for the Telugu SEO map) and
+ * signed-in listing screens.
+ */
+export const PRERENDER_SKIP = [
+  '/coaching',
+  '/consulting',
+  '/realty',
+  '/investmentadvisory',
+  '/project-hyderabad',
+  '/brandingconsulting',
+  '/consulting/brand-consulting',
+  '/realty/portfolio',
+  '/realty/listings',
+  '/coaching/form',
+  '/consulting/form',
+  '/realty/form',
+  '/templates',
+  '/listings/login',
+  '/listings/dashboard',
+]
+
+/** Second address for the same page. The static copy points its canonical at the main one. */
+export const ROUTE_ALIASES = {
+  '/developers/project-marketing': '/brandconsulting',
+}
