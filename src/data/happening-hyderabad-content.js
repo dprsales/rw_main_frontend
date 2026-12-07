@@ -14,16 +14,24 @@ export const HH_HERO_POSTER = '/happeninghyderabad/hero-poster.jpg'
 export const HH_PAGE_LOGO = '/happeninghyderabad/hh-page-logo.png?v=2'
 
 export const HH_HERO = {
-  live: 'Live from the fastest-growing city in India',
-  titleLead: 'The city that is',
-  titleMid: 'always',
-  titleAccent: 'happening.',
-  subBefore: "We decode Hyderabad's",
-  subMid: 'into sharp,',
-  subAfter: 'visual stories so the people building this city never miss what moves it.',
-  words: ['infrastructure', 'real estate', 'business', 'policy', 'city life'],
-  primaryCta: "Read today's stories",
-  secondaryCta: 'Feature your brand',
+  pill: '88k+ followers on LinkedIn · 5 lakh+ organic impressions every 90 days',
+  titleLead: 'Reach the people who',
+  rotating: [
+    'build Hyderabad.',
+    'buy its best addresses',
+    'run its boardrooms.',
+    'move its money.',
+    "decide what's next.",
+  ],
+  brand: 'Happening Hyderabad',
+  sub: "is the LinkedIn feed the city's professionals, investors and city-builders read every day. Put your project, launch or brand inside the story they already trust.",
+  primaryCta: 'Feature your brand',
+  secondaryCta: "Read today's stories",
+  strip: [
+    { value: '88K+', label: 'Followers' },
+    { value: '523,522', label: 'Impressions · 90 days' },
+    { value: '7 DAYS', label: 'A week' },
+  ],
 }
 
 export const HH_TICKER = [

@@ -64,9 +64,9 @@ export const ROUTE_SEO = {
       'Our social media management for Hyderabad developers: Instagram, Facebook, YouTube, LinkedIn, X, Threads, creatives, ads, plus SEO and local visibility add-ons.',
   },
   '/happeninghyderabad': {
-    title: 'Happening Hyderabad | Feature Your Business',
+    title: 'Happening Hyderabad | Reach the people who build the city',
     description:
-      "Put your brand beside Hyderabad's trusted city stories. Feature your business on Happening Hyderabad.",
+      '88k+ LinkedIn followers. 5 lakh+ organic impressions every 90 days. Feature your brand on Happening Hyderabad.',
     ogImage: '/happeninghyderabad/og.jpg',
     ogImageWidth: 1200,
     ogImageHeight: 630,
