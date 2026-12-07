@@ -59,6 +59,171 @@ const STEP_META = [
 ]
 const LAST_STEP = STEP_META.length - 1
 const NOT_AVAILABLE = 'Not available'
+/** Minimum writing time for the whole Questions step. One clock, not one per answer. */
+const QUESTIONS_TOTAL_SECONDS = 5 * 60
+/** Each answer needs real content, not one word. Answers are capped at ANSWER_MAX characters (about 50 words). */
+const ANSWER_MIN_WORDS = 8
+
+function countWords(text) {
+  const m = String(text || '').trim().match(/\S+/g)
+  return m ? m.length : 0
+}
+/** Remembers when the clock started, so a refresh does not send someone back to 12:00. */
+const QUESTIONS_START_KEY = 'rw.careersApply.questionsStart.v1'
+const QUESTIONS_START_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000
+
+function readQuestionsStart() {
+  try {
+    const n = Number(localStorage.getItem(QUESTIONS_START_KEY))
+    if (!Number.isFinite(n) || n <= 0) return 0
+    return Date.now() - n > QUESTIONS_START_MAX_AGE_MS ? 0 : n
+  } catch {
+    return 0
+  }
+}
+
+function writeQuestionsStart(ms) {
+  try {
+    if (ms) localStorage.setItem(QUESTIONS_START_KEY, String(ms))
+    else localStorage.removeItem(QUESTIONS_START_KEY)
+  } catch {
+    /* storage blocked: the clock still runs for this visit */
+  }
+}
+
+function formatQuestionClock(totalSeconds) {
+  const safe = Math.max(0, Math.floor(totalSeconds))
+  const m = Math.floor(safe / 60)
+  const s = safe % 60
+  return `${m}:${String(s).padStart(2, '0')}`
+}
+
+/**
+ * Countdown for the Questions step. It starts on the first keystroke in an answer
+ * (no gate to click through) and is derived from the start time, so it stays right
+ * after a refresh or a backgrounded tab.
+ */
+function useQuestionsClock(startedAt, totalSec, active) {
+  const [, setTick] = useState(0)
+  const elapsedNow = startedAt ? Math.min(totalSec, Math.floor((Date.now() - startedAt) / 1000)) : 0
+  const finished = Boolean(startedAt) && elapsedNow >= totalSec
+
+  useEffect(() => {
+    if (!active || !startedAt || finished) return undefined
+    const id = window.setInterval(() => setTick((n) => n + 1), 1000)
+    return () => window.clearInterval(id)
+  }, [active, startedAt, finished])
+
+  const remaining = Math.max(0, totalSec - elapsedNow)
+  return {
+    started: Boolean(startedAt),
+    elapsed: elapsedNow,
+    remaining,
+    ready: finished,
+    progress: startedAt ? elapsedNow / totalSec : 0,
+    urgent: Boolean(startedAt) && !finished && remaining <= Math.max(60, Math.floor(totalSec * 0.15)),
+  }
+}
+
+/** Keyboard mark for the "type only" notice. */
+function KeyboardIcon({ size = 22 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+      <rect x="2.5" y="6" width="19" height="12" rx="2" />
+      <path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6.5 14h11" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+/** Stopwatch mark for the writing-time strip. */
+function StopwatchIcon({ size = 20 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
+      <path d="M9 2h6" strokeLinecap="round" />
+      <path d="M12 2v2.2" strokeLinecap="round" />
+      <circle cx="12" cy="14" r="7.2" />
+      <path d="M12 14V10.5" strokeLinecap="round" />
+      <path d="M12 14l3.2 2" strokeLinecap="round" />
+      <path d="M18.2 8.2l1.2-1.2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+/** Character answer. Paste and drop are off; trying one explains why instead of doing nothing. */
+function CharacterAnswerField({
+  q,
+  value,
+  invalid,
+  label,
+  placeholder,
+  onChange,
+  onClear,
+  clearLabel,
+  pasteHint,
+  onBlocked,
+  rows = 3,
+  wordsLabel,
+}) {
+  const [hintOn, setHintOn] = useState(false)
+  const hintTimer = useRef(0)
+  useEffect(() => () => window.clearTimeout(hintTimer.current), [])
+
+  const blockPaste = (event) => {
+    event.preventDefault()
+    onBlocked?.()
+    setHintOn(true)
+    window.clearTimeout(hintTimer.current)
+    hintTimer.current = window.setTimeout(() => setHintOn(false), 3500)
+  }
+
+  return (
+    <label className="rw-form-field-wrap rw-form-field-wrap--wide" style={{ display: 'block' }}>
+      <span className="rw-form-q-title">
+        {label}
+        <span className="rw-form-req"> *</span>
+      </span>
+      <span className="rw-clearable">
+        <textarea
+          id={q.id}
+          className={`rw-form-field${invalid ? ' is-invalid' : ''}`}
+          rows={rows}
+          maxLength={ANSWER_MAX}
+          style={{ marginTop: 10, resize: 'vertical' }}
+          placeholder={placeholder}
+          value={value}
+          onChange={onChange}
+          onPaste={blockPaste}
+          onDrop={blockPaste}
+          autoComplete="off"
+          spellCheck
+          aria-invalid={invalid || undefined}
+          aria-describedby={`${q.id}-count`}
+        />
+        {value.trim() !== '' && (
+          <button
+            type="button"
+            className="rw-field-clear"
+            tabIndex={-1}
+            aria-label={clearLabel}
+            title={clearLabel}
+            onClick={onClear}
+          >
+            ×
+          </button>
+        )}
+      </span>
+      <span id={`${q.id}-count`} className="rw-q-field-foot">
+        <span className="rw-form-help" style={{ color: value.length >= ANSWER_MAX ? 'var(--copper)' : 'var(--faded)' }}>
+          {value.length}/{ANSWER_MAX}
+        </span>
+        {wordsLabel && (
+          <span className={`rw-q-words${countWords(value) >= ANSWER_MIN_WORDS ? ' is-ok' : ''}`}>{wordsLabel}</span>
+        )}
+        <span className="rw-q-paste-hint" role="status" aria-live="polite">{hintOn ? pasteHint : ''}</span>
+      </span>
+    </label>
+  )
+}
 
 const AI_TOOL_OPTIONS = [
   'Write an email',
@@ -701,6 +866,66 @@ export default function CareersApply() {
   const workMode = roleWorkMode(values.role, openRoles)
   const salesRole = isSalesCareerRole(values.role, openRoles)
   const characterQuestions = useMemo(() => characterQuestionsForRole(salesRole), [salesRole])
+  const [questionsStartedAt, setQuestionsStartedAt] = useState(readQuestionsStart)
+  const questionsTotal = characterQuestions.length
+  const totalFloorSec = QUESTIONS_TOTAL_SECONDS
+  const clock = useQuestionsClock(questionsStartedAt, totalFloorSec, step === 2)
+  const questionsAnswered = characterQuestions.filter((q) => countWords(values[q.id]) >= ANSWER_MIN_WORDS).length
+  const [qIndex, setQIndex] = useState(0)
+  const [pastePulse, setPastePulse] = useState(false)
+  const pulseTimer = useRef(0)
+  const qMoved = useRef(false)
+  const flashPasteBadge = () => {
+    setPastePulse(true)
+    window.clearTimeout(pulseTimer.current)
+    pulseTimer.current = window.setTimeout(() => setPastePulse(false), 900)
+  }
+  useEffect(() => () => window.clearTimeout(pulseTimer.current), [])
+
+  /** Reopen on the first unanswered question after a refresh. */
+  const qResumed = useRef(false)
+  useEffect(() => {
+    if (qResumed.current || characterQuestions.length === 0) return
+    qResumed.current = true
+    const first = characterQuestions.findIndex((q) => countWords(values[q.id]) < ANSWER_MIN_WORDS)
+    setQIndex(first === -1 ? 0 : first)
+  }, [characterQuestions, values])
+
+  function goToQuestion(i) {
+    const clamped = Math.max(0, Math.min(characterQuestions.length - 1, i))
+    qMoved.current = true
+    setError('')
+    setInvalidField('')
+    setQIndex(clamped)
+  }
+  function nextQuestion() {
+    const q = characterQuestions[Math.min(qIndex, characterQuestions.length - 1)]
+    const w = q ? countWords(values[q.id]) : ANSWER_MIN_WORDS
+    if (q && w < ANSWER_MIN_WORDS) {
+      setError(w === 0
+        ? t('apply.err.answer', { label: t(`apply.q.${q.id}.label`) })
+        : t('apply.err.answerShort', { label: t(`apply.q.${q.id}.label`), min: ANSWER_MIN_WORDS, n: w }))
+      setInvalidField(q.id)
+      document.getElementById(q.id)?.focus()
+      return
+    }
+    goToQuestion(qIndex + 1)
+  }
+  useEffect(() => {
+    if (!qMoved.current) return
+    qMoved.current = false
+    const q = characterQuestions[qIndex]
+    if (q) window.setTimeout(() => document.getElementById(q.id)?.focus(), 30)
+  }, [qIndex, characterQuestions])
+
+  /** The clock starts the first time someone types an answer. */
+  function startQuestionsClock() {
+    if (questionsStartedAt) return
+    const now = Date.now()
+    setQuestionsStartedAt(now)
+    writeQuestionsStart(now)
+  }
+
   useEffect(() => {
     if (!values.role || values.workMode === workMode.value) return
     setValues((prev) => ({ ...prev, workMode: workMode.value }))
@@ -801,6 +1026,8 @@ export default function CareersApply() {
     setViewNonce((n) => n + 1)
     setShowDisclaimer(true)
     setDisclaimerTick(false)
+    setQuestionsStartedAt(0)
+    writeQuestionsStart(0)
   }
 
   function acceptDisclaimer() {
@@ -816,13 +1043,15 @@ export default function CareersApply() {
     setError('')
   }
 
+  const blockingModal = showDisclaimer && status !== 'done'
+
   useEffect(() => {
-    if (!showDisclaimer || status === 'done') return undefined
+    if (!blockingModal) return undefined
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     document.getElementById('disclaimerRead')?.focus()
     return () => { document.body.style.overflow = prev }
-  }, [showDisclaimer, status])
+  }, [blockingModal])
 
   // `!== undefined`, not truthiness: the neutral answer is 0, which is a valid choice.
   const hexComplete = HEXACO_STATEMENT_IDS.every((id) => hex[id] !== undefined)
@@ -875,8 +1104,27 @@ export default function CareersApply() {
       }
     }
     if (i === 2) {
-      for (const q of characterQuestionsForRole(isSalesCareerRole(values.role, openRoles))) {
-        if (!String(values[q.id] || '').trim()) return { field: q.id, message: t('apply.err.answer', { label: t(`apply.q.${q.id}.label`) }) }
+      const qs = characterQuestionsForRole(isSalesCareerRole(values.role, openRoles))
+      for (const q of qs) {
+        const w = countWords(values[q.id])
+        if (w === 0) {
+          return { field: q.id, message: t('apply.err.answer', { label: t(`apply.q.${q.id}.label`) }) }
+        }
+        if (w < ANSWER_MIN_WORDS) {
+          return {
+            field: q.id,
+            message: t('apply.err.answerShort', { label: t(`apply.q.${q.id}.label`), min: ANSWER_MIN_WORDS, n: w }),
+          }
+        }
+      }
+      const elapsedMs = questionsStartedAt ? Date.now() - questionsStartedAt : 0
+      if (elapsedMs < totalFloorSec * 1000) {
+        const left = Math.max(1, Math.ceil((totalFloorSec * 1000 - elapsedMs) / 1000))
+        // No field to focus: the message sits by Continue, so the page should not jump away from it.
+        return {
+          field: '',
+          message: t('apply.err.questionTimer', { time: formatQuestionClock(left) }),
+        }
       }
     }
     if (i === 3) {
@@ -921,7 +1169,12 @@ export default function CareersApply() {
 
   const next = () => {
     const err = validateStep(step)
-    if (err) { showFieldError(err); return }
+    if (err) {
+      const qi = step === 2 ? characterQuestions.findIndex((q) => q.id === err.field) : -1
+      if (qi !== -1) setQIndex(qi)
+      showFieldError(err, qi !== -1)
+      return
+    }
     if (step < LAST_STEP) goTo(step + 1)
   }
   const back = () => { if (step > 0) goTo(step - 1) }
@@ -966,6 +1219,7 @@ export default function CareersApply() {
       // leaving a completed application (and the applicant's resume blob, with
       // their name and contact details in it) sitting on the device.
       clearDraft()
+      writeQuestionsStart(0)
       // The trait scores and their read-back are for the hiring team, not the
       // applicant, so nothing is scored or rendered here — the raw answers go
       // up and the backend owns the result. Staff see it in the admin panel.
@@ -1027,7 +1281,7 @@ export default function CareersApply() {
         document.getElementById('rw-app-shell') || document.body,
       )}
 
-      <div inert={showDisclaimer && status !== 'done' ? true : undefined}>
+      <div inert={blockingModal ? '' : undefined}>
       <Header />
 
       <PageIntro
@@ -1154,41 +1408,115 @@ export default function CareersApply() {
               )}
 
               {step === 2 && (
-                <Section key="questions" panel={dir} eyebrow={t('apply.words')} title={t('apply.words.title')}>
-                  {characterQuestions.map((q) => {
-                    const val = values[q.id] || ''
+                <Section
+                  key="questions"
+                  panel={dir}
+                  eyebrow={t('apply.words')}
+                  title={t('apply.words.title')}
+                >
+                  {(() => {
+                    const qi = Math.min(qIndex, characterQuestions.length - 1)
+                    const q = characterQuestions[qi]
+                    if (!q) return null
                     const qLabel = t(`apply.q.${q.id}.label`)
+                    const val = values[q.id] || ''
+                    const isLast = qi === characterQuestions.length - 1
+                    const ringR = 15
+                    const ringC = 2 * Math.PI * ringR
                     return (
-                      <label key={q.id} className="rw-form-field-wrap rw-form-field-wrap--wide" style={{ display: 'block' }}>
-                        <span className="rw-form-q-title">
-                          {qLabel}
-                          <span className="rw-form-req"> *</span>
+                      <div className="rw-q-card">
+                        <div className="rw-q-head">
+                          <div className="rw-q-progress">
+                            <span className="rw-q-count">{t('apply.words.qOf', { n: qi + 1, total: characterQuestions.length })}</span>
+                            <div className="rw-q-dots" role="group" aria-label={t('apply.words.answered', { done: questionsAnswered, n: questionsTotal })}>
+                              {characterQuestions.map((dq, di) => {
+                                const done = countWords(values[dq.id]) >= ANSWER_MIN_WORDS
+                                return (
+                                  <button
+                                    key={dq.id}
+                                    type="button"
+                                    className={`rw-q-dot${done ? ' is-done' : ''}${di === qi ? ' is-current' : ''}`}
+                                    aria-label={t('apply.words.qOf', { n: di + 1, total: characterQuestions.length })}
+                                    aria-current={di === qi ? 'step' : undefined}
+                                    onClick={() => goToQuestion(di)}
+                                  />
+                                )
+                              })}
+                            </div>
+                          </div>
+                          <div className={`rw-q-timer${clock.started ? ' is-live' : ''}${clock.ready ? ' is-ready' : ''}${clock.urgent ? ' is-urgent' : ''}`}>
+                            <svg className="rw-q-ring" width="34" height="34" viewBox="0 0 34 34" aria-hidden>
+                              <circle cx="17" cy="17" r={ringR} className="rw-q-ring-track" />
+                              <circle
+                                cx="17" cy="17" r={ringR}
+                                className="rw-q-ring-fill"
+                                strokeDasharray={ringC}
+                                strokeDashoffset={ringC * (1 - clock.progress)}
+                                transform="rotate(-90 17 17)"
+                              />
+                            </svg>
+                            <span className="rw-q-timer-text">
+                              <span className="rw-q-timer-time" role="timer" aria-label={t('apply.words.clockBar')}>
+                                {formatQuestionClock(clock.remaining)}
+                              </span>
+                              <span className="rw-q-timer-label">
+                                {clock.ready
+                                  ? t('apply.words.clockReady')
+                                  : clock.started
+                                    ? t('apply.words.clockLeft')
+                                    : t('apply.words.timerStart')}
+                              </span>
+                            </span>
+                          </div>
+                        </div>
+
+                        <span className={`rw-q-badge${pastePulse ? ' is-pulse' : ''}`}>
+                          <KeyboardIcon size={16} /> {t('apply.words.typingOnly')}
                         </span>
-                        <span className="rw-clearable">
-                          <textarea
-                            id={q.id}
-                            className={`rw-form-field${invalidField === q.id ? ' is-invalid' : ''}`}
-                            rows={3} maxLength={ANSWER_MAX}
-                            style={{ marginTop: 10, resize: 'vertical' }}
-                            placeholder={t(`apply.q.${q.id}.ph`)} value={val} onChange={set(q.id)}
-                            aria-invalid={invalidField === q.id || undefined}
-                          />
-                          {val.trim() !== '' && (
-                            <button
-                              type="button" className="rw-field-clear" tabIndex={-1}
-                              aria-label={t('apply.clear', { label: qLabel })} title={t('apply.clear', { label: qLabel })}
-                              onClick={() => setValues((prev) => ({ ...prev, [q.id]: '' }))}
-                            >
-                              ×
+
+                        {!clock.started && (
+                          <ul className="rw-q-rules" role="note">
+                            <li>{t('apply.words.rule1')}</li>
+                            <li>{t('apply.words.rule2', { mins: Math.round(totalFloorSec / 60) })}</li>
+                            <li>{t('apply.words.rule3', { min: ANSWER_MIN_WORDS })}</li>
+                          </ul>
+                        )}
+
+                        <CharacterAnswerField
+                          key={q.id}
+                          q={q}
+                          value={val}
+                          invalid={invalidField === q.id}
+                          label={qLabel}
+                          placeholder={t(`apply.q.${q.id}.ph`)}
+                          onChange={(e) => { startQuestionsClock(); set(q.id)(e) }}
+                          onClear={() => setValues((prev) => ({ ...prev, [q.id]: '' }))}
+                          clearLabel={t('apply.clear', { label: qLabel })}
+                          pasteHint={t('apply.words.pasteHint')}
+                          onBlocked={flashPasteBadge}
+                          wordsLabel={
+                            countWords(val) >= ANSWER_MIN_WORDS
+                              ? t('apply.words.minOk')
+                              : t('apply.words.minWords', { n: countWords(val), min: ANSWER_MIN_WORDS })
+                          }
+                          rows={6}
+                        />
+
+                        <div className="rw-q-nav">
+                          <button type="button" className="rw-step-back" onClick={() => goToQuestion(qi - 1)} disabled={qi === 0}>
+                            <span aria-hidden>←</span> {t('apply.words.prevQ')}
+                          </button>
+                          {isLast ? (
+                            <span className="rw-q-lasthint">{t('apply.words.lastHint')}</span>
+                          ) : (
+                            <button type="button" className="rw-q-next" onClick={nextQuestion}>
+                              {t('apply.words.nextQ')} <span aria-hidden>→</span>
                             </button>
                           )}
-                        </span>
-                        <span className="rw-form-help" style={{ textAlign: 'right', color: val.length >= ANSWER_MAX ? 'var(--copper)' : 'var(--faded)' }}>
-                          {val.length}/{ANSWER_MAX}
-                        </span>
-                      </label>
+                        </div>
+                      </div>
                     )
-                  })}
+                  })()}
                 </Section>
               )}
 
@@ -1321,7 +1649,11 @@ export default function CareersApply() {
                   {t('apply.stepCount', { n: step + 1, total: steps.length, label: steps[step].label })}
                 </span>
                 {step < LAST_STEP ? (
-                  <button type="button" className="rw-form-submit rw-cta rw-cta--live" onClick={next}>
+                  <button
+                    type="button"
+                    className="rw-form-submit rw-cta rw-cta--live"
+                    onClick={next}
+                  >
                     {t('apply.continue')} <span className="rw-cta-arrow" aria-hidden>→</span>
                   </button>
                 ) : (

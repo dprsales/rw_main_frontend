@@ -645,6 +645,117 @@
   }
 }
 .rw-form-q-title { font-family: var(--rw-sans); font-weight: 400; font-size: 17px; line-height: 1.45; color: var(--ink); }
+/* Questions step: one question per card. The card spans the whole panel grid. */
+.rw-q-card {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 16px;
+  padding: clamp(16px, 2.4vw, 24px);
+  font-family: var(--rw-sans);
+}
+.rw-q-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+.rw-q-progress { display: flex; align-items: center; gap: 14px; min-width: 0; flex-wrap: wrap; }
+.rw-q-count { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--faded); white-space: nowrap; }
+.rw-q-dots { display: flex; gap: 2px; }
+.rw-q-dot {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.rw-q-dot::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(195, 155, 83, .5);
+  transition: background .2s, transform .2s;
+}
+.rw-q-dot.is-done::before { background: var(--gold-gradient); border-color: transparent; }
+.rw-q-dot.is-current::before { transform: scale(1.35); box-shadow: 0 0 0 3px rgba(195, 155, 83, .22); }
+.rw-q-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+}
+.rw-q-ring { flex: none; }
+.rw-q-ring-track { fill: none; stroke: rgba(195, 155, 83, .18); stroke-width: 3; }
+.rw-q-ring-fill { fill: none; stroke: var(--copper); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset .5s linear; }
+.rw-q-timer-text { display: grid; line-height: 1.2; }
+.rw-q-timer-time { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 18px; letter-spacing: .02em; color: var(--faded); }
+.rw-q-timer.is-live .rw-q-timer-time { color: var(--ink); }
+.rw-q-timer-label { font-size: 12px; color: var(--faded); }
+.rw-q-timer.is-urgent .rw-q-timer-time,
+.rw-q-timer.is-ready .rw-q-timer-time { color: var(--copper); }
+.rw-q-timer.is-ready { border-color: rgba(195, 155, 83, .55); }
+.rw-q-timer.is-ready .rw-q-timer-label { color: var(--ink); }
+.rw-q-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  padding: 5px 12px;
+  border: 1px solid rgba(195, 155, 83, .35);
+  border-radius: 999px;
+  background: rgba(195, 155, 83, .09);
+  color: var(--copper);
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+.rw-q-badge.is-pulse { animation: rw-q-pulse .9s ease; }
+@keyframes rw-q-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(195, 155, 83, 0); }
+  30% { box-shadow: 0 0 0 6px rgba(195, 155, 83, .35); transform: scale(1.04); }
+}
+.rw-q-rules {
+  margin: 0;
+  padding: 12px 16px 12px 32px;
+  border-left: 2px solid var(--copper);
+  background: rgba(195, 155, 83, .06);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--faded);
+}
+.rw-q-card .rw-form-field-wrap { padding: 0; }
+.rw-form-panel .rw-q-card .rw-form-q-title { font-size: 18px; letter-spacing: 0; text-transform: none; line-height: 1.4; }
+.rw-q-card textarea.rw-form-field { min-height: 150px; font-size: 16px; line-height: 1.55; }
+.rw-q-field-foot { display: flex; align-items: baseline; justify-content: flex-start; gap: 14px; margin-top: 6px; min-height: 18px; }
+.rw-q-field-foot .rw-form-help { margin: 0; }
+.rw-q-paste-hint { font-size: 12px; color: var(--copper); }
+.rw-q-words { font-size: 12px; color: var(--copper); }
+.rw-q-words.is-ok { color: var(--faded); }
+.rw-q-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; }
+.rw-q-next {
+  padding: 10px 20px;
+  border: 1px solid var(--copper);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--rw-sans);
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.rw-q-next:hover { background: var(--gold-gradient); color: #16110A; }
+.rw-q-lasthint { font-size: 12px; color: var(--faded); text-align: right; }
+@media (max-width: 560px) {
+  .rw-q-head { gap: 10px; }
+  .rw-q-timer { width: 100%; justify-content: flex-start; }
+  .rw-q-lasthint { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rw-q-badge.is-pulse { animation: none; }
+}
 .rw-form-req { color: var(--copper); }
 .rw-form-optional,
 .rw-form-help {
