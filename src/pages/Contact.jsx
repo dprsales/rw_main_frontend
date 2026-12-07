@@ -184,11 +184,14 @@ export default function Contact() {
         <div className="rw-contact-skyline-wash" aria-hidden />
         <div className="rw-pad" style={{ ...container, padding: 'var(--rw-sy) 40px', position: 'relative', zIndex: 1 }}>
           <div className="rw-contact-layout">
-            <Reveal>
-              <ContactForm />
-            </Reveal>
+            {/* Header menu: Contact › Book a site visit */}
+            <div id="site-visit">
+              <Reveal>
+                <ContactForm />
+              </Reveal>
+            </div>
 
-            <aside className="rw-contact-reach" aria-labelledby="rw-contact-reach-title">
+            <aside id="office" className="rw-contact-reach" aria-labelledby="rw-contact-reach-title">
               <Reveal>
                 <p id="rw-contact-reach-title" style={{ ...eyebrowFaded, marginBottom: 18 }}>
                   {t('contact.reach')}

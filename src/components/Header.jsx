@@ -7,162 +7,31 @@ import HiringBanner from './HiringBanner'
 import OptionWheel from './OptionWheel'
 import Wordmark from './Wordmark'
 import FontSizeControl from './FontSizeControl'
-import LangSwitch from './LangSwitch'
 import AccountMenu from '../listings/components/AccountMenu'
 import { formPathForRoute } from '../data/booking'
+import { SITE_MENU } from '../data/site-menu'
 import { useLang } from '../i18n/LangProvider'
 import { useSmoothScroll } from '../hooks/useSmoothScroll'
 import { mono } from '../theme'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 
 /**
- * Header: Buy, Areas, Sell, Developers, About, Contact.
- * Areas is its own item. Nesting it under Buy hides how Hyderabad buyers actually search.
+ * Header menu from the sitemap wireframe: For Developers, Buy, Areas, Sell,
+ * Insights, About, Contact. Items live in src/data/site-menu.js (shared with the
+ * mobile wheel and CrawlableNav). The gold button stays Book a strategy call.
  */
-const SITE_NAV = [
-  { key: 'nav.home', label: 'Home', to: '/' },
-  { key: 'nav.buy', label: 'Buy', to: '/buy' },
-  { key: 'nav.areas', label: 'Areas', to: '/areas' },
-  { key: 'nav.sell', label: 'Sell', to: '/sell' },
-  { key: 'nav.developers', label: 'Developers', to: '/developers' },
-  { key: 'nav.aboutMenu', label: 'About', to: '/about' },
-  { key: 'nav.contact', label: 'Contact', to: '/contact' },
-  { key: 'nav.bookCall', label: 'Book a strategy call', book: true },
-]
-
-const BUY_COLUMNS = [
-  {
-    headingKey: 'mega.buyCol',
-    heading: 'Buy',
-    hubTo: '/buy',
-    hubKey: 'mega.viewBuy',
-    items: [
-      { key: 'nav.buyVillas', to: '/buy/luxury-villas-hyderabad' },
-      { key: 'nav.buyApartments', to: '/buy/luxury-apartments-hyderabad' },
-      { key: 'nav.buyPlots', to: '/buy/plots-hyderabad' },
-      { key: 'nav.buyNewLaunch', to: '/buy/new-launch-projects-hyderabad' },
-      { key: 'nav.buyNri', to: '/buy/nri-property-investment-hyderabad' },
-      { key: 'nav.projectsHub', to: '/projects' },
-    ],
-  },
-]
-
-const AREA_COLUMNS = [
-  {
-    headingKey: 'mega.areasCol',
-    heading: 'Areas',
-    hubTo: '/areas',
-    hubKey: 'mega.viewAreas',
-    items: [
-      { key: 'nav.areaKokapet', to: '/areas/kokapet' },
-      { key: 'nav.areaFd', to: '/areas/financial-district-neopolis' },
-      { key: 'nav.areaNarsingi', to: '/areas/narsingi' },
-      { key: 'nav.areaGachibowli', to: '/areas/gachibowli' },
-      { key: 'nav.areaTellapur', to: '/areas/tellapur' },
-      { key: 'nav.areaKollur', to: '/areas/kollur' },
-      { key: 'nav.areaJubilee', to: '/areas/jubilee-hills' },
-      { key: 'nav.areaGandipet', to: '/areas/gandipet-mokila' },
-    ],
-  },
-]
-
-const SELL_COLUMNS = [
-  {
-    headingKey: 'nav.sell',
-    heading: 'Sell',
-    hubTo: '/sell',
-    hubKey: 'mega.viewSell',
-    items: [
-      { key: 'mega.listProperty', to: '/listings' },
-      { key: 'nav.sellResale', to: '/sell/resale-villas-apartments' },
-      { key: 'nav.sellRent', to: '/sell/rent-lease' },
-    ],
-  },
-]
-
-const DEVELOPER_COLUMNS = [
-  {
-    headingKey: 'mega.workWithRw',
-    heading: 'Work with RW',
-    hubTo: '/developers',
-    hubKey: 'mega.viewDev',
-    items: [
-      { key: 'nav.mandate', to: '/developers/sales-mandate' },
-      { key: 'nav.brandConsulting', to: '/brandconsulting' },
-      { key: 'nav.socialMedia', to: '/socialmedia' },
-      { key: 'nav.devConsulting', to: '/developers/sales-consulting' },
-      { key: 'nav.devTraining', to: '/developers/sales-training' },
-    ],
-  },
-  {
-    headingKey: 'mega.devMore',
-    heading: 'More',
-    items: [
-      { key: 'nav.advisory', to: '/developers/investment-advisory' },
-      { key: 'nav.happeningHyderabad', to: '/happeninghyderabad' },
-      { key: 'nav.devCases', to: '/developers/case-studies' },
-      { key: 'nav.partners', to: '/partner' },
-    ],
-  },
-]
-
-const ABOUT_COLUMNS = [
-  {
-    headingKey: 'mega.company',
-    heading: 'Company',
-    hubTo: '/about',
-    hubKey: 'mega.viewAbout',
-    items: [
-      { key: 'nav.team', to: '/about/team' },
-      { key: 'nav.reviews', to: '/reviews' },
-      { key: 'nav.careers', to: '/careers' },
-    ],
-  },
-  {
-    headingKey: 'mega.read',
-    heading: 'Read',
-    items: [
-      { key: 'nav.insights', to: '/insights' },
-      { key: 'nav.notes', to: '/notes' },
-      { key: 'nav.faqs', to: '/faqs' },
-      { key: 'nav.gallery', to: '/gallery' },
-      { key: 'nav.contentLibrary', to: '/content-library' },
-    ],
-  },
-]
-
-const TOP_MEGAS = [
-  {
-    id: 'buy',
-    key: 'nav.buy',
-    paths: ['/buy', '/projects'],
-    columns: BUY_COLUMNS,
-  },
-  {
-    id: 'areas',
-    key: 'nav.areas',
-    paths: ['/areas'],
-    columns: AREA_COLUMNS,
-  },
-  {
-    id: 'sell',
-    key: 'nav.sell',
-    paths: ['/sell', '/listings', '/list-property', '/realty/listings'],
-    columns: SELL_COLUMNS,
-  },
-  {
-    id: 'developers',
-    key: 'nav.developers',
-    paths: ['/developers', '/realty', '/consulting', '/coaching', '/brandconsulting', '/socialmedia', '/happeninghyderabad', '/investmentadvisory', '/partner', '/assessment'],
-    columns: DEVELOPER_COLUMNS,
-  },
-  {
-    id: 'about',
-    key: 'nav.aboutMenu',
-    paths: ['/about', '/reviews', '/gallery', '/insights', '/notes', '/articles', '/faqs', '/careers', '/content-library'],
-    columns: ABOUT_COLUMNS,
-  },
-]
+const TOP_MEGAS = SITE_MENU.map((section) => ({
+  ...section,
+  columns: section.items
+    ? [{
+      headingKey: section.key,
+      heading: section.id,
+      hubTo: section.hub?.to,
+      hubKey: section.hub?.key,
+      items: section.items,
+    }]
+    : null,
+}))
 
 function collectMegaPaths(items) {
   return items.flatMap((item) => [
@@ -181,7 +50,7 @@ function pathActive(pathname, to) {
 }
 
 function sectionActive(pathname, section) {
-  const itemPaths = section.columns.flatMap((col) => collectMegaPaths(col.items))
+  const itemPaths = (section.columns || []).flatMap((col) => collectMegaPaths(col.items))
   if (itemPaths.some((p) => pathActive(pathname, p))) return true
   return (section.paths || []).some((p) => pathActive(pathname, p))
 }
@@ -293,7 +162,7 @@ function useFineHover() {
   return fine
 }
 
-/** Top bar: Buy, Areas, Sell, Developers, About, Contact. */
+/** Top bar: For Developers, Buy, Areas, Sell, Insights, About, Contact. */
 function DesktopNav({ pathname }) {
   const { t } = useLang()
   const fineHover = useFineHover()
@@ -359,10 +228,6 @@ function DesktopNav({ pathname }) {
   }
   const close = () => setOpen(null)
   const megaOpen = Boolean(open)
-  const linkClass = (to) => {
-    const current = pathActive(pathname, to)
-    return `rw-dnav-link${current ? ' is-current' : ''}${current && !megaOpen ? ' is-active' : ''}`
-  }
   const blurUnlessSibling = (e) => {
     const related = e.relatedTarget
     if (!related) return
@@ -375,6 +240,17 @@ function DesktopNav({ pathname }) {
       {TOP_MEGAS.map((section) => {
         const active = sectionActive(pathname, section)
         const isOpen = open === section.id
+        if (!section.columns) {
+          return (
+            <Link
+              key={section.id}
+              to={section.to}
+              className={`rw-dnav-link${active ? ' is-current' : ''}${active && !megaOpen ? ' is-active' : ''}`}
+            >
+              {t(section.key)}
+            </Link>
+          )
+        }
         return (
           <div
             key={section.id}
@@ -406,8 +282,6 @@ function DesktopNav({ pathname }) {
           </div>
         )
       })}
-
-      <Link to="/contact" className={linkClass('/contact')}>{t('nav.contact')}</Link>
     </nav>
   )
 }
@@ -436,7 +310,8 @@ function MenuIcon({ open }) {
   )
 }
 
-/** Wordmark + menu button; nav lives in the wheel menu (SITE_NAV).
+/** Wordmark + menu button. Below 1100px the menu is the wheel: first the sections
+ *  (same SITE_MENU as desktop), then a section's links, with Back to return.
  *  Header CTA is Book a strategy call (listings account only when logged in). */
 export default function Header() {
   const { t } = useLang()
@@ -480,11 +355,6 @@ export default function Header() {
     return () => { document.body.style.overflow = previous }
   }, [open])
 
-  const jumpTo = (section) => {
-    setOpen(false)
-    // Wait for the menu to unmount before measuring the target's position.
-    requestAnimationFrame(() => scrollToId(section))
-  }
 
   /* Esc closes the wheel menu, as it should for any modal. */
   useEffect(() => {
@@ -494,16 +364,40 @@ export default function Header() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  // Opens the wheel on the current page's option; wheel takes labels, index maps back to SITE_NAV.
-  const currentIndex = Math.max(0, SITE_NAV.findIndex((item) => item.to === pathname || (item.to && item.to !== '/' && pathname.startsWith(`${item.to}/`))))
+  /* Wheel level: null shows the sections, a section id shows that section's links. */
+  const [wheelSection, setWheelSection] = useState(null)
+  useEffect(() => { if (!open) setWheelSection(null) }, [open])
+
+  const openSection = SITE_MENU.find((s) => s.id === wheelSection)
+  const wheelItems = openSection
+    ? [
+      { label: `‹ ${t('nav.menuBack')}`, back: true },
+      ...(openSection.hub ? [{ label: t(openSection.hub.key), to: openSection.hub.to }] : []),
+      ...openSection.items.map((item) => ({ label: t(item.key), to: item.to })),
+    ]
+    : [
+      ...SITE_MENU.map((section) => (section.items
+        ? { label: `${t(section.key)} ›`, open: section.id, section }
+        : { label: t(section.key), to: section.to, section })),
+      { label: t('nav.bookCall'), book: true },
+    ]
+
+  // Start the wheel on the current page: its section at the top level, its link inside a section.
+  const currentIndex = (() => {
+    const idx = openSection
+      ? wheelItems.findIndex((item) => item.to && pathActive(pathname, item.to))
+      : wheelItems.findIndex((item) => item.section && sectionActive(pathname, TOP_MEGAS.find((s) => s.id === item.section.id)))
+    if (idx >= 0) return idx
+    return openSection ? 1 : 0
+  })()
 
   const goTo = (item) => {
     if (!item) return
-    if (item.section) { jumpTo(item.section); return }
+    if (item.back) { setWheelSection(null); return }
+    if (item.open) { setWheelSection(item.open); return }
     setOpen(false)
     if (item.book) goBookStrategy()
     else if (item.to) navigate(item.to)
-    else if (item.href) window.location.href = item.href
   }
 
   // Re-measured on resize/rotate, not just at mount, so type stays sized to the viewport.
@@ -540,7 +434,6 @@ export default function Header() {
         <DesktopNav pathname={pathname} />
 
         <div className="rw-header-tools" style={{ display: 'flex', alignItems: 'center', gap: 'clamp(12px,1.6vw,20px)' }}>
-          <LangSwitch />
           {/* Whole-site text-size control (Small/default, Medium, Large). */}
           <FontSizeControl />
 
@@ -579,9 +472,10 @@ export default function Header() {
 
           <div className="rw-wheel-stage">
             <OptionWheel
-              items={SITE_NAV.map((item) => t(item.key))}
+              key={wheelSection || 'sections'}
+              items={wheelItems.map((item) => item.label)}
               defaultSelected={currentIndex}
-              onActivate={(index) => goTo(SITE_NAV[index])}
+              onActivate={(index) => goTo(wheelItems[index])}
               textColor="rgba(242,239,233,0.28)"
               activeColor="#F2EFE9"
               side="left"

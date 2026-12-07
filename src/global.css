@@ -1829,6 +1829,18 @@ a.rw-panel-link:hover .rw-panel-chevron { color: var(--copper); transform: trans
   border-bottom: 1px solid transparent;
   transition: color .2s ease, border-color .2s ease;
 }
+/* Seven menu items (wireframe): keep each label on one line, and tighten on laptops. */
+.rw-dnav-link { white-space: nowrap; }
+@media (min-width: 1100px) and (max-width: 1360px) {
+  .rw-dnav { gap: clamp(12px, 1.2vw, 18px); }
+  .rw-dnav-link { font-size: 12px; letter-spacing: .1em; }
+}
+/* Brand never shrinks under the menu. Up to 1240px the row has no room for the
+   name as well, so the logo stands alone there (it already does on phones). */
+.rw-header-brand { flex-shrink: 0; }
+@media (min-width: 1100px) and (max-width: 1240px) {
+  .rw-header-brand .rw-brand-name { display: none; }
+}
 .rw-dnav-link:hover { color: var(--ink); }
 .rw-dnav-link.is-current { color: var(--ink); }
 .rw-dnav-link.is-active { color: var(--ink); border-bottom-color: var(--copper); }
@@ -2359,7 +2371,6 @@ a.rw-panel-link:hover .rw-panel-chevron { color: var(--copper); transform: trans
 @media (max-width: 560px) {
   .rw-header .rw-pad { gap: 10px !important; }
   .rw-header-tools { gap: 8px !important; }
-  .rw-fs-control { display: none; }
   .rw-header-login.rw-cta {
     padding: 0 14px;
     font-size: 10px;
@@ -2368,6 +2379,12 @@ a.rw-panel-link:hover .rw-panel-chevron { color: var(--copper); transform: trans
     min-height: 40px;
   }
   .rw-menu-btn { width: 40px !important; height: 40px !important; }
+}
+/* Small phones: logo, text size and menu do not fit beside the gold button (the logo
+   was being squeezed to nothing). Book a strategy call is the last item in the menu wheel,
+   and WhatsApp floats, so the header button steps aside here. */
+@media (max-width: 480px) {
+  .rw-header-tools .rw-header-login.rw-cta { display: none; }
 }
 @media (max-width: 400px) {
   .rw-header-tools { gap: 8px !important; }

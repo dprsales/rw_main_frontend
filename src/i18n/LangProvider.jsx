@@ -20,12 +20,11 @@ const LangContext = createContext({
   t: (key, vars) => format(strings.en[key] ?? key, vars),
 })
 
+/* The header language switch is removed (Dec 2026), so the site always opens in
+   English. A visitor who picked Telugu earlier would otherwise be stuck in it.
+   Telugu strings stay in src/i18n for when the switch comes back. */
 function readLang() {
-  try {
-    return localStorage.getItem(LANG_STORAGE) === 'te' ? 'te' : 'en'
-  } catch {
-    return 'en'
-  }
+  return 'en'
 }
 
 export function applyDocumentLang(lang) {
