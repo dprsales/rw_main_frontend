@@ -128,6 +128,10 @@ const CURATED_SALES_HEADS = [
   'VP - Customer Experience & Post-Sales Operations',
   'Head of CRM & Customer Experience',
   'CRM, Customer Experience and Business Operations Leader',
+  'Human Resources',
+  'Head of Human Resources',
+  'CHRO',
+  'Chief Officer - People and Culture',
 ]
 
 /** Rajiv’s priority order for the CRM / CX seats. Careers shows these first, in this sequence. */
