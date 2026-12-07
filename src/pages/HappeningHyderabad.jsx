@@ -12,7 +12,6 @@ import HhMap from '../components/hh/HhMap'
 import HhPartner from '../components/hh/HhPartner'
 import HhProcess from '../components/hh/HhProcess'
 import HhQuote from '../components/hh/HhQuote'
-import HhStats from '../components/hh/HhStats'
 import HhStories from '../components/hh/HhStories'
 import HhTicker from '../components/hh/HhTicker'
 import HhTopics from '../components/hh/HhTopics'
@@ -102,7 +101,6 @@ export default function HappeningHyderabad() {
         <HhMap />
         <HhFormats />
         <HhProcess />
-        <HhStats />
         <HhQuote />
         <HhPartner onEnquire={goContact} />
         <HhFaq />
