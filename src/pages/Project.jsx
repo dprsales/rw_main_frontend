@@ -40,9 +40,16 @@ function splitLines(str, n = 3) {
 }
 
 /* Parse an API stat string into an animatable value; only clean integers count up. */
+/* A stat is "wordy" when the API sends a phrase (Elegant Architecture) rather than a figure (4.05, 666). */
+const isWordyStat = (raw) => { const t = String(raw ?? '').trim(); return t.length > 12 || !/\d/.test(t) }
+
 function StatValue({ raw }) {
   const m = String(raw ?? '').match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/)
-  const style = { fontFamily: heading, fontWeight: 300, fontSize: fs('clamp(30px,4.2vw,58px)'), lineHeight: .95, letterSpacing: '-.02em', color: 'var(--copper)' }
+  const wordy = isWordyStat(raw)
+  const style = wordy
+    ? { fontFamily: heading, fontWeight: 300, fontSize: fs('clamp(20px,1.9vw,28px)'), lineHeight: 1.18, letterSpacing: '-.015em', color: 'var(--copper)', overflowWrap: 'anywhere' }
+    : { fontFamily: heading, fontWeight: 300, fontSize: fs('clamp(30px,4.2vw,58px)'), lineHeight: .95, letterSpacing: '-.02em', color: 'var(--copper)' }
+  if (wordy) return <div style={style}>{raw}</div>
   if (m) {
     const prefix = m[1] || ''
     const numStr = m[2]
@@ -507,11 +514,13 @@ function ProjectBody({ data, name }) {
           </div>
 
           {aboutStats.length > 0 && (
-            <div className="rw-projx-stats" style={{ marginTop: 'clamp(48px,6vw,80px)' }}>
+            <div className={`rw-projx-stats${aboutStats.length === 5 || (aboutStats.length > 4 && aboutStats.length % 3 === 0) ? ' rw-projx-stats--3' : ''}${aboutStats.length > 4 ? ' rw-projx-stats--rows' : ''}`} style={{ marginTop: 'clamp(48px,6vw,80px)' }}>
               {aboutStats.map((s, i) => (
                 <Reveal key={i} delay={(i % 4) * 100} className="rw-projx-stat">
                   <StatValue raw={s.h1} />
-                  <div style={{ ...eyebrow, fontSize: fs('10px'), color: 'var(--faded)', marginTop: 16 }}>{s.d1}</div>
+                  <div style={isWordyStat(s.h1)
+                    ? { fontFamily: heading, fontWeight: 300, fontSize: fs('14px'), lineHeight: 1.65, letterSpacing: 0, color: 'var(--faded)', marginTop: 12, maxWidth: '30em' }
+                    : { ...eyebrow, fontSize: fs('10px'), color: 'var(--faded)', marginTop: 16 }}>{s.d1}</div>
                 </Reveal>
               ))}
             </div>

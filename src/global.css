@@ -5959,6 +5959,14 @@ html[lang="te"] .rw-contact-row {
 .rw-projx-stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); background: var(--card); }
 .rw-projx-stat { padding: clamp(30px, 4vw, 60px) clamp(20px, 2.2vw, 34px); border-left: 1px solid var(--line); }
 .rw-projx-stat:first-child { border-left: none; }
+/* More than four stats wrap to a second row: keep the dividers and avoid a half-empty last row. */
+@media (min-width: 1001px) {
+  .rw-projx-stats--3 { grid-template-columns: repeat(3, 1fr); }
+  .rw-projx-stats--3 .rw-projx-stat:nth-child(3n+1) { border-left: none; }
+  .rw-projx-stats--3 .rw-projx-stat:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .rw-projx-stats--rows:not(.rw-projx-stats--3) .rw-projx-stat:nth-child(4n+1) { border-left: none; }
+  .rw-projx-stats--rows:not(.rw-projx-stats--3) .rw-projx-stat:nth-child(n+5) { border-top: 1px solid var(--line); }
+}
 
 /* Amenity tiles lift on hover, the label warming gold. */
 /* Amenity tiles lift on hover, the label warming gold. */
