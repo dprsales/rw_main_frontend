@@ -23,11 +23,40 @@ import SuccessAnimation from '../components/SuccessAnimation'
 import { useLang } from '../i18n/LangProvider'
 import '../form/form.css'
 
-const EXPERIENCE_LEVELS = [
-  'Fresher (0–1 years)', 'Junior (1–3 years)', 'Mid-Level (3–6 years)',
-  'Senior (6–10 years)', 'Senior Manager (10+ years)', 'Other',
-]
 const NOTICE_OPTIONS = ['Immediate', '15 days', '30 days', '60 days', '90 days']
+const EXPERIENCE_YEARS_MAX = 40
+
+const toMonths = (years, months) => (Number(years) || 0) * 12 + (Number(months) || 0)
+
+/** "3 years 6 months", "1 year", "8 months". Always exact, never a range. */
+function formatDuration(totalMonths) {
+  const y = Math.floor(totalMonths / 12)
+  const m = totalMonths % 12
+  const parts = []
+  if (y) parts.push(`${y} ${y === 1 ? 'year' : 'years'}`)
+  if (m) parts.push(`${m} ${m === 1 ? 'month' : 'months'}`)
+  return parts.join(' ') || '0 months'
+}
+
+/** The level HR sees. Worked out here from the number, never picked by the applicant. */
+function experienceLevelFor(totalMonths) {
+  if (totalMonths < 12) return 'Fresher'
+  if (totalMonths < 36) return 'Junior'
+  if (totalMonths < 72) return 'Mid-level'
+  return 'Senior'
+}
+
+/** What the API gets for experience: a readable string, the derived level, and relevant experience. */
+function experiencePayload(values) {
+  if (values.expType === 'fresher') return { experience: 'Fresher (under 1 year)', experienceLevel: 'Fresher', relevantExperience: '' }
+  const total = toMonths(values.expYears, values.expMonths)
+  const relevant = toMonths(values.relYears, values.relMonths)
+  return {
+    experience: formatDuration(total),
+    experienceLevel: experienceLevelFor(total),
+    relevantExperience: relevant > 0 ? formatDuration(relevant) : '',
+  }
+}
 const RELOCATE_OPTIONS = ['Yes', 'No', 'Maybe, depending on the role']
 const SOURCE_OPTIONS = ['LinkedIn', 'Company website', 'Employee referral', 'Job portal', 'Social media', 'Other']
 
@@ -255,7 +284,7 @@ function focusControl(field) {
 
 const INITIAL = {
   name: '', email: '', phone: '',
-  role: '', experience: '', experienceCustom: '', linkedinUrl: '', portfolioUrl: '',
+  role: '', expType: '', expYears: '', expMonths: '', relYears: '', relMonths: '', linkedinUrl: '', portfolioUrl: '',
   currentCtc: '', expectedCtc: '', currentLocation: '', noticePeriod: '', relocation: '', workMode: '',
   applicationSource: '', referredBy: '', applicationSourceOther: '',
   qImpact: '', qDuties: '', qMotivation: '', qIntegrity: '', qSetback: '', qLoyalty: '', qFlexibility: '', qIndependence: '',
@@ -290,7 +319,10 @@ function Section({ eyebrow: kicker, title, children, panel }) {
   )
 }
 
-function TextField({ label, id, values, set, setValues, required, type = 'text', placeholder, wide, invalid, allowMissing, hint }) {
+function TextField({
+  label, id, values, set, setValues, required, type = 'text', placeholder, wide, invalid, allowMissing, hint,
+  min, max, step, inputMode,
+}) {
   const { t } = useLang()
   const na = values[id] === NOT_AVAILABLE
   const filled = String(values[id] || '').trim() !== ''
@@ -311,6 +343,10 @@ function TextField({ label, id, values, set, setValues, required, type = 'text',
           value={na ? NOT_AVAILABLE : (values[id] || '')}
           onChange={set(id)}
           disabled={na}
+          min={min}
+          max={max}
+          step={step}
+          inputMode={inputMode}
           aria-invalid={invalid || undefined}
           aria-describedby={hintId}
         />
@@ -375,6 +411,72 @@ function SelectField({ label, id, values, set, setValues, options, required, wid
         )}
       </span>
       {hint && <span id={hintId} className="rw-form-help">{hint}</span>}
+    </div>
+  )
+}
+
+/** Fresher or experienced in one tap, then exact years and months from dropdowns (no typing, no ranges). */
+function ExperienceField({ values, setValues, invalidField, clearInvalid }) {
+  const { t } = useLang()
+  const pick = (type) => {
+    setValues((prev) => ({ ...prev, expType: type }))
+    clearInvalid('expType')
+  }
+  // Plain text boxes (not type=number) so scrolling over them never changes the value.
+  // Digits only, years up to 40, months up to 11.
+  const setNum = (id, max) => (e) => {
+    const digits = e.target.value.replace(/\D/g, '').slice(0, 2)
+    const clean = digits === '' ? '' : String(Math.min(Number(digits), max))
+    setValues((prev) => ({ ...prev, [id]: clean }))
+    clearInvalid(id)
+  }
+  const total = toMonths(values.expYears, values.expMonths)
+  const experienced = values.expType === 'experienced'
+  const unitBox = (id, max, unit, label) => (
+    <label className="rw-exp-unit">
+      <input
+        id={id}
+        type="text"
+        inputMode="numeric"
+        autoComplete="off"
+        maxLength={2}
+        placeholder="0"
+        aria-label={label}
+        className={`rw-form-field${invalidField === id ? ' is-invalid' : ''}`}
+        value={values[id]}
+        onChange={setNum(id, max)}
+        aria-invalid={invalidField === id || undefined}
+      />
+      <span className="rw-exp-unit-text" aria-hidden>{unit}</span>
+    </label>
+  )
+  const durationSelect = (idY, idM, ariaLabel) => (
+    <div className="rw-exp-duration" role="group" aria-label={ariaLabel}>
+      {unitBox(idY, EXPERIENCE_YEARS_MAX, t('apply.exp.yearsUnit'), `${ariaLabel}: ${t('apply.exp.yearsUnit')}`)}
+      {unitBox(idM, 11, t('apply.exp.monthsUnit'), `${ariaLabel}: ${t('apply.exp.monthsUnit')}`)}
+    </div>
+  )
+  return (
+    <div className="rw-form-field-wrap rw-form-field-wrap--wide rw-exp" role="group" aria-labelledby="expType-label">
+      <span className="rw-form-q-title" id="expType-label">{t('apply.exp')}<span className="rw-form-req"> *</span></span>
+      <div id="expType" className={`rw-exp-choices${invalidField === 'expType' ? ' is-invalid' : ''}`} role="radiogroup" aria-labelledby="expType-label" tabIndex={-1}>
+        {[['fresher', t('apply.exp.fresher'), t('apply.exp.fresherHint')], ['experienced', t('apply.exp.experienced'), t('apply.exp.experiencedHint')]].map(([id, label, hint]) => (
+          <button key={id} type="button" role="radio" aria-checked={values.expType === id} className={`rw-exp-choice${values.expType === id ? ' is-on' : ''}`} onClick={() => pick(id)}>
+            <strong>{label}</strong>
+            <span>{hint}</span>
+          </button>
+        ))}
+      </div>
+      {experienced && (
+        <div className="rw-exp-detail">
+          <p className="rw-exp-label">{t('apply.exp.total')}</p>
+          {durationSelect('expYears', 'expMonths', t('apply.exp.total'))}
+          <p className="rw-exp-label">{t('apply.exp.relevant')} <span className="rw-form-optional">{t('apply.optional')}</span></p>
+          {durationSelect('relYears', 'relMonths', t('apply.exp.relevant'))}
+          <span className="rw-form-help">{t('apply.exp.relevantHint')}</span>
+          {total > 0 && <p className="rw-exp-summary" aria-live="polite">{formatDuration(total)}</p>}
+        </div>
+      )}
     </div>
   )
 }
@@ -1069,15 +1171,19 @@ export default function CareersApply() {
       const req = [
         ['name', t('apply.name')], ['phone', t('apply.phone')], ['email', t('apply.email')],
         ['role', t('apply.role')], ['linkedinUrl', t('apply.linkedin')],
-        ['portfolioUrl', t('apply.portfolio')], ['experience', t('apply.exp')],
+        ['portfolioUrl', t('apply.portfolio')],
       ]
       for (const [f, l] of req) {
         const miss = need(f, l)
         if (miss) return miss
       }
       if (!isValidPhone(values.phone)) return { field: 'phone', message: t('apply.err.phone') }
-      if (values.experience === 'Other' && !values.experienceCustom.trim()) {
-        return { field: 'experienceCustom', message: t('apply.err.exp') }
+      if (!values.expType) return { field: 'expType', message: t('apply.err.expType') }
+      if (values.expType === 'experienced') {
+        if (values.expYears === '') return { field: 'expYears', message: t('apply.err.expYears') }
+        const total = toMonths(values.expYears, values.expMonths)
+        if (total < 1) return { field: 'expYears', message: t('apply.err.expZero') }
+        if (toMonths(values.relYears, values.relMonths) > total) return { field: 'relYears', message: t('apply.err.expRelevant') }
       }
       if (!values.socialMediaSavvy) {
         return { field: 'socialMediaSavvy', message: t('apply.err.social') }
@@ -1201,8 +1307,10 @@ export default function CareersApply() {
 
     // Only the raw answers go up; the backend runs the HEXACO algorithm and
     // owns the trait scores, so a tampered client can't fake a personality result.
+    const { expType, expYears, expMonths, relYears, relMonths, ...rest } = values
     const payload = {
-      ...values,
+      ...rest,
+      ...experiencePayload(values),
       interest: CAREERS_INTEREST,
       ...(presetJobId && { jobId: presetJobId }),
       resume,
@@ -1382,10 +1490,12 @@ export default function CareersApply() {
                     {t('apply.tip.body')}
                   </p>
                   <AiToolsField values={values} setValues={setValues} invalid={invalidField === 'aiTools' || invalidField === 'socialMediaSavvy'} />
-                  <SelectField label={t('apply.exp')} id="experience" values={values} set={set} setValues={setValues} options={EXPERIENCE_LEVELS} required wide invalid={invalidField === 'experience'} />
-                  {values.experience === 'Other' && (
-                    <TextField label={t('apply.exp.custom')} id="experienceCustom" values={values} set={set} setValues={setValues} required invalid={invalidField === 'experienceCustom'} placeholder="e.g. 18 months in luxury retail" wide />
-                  )}
+                  <ExperienceField
+                    values={values}
+                    setValues={setValues}
+                    invalidField={invalidField}
+                    clearInvalid={(id) => { if (invalidField === id) { setInvalidField(''); setError('') } }}
+                  />
                 </Section>
               )}
 

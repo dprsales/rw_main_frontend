@@ -210,8 +210,16 @@ async function submitApplication(form) {
   fd.append('number', toPhoneDigits(form.phone))
   fd.append('coverLetter', form.message?.trim() || 'Resume attached.')
   if (form.jobId) fd.append('jobId', form.jobId)
-  const experience = form.experience === 'Other' ? form.experienceCustom : form.experience
-  if (experience?.trim()) fd.append('experience', experience.trim())
+  const experienceRaw = form.experience === 'Other' ? form.experienceCustom : form.experience
+  const experience = String(experienceRaw || '').trim()
+  if (experience) {
+    let experienceLabel = experience
+    if (/^\d{1,2}$/.test(experience)) {
+      const n = Number(experience)
+      experienceLabel = n === 0 ? 'Fresher (0 years)' : n === 1 ? '1 year' : `${n} years`
+    }
+    fd.append('experience', experienceLabel)
+  }
   ;['currentCtc', 'expectedCtc', 'currentLocation', 'noticePeriod', 'relocation', 'workMode', 'applicationSource', 'referredBy', 'applicationSourceOther', 'ref1Name', 'ref1Number', 'ref1Relationship', 'ref2Name', 'ref2Number', 'ref2Relationship',
     // Character/mindset short answers + raw HEXACO answers (careers apply page).
     // Trait scores are computed on the server from hexacoAnswers, not sent here.
