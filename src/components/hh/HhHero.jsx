@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react'
 import { HH_HERO } from '../../data/happening-hyderabad-content'
+import heroVideo from '../../assets/hh/hero-bg.mp4'
+import heroPoster from '../../assets/hh/hero-poster.jpg'
 
 export default function HhHero({ onFeature, onExplore }) {
   const lines = HH_HERO.rotating
   const [index, setIndex] = useState(0)
   const [prev, setPrev] = useState(null)
   const current = lines[index % lines.length]
+  // Reduced motion: show the still poster instead of a looping video.
+  const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
@@ -21,6 +25,17 @@ export default function HhHero({ onFeature, onExplore }) {
   return (
     <section id="top" className="rw-hh-hero">
       <div className="rw-hh-hero-media" aria-hidden>
+        <video
+          className="rw-hh-hero-video"
+          src={heroVideo}
+          poster={heroPoster}
+          autoPlay={!reduceMotion}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          tabIndex={-1}
+        />
         <span className="rw-hh-hero-glow" />
         <span className="rw-hh-hero-vignette" />
       </div>
