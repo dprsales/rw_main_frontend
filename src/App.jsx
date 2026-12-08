@@ -43,6 +43,8 @@ import HappeningHyderabad from './pages/HappeningHyderabad'
 import HappeningHyderabadForm from './pages/HappeningHyderabadForm'
 import WhatsAppFloat from './components/WhatsAppFloat'
 import SitemapHub from './pages/SitemapHub'
+import AreaPage from './pages/AreaPage'
+import { AREAS } from './data/areas'
 
 const ListPropertyPage = lazy(() => import('./listings/pages/ListPropertyPage'))
 const DashboardPage = lazy(() => import('./listings/pages/DashboardPage'))
@@ -139,7 +141,7 @@ export default function App() {
           <Route path="/buy/nri-property-investment-hyderabad" element={<SitemapHub />} />
           <Route path="/projects" element={<SitemapHub />} />
           <Route path="/areas" element={<SitemapHub />} />
-          <Route path="/areas/kokapet" element={<SitemapHub />} />
+          <Route path="/areas/kokapet" element={<AreaPage area={AREAS.kokapet} />} />
           <Route path="/areas/financial-district-neopolis" element={<SitemapHub />} />
           <Route path="/areas/narsingi" element={<SitemapHub />} />
           <Route path="/areas/gachibowli" element={<SitemapHub />} />

@@ -116,6 +116,10 @@ export const getProjects = (opts) =>
 export const getProjectsPaginated = (page = 1, limit = 12, opts) =>
   request(`/projects?page=${page}&limit=${limit}`, { timeoutMs: READ_TIMEOUT_MS, ...opts })
 
+/** One property type ('Villas' | 'Apartments'). The list rows carry no type, so area pages ask once per type. */
+export const getProjectsByType = (propertyType, opts) =>
+  request(`/projects?page=1&limit=100&propertyType=${encodeURIComponent(propertyType)}`, { timeoutMs: READ_TIMEOUT_MS, ...opts })
+
 export const getProjectBySlug = (slug, opts) =>
   request(`/projects/${encodeURIComponent(slug)}`, { timeoutMs: READ_TIMEOUT_MS, ...opts })
 

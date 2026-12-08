@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import projectHeroImage from '../assets/site/projects-hero.jpeg'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import CountUp from '../components/CountUp'
 import Footer from '../components/Footer'
 import Gallery from '../components/Gallery'
@@ -12,10 +12,14 @@ import { BookButton } from '../components/BookingModal'
 import { useParallax } from '../hooks/useParallax'
 import { useTilt } from '../hooks/useTilt'
 import { fetchProject, flattenGallery, projectImage } from '../data/projects'
-import { projectSeo } from '../data/seo-config'
-import { PROJECT_FOOTER_LINKS, cinzel, mono, serif, text } from '../theme'
+import { SITE, projectSeo } from '../data/seo-config'
+import { AREAS } from '../data/areas'
+import { PROJECT_FOOTER_LINKS, cinzel, mono, text } from '../theme'
 import { fs, body, container, ctaInk, eyebrow, pageHeading, sectionRule } from '../styles'
 import { useLang } from '../i18n/LangProvider'
+
+/* Project pages use Poppins throughout, matching the area pages. Light weight stands in for the old serif. */
+const heading = "'Poppins', system-ui, -apple-system, sans-serif"
 
 /* ₹9,500 → "₹9,500". The API gives a plain number. */
 const rupees = (n) => (typeof n === 'number' ? `₹${n.toLocaleString('en-IN')}` : n)
@@ -38,7 +42,7 @@ function splitLines(str, n = 3) {
 /* Parse an API stat string into an animatable value; only clean integers count up. */
 function StatValue({ raw }) {
   const m = String(raw ?? '').match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/)
-  const style = { fontFamily: serif, fontSize: fs('clamp(30px,4.2vw,58px)'), lineHeight: .95, letterSpacing: '-.02em', color: 'var(--copper)' }
+  const style = { fontFamily: heading, fontWeight: 300, fontSize: fs('clamp(30px,4.2vw,58px)'), lineHeight: .95, letterSpacing: '-.02em', color: 'var(--copper)' }
   if (m) {
     const prefix = m[1] || ''
     const numStr = m[2]
@@ -57,13 +61,13 @@ function Section({ id, eyebrow: kicker, title, intro, chip = false, bleed = fals
   // API heading fields vary from a tight headline to a full paragraph; long titles drop to prose scale.
   const isParagraph = typeof title === 'string' && title.trim().length > 72
   const titleStyle = isParagraph
-    ? { fontFamily: serif, fontWeight: 400, fontSize: fs('clamp(21px,2.3vw,30px)'), letterSpacing: '-.01em', lineHeight: 1.32, color: 'var(--ink)', maxWidth: '32em' }
-    : { fontFamily: serif, fontWeight: 400, fontSize: fs('clamp(30px,3.4vw,46px)'), letterSpacing: '-.015em', lineHeight: 1.08, color: 'var(--ink)', maxWidth: '15em' }
+    ? { fontFamily: heading, fontWeight: 300, fontSize: fs('clamp(18px,1.7vw,23px)'), letterSpacing: '-.005em', lineHeight: 1.5, color: 'var(--ink)', maxWidth: '34em' }
+    : { fontFamily: heading, fontWeight: 300, fontSize: fs('clamp(28px,3vw,40px)'), letterSpacing: '-.02em', lineHeight: 1.12, color: 'var(--ink)', maxWidth: '16em' }
   return (
     <section id={id} style={{ ...sectionRule, ...(chip ? { background: 'var(--chip)' } : {}) }}>
       <div className="rw-pad" style={{ ...container, padding: 'var(--rw-sy-lg) 40px' }}>
         {(kicker || title) && (
-          <Reveal style={{ marginBottom: 'clamp(36px,5vw,64px)' }}>
+          <Reveal style={{ marginBottom: 'clamp(24px,3.2vw,44px)' }}>
             {kicker && <div style={{ ...eyebrow, marginBottom: 18 }}>{kicker}</div>}
             {title && (
               // maxWidth in `em` scales with the heading's own font, not the base 16px.
@@ -136,14 +140,6 @@ function ProjectHero({ hero, details, name }) {
         <div className="rw-projx-kb-veil" aria-hidden />
       </div>
 
-      {/* Mobile: back sits above the property image so exit is available before the visual. */}
-      <Link
-        to="/investmentadvisory"
-        className="rw-nav-link rw-projx-in rw-projx-back rw-projx-back--top"
-      >
-        {t('projects.back')}
-      </Link>
-
       {/* Project render: cutout on sky (desktop) or on its own image stage (mobile). */}
       {sideImage && (
         <div aria-hidden className="rw-projx-render">
@@ -163,21 +159,14 @@ function ProjectHero({ hero, details, name }) {
           {/* LEFT CONTENT */}
           <div className="rw-projx-main">
 
-            {/* Desktop: back stays with the copy column. Hidden on mobile in favour of --top. */}
-            <Link
-              to="/investmentadvisory"
-              className="rw-nav-link rw-projx-in rw-projx-back rw-projx-back--inline"
-            >
-              {t('projects.back')}
-            </Link>
-
             {(hero?.loc || details?.location) && (
               <div
                 className="rw-projx-in rw-projx-loc"
                 style={{
                   ...eyebrow,
-                  letterSpacing: '.28em',
-                  marginTop: 28,
+                  letterSpacing: '.2em',
+                  fontFamily: "'Poppins', system-ui, sans-serif",
+                  marginTop: 0,
                   color: 'var(--copper)',
                   animationDelay: '.08s',
                 }}
@@ -214,7 +203,7 @@ function ProjectHero({ hero, details, name }) {
                 className="rw-projx-in"
                 style={{
                   marginTop: 20,
-                  fontFamily: serif,
+                  fontFamily: heading, fontWeight: 300,
                   fontWeight: 400,
                   fontSize: fs('clamp(48px, 8vw, 110px)'),
                   lineHeight: .92,
@@ -369,15 +358,48 @@ function FeatureImage({ src, alt, ratio = '4/5' }) {
   const tilt = useTilt({ max: 4 })
   return (
     <Reveal delay={120} className="rw-frame" style={{ position: 'relative' }}>
-      <div ref={tilt.ref} onPointerMove={tilt.onPointerMove} onPointerLeave={tilt.onPointerLeave} style={{ ...tilt.style, aspectRatio: ratio, border: '1px solid var(--line)', overflow: 'hidden', background: 'var(--chip)' }}>
+      <div className="rw-feature-img" ref={tilt.ref} onPointerMove={tilt.onPointerMove} onPointerLeave={tilt.onPointerLeave} style={{ ...tilt.style, aspectRatio: ratio, border: '1px solid var(--line)', overflow: 'hidden', background: 'var(--chip)' }}>
         <img src={src} alt={alt} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       </div>
     </Reveal>
   )
 }
 
+/** The built area page this project belongs to, matched on its locality text. */
+function areaFor(locationText) {
+  const lower = String(locationText || '').toLowerCase()
+  return Object.values(AREAS).find((a) => a.match.some((k) => lower.includes(k))) || null
+}
+
+function ProjectCrumbs({ name, area, fromArea }) {
+  const navigate = useNavigate()
+  const link = { color: 'var(--faded)', textDecoration: 'none' }
+  const cameFromArea = Boolean(area && fromArea && fromArea.split('?')[0] === area.route)
+  const back = area
+    ? { label: `Back to ${area.name}`, to: area.route }
+    : { label: 'Back to all projects', to: '/projects' }
+  return (
+    <nav aria-label="Breadcrumb" className="rw-pad" style={{ ...container, fontFamily: "'Poppins', system-ui, sans-serif", paddingTop: 'clamp(20px, 2.4vw, 32px)', paddingBottom: 'clamp(12px, 1.6vw, 20px)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px 24px', fontSize: 13, color: 'var(--faded)' }}>
+      <span style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <Link to="/" style={link}>Home</Link><span aria-hidden>/</span>
+        <Link to="/areas" style={link}>Areas</Link><span aria-hidden>/</span>
+        {area && (<><Link to={area.route} style={link}>{area.name}</Link><span aria-hidden>/</span></>)}
+        <span aria-current="page" style={{ color: 'var(--ink)' }}>{name}</span>
+      </span>
+      {cameFromArea ? (
+        <button type="button" onClick={() => navigate(-1)} style={{ ...link, background: 'none', border: 0, padding: 0, cursor: 'pointer', font: 'inherit', color: 'var(--copper)' }}>
+          ← {back.label}
+        </button>
+      ) : (
+        <Link to={back.to} style={{ ...link, color: 'var(--copper)' }}>← {back.label}</Link>
+      )}
+    </nav>
+  )
+}
+
 export default function Project() {
   const { slug } = useParams()
+  const { state: navState } = useLocation()
   const [data, setData] = useState(null)
   const [state, setState] = useState('loading') // loading | ready | error
 
@@ -397,7 +419,22 @@ export default function Project() {
 
   return (
     <>
-      {data ? <Seo {...projectSeo({ title: name, area })} description={summary || undefined} /> : null}
+      {data ? (
+        <Seo
+          {...projectSeo({ title: name, area })}
+          description={summary || undefined}
+          jsonLd={[{
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+              { '@type': 'ListItem', position: 2, name: 'Areas', item: `${SITE.url}/areas` },
+              ...(areaFor(area) ? [{ '@type': 'ListItem', position: 3, name: areaFor(area).name, item: `${SITE.url}${areaFor(area).route}` }] : []),
+              { '@type': 'ListItem', position: areaFor(area) ? 4 : 3, name, item: `${SITE.url}/projects/${slug}` },
+            ],
+          }]}
+        />
+      ) : null}
       <Header />
 
       {state === 'loading' && (
@@ -420,6 +457,7 @@ export default function Project() {
         </div>
       )}
 
+      {state === 'ready' && data && <ProjectCrumbs name={name} area={areaFor(area)} fromArea={navState?.fromArea} />}
       {state === 'ready' && data && <ProjectBody data={data} name={name} />}
 
       <Footer chip links={PROJECT_FOOTER_LINKS} />
@@ -461,11 +499,11 @@ function ProjectBody({ data, name }) {
       {/* About + oversized stat band */}
       {(about?.des || details?.description || aboutStats.length > 0) && (
         <Section id="about" eyebrow="THE RESIDENCE" title={`About ${name}.`}>
-          <div className="rw-split" style={{ display: 'grid', gridTemplateColumns: aboutImages.length ? '1.05fr .95fr' : '1fr', gap: 'clamp(36px,6vw,80px)', alignItems: 'center' }}>
-            <Reveal as="p" style={{ fontFamily: serif, fontWeight: 400, fontSize: fs('clamp(21px,2.6vw,34px)'), lineHeight: 1.34, letterSpacing: '-.01em', color: 'var(--ink)', maxWidth: '18em' }}>
+          <div className="rw-split" style={{ display: 'grid', gridTemplateColumns: aboutImages.length ? '1.05fr .95fr' : '1fr', gap: 'clamp(36px,6vw,80px)', alignItems: 'start' }}>
+            <Reveal as="p" style={{ fontFamily: heading, fontWeight: 300, fontSize: fs('clamp(16px,1.4vw,19px)'), lineHeight: 1.75, letterSpacing: 0, color: 'var(--faded)', maxWidth: '38em' }}>
               {about?.des || details?.description}
             </Reveal>
-            {aboutImages[0] && <FeatureImage src={aboutImages[0]} alt={name} ratio="4/5" />}
+            {aboutImages[0] && <FeatureImage src={aboutImages[0]} alt={name} ratio="1/1" />}
           </div>
 
           {aboutStats.length > 0 && (
@@ -503,7 +541,7 @@ function ProjectBody({ data, name }) {
             <div>
               {(layout?.highlights || []).map((h, i) => (
                 <Reveal key={i} delay={(i % 8) * 60} style={{ display: 'flex', gap: 20, padding: 'clamp(16px,1.8vw,22px) 0', borderTop: '1px solid var(--line)' }}>
-                  <span style={{ fontFamily: serif, fontStyle: 'italic', fontSize: fs('clamp(20px,2vw,26px)'), color: 'var(--copper)', flexShrink: 0, lineHeight: 1 }}>{String(i + 1).padStart(2, '0')}</span>
+                  <span style={{ fontFamily: heading, fontWeight: 300, fontSize: fs('clamp(20px,2vw,26px)'), color: 'var(--copper)', flexShrink: 0, lineHeight: 1 }}>{String(i + 1).padStart(2, '0')}</span>
                   <span style={{ fontFamily: text, fontWeight: 300, fontSize: fs('clamp(15px,1.6vw,18px)'), lineHeight: 1.5, color: 'var(--ink)' }}>{h}</span>
                 </Reveal>
               ))}
@@ -534,7 +572,7 @@ function ProjectBody({ data, name }) {
                   )}
                   <div style={{ padding: 'clamp(20px,2.2vw,28px)', borderTop: '1px solid var(--line)', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16 }}>
                     <div>
-                      <div style={{ fontFamily: serif, fontSize: fs('clamp(22px,2.2vw,28px)'), color: 'var(--ink)' }}>{u.bhk} BHK</div>
+                      <div style={{ fontFamily: heading, fontWeight: 300, fontSize: fs('clamp(22px,2.2vw,28px)'), color: 'var(--ink)' }}>{u.bhk} BHK</div>
                       {u.facing && <div style={{ ...eyebrow, fontSize: fs('13px'), letterSpacing: '.1em', color: 'var(--faded)', marginTop: 10 }}>{String(u.facing).toUpperCase()} FACING</div>}
                     </div>
                     {u.sft && <div style={{ fontFamily: mono, fontSize: fs('13px'), letterSpacing: '.06em', color: 'var(--copper)' }}>{u.sft} sq.ft.</div>}
@@ -602,7 +640,7 @@ function ProjectBody({ data, name }) {
                   <ul style={{ listStyle: 'none' }}>
                     {(g.data || []).map((p, pi) => (
                       <li key={pi} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16, padding: '13px 0', borderTop: '1px solid var(--line)' }}>
-                        <span style={{ fontFamily: serif, fontSize: fs('clamp(16px,1.7vw,19px)'), color: 'var(--ink)' }}>{p.h1}</span>
+                        <span style={{ fontFamily: heading, fontWeight: 300, fontSize: fs('clamp(16px,1.7vw,19px)'), color: 'var(--ink)' }}>{p.h1}</span>
                         {p.time != null && <span style={{ fontFamily: mono, fontSize: fs('12px'), letterSpacing: '.06em', color: 'var(--copper)', flexShrink: 0 }}>{p.time} min</span>}
                       </li>
                     ))}
@@ -623,7 +661,7 @@ function ProjectBody({ data, name }) {
           </div>
         )}
         <div className="rw-pad" style={{ position: 'relative', zIndex: 1, maxWidth: 900, margin: '0 auto', padding: 'var(--rw-sy-lg) 40px', textAlign: 'center' }}>
-          <Reveal as="h2" style={{ fontFamily: serif, fontWeight: 400, fontSize: fs('clamp(34px,5vw,68px)'), lineHeight: 1.04, letterSpacing: '-.02em', color: '#F2EFE9', maxWidth: '15em', margin: '0 auto' }}>
+          <Reveal as="h2" style={{ fontFamily: heading, fontWeight: 300, fontSize: fs('clamp(34px,5vw,68px)'), lineHeight: 1.04, letterSpacing: '-.02em', color: '#F2EFE9', maxWidth: '15em', margin: '0 auto' }}>
 Let’s connect and discover if {name} feels like home.
 </Reveal>
           <Reveal delay={140} style={{ marginTop: 44 }}>

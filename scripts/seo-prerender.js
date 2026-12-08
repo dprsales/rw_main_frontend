@@ -160,6 +160,7 @@ function routePages() {
 
   /* Coming-soon sitemap pages: real titles, kept out of the index until the copy ships. */
   for (const route of HUB_ROUTES) {
+    if (ROUTE_SEO[route]) continue // a finished page has its own entry above
     const meta = leafMeta(route)
     pages.push({
       route,

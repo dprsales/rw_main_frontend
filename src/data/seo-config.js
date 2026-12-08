@@ -123,6 +123,11 @@ export const ROUTE_SEO = {
     description:
       'Forms a Hyderabad channel partner or broker fills across the deal: lead intake, builder relations, inventory, closing, and compliance.',
   },
+  '/areas/kokapet': {
+    title: 'Luxury Apartments and Villas in Kokapet, Hyderabad | Rajiv Williams',
+    description:
+      'Luxury apartments and villas in Kokapet and Neopolis, Hyderabad. Browse every project we represent, compare areas, and get a shortlist with floor plans and site visits.',
+  },
   '/careers/apply': {
     title: 'Apply to Team RW | Real Estate Sales Jobs, Hyderabad',
     description:
@@ -275,6 +280,7 @@ export const ROUTE_H1 = {
   '/contact': 'Write to us. We read every note.',
   '/careers': 'Anyone can sell a flat. We are hiring people who can hold a room.',
   '/careers/apply': 'Apply to Team RW.',
+  '/areas/kokapet': 'Luxury apartments and villas in Kokapet, Hyderabad',
   '/assessment': 'How ready are you for the interview?',
   '/articles': 'Readings from a live market.',
   '/content-library': 'Sales carousels to learn from.',
