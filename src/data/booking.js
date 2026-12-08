@@ -34,7 +34,7 @@ export function formPathForRoute(pathname = '/') {
     path.startsWith('/coaching')
     || path.startsWith('/assessment')
     || path.startsWith('/result')
-    || path.startsWith('/luxarysales')
+    || path.startsWith('/luxurysales')
     || path.startsWith('/luxurysales')
     || path.startsWith('/highticketsales')
     || path === '/one-to-one'
@@ -116,7 +116,7 @@ export function guidanceSummary(g) {
 // so the team sees e.g. "RW Realty Page" with no internal jargon.
 const PAGE_AREAS = [
   [/^\/coaching/, 'Coaching'],
-  [/^\/luxarysales/, 'Coaching'],
+  [/^\/luxurysales/, 'Coaching'],
   [/^\/luxurysales/, 'Coaching'],
   [/^\/highticketsales/, 'Coaching'],
   [/^\/one-to-one/, 'Coaching'],

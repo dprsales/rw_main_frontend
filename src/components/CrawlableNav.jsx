@@ -10,7 +10,7 @@ const CRAWLABLE_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Coaching', to: '/coaching' },
   { label: 'One-to-One Mentoring', to: '/one-to-one' },
-  { label: 'Luxury Sales Mastery', to: '/luxarysales' },
+  { label: 'Luxury Sales Mastery', to: '/luxurysales' },
   { label: 'High Ticket Sales Mastery', to: '/highticketsales' },
   { label: 'Business Consulting', to: '/consulting' },
   { label: 'Branding and Marketing', to: '/brandconsulting' },

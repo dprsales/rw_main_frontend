@@ -22,7 +22,7 @@ export const ROUTE_SEO = {
     description:
       '1,200 sales professionals coached across 16 years. Luxury real estate sales coaching in Hyderabad for developers, sales leadership, and top closers.',
   },
-  '/luxarysales': {
+  '/luxurysales': {
     title: 'Luxury Sales Mastery | Sales Coaching | Rajiv Williams',
     description:
       'Luxury buyer psychology, premium positioning, and high-value closing for developers and luxury real-estate sales professionals in Hyderabad.',

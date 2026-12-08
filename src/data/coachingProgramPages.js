@@ -11,7 +11,7 @@ import mentoringImage from '../assets/site/hero-one-to-one.jpg'
 import { COACHING_PROGRAMS } from './content'
 
 export const COACHING_PROGRAM_PATHS = [
-  '/luxarysales',
+  '/luxurysales',
   '/highticketsales',
   '/one-to-one',
 ]
@@ -20,8 +20,8 @@ const COVERS = [luxuryImage, highTicketImage, mentoringImage]
 
 const EXTRAS = [
   {
-    path: '/luxarysales',
-    slug: 'luxarysales',
+    path: '/luxurysales',
+    slug: 'luxurysales',
     eyebrow: 'Sales Coaching · Programme I',
     titleLines: ['Luxury Sales', 'Mastery'],
     objectPosition: '68% 42%',

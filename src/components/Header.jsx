@@ -52,7 +52,7 @@ const MEGA_GROWTH_ITEMS = [
     panelTitleKey: 'mega.coachingPanelTitle', panelDescKey: 'mega.coachingPanelDesc', icon: Users,
     children: [
       { key: 'nav.programOneToOne', label: 'One-to-One Mentoring', to: '/one-to-one', descKey: 'mega.programOneToOneDesc', icon: Users },
-      { key: 'nav.programMastery', label: 'Luxury Sales Mastery', to: '/luxarysales', descKey: 'mega.programMasteryDesc', icon: Gem },
+      { key: 'nav.programMastery', label: 'Luxury Sales Mastery', to: '/luxurysales', descKey: 'mega.programMasteryDesc', icon: Gem },
       { key: 'nav.programHighTicket', label: 'High Ticket Sales Mastery', to: '/highticketsales', descKey: 'mega.programHighTicketDesc', icon: Layers },
     ],
   },

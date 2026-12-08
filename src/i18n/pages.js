@@ -345,7 +345,7 @@ const SEO_ROUTES = {
   '/about': 'portfolio',
   '/contact': 'contact',
   '/coaching': 'coaching',
-  '/luxarysales': 'coaching',
+  '/luxurysales': 'coaching',
   '/luxurysales': 'coaching',
   '/highticketsales': 'coaching',
   '/one-to-one': 'coaching',
