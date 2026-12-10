@@ -13,7 +13,8 @@ import PageIntro from '../components/PageIntro'
 import SectionHead, { CenteredHead } from '../components/SectionHead'
 import { useSmoothScroll } from '../hooks/useSmoothScroll'
 import { useLang } from '../i18n/LangProvider'
-import { CAREER_CATEGORIES, CAREER_REASONS, CAREER_ROLES, activeHiringCampaigns } from '../data/content'
+import { CAREER_CATEGORIES, CAREER_REASONS, CAREER_ROLES } from '../data/content'
+import { useHiringCampaigns } from '../data/hiring'
 import { CAREERS_INTEREST } from '../data/booking'
 import { CRM_PRIORITY_TITLES, careerRolePath, fetchRoles } from '../data/jobs'
 import { FOOTER_LINKS, mono, serif } from '../theme'
@@ -59,8 +60,8 @@ function levelRank(level = '') {
   if (l.includes('senior')) return 5
   return 99
 }
-function roleOrder(role) {
-  const hiring = activeHiringCampaigns().findIndex((row) => row.title === role.title)
+function roleOrder(role, campaigns = []) {
+  const hiring = campaigns.findIndex((row) => row.title === role.title)
   if (hiring !== -1) return hiring
   if (role.title === 'Social Media Intern') return 10
   const pinned = CRM_PRIORITY_TITLES.indexOf(role.title)
@@ -74,7 +75,8 @@ function roleEngagement(role, t) {
   if (blob.includes('intern')) return t('careers.role.internship')
   return t('careers.role.fulltime')
 }
-const bySeniority = (roles) => [...roles].sort((a, b) => roleOrder(a) - roleOrder(b))
+/* Roles with a live hiring poster come first, in the poster order HR set in admin. */
+const bySeniority = (roles, campaigns) => [...roles].sort((a, b) => roleOrder(a, campaigns) - roleOrder(b, campaigns))
 
 /* One card per job: 'Sr. Sales Executive' and 'Sr Sales Executive' (or 'Senior Sales
    Executive') in the same city are the same opening, whether the repeat comes from the
@@ -123,6 +125,7 @@ export default function Careers() {
     title: t(`careers.reason.${i}.title`),
     body: t(`careers.reason.${i}.body`),
   })), [t])
+  const { campaigns: hiringCampaigns } = useHiringCampaigns()
   const [filter, setFilter] = useState(ALL)
   const [visibleCount, setVisibleCount] = useState(ROLES_PER_PAGE)
 
@@ -145,7 +148,7 @@ export default function Careers() {
 
   // Only categories with an open role get a tab.
   const tabs = [ALL, ...categories.filter((c) => openRoles.some((r) => r.category === c))]
-  const roles = bySeniority(filter === ALL ? openRoles : openRoles.filter((role) => role.category === filter))
+  const roles = bySeniority(filter === ALL ? openRoles : openRoles.filter((role) => role.category === filter), hiringCampaigns)
   const visibleRoles = roles.slice(0, visibleCount)
   const roleOptions = openRoles.map((role) => role.title)
 

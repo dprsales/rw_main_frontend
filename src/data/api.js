@@ -120,6 +120,9 @@ export const getProjectBySlug = (slug, opts) =>
   request(`/projects/${encodeURIComponent(slug)}`, { timeoutMs: READ_TIMEOUT_MS, ...opts })
 
 // 4. BLOGS — same API as the rest of the site. Image paths need `cdn()`.
+export const getHiringPosts = (opts) =>
+  request('/hiring-posts', { timeoutMs: READ_TIMEOUT_MS, ...opts }).then((r) => (Array.isArray(r) ? r : []))
+
 export const getBlogs = (opts) =>
   request('/blogs', { timeoutMs: READ_TIMEOUT_MS, ...opts }).then((r) => r?.blogs ?? [])
 
