@@ -79,15 +79,35 @@ jobs:
             -i ~/.ssh/deploy-key -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
             "mkdir -p $REMOTE_DIR"
 
-      # Use dist/. so hidden files (.htaccess) upload too. dist/* skips them.
+      # One compressed file instead of ~380 separate scp transfers (that took 6+ minutes and left
+      # the site half-updated: new pages asking for scripts that had not arrived yet).
+      - name: Pack the build
+        run: tar -czf site.tgz -C dist .
+
       - name: Upload build to Hostinger (test)
         run: |
           scp -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 \
-            -i ~/.ssh/deploy-key -P "$SSH_PORT" -r dist/. "$SSH_USER@$SSH_HOST:$REMOTE_DIR/"
+            -i ~/.ssh/deploy-key -P "$SSH_PORT" site.tgz "$SSH_USER@$SSH_HOST:rw-test-site.tgz"
 
-      # Hostinger parks new folders with default.php (Coming soon). Remove it so index.html wins.
-      - name: Remove Coming soon default.php and fix permissions
+      # Unpack beside the site, then copy scripts and styles first and pages last, so a page never
+      # points at a script that is not there yet. Old scripts stay for 14 days, so a tab someone
+      # already has open keeps working. Hostinger parks new folders with default.php (Coming soon);
+      # remove it so index.html wins.
+      - name: Put the new build live and fix permissions
         run: |
           ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 \
-            -i ~/.ssh/deploy-key -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
-            "cd $REMOTE_DIR && rm -f default.php && test -f index.html && echo 'index.html OK' && ls -la | head -40 && chmod 755 assets fonts 2>/dev/null || true; chmod 644 assets/* fonts/* index.html robots.txt sitemap.xml .htaccess 2>/dev/null || true"
+            -i ~/.ssh/deploy-key -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "set -e
+              NEW=\$HOME/rw-test-next
+              rm -rf \$NEW && mkdir -p \$NEW
+              tar -xzf \$HOME/rw-test-site.tgz -C \$NEW
+              test -f \$NEW/index.html
+              mkdir -p $REMOTE_DIR/assets $REMOTE_DIR/fonts
+              cp -R \$NEW/assets/. $REMOTE_DIR/assets/
+              cp -R \$NEW/fonts/. $REMOTE_DIR/fonts/ 2>/dev/null || true
+              cp -R \$NEW/. $REMOTE_DIR/
+              rm -f $REMOTE_DIR/default.php
+              find $REMOTE_DIR/assets -type f -mtime +14 -delete
+              find $REMOTE_DIR -type d -exec chmod 755 {} +
+              find $REMOTE_DIR -type f -exec chmod 644 {} +
+              rm -rf \$NEW \$HOME/rw-test-site.tgz
+              echo 'Test site updated'"

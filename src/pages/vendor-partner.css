@@ -22,7 +22,7 @@
       rgba(11, 10, 9, 0.55) 68%,
       rgba(11, 10, 9, 0.35) 100%
     ),
-    url('../assets/site/vendor-partner-hero.png') 78% center / cover no-repeat;
+    url('../assets/site/vendor-partner-hero.webp') 78% center / cover no-repeat;
 }
 
 .rw-vp-hero::after {
@@ -91,7 +91,7 @@
   .rw-vp-hero::before {
     background:
       linear-gradient(rgba(11, 10, 9, 0.9), rgba(11, 10, 9, 0.82)),
-      url('../assets/site/vendor-partner-hero.png') 72% center / cover no-repeat;
+      url('../assets/site/vendor-partner-hero.webp') 72% center / cover no-repeat;
   }
 
   .rw-vp-hero-copy {

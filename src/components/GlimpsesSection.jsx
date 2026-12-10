@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import ImageSlot from './ImageSlot'
 import Reveal from './Reveal'
-import plateWhiteboardImage from '../assets/site/plate-whiteboard.png'
-import plateDeskImage from '../assets/site/plate-desk.png'
-import plateReadingImage from '../assets/site/plate-reading.png'
+import plateWhiteboardImage from '../assets/site/plate-whiteboard.webp'
+import plateDeskImage from '../assets/site/plate-desk.webp'
+import plateReadingImage from '../assets/site/plate-reading.webp'
 import SectionHead from './SectionHead'
 import { container, headLink } from '../styles'
 

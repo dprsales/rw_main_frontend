@@ -345,6 +345,7 @@ function sitemapXml(urls) {
 export default function seoPrerender() {
   let root = process.cwd()
   let outDir = 'dist'
+  let buildFailed = false
   return {
     name: 'rw-seo-prerender',
     apply: 'build',
@@ -352,7 +353,12 @@ export default function seoPrerender() {
       root = config.root
       outDir = path.resolve(config.root, config.build.outDir)
     },
+    buildEnd(error) {
+      buildFailed = Boolean(error)
+    },
     async closeBundle() {
+      /* A failed build has no index.html; stay quiet so Vite shows the real error. */
+      if (buildFailed) return
       const templatePath = path.join(outDir, 'index.html')
       const template = await fs.readFile(templatePath, 'utf8')
 

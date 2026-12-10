@@ -37,7 +37,7 @@
       rgba(11, 10, 9, 0.55) 68%,
       rgba(11, 10, 9, 0.35) 100%
     ),
-    url('../assets/site/brand-consulting-hero.png') 72% center / cover no-repeat;
+    url('../assets/site/brand-consulting-hero.webp') 72% center / cover no-repeat;
 }
 
 .rw-bc-hero::after {
@@ -939,7 +939,7 @@
   .rw-bc-hero::before {
     background:
       linear-gradient(rgba(11, 10, 9, 0.9), rgba(11, 10, 9, 0.82)),
-      url('../assets/site/brand-consulting-hero.png') 68% center / cover no-repeat;
+      url('../assets/site/brand-consulting-hero.webp') 68% center / cover no-repeat;
   }
 
   .rw-bc-hero-copy {
