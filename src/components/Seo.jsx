@@ -4,7 +4,7 @@
  * title/description directly for API-driven pages.
  */
 import { useEffect } from 'react'
-import { DEFAULT_SEO, ROUTE_SEO, SITE } from '../data/seo-config'
+import { DEFAULT_SEO, ROUTE_SEO, SITE, fitTitle } from '../data/seo-config'
 import { useLang } from '../i18n/LangProvider'
 import { seoRouteKey } from '../i18n/pages'
 
@@ -34,7 +34,7 @@ export default function Seo({ route, title, description, image, noindex, jsonLd 
   const { lang, t } = useLang()
   const config = route ? ROUTE_SEO[route] : null
   const seoKey = seoRouteKey(route)
-  const resolvedTitle = title || (seoKey && lang === 'te' ? t(`seo.${seoKey}.title`) : null) || config?.title || DEFAULT_SEO.title
+  const resolvedTitle = fitTitle(title || (seoKey && lang === 'te' ? t(`seo.${seoKey}.title`) : null) || config?.title || DEFAULT_SEO.title)
   const resolvedDesc = description || (seoKey && lang === 'te' ? t(`seo.${seoKey}.desc`) : null) || config?.description || DEFAULT_SEO.description
   const resolvedImage = image || config?.ogImage || SITE.ogImage
   const resolvedNoindex = noindex ?? config?.noindex ?? false
@@ -48,7 +48,7 @@ export default function Seo({ route, title, description, image, noindex, jsonLd 
     setMeta(
       'meta[name="robots"]',
       { name: 'robots' },
-      resolvedNoindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large',
+      resolvedNoindex ? 'noindex,follow' : 'index,follow,max-image-preview:large',
     )
 
     setMeta('meta[property="og:title"]', { property: 'og:title' }, resolvedTitle)

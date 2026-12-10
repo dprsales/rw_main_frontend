@@ -212,16 +212,19 @@ export const ROUTE_SEO = {
       'A 20-question, 25-minute AI interview powered by KRISAH before you speak to us. Open to any role, any stage of your career.',
   },
   '/assessment/result': {
+    noindex: true,
     title: 'Sixteen Areas of Specialisation After Your AI Assessment | Rajiv Williams',
     description:
       'The sixteen areas of specialisation, 90 to 120 minutes each, matched to the gaps your AI assessment report turns up. No tiers, no split between coaching and consulting.',
   },
   '/coaching/result': {
+    noindex: true,
     title: 'Your Coaching Assessment Result and Recommended Coaching Areas | Rajiv Williams',
     description:
       'Your assessment score and five recommended coaching starting points, with personalised development areas and all coaching specialisations from Rajiv Williams.',
   },
   '/coaching/purchase': {
+    noindex: true,
     title: 'Buy Coaching Modules, 16 Areas with Live Pricing | Rajiv Williams',
     description:
       'Select coaching modules from the sixteen areas of specialisation with live pricing. Choose fixed packages or build your own selection, then place your purchase request.',
@@ -240,6 +243,62 @@ export const ROUTE_SEO = {
   },
 }
 
+/**
+ * Admin location text comes in many shapes ("Neopolis – Kokapet – Hyderabad", " Near KIMS
+ * Hospital, At Raidurg, Gachibowli", "GREEN HILLS ROAD -  HITEC CITY"). Turn it into a short,
+ * clean "Locality, Area, Hyderabad" for titles and headings. Landmark parts ("Near ...") are
+ * dropped, "At X" becomes "X", shouting caps are calmed, and Hyderabad is added back only when
+ * the original text said Hyderabad.
+ */
+export function projectArea(loc, fallback) {
+  const raw = String(loc || fallback || '').trim()
+  if (!raw) return ''
+  const saysHyderabad = /hyderabad/i.test(raw)
+  const seen = new Set()
+  const parts = raw
+    .split(/\s*(?:,|–|—|\/|\s-\s|\s-|-\s)\s*/)
+    .map((p) => p.replace(/\s+/g, ' ').trim())
+    .filter((p) => p && !/^near\b/i.test(p))
+    .map((p) => p.replace(/^at\s+/i, ''))
+    .map((p) => (p === p.toUpperCase() && /[A-Z]{3}/.test(p) && !/^[A-Z]{2,5}$/.test(p)
+      ? p.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
+      : p))
+    .filter((p) => !/^(west|south|east|north|central)?\s*hyderabad$/i.test(p))
+    .filter((p) => {
+      const key = p.toLowerCase()
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
+    .slice(0, 2)
+  if (!parts.length) return saysHyderabad ? 'Hyderabad' : ''
+  return saysHyderabad ? `${parts.join(', ')}, Hyderabad` : parts.join(', ')
+}
+
+/* Builder brochure openings that tell Google nothing about the home ("Welcome to...", "At X, we believe..."). */
+const BROCHURE_OPENING = /^(welcome|discover|experience|live the|imagine|step into|created for|conceived to|at [^,]{2,40}, we\b)/i
+
+/**
+ * The project's Google description. Keeps the team's written summary when it reads as facts;
+ * when it is brochure copy, builds one from the project's own data (type, BHK, size, towers).
+ */
+export function projectDescription({ name, area, summary, details }) {
+  const text = String(summary || '').replace(/\s+/g, ' ').trim()
+  if (text.length >= 80 && !BROCHURE_OPENING.test(text)) return text
+  const d = details || {}
+  const bhk = [...new Set((d.bhk || []).filter(Boolean))].sort((a, b) => a - b)
+  const [lo, hi] = d.sqft || []
+  const fmt = (n) => Number(n).toLocaleString('en-IN')
+  const kind = /villa/i.test(d.propertyType || '') ? 'villas' : /apart/i.test(d.propertyType || '') ? 'apartments' : 'homes'
+  const facts = [
+    bhk.length ? `${bhk.join(', ')} BHK ${kind}` : `Luxury ${kind}`,
+    lo ? (hi && hi !== lo ? `of about ${fmt(lo)} to ${fmt(hi)} sq ft` : `of about ${fmt(lo)} sq ft`) : '',
+  ].filter(Boolean).join(' ')
+  const towers = Number(d.towers) > 1 && kind !== 'villas' ? ` across ${d.towers} towers` : ''
+  const where = area ? ` in ${area}` : ''
+  return `${name}${where}: ${facts}${towers}. See floor plans, amenities and location, and book a site visit with Rajiv Williams.`
+}
+
 /** Project detail pages get their title from API data; this is the shape. */
 export function projectSeo(project) {
   const name = project?.title || project?.name || 'Project'
@@ -251,3 +310,75 @@ export function projectSeo(project) {
 }
 
 export const DEFAULT_SEO = ROUTE_SEO['/']
+
+/**
+ * Google cuts titles at about 60 characters. When the page's own words already fill that,
+ * drop the " | Rajiv Williams" tail so the part that matters is what shows in results.
+ */
+export function fitTitle(title) {
+  const t = String(title || '')
+  const tail = ' | Rajiv Williams'
+  return t.length > 62 && t.endsWith(tail) ? t.slice(0, -tail.length) : t
+}
+
+/**
+ * The page's visible H1, as React renders it on the live site. The build prerender writes this
+ * into each route's static HTML so crawlers that skip JavaScript still see the same heading.
+ * Keep it in step with the page when the hero copy changes.
+ */
+export const ROUTE_H1 = {
+  '/': 'The sales mentor who shapes the market.',
+  '/coaching': 'Your team members. Your customers. Value both.',
+  '/luxurysales': 'Luxury Sales Mastery',
+  '/highticketsales': 'High Ticket Sales Mastery',
+  '/one-to-one': 'One-to-One Mentoring',
+  '/investmentadvisory': 'Projects with clarity and trust.',
+  '/consulting': '₹2,700+ Cr sold, quietly. Built for absorption, not brochures.',
+  '/brandconsulting': 'Brand consulting for developers who sell on trust',
+  '/socialmedia': 'Social media that sells for Hyderabad real estate brands',
+  '/happeninghyderabad': 'Reach the people who build Hyderabad.',
+  '/happeninghyderabad/form': 'Feature brief',
+  '/realty': 'We take ownership of the sale.',
+  '/listings': 'Upload your property for free.',
+  '/careers': 'Anyone can sell a flat. We are hiring people who can hold a room.',
+  '/careers/apply': 'Apply to Team RW.',
+  '/vendorpartner': 'Vendors, freelancers & consultants. Register with us now.',
+  '/channelpartner': 'Sell luxury inventory with the people who move it.',
+  '/articles': 'Readings from a live market.',
+  '/content-library': 'Sales carousels to learn from.',
+  '/gallery': 'Talks from the sales floor.',
+  '/faqs': 'The questions people ask first.',
+  '/about': 'The practitioner behind the standard.',
+  '/contact': 'Write to us. We read every note.',
+  '/privacy-policy': 'Privacy Policy',
+  '/terms': 'Terms of Use',
+  '/channelpartner/terms': 'Channel Partner Terms',
+  '/start': 'Tell us who you are. We’ll point you in the right direction.',
+  '/form': 'Coaching your team, consulting on your process, or a sales mandate with us.',
+  '/assessment': 'How ready are you for the interview?',
+  '/coaching/result': 'Your next level starts here.',
+  '/assessment/result': 'Welcome back. Your interview is complete.',
+}
+
+/**
+ * Routes the build does not write a static page for: old addresses the app redirects away from
+ * (their entries above stay for the Telugu SEO map) and signed-in listing screens.
+ */
+export const PRERENDER_SKIP = [
+  '/partner',
+  '/partner/terms',
+  '/project-hyderabad',
+  '/brandingconsulting',
+  '/consulting/brand-consulting',
+  '/realty/portfolio',
+  '/realty/listings',
+  '/coaching/form',
+  '/consulting/form',
+  '/realty/form',
+  '/templates',
+  '/listings/login',
+  '/listings/dashboard',
+]
+
+/** Second address for the same page. The static copy points its canonical at the main one. */
+export const ROUTE_ALIASES = {}

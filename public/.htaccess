@@ -7,6 +7,16 @@
   RewriteEngine On
   RewriteBase /
 
+  # One address for Google: the bare domain answered with the full site, so every page
+  # existed twice. Send it to www (the canonical host). Only this exact host, so
+  # test.rajivwilliams.com and other subdomains are untouched.
+  RewriteCond %{HTTP_HOST} ^rajivwilliams\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.rajivwilliams.com/$1 [R=301,L]
+
+  # An old copy of the home page still lives in a /new folder and Google lists it.
+  # Point it (and anything under it) at the real home page.
+  RewriteRule ^new(/.*)?$ https://www.rajivwilliams.com/ [R=301,L]
+
   # A legacy WordPress install used to live in /coaching/ on the main domain
   # (coaching.rajivwilliams.com). A real folder named "coaching" still exists in
   # the web root, and Apache's automatic "add trailing slash" redirect handed
@@ -21,18 +31,24 @@
   RewriteCond %{HTTP_USER_AGENT} (facebookexternalhit|WhatsApp|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot) [NC]
   RewriteRule ^happeninghyderabad/?$ /happeninghyderabad-crawler.html [L]
 
+  # Each route's own SEO copy (title, description, canonical, H1), written at
+  # build time by scripts/seo-prerender.js as <route>.html. Serve it first, so
+  # "view source", Google and link previews see that page, not the home page.
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+
   # The page assets live in a real /happeninghyderabad folder. A direct visit to
   # /happeninghyderabad or /happeninghyderabad/ was served as that folder and
   # returned 403. Send the page itself to the app before the folder check.
-  RewriteRule ^happeninghyderabad/?$ /index.html [L]
+  RewriteRule ^happeninghyderabad/?$ /app-shell.html [L]
 
   # Live app routes - these always render the SPA, even if a folder with the
   # same name exists in the web root:
-  RewriteRule ^coaching/?$ /index.html [L]
-  RewriteRule ^coaching/result(?:/[^/]*)?/?$ /index.html [L]
-  RewriteRule ^coaching/purchase/?$ /index.html [L]
-  RewriteRule ^assessment/?$ /index.html [L]
-  RewriteRule ^assessment/result/?$ /index.html [L]
+  RewriteRule ^coaching/?$ /app-shell.html [L]
+  RewriteRule ^coaching/result(?:/[^/]*)?/?$ /app-shell.html [L]
+  RewriteRule ^coaching/purchase/?$ /app-shell.html [L]
+  RewriteRule ^assessment/?$ /app-shell.html [L]
+  RewriteRule ^assessment/result/?$ /app-shell.html [L]
 
   # A leftover /portfolio directory fights the slash: /portfolio 301s to
   # /portfolio/ and that 301s straight back. Send both at the real page
@@ -54,8 +70,9 @@
   RewriteRule ^assets/ - [R=404,L]
 
   # Everything else (e.g. /consulting, /realty, /coaching/result/3) is handled
-  # by the React router -> fetch index.html.
-  RewriteRule ^ index.html [L]
+  # by the React router. app-shell.html is index.html without the home page's
+  # og:url, so an unlisted route does not claim to be the home page.
+  RewriteRule ^ app-shell.html [L]
 </IfModule>
 
 # --- Correct MIME types (hosts sometimes mis-serve .js as text/html) ---
@@ -89,7 +106,8 @@ AddType application/json .json
     Header set Cache-Control "public, max-age=300"
   </Files>
 
-  # Never cache pages, so a new build shows at once and no page keeps pointing at old scripts.
+  # Never cache pages (index.html and every prerendered route page), so a new build shows at once
+  # and no page keeps pointing at scripts from an older build.
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"
