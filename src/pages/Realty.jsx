@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import skylineImage from '../assets/site/skyline.png'
+import skylineImage from '../assets/site/skyline.webp'
 import priyankaImage from '../assets/site/panda.png'
 import priyankaSignature from '../assets/site/panda-sign.png'
 import iraLogo from '../assets/site/LOGOS/ira.svg'

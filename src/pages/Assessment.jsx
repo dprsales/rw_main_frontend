@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import skylineImage from '../assets/site/skyline.png'
+import skylineImage from '../assets/site/skyline.webp'
 import goldWatermark from '../assets/site/rw-logo-ccr.png'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
@@ -20,8 +20,8 @@ import { FOOTER_LINKS, mono, serif } from '../theme'
 import { fs,
   container, eyebrow, note, sectionHeading, sectionRule, statLabel,
 } from '../styles'
-import krisahHero from '../assets/site/krisah-hero.png'
-import krisahHeroMobile from '../assets/site/krisah-hero-mobile.png'
+import krisahHero from '../assets/site/krisah-hero.webp'
+import krisahHeroMobile from '../assets/site/krisah-hero-mobile.webp'
 import krisahInterviewVisual from '../assets/site/krisah-interview-left-visual.png'
 
 /* Indicative sample scores — labels come from the language file. */

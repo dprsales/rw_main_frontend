@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import careersHero from '../assets/site/careers-hero.png'
-import cultureImage from '../assets/site/the-floor.png'
+import careersHero from '../assets/site/careers-hero.webp'
+import cultureImage from '../assets/site/the-floor.webp'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import Seo from '../components/Seo'

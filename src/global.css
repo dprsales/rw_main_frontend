@@ -1649,7 +1649,7 @@ html[lang="te"] .rw-chip-caption-text { line-height: 1.55; }
   content: ''; position: absolute; inset: 0; z-index: 0;
   background:
     linear-gradient(rgba(11,10,9,.68), rgba(11,10,9,.68)),
-    url('./assets/site/project-location-bg.png') center / cover no-repeat;
+    url('./assets/site/project-location-bg.webp') center / cover no-repeat;
   opacity: 2; pointer-events: none;
   -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 76%);
   mask-image: radial-gradient(ellipse at center, #000 40%, transparent 76%);
@@ -4985,7 +4985,7 @@ html[lang="te"] .rw-contact-row {
       rgba(11,10,9,.92) 44%,
       rgba(11,10,9,.74) 68%,
       rgba(11,10,9,.30) 100%),
-    url('./assets/site/hero-slider-consulting.png') center / cover no-repeat;
+    url('./assets/site/hero-slider-consulting.webp') center / cover no-repeat;
   pointer-events: none;
 }
 /* Fades the photograph into the page background rather than cutting it off. */
@@ -5069,7 +5069,7 @@ html[lang="te"] .rw-contact-row {
   .rw-consulting-hero::before {
     background:
       linear-gradient(rgba(11,10,9,.90), rgba(11,10,9,.82)),
-      url('./assets/site/hero-slider-consulting.png') 58% center / cover no-repeat;
+      url('./assets/site/hero-slider-consulting.webp') 58% center / cover no-repeat;
   }
   .rw-consulting-hero-copy { padding-top: 64px; padding-bottom: 28px; }
   .rw-consulting-hero-title { max-width: 13em; }
