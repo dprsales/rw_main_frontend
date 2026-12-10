@@ -1957,7 +1957,7 @@ a.rw-panel-link:hover .rw-panel-chevron { color: var(--copper); transform: trans
 }
 .rw-footer-brand-name {
   margin: 12px 0 0;
-  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   font-weight: 500;
   font-size: clamp(18px, 1.8vw, 22px);
   letter-spacing: 0.02em;
@@ -5448,7 +5448,7 @@ html[lang="te"] .rw-contact-row {
   min-width: 0;
 }
 .rw-header-brand .rw-brand-name {
-  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   font-weight: 500;
   font-size: clamp(15px, 1.35vw, 18px);
   letter-spacing: 0.02em;

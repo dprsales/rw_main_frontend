@@ -147,7 +147,7 @@ export const chrome = {
     'footer.listingsGo': 'Browse listings \u2192',
     'footer.listProperty': 'Buy, Sell, Rent',
     'footer.listPropertyGo': 'Buy, Sell, Rent \u2192',
-    'brand.legalName': 'Rajiv Williams',
+    'brand.legalName': 'RW Realty',
     'footer.lede': 'Luxury sales coaching, consulting, and exclusive mandates. Built in Hyderabad for teams that sell at the top of the market.',
     'footer.cta': 'Book a call',
     'footer.col.work': 'Work with us',
@@ -311,7 +311,7 @@ export const chrome = {
     'footer.col.contact': '\u0c38\u0c02\u0c2a\u0c4d\u0c30\u0c26\u0c3f\u0c02\u0c1a\u0c02\u0c21\u0c3f',
     'footer.whatsapp': 'WhatsApp',
     'footer.place': 'Hyderabad, Telangana, India',
-    'brand.legalName': 'Rajiv Williams',
+    'brand.legalName': 'RW Realty',
     'footer.copy': '\u00a9 2026 Rajiv Williams. \u0c05\u0c28\u0c4d\u0c28\u0c3f \u0c39\u0c15\u0c4d\u0c15\u0c41\u0c32\u0c41 \u0c30\u0c15\u0c4d\u0c37\u0c3f\u0c24\u0c02.',
   },
 }

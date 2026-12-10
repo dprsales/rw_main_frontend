@@ -677,7 +677,7 @@ export default function Header() {
           display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24,
         }}
       >
-        <Link to="/" className="rw-header-brand" aria-label="Rajiv Williams home">
+        <Link to="/" className="rw-header-brand" aria-label="RW Realty home">
           <Wordmark />
           <span className="rw-brand-name">{t('brand.legalName')}</span>
         </Link>
