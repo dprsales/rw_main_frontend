@@ -77,6 +77,13 @@ AddType application/json .json
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
 
+  # Admin (admin.rajivwilliams.com) reads the careers role list for the Hiring posters form.
+  # Public data, so any origin may read it. Short cache so a new build shows within minutes.
+  <Files "careers-roles.json">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "public, max-age=300"
+  </Files>
+
   # Never cache index.html so new builds appear immediately after CDN purge.
   <FilesMatch "index\.html$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
