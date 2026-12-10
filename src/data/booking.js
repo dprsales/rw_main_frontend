@@ -35,7 +35,7 @@ export function formPathForRoute(pathname = '/') {
     || path.startsWith('/developers/sales-training')
     || path.startsWith('/assessment')
     || path.startsWith('/result')
-    || path.startsWith('/luxarysales')
+    || path.startsWith('/luxurysales')
     || path.startsWith('/luxurysales')
     || path.startsWith('/highticketsales')
     || path === '/one-to-one'
@@ -121,7 +121,7 @@ export function guidanceSummary(g) {
 // so the team sees e.g. "RW Realty Page" with no internal jargon.
 const PAGE_AREAS = [
   [/^\/coaching/, 'Coaching'],
-  [/^\/luxarysales/, 'Coaching'],
+  [/^\/luxurysales/, 'Coaching'],
   [/^\/luxurysales/, 'Coaching'],
   [/^\/highticketsales/, 'Coaching'],
   [/^\/one-to-one/, 'Coaching'],
@@ -138,6 +138,7 @@ const PAGE_AREAS = [
   [/^\/project-hyderabad/, 'Investment Advisory'],
   [/^\/hiring/, 'Careers'],
   [/^\/careers/, 'Careers'],
+  [/^\/channelpartner/, 'Partner'],
   [/^\/partner/, 'Partner'],
   [/^\/templates/, 'Templates'],
   [/^\/content-library/, 'Content Library'],
@@ -214,8 +215,16 @@ async function submitApplication(form) {
   fd.append('number', toPhoneDigits(form.phone))
   fd.append('coverLetter', form.message?.trim() || 'Resume attached.')
   if (form.jobId) fd.append('jobId', form.jobId)
-  const experience = form.experience === 'Other' ? form.experienceCustom : form.experience
-  if (experience?.trim()) fd.append('experience', experience.trim())
+  const experienceRaw = form.experience === 'Other' ? form.experienceCustom : form.experience
+  const experience = String(experienceRaw || '').trim()
+  if (experience) {
+    let experienceLabel = experience
+    if (/^\d{1,2}$/.test(experience)) {
+      const n = Number(experience)
+      experienceLabel = n === 0 ? 'Fresher (0 years)' : n === 1 ? '1 year' : `${n} years`
+    }
+    fd.append('experience', experienceLabel)
+  }
   ;['currentCtc', 'expectedCtc', 'currentLocation', 'noticePeriod', 'relocation', 'workMode', 'applicationSource', 'referredBy', 'applicationSourceOther', 'ref1Name', 'ref1Number', 'ref1Relationship', 'ref2Name', 'ref2Number', 'ref2Relationship',
     // Character/mindset short answers + raw HEXACO answers (careers apply page).
     // Trait scores are computed on the server from hexacoAnswers, not sent here.

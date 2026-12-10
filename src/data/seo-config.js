@@ -22,7 +22,7 @@ export const ROUTE_SEO = {
     description:
       '1,200 sales professionals coached across 16 years. Luxury real estate sales coaching in Hyderabad for developers, sales leadership, and top closers.',
   },
-  '/luxarysales': {
+  '/luxurysales': {
     title: 'Luxury Sales Mastery | Sales Coaching | Rajiv Williams',
     description:
       'Luxury buyer psychology, premium positioning, and high-value closing for developers and luxury real-estate sales professionals in Hyderabad.',
@@ -72,6 +72,11 @@ export const ROUTE_SEO = {
     ogImageHeight: 630,
     ogImageType: 'image/jpeg',
     ogImageAlt: 'Happening Hyderabad, city stories from Team RW',
+    ogImage: '/happeninghyderabad/og.jpg',
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageType: 'image/jpeg',
+    ogImageAlt: 'Happening Hyderabad, city stories from Team RW',
   },
   /* Legacy paths; app redirects to /brandconsulting. */
   '/brandingconsulting': {
@@ -103,7 +108,7 @@ export const ROUTE_SEO = {
   '/listings': {
     title: 'Upload Your Property Free | RW Realty',
     description:
-      'Upload your Hyderabad property free. We market it. 3% professional fee only when the sale closes with us.',
+      'Upload your Hyderabad property for free. We verify it and show it to serious buyers.',
   },
   '/listings/login': {
     title: 'Listing Login | RW Realty',
@@ -153,6 +158,11 @@ export const ROUTE_SEO = {
     description:
       'Vendors share a profile photo, what they offer, and links to their work. We review every submission.',
   },
+  '/channelpartner': {
+    title: 'Channel Partners, Sell Luxury Inventory | Rajiv Williams',
+    description:
+      'Exclusive RW Realty mandates, golden-rate commissions, in-house sales training and warm leads. Apply to become a channel partner with us.',
+  },
   '/partner': {
     title: 'Channel Partners, Sell Luxury Inventory | Rajiv Williams',
     description:
@@ -197,6 +207,11 @@ export const ROUTE_SEO = {
     title: 'Terms of Use | Team RW · Rajiv Williams',
     description:
       'Terms of Use for the Team RW website, including forms, assessments, chat widgets and related online tools.',
+  },
+  '/channelpartner/terms': {
+    title: 'Channel Partner Terms | Team RW · Rajiv Williams',
+    description:
+      'Terms for Team RW channel partner applications: eligibility, documents, review, commissions and how a partnership starts.',
   },
   '/partner/terms': {
     title: 'Channel Partner Terms | Team RW · Rajiv Williams',
@@ -273,7 +288,7 @@ export const ROUTE_H1 = {
   '/brandconsulting': 'Brand consulting for developers who sell on trust',
   '/socialmedia': 'Social media that sells for Hyderabad real estate brands',
   '/happeninghyderabad': 'Reach the people who build Hyderabad.',
-  '/luxarysales': 'Luxury Sales Mastery',
+  '/luxurysales': 'Luxury Sales Mastery',
   '/highticketsales': 'High Ticket Sales Mastery',
   '/one-to-one': 'One-to-One Mentoring',
   '/about': 'The practitioner behind the standard.',
@@ -286,12 +301,12 @@ export const ROUTE_H1 = {
   '/content-library': 'Sales carousels to learn from.',
   '/gallery': 'Talks from the sales floor.',
   '/faqs': 'The questions people ask first.',
-  '/partner': 'Sell luxury inventory with the people who move it.',
+  '/channelpartner': 'Sell luxury inventory with the people who move it.',
   '/vendorpartner': 'Tell us about your business.',
   '/listings': 'Upload your property. 3% only when it sells.',
   '/privacy-policy': 'Privacy Policy',
   '/terms': 'Terms of Use',
-  '/partner/terms': 'Channel Partner Terms',
+  '/channelpartner/terms': 'Channel Partner Terms',
 }
 
 /**
@@ -300,6 +315,8 @@ export const ROUTE_H1 = {
  * signed-in listing screens.
  */
 export const PRERENDER_SKIP = [
+  '/partner',
+  '/partner/terms',
   '/coaching',
   '/consulting',
   '/realty',

@@ -280,7 +280,7 @@ export default function Partner() {
 
   return (
     <>
-      <Seo route="/partner" />
+      <Seo route="/channelpartner" />
       <Header />
 
       {/* Intro */}
@@ -518,7 +518,7 @@ export default function Partner() {
                     />
                     <span>
                       {t('partner.terms.before')}{' '}
-                      <Link to="/partner/terms" target="_blank" rel="noreferrer">{t('partner.terms.link')}</Link>
+                      <Link to="/channelpartner/terms" target="_blank" rel="noreferrer">{t('partner.terms.link')}</Link>
                       {' '}{t('partner.terms.mid')}{' '}
                       <Link to="/privacy-policy" target="_blank" rel="noreferrer">{t('partner.terms.privacy')}</Link>
                       {t('partner.terms.after')}

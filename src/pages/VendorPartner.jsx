@@ -5,7 +5,7 @@ import Seo from '../components/Seo'
 import Reveal from '../components/Reveal'
 import BorderGlow from '../components/BorderGlow'
 import { getErrorMessage, submitVendorPartner } from '../data/api'
-import { FOOTER_LINKS, mono, serif, text, WHATSAPP } from '../theme'
+import { FOOTER_LINKS, serif, text, WHATSAPP } from '../theme'
 import { blockHeading, ctaCopper, eyebrow, fs, note, sectionHeading, sectionRule } from '../styles'
 import { useLang } from '../i18n/LangProvider'
 import '../form/form.css'
@@ -184,9 +184,6 @@ export default function VendorPartner() {
       <Header />
       <section className="rw-vp-hero" aria-labelledby="vp-hero-title">
         <div className="rw-vp-hero-copy rw-pad">
-          <p className="rw-vp-eyebrow" style={{ fontFamily: mono }}>
-            {t('vendor.eyebrow')}
-          </p>
           <h1 id="vp-hero-title" className="rw-vp-title" style={{ fontFamily: serif }}>
             <span>{t('vendor.h1.a').trim()}</span>
             <span className="rw-vp-title-italic">{t('vendor.h1.b')}</span>

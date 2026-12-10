@@ -73,7 +73,7 @@ const LEGAL_LINKS = [
   { label: 'FAQs', to: '/faqs', muted: true },
   { label: 'Privacy Policy', to: '/privacy-policy', muted: true, legal: true },
   { label: 'Terms of Use', to: '/terms', muted: true, legal: true },
-  { label: 'Channel Partner Terms', to: '/partner/terms', muted: true, legal: true },
+  { label: 'Channel Partner Terms', to: '/channelpartner/terms', muted: true, legal: true },
 ]
 
 const VENDOR_PARTNER_LINK = { label: 'Vendor Partner', to: '/vendorpartner', muted: true }
@@ -99,7 +99,7 @@ export const HOME_FOOTER_LINKS = [
   { label: "Rajiv's Notes →", to: '/notes', muted: true },
   { label: 'About →', to: '/about', muted: true },
   { label: 'Careers →', to: '/careers', muted: true },
-  { label: 'Channel Partners →', to: '/partner', muted: true },
+  { label: 'Channel Partners →', to: '/channelpartner', muted: true },
   { ...VENDOR_PARTNER_LINK, label: 'Vendor Partner →' },
   ...LEGAL_LINKS,
 ]

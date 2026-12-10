@@ -170,9 +170,9 @@ export default function App() {
           <Route path="/reviews" element={<SitemapHub />} />
 
           <Route path="/coaching" element={<Navigate to="/developers/sales-training" replace />} />
-          {/* Programme landings (Three Ways In). Spelling /luxarysales kept as the share URL. */}
-          <Route path="/luxarysales" element={<CoachingProgram />} />
-          <Route path="/luxurysales" element={<Navigate to="/luxarysales" replace />} />
+          {/* Programme landings (Three Ways In). /luxarysales is the old misspelt share URL, kept as a redirect. */}
+          <Route path="/luxurysales" element={<CoachingProgram />} />
+          <Route path="/luxarysales" element={<Navigate to="/luxurysales" replace />} />
           <Route path="/highticketsales" element={<CoachingProgram />} />
           <Route path="/one-to-one" element={<CoachingProgram />} />
           {/* KRISAH returns here after the assessment — the route maps to a score scenario. */}
@@ -205,7 +205,8 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<Terms />} />
-          <Route path="/partner/terms" element={<PartnerTerms />} />
+          <Route path="/channelpartner/terms" element={<PartnerTerms />} />
+          <Route path="/partner/terms" element={<Navigate to="/channelpartner/terms" replace />} />
           {/* /start is the guided finder on its own page; service pages link here with ?who= */}
           <Route path="/start" element={<Start />} />
           {/* Service forms live on landing pages at #enquire. Old /…/form URLs redirect there. */}
@@ -221,7 +222,8 @@ export default function App() {
           <Route path="/forms/brandingconsultingchecklist" element={<Navigate to="/brandconsultingchecklist" replace />} />
           <Route path="/brandingconsultingchecklist" element={<Navigate to="/brandconsultingchecklist" replace />} />
           <Route path="/realty/portfolio" element={<Navigate to="/about" replace />} />
-          <Route path="/partner" element={<Partner />} />
+          <Route path="/channelpartner" element={<Partner />} />
+          <Route path="/partner" element={<Navigate to="/channelpartner" replace />} />
           <Route path="/vendorpartner" element={<VendorPartner />} />
           {/* Legacy nested / spelling URLs → clean name-based paths */}
           <Route path="/brandingconsulting" element={<Navigate to="/brandconsulting" replace />} />

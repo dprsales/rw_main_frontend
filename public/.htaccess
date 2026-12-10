@@ -45,6 +45,10 @@
   # before Apache treats the folder as the destination.
   RewriteRule ^portfolio/?$ /realty/portfolio [R=301,L]
 
+  # Channel partners page is /channelpartner. Keep old /partner links alive.
+  RewriteRule ^partner/terms/?$ /channelpartner/terms [R=301,L]
+  RewriteRule ^partner/?$ /channelpartner [R=301,L]
+
   # Serve real files and directories as-is (assets, fonts, images, robots, etc.)
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d

@@ -52,7 +52,7 @@ export const HUBS = {
       { to: '/developers/sales-training', label: 'Sales training' },
       { to: '/developers/investment-advisory', label: 'Investment advisory' },
       { to: '/developers/case-studies', label: 'Case studies' },
-      { to: '/partner', label: 'Channel partners' },
+      { to: '/channelpartner', label: 'Channel partners' },
     ],
   },
   '/insights': {

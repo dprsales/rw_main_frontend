@@ -66,16 +66,16 @@ jobs:
           ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 \
             -i ~/.ssh/deploy-key -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" 'echo "SSH connection works"'
 
-      # Same as the manual deploy: scp only adds/overwrites files, never deletes
-      # anything already in public_html (.htaccess, manual uploads stay intact).
+      # dist/* skips hidden files, so the live .htaccess never updated and
+      # /happeninghyderabad/ stayed a forbidden folder. dist/. includes it.
       - name: Upload build to Hostinger
         run: |
           scp -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 \
-            -i ~/.ssh/deploy-key -P "$SSH_PORT" -r dist/* "$SSH_USER@$SSH_HOST:$REMOTE_DIR/"
+            -i ~/.ssh/deploy-key -P "$SSH_PORT" -r dist/. "$SSH_USER@$SSH_HOST:$REMOTE_DIR/"
 
       # Same permission fix used manually to resolve the font loading issue
       - name: Fix file permissions
         run: |
           ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 \
             -i ~/.ssh/deploy-key -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
-            "cd $REMOTE_DIR && chmod 755 assets fonts && chmod 644 assets/* fonts/* index.html robots.txt sitemap.xml"
+            "cd $REMOTE_DIR && chmod 755 assets fonts && chmod 644 assets/* fonts/* index.html robots.txt sitemap.xml .htaccess"

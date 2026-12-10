@@ -11,7 +11,7 @@ export const SITE_MENU = [
   {
     id: 'developers',
     key: 'nav.forDevelopers',
-    paths: ['/developers', '/brandconsulting', '/socialmedia', '/partner'],
+    paths: ['/developers', '/brandconsulting', '/socialmedia', '/channelpartner'],
     items: [
       { key: 'nav.mandate', to: '/developers/sales-mandate' },
       { key: 'nav.devMarketing', to: '/brandconsulting' },
@@ -19,7 +19,7 @@ export const SITE_MENU = [
       { key: 'nav.devTraining', to: '/developers/sales-training' },
       { key: 'nav.advisory', to: '/developers/investment-advisory' },
       { key: 'nav.devCases', to: '/developers/case-studies' },
-      { key: 'nav.channelPartners', to: '/partner' },
+      { key: 'nav.channelPartners', to: '/channelpartner' },
     ],
   },
   {

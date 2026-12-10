@@ -56,7 +56,21 @@ export const CHARACTER_QUESTIONS = [
     placeholder: 'What changed, how you responded, and the outcome.',
     required: true,
   },
+  {
+    id: 'qIndependence',
+    label: 'Do you need a supervisor to bring out your best, or are you an independent player?',
+    placeholder:
+      'State your answer in your own words. Not a one-word yes or no. Share a past example if you have one.',
+    required: true,
+    // Sales field roles often work at distant sites without daily supervision.
+    salesOnly: true,
+  },
 ]
+
+/** Character prompts for the selected role. Sales-only items stay off other categories. */
+export function characterQuestionsForRole(isSales) {
+  return CHARACTER_QUESTIONS.filter((q) => !q.salesOnly || isSales)
+}
 
 /* Signed scale, neutral at 0. Reverse-scored items are negated (not `6 − a`),
  * so the raw answer already carries direction. Kept symmetric so it maps cleanly

@@ -193,7 +193,7 @@ const DEVELOPER_LINKS = [
   { labelKey: 'nav.coaching', to: '/developers/sales-training', icon: 'coaching' },
   { labelKey: 'nav.consulting', to: '/developers/sales-consulting', icon: 'consulting' },
   { labelKey: 'nav.devCases', to: '/developers/case-studies', icon: 'articles' },
-  { labelKey: 'nav.partners', to: '/partner', icon: 'partners' },
+  { labelKey: 'nav.partners', to: '/channelpartner', icon: 'partners' },
 ]
 
 const COMPANY_LINKS = [
@@ -212,7 +212,7 @@ const COMPANY_LINKS = [
 const LEGAL_LINKS = [
   { labelKey: 'footer.privacy', to: '/privacy-policy' },
   { labelKey: 'footer.terms', to: '/terms' },
-  { labelKey: 'footer.partnerTerms', to: '/partner/terms' },
+  { labelKey: 'footer.partnerTerms', to: '/channelpartner/terms' },
 ]
 
 function FooterSocialIcons() {

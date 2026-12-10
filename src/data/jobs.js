@@ -60,6 +60,14 @@ export function findRoleBySlug(roles, slug) {
   return (roles || []).find((role) => careerRoleSlug(role.title) === key) || null
 }
 
+/** True when the selected title is a Sales-category role (site work without daily supervision). */
+export function isSalesCareerRole(title, roles = CAREER_ROLES) {
+  const list = Array.isArray(roles) && roles.length ? roles : CAREER_ROLES
+  const role = list.find((item) => item.title === title) || CAREER_ROLES.find((item) => item.title === title)
+  if ((role?.category || '').toLowerCase() === 'sales') return true
+  return /\bsales\b/i.test(String(title || ''))
+}
+
 /** Work mode follows the role: freelancer seats are remote; Sales, Marketing, and Operations are onsite. */
 export function roleWorkMode(title, roles = CAREER_ROLES) {
   const list = Array.isArray(roles) && roles.length ? roles : CAREER_ROLES
@@ -120,6 +128,10 @@ const CURATED_SALES_HEADS = [
   'VP - Customer Experience & Post-Sales Operations',
   'Head of CRM & Customer Experience',
   'CRM, Customer Experience and Business Operations Leader',
+  'Human Resources',
+  'Head of Human Resources',
+  'CHRO',
+  'Chief Officer - People and Culture',
 ]
 
 /** Rajiv’s priority order for the CRM / CX seats. Careers shows these first, in this sequence. */

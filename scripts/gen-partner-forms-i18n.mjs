@@ -98,8 +98,8 @@ add('partner.v.3.title', 'The funnel runs with you, not past you.', 'ఫన్�
 add('partner.v.3.body', 'Site visits, buyer handling, and payout support sit with the same team. Excellent customer service is the standard, not an extra.', 'సైట్ విజిట్లు, బయ్యర్ హ్యాండ్లింగ్, పేఅవుట్ సపోర్ట్ ఒకే టీమ్. అద్భుతమైన కస్టమర్ సర్వీస్ స్టాండర్డ్, అదనం కాదు.')
 
 add('vendor.eyebrow', 'VENDOR PARTNER', 'వెండర్ పార్ట్‌నర్')
-add('vendor.h1.a', 'Tell us about ', 'మీ గురించి చెప్పండి ')
-add('vendor.h1.b', 'your business.', 'మీ వ్యాపారం.')
+add('vendor.h1.a', 'Vendors, freelancers & consultants.', 'వెండర్లు, ఫ్రీలాన్సర్లు & కన్సల్టెంట్లు.')
+add('vendor.h1.b', 'Register with us now.', 'ఇప్పుడే నమోదు చేసుకోండి.')
 add('vendor.lede', 'Share a profile photo, what you offer, and a link to the work. The team reviews every submission from this page.', 'ప్రొఫైల్ ఫోటో, మీరు ఏమి ఇస్తారు, పని లింక్ పంచుకోండి. ఈ పేజీ నుంచి వచ్చిన ప్రతి సమర్పణను టీమ్ చూస్తుంది.')
 add('vendor.section', 'YOUR BUSINESS', 'మీ వ్యాపారం')
 add('vendor.title', 'The details we keep on file.', 'ఫైల్‌లో ఉంచే వివరాలు.')

@@ -19,16 +19,16 @@ import ListingsPage from './ListingsPage'
 const DRAFT_KEY = 'rw_listing_draft'
 const INITIAL = { listingType: 'Sale', city: '', email: '', areaUnit: 'sq.ft', areaType: 'Carpet Area' }
 
-/** Owner landing for commission-only stock: upload here, 3% only on close. */
+/** Owner landing: upload the property for free. */
 const FEATURES = [
-  'Upload free. No marketing fee from you upfront',
+  'Upload your property for free',
   'We verify and market the listing to serious buyers',
-  '3% professional fee only if the sale closes with us',
+  'Enquiries come to us first',
 ]
 const STATS = [
   { value: 'Free', label: 'To upload' },
   { value: '24 hrs', label: 'Verification' },
-  { value: '3%', label: 'On closed sale' },
+  { value: 'Reviewed', label: 'Before it goes live' },
 ]
 
 function loadDraft() {
@@ -163,7 +163,7 @@ export default function ListPropertyPage() {
   return (
     <ListingsShell
       title="List your property free | RW Realty"
-      description="Upload your property free. We market it. You pay a fee only when the sale closes with us."
+      description="Upload your property for free. We verify it and show it to serious buyers."
     >
       {screen === 'landing' && (
         <>
@@ -173,12 +173,12 @@ export default function ListPropertyPage() {
             <div>
               <p className="eyebrow">RW Realty · Owner listings</p>
               <h1 className="mt-5 font-serif text-5xl font-normal leading-[1.02] text-ink sm:text-6xl lg:text-7xl">
-                Upload your property.
+                Upload your property
                 <br />
-                <em className="gold-text not-italic">3% only when it sells.</em>
+                <em className="gold-text not-italic">for free.</em>
               </h1>
               <p className="mt-6 max-w-lg text-base font-light leading-relaxed text-faded sm:text-lg">
-                Holding stock you want to sell, but not paying for marketing? List it here free. We verify the home and show it to serious buyers. On a closed sale with us, the professional fee is 3% of the sale value.
+                Holding stock you want to sell? List it here for free. We verify the home and show it to serious buyers.
               </p>
               <ul className="mt-8 space-y-3">
                 {FEATURES.map((f) => (
@@ -196,9 +196,6 @@ export default function ListPropertyPage() {
                   </div>
                 ))}
               </div>
-              <p className="mt-5 max-w-lg text-xs leading-relaxed text-faded">
-                Sale: 3% of sale value, only when we close the deal. Rent: free to publish; any fee is agreed in writing first. You do not pay marketing upfront.
-              </p>
               <a href="#listings" className="mt-6 inline-block text-sm text-gold-300 hover:underline">
                 Browse listed properties ↓
               </a>

@@ -14,13 +14,13 @@ import { fs, container, sectionRule } from '../styles'
 const LEGAL_SWITCH = [
   { label: 'Privacy Policy', to: '/privacy-policy' },
   { label: 'Terms of Use', to: '/terms' },
-  { label: 'Channel Partner Terms', to: '/partner/terms' },
+  { label: 'Channel Partner Terms', to: '/channelpartner/terms' },
 ]
 
 const PAGE_LINKS = {
   'Privacy Policy': '/privacy-policy',
   'Terms of Use': '/terms',
-  'Channel Partner Terms': '/partner/terms',
+  'Channel Partner Terms': '/channelpartner/terms',
 }
 
 function sectionId(title) {

@@ -1,6 +1,6 @@
 /** Keep in sync with merchandising_backend/src/listing/commission.ts */
-export const COMMISSION_TERMS_VERSION = 'team-rw-3pct-v2'
-export const COMMISSION_RENT_TERMS_VERSION = 'team-rw-rent-fee-v1'
+export const COMMISSION_TERMS_VERSION = 'team-rw-3pct-v4'
+export const COMMISSION_RENT_TERMS_VERSION = 'team-rw-rent-fee-v2'
 
 export const COMMISSION_TERMS_TEXT_SALE =
   'I understand and agree that if my property is successfully sold with our support, a professional fee of 3% of the total sale value is payable to us.'
