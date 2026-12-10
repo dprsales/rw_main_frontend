@@ -386,8 +386,13 @@ export function associationRoleKey(role) {
   return ASSOC_ROLE_KEYS[role]
 }
 
-export function hireLineKey(title) {
-  return HIRE_LINE_KEYS[title]
+/** Translation key for a hiring strip line, only while the line is still the original English
+ *  wording. Once HR rewrites the line in admin, the strip shows HR's text instead. */
+export function hireLineKey(title, line) {
+  const key = HIRE_LINE_KEYS[title]
+  if (!key) return undefined
+  if (line === undefined) return key
+  return pages.en?.[key] === String(line).trim() ? key : undefined
 }
 
 export function seoRouteKey(route) {
