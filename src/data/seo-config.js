@@ -211,6 +211,21 @@ export const ROUTE_SEO = {
     description:
       'Gated villa communities and apartment townships in Kollur, on the western ORR in Hyderabad. Browse every project we represent and get a shortlist with floor plans and site visits.',
   },
+  '/areas/narsingi': {
+    title: 'Luxury Apartments and Villas in Narsingi, Hyderabad | Rajiv Williams',
+    description:
+      'Luxury apartments and villas in Narsingi and Manchirevula, near the Financial District and the ORR. Browse every project we represent and get a shortlist with site visits.',
+  },
+  '/areas/narsingi/villas': {
+    title: 'Luxury Villas in Narsingi, Hyderabad | Rajiv Williams',
+    description:
+      'Every luxury villa project we represent in Narsingi and Manchirevula, Hyderabad, with BHK, size and possession. Filter by status and amenities, then get a shortlist and site visit.',
+  },
+  '/areas/narsingi/apartments': {
+    title: 'Luxury Apartments in Narsingi, Hyderabad | Rajiv Williams',
+    description:
+      'Every luxury apartment project we represent in Narsingi and Manchirevula, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then book a site visit.',
+  },
   '/areas/tellapur': {
     title: 'Luxury Apartments in Tellapur, Hyderabad | Rajiv Williams',
     description:
@@ -465,6 +480,9 @@ export const ROUTE_H1 = {
   '/areas/financial-district-neopolis': 'Luxury apartments in the Financial District and Neopolis, Hyderabad',
   '/areas/manikonda-puppalguda': 'Luxury apartments in Puppalaguda and Manikonda, Hyderabad',
   '/areas/kollur': 'Luxury villas and apartments in Kollur, Hyderabad',
+  '/areas/narsingi': 'Luxury apartments and villas in Narsingi, Hyderabad',
+  '/areas/narsingi/villas': 'Luxury villas in Narsingi, Hyderabad',
+  '/areas/narsingi/apartments': 'Luxury apartments in Narsingi, Hyderabad',
   '/areas/tellapur': 'Luxury apartments in Tellapur, Hyderabad',
   '/areas/gandipet-mokila': 'Luxury villas in Gandipet and Mokila, Hyderabad',
   '/assessment': 'How ready are you for the interview?',

@@ -7,7 +7,7 @@
 export const AREA_NEARBY = [
   { name: 'Kokapet', route: '/areas/kokapet', match: ['kokapet', 'neopolis'] },
   { name: 'Financial District & Neopolis', route: '/areas/financial-district-neopolis', match: ['financial district', 'nanakramguda', 'neopolis'] },
-  { name: 'Narsingi', route: '/areas/narsingi', match: ['narsingi'] },
+  { name: 'Narsingi', route: '/areas/narsingi', match: ['narsingi', 'manchirevula'] },
   { name: 'Gandipet & Mokila', route: '/areas/gandipet-mokila', match: ['gandipet', 'mokila'] },
   { name: 'Kollur', route: '/areas/kollur', match: ['kollur'] },
   { name: 'Tellapur', route: '/areas/tellapur', match: ['tellapur', 'osman nagar', 'gopanpally'] },
@@ -550,6 +550,101 @@ export const AREAS = {
     cta: {
       title: 'Want the Tellapur shortlist?',
       body: 'Tell us how many bedrooms, your budget and when you want to move. We’ll send three projects that fit, with floor plans, and set up the site visits.',
+    },
+  },
+  narsingi: {
+    slug: 'narsingi',
+    route: '/areas/narsingi',
+    name: 'Narsingi',
+    match: ['narsingi', 'manchirevula'],
+    zones: {
+      label: 'Narsingi or Manchirevula',
+      parts: [
+        { id: 'narsingi', label: 'Narsingi', match: ['narsingi'] },
+        { id: 'manchirevula', label: 'Manchirevula' },
+      ],
+    },
+    hero: {
+      src: 'https://dprstorage.b-cdn.net/gallery/1793854744931-hero-bg.webp',
+      alt: 'Vantage towers, Manchirevula near Narsingi',
+    },
+    h1: 'Luxury apartments and villas in Narsingi, Hyderabad',
+    kicker: 'Apartments in Narsingi · villas in Manchirevula · near the Financial District',
+    intro: [
+      'Narsingi sits on the ORR in west Hyderabad, between Kokapet and the Financial District, with Manchirevula right next door. It is one of the closest residential pockets to the Financial District, which is why it has filled up with high-rise towers and a few private villa enclaves.',
+    ],
+    introCount: (n) => (n
+      ? `RW Realty works with ${n} projects in Narsingi and Manchirevula, from boutique towers with a few homes per floor to 5 BHK villa communities. Tell us what you’re looking for and we’ll walk you through the ones that fit.`
+      : 'RW Realty works with projects in Narsingi and Manchirevula, from boutique towers with a few homes per floor to 5 BHK villa communities. Tell us what you’re looking for and we’ll walk you through the ones that fit.'),
+    facts: ['On the ORR', 'Next to the Financial District', 'Apartments and villas'],
+    map: { query: 'Narsingi, Hyderabad, Telangana', zoom: 14 },
+    reach: [['Financial District', 'about 6 to 8 km'], ['Gachibowli', 'about 8 to 9 km'], ['Airport via the ORR', 'about 25 km']],
+    whatsapp: 'Hi, I would like the Narsingi shortlist.',
+    projects: {
+      kicker: 'Projects in Narsingi · projects in Manchirevula',
+      title: 'All projects in Narsingi',
+      lede: 'Every project we represent in Narsingi and Manchirevula, in one place. Filter by villa or apartment, bedrooms, status and amenities. Each project page has floor plans, RERA details and site photos.',
+    },
+    villas: {
+      kicker: 'Villas in Narsingi · villas in Manchirevula',
+      title: 'Luxury villas in Narsingi',
+      body: [
+        'The villa communities we represent here are small, private enclaves of 5 BHK homes, a few dozen villas each rather than hundreds. Aranya in Manchirevula sits beside the green edge of Mrugavani National Park.',
+        'Villas this close to the Financial District are rare, so there are only a few to choose from. We’ll compare plot sizes, built-up area and possession dates for you.',
+      ],
+      more: 'All luxury villas in Hyderabad',
+      moreTo: '/buy/luxury-villas-hyderabad',
+      altLink: { label: 'Villa communities in Gandipet & Mokila', to: '/areas/gandipet-mokila' },
+    },
+    apartments: {
+      kicker: '3 BHK flats in Narsingi · 4 BHK flats in Manchirevula',
+      title: 'Apartments in Narsingi and Manchirevula',
+      body: [
+        'The apartment projects we represent here range from 2 and 3 BHK homes in boutique buildings to 4 and 5 BHK residences in large high-rise communities. Some towers have only two homes per floor.',
+        'Projects differ a lot in size, density and possession dates. We’ll help you compare floor plans, homes per floor and the builder’s track record side by side.',
+      ],
+      more: 'All luxury apartments in Hyderabad',
+      moreTo: '/buy/luxury-apartments-hyderabad',
+    },
+    ready: {
+      kicker: 'Ready to move flats in Narsingi',
+      title: 'Ready to move homes in Narsingi',
+      body: 'Need to move in soon, or want to see exactly what you’re buying? These homes have their occupancy certificate, so you can walk through the actual home, check the finish and meet your future neighbours.',
+    },
+    living: {
+      kicker: 'Living in Narsingi · Narsingi connectivity',
+      title: 'Living in Narsingi',
+      lede: 'Narsingi sits between Kokapet and the Financial District on the ORR, with Manchirevula and Mrugavani National Park to the south. Here’s what everyday life looks like.',
+      cards: [
+        { h: 'Offices nearby', p: 'The Financial District is about 6 to 8 km by road and Gachibowli about 8 to 9 km, depending on the project. HITEC City is a little further.' },
+        { h: 'Schools', p: 'Several schools in Narsingi, Kokapet and Gachibowli are within a short drive. Ask us and we’ll tell you which are closest to each project.' },
+        { h: 'Hospitals', p: 'The larger hospitals are in Gachibowli and the Financial District, a short drive away, with clinics and pharmacies around Narsingi for everyday care.' },
+        { h: 'Getting around', p: 'The Narsingi ORR exit is close by, giving signal-free access to the airport, about 25 km away, and the rest of the city. Local roads into the Financial District get busy at peak hours.' },
+      ],
+    },
+    compare: {
+      kicker: 'Narsingi vs Manchirevula · Narsingi real estate',
+      title: 'Narsingi or Manchirevula: which suits you',
+      body: [
+        'Narsingi is closer to the ORR and the Financial District, and busier, with more shops and towers around it. Manchirevula is next door to the south, quieter and greener, near Mrugavani National Park.',
+        'If a short drive to work matters most, start with Narsingi. If you want a calmer setting and don’t mind a few more minutes on the road, look at Manchirevula.',
+        'Worth knowing: both have grown fast, so some roads are busy at office hours and construction is still going on around several projects. We’ll tell you honestly how each project is placed.',
+      ],
+      zoneLink: { id: 'manchirevula', label: 'Projects in Manchirevula' },
+      guide: { label: 'Kokapet area guide', to: '/areas/kokapet' },
+    },
+    faqKicker: 'Questions people ask on Google',
+    faqTitle: 'Narsingi property FAQs',
+    faqs: [
+      { q: 'Is Narsingi a good place to buy a home?', a: 'It suits people who work in the Financial District or Gachibowli, about 6 to 9 km away, and want quick ORR access. The trade-off is busy roads at peak hours and ongoing construction nearby.' },
+      { q: 'How far is Narsingi from the Financial District?', a: 'About 6 to 8 km by road, depending on the project. Drive time depends on the traffic.' },
+      { q: 'Is Manchirevula part of Narsingi?', a: 'Manchirevula is right next to Narsingi, to the south. Projects there are often grouped with Narsingi, so we list them on this page and you can filter by either.' },
+      { q: 'Are there villas in Narsingi?', a: 'Yes, but only a few. The villa communities we represent here are small enclaves of 5 BHK homes in Narsingi and Manchirevula.' },
+      { q: 'Are there ready to move homes in Narsingi?', a: 'The projects we represent here are still under construction. Use the status filter above, or message us and we’ll tell you which homes are closest to handover.' },
+    ],
+    cta: {
+      title: 'Want the Narsingi shortlist?',
+      body: 'Tell us villa or apartment, how many bedrooms, your budget and when you want to move. We’ll send three projects that fit, with floor plans, and set up the site visits.',
     },
   },
 }

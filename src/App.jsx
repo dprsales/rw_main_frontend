@@ -143,7 +143,7 @@ export default function App() {
           <Route path="/areas" element={<SitemapHub />} />
           <Route path="/areas/kokapet" element={<AreaPage area={AREAS.kokapet} />} />
           <Route path="/areas/financial-district-neopolis" element={<AreaPage area={AREAS['financial-district-neopolis']} />} />
-          <Route path="/areas/narsingi" element={<SitemapHub />} />
+          <Route path="/areas/narsingi" element={<AreaPage area={AREAS.narsingi} />} />
           <Route path="/areas/gachibowli" element={<SitemapHub />} />
           <Route path="/areas/tellapur" element={<AreaPage area={AREAS.tellapur} />} />
           <Route path="/areas/kollur" element={<AreaPage area={AREAS.kollur} />} />

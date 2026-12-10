@@ -11,7 +11,7 @@ import Seo from '../components/Seo'
 import { BookButton } from '../components/BookingModal'
 import CtaButton from '../components/CtaButton'
 import { AREAS, AREA_NEARBY } from '../data/areas'
-import { SITE } from '../data/seo-config'
+import { ROUTE_H1, SITE } from '../data/seo-config'
 import { AMENITY_GROUPS, fetchDetails, fetchProjectIndex, formatBhk, formatSqft, projectsInArea } from '../data/area-projects'
 import { FOOTER_LINKS, WHATSAPP } from '../theme'
 import skyline from '../assets/site/kokapet-night-skyline.jpg'
@@ -557,7 +557,7 @@ export function AreaTypePage({ area, kind }) {
               <span aria-current="page">{k.label}</span>
             </nav>
             <p className="rw-area-kicker">{copy.kicker}</p>
-            <h1 className="rw-area-h1">{copy.title}</h1>
+            <h1 className="rw-area-h1">{ROUTE_H1[route] || copy.title}</h1>
             <div className="rw-area-prose">
               {copy.body.map((p) => <p key={p}>{p}</p>)}
             </div>
