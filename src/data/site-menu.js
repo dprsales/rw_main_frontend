@@ -99,5 +99,5 @@ export const SECONDARY_LINKS = [
   { label: 'Vendor partners', to: '/vendorpartner' },
   { label: 'Privacy Policy', to: '/privacy-policy' },
   { label: 'Terms of Use', to: '/terms' },
-  { label: 'Channel Partner Terms', to: '/partner/terms' },
+  { label: 'Channel Partner Terms', to: '/channelpartner/terms' },
 ]

@@ -35,7 +35,7 @@ export const ROUTE_SEO = {
   '/one-to-one': {
     title: 'One-to-One Mentoring | Sales Coaching | Rajiv Williams',
     description:
-      'Personalised one-to-one mentoring for CXOs, senior leadership, and ambitious sales professionals.',
+      'One-to-one sales mentoring with Rajiv Williams for CXOs, senior sales leaders and ambitious real estate sales professionals in Hyderabad, built on your own deals.',
   },
   '/developers/investment-advisory': {
     title: 'Investment Advisory | Projects in Hyderabad | Rajiv Williams',
@@ -106,9 +106,9 @@ export const ROUTE_SEO = {
       'Browse verified apartments, villas and plots. Every listing is reviewed by the RW Realty team before it goes live.',
   },
   '/listings': {
-    title: 'Upload Your Property Free | RW Realty',
+    title: 'List Your Property Free in Hyderabad | RW Realty',
     description:
-      'Upload your Hyderabad property for free. We verify it and show it to serious buyers.',
+      'Upload your Hyderabad property for free with RW Realty to sell or rent. We verify every listing and show it to serious buyers.',
   },
   '/listings/login': {
     title: 'Listing Login | RW Realty',
@@ -128,10 +128,98 @@ export const ROUTE_SEO = {
     description:
       'Forms a Hyderabad channel partner or broker fills across the deal: lead intake, builder relations, inventory, closing, and compliance.',
   },
+  '/areas/kokapet/villas': {
+    title: 'Luxury Villas in Kokapet, Hyderabad | Rajiv Williams',
+    description:
+      'Every luxury villa project we represent in Kokapet, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+  },
+  '/areas/kokapet/apartments': {
+    title: 'Luxury Apartments in Kokapet, Hyderabad | Rajiv Williams',
+    description:
+      'Every luxury apartment project we represent in Kokapet, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+  },
+  '/areas/financial-district-neopolis/villas': {
+    title: 'Luxury Villas in Financial District and Neopolis, Hyderabad | Rajiv Williams',
+    description:
+      'Every luxury villa project we represent in Financial District and Neopolis, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+    noindex: true,
+  },
+  '/areas/financial-district-neopolis/apartments': {
+    title: 'Luxury Apartments in Financial District and Neopolis, Hyderabad | Rajiv Williams',
+    description:
+      'Every luxury apartment project we represent in Financial District and Neopolis, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+  },
+  '/areas/gandipet-mokila/villas': {
+    title: 'Luxury Villas in Gandipet and Mokila, Hyderabad | Rajiv Williams',
+    description:
+      'Every luxury villa project we represent in Gandipet and Mokila, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+  },
+  '/areas/gandipet-mokila/apartments': {
+    title: 'Luxury Apartments in Gandipet and Mokila, Hyderabad | Rajiv Williams',
+    description:
+      'Every luxury apartment project we represent in Gandipet and Mokila, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+  },
+  '/areas/kollur/villas': {
+    title: 'Luxury Villas in Kollur, Hyderabad | Rajiv Williams',
+    description:
+      'Every luxury villa project we represent in Kollur, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+  },
+  '/areas/kollur/apartments': {
+    title: 'Luxury Apartments in Kollur, Hyderabad | Rajiv Williams',
+    description:
+      'Every luxury apartment project we represent in Kollur, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+  },
+  '/areas/tellapur/villas': {
+    title: 'Luxury Villas in Tellapur, Hyderabad | Rajiv Williams',
+    description:
+      'Every luxury villa project we represent in Tellapur, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+    noindex: true,
+  },
+  '/areas/tellapur/apartments': {
+    title: 'Luxury Apartments in Tellapur, Hyderabad | Rajiv Williams',
+    description:
+      'Every luxury apartment project we represent in Tellapur, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+  },
+  '/areas/manikonda-puppalguda/villas': {
+    title: 'Luxury Villas in Puppalaguda and Manikonda, Hyderabad | Rajiv Williams',
+    description:
+      'Every luxury villa project we represent in Puppalaguda and Manikonda, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+    noindex: true,
+  },
+  '/areas/manikonda-puppalguda/apartments': {
+    title: 'Luxury Apartments in Puppalaguda and Manikonda, Hyderabad | Rajiv Williams',
+    description:
+      'Every luxury apartment project we represent in Puppalaguda and Manikonda, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+  },
   '/areas/kokapet': {
     title: 'Luxury Apartments and Villas in Kokapet, Hyderabad | Rajiv Williams',
     description:
       'Luxury apartments and villas in Kokapet and Neopolis, Hyderabad. Browse every project we represent, compare areas, and get a shortlist with floor plans and site visits.',
+  },
+  '/areas/financial-district-neopolis': {
+    title: 'Luxury Apartments in Financial District and Neopolis, Hyderabad | Rajiv Williams',
+    description:
+      'Luxury apartment towers in the Financial District, Nanakramguda and Neopolis, Hyderabad. Browse every project we represent, compare the two, and get a shortlist with floor plans and site visits.',
+  },
+  '/areas/manikonda-puppalguda': {
+    title: 'Luxury Apartments in Puppalaguda and Manikonda, Hyderabad | Rajiv Williams',
+    description:
+      'Luxury apartment towers in Puppalaguda and Manikonda, next to the Financial District, Hyderabad. Browse every project we represent and get a shortlist with floor plans and site visits.',
+  },
+  '/areas/kollur': {
+    title: 'Luxury Villas and Apartments in Kollur, Hyderabad | Rajiv Williams',
+    description:
+      'Gated villa communities and apartment townships in Kollur, on the western ORR in Hyderabad. Browse every project we represent and get a shortlist with floor plans and site visits.',
+  },
+  '/areas/tellapur': {
+    title: 'Luxury Apartments in Tellapur, Hyderabad | Rajiv Williams',
+    description:
+      'Gated apartment communities in Tellapur, Gopanpally and Osman Nagar, near Gachibowli. Browse every project we represent, compare Tellapur and Kollur, and get a shortlist with floor plans and site visits.',
+  },
+  '/areas/gandipet-mokila': {
+    title: 'Luxury Villas in Gandipet and Mokila, Hyderabad | Rajiv Williams',
+    description:
+      'Gated villa communities in Gandipet and Mokila, west Hyderabad. Browse every project we represent, compare Gandipet and Mokila, and get a shortlist with floor plans and site visits.',
   },
   '/careers/apply': {
     title: 'Apply to Team RW | Real Estate Sales Jobs, Hyderabad',
@@ -141,7 +229,7 @@ export const ROUTE_SEO = {
   '/happeninghyderabad/form': {
     title: 'Feature brief | Happening Hyderabad',
     description:
-      'Share your Happening Hyderabad feature brief. Eight short steps, then the team replies by email.',
+      'Send a feature brief to Happening Hyderabad in three short steps: who you are, what you want featured, and your story. The team reviews it and replies by email.',
     ogImage: '/happeninghyderabad/og.jpg',
     ogImageWidth: 1200,
     ogImageHeight: 630,
@@ -156,7 +244,7 @@ export const ROUTE_SEO = {
   '/vendorpartner': {
     title: 'Vendor Partner | Share Your Work | Rajiv Williams',
     description:
-      'Vendors share a profile photo, what they offer, and links to their work. We review every submission.',
+      'Become a vendor partner of Rajiv Williams in Hyderabad. Share a profile photo, what you offer and links to your work, and our team reviews every submission.',
   },
   '/channelpartner': {
     title: 'Channel Partners, Sell Luxury Inventory | Rajiv Williams',
@@ -171,12 +259,12 @@ export const ROUTE_SEO = {
   '/articles': {
     title: 'Articles on Luxury Real Estate Sales | Rajiv Williams',
     description:
-      'Writing on luxury sales, sales teams, and how we run mandates in Hyderabad.',
+      'Articles on luxury real estate sales, sales teams, buyer psychology and the Hyderabad property market, written by Rajiv Williams from live deals and mandates.',
   },
   '/content-library': {
     title: 'Sales Carousel Content Library | Rajiv Williams',
     description:
-      'Browse our sales carousels for learning. Share your details once, then download the PDFs you need.',
+      'Free sales carousels on luxury real estate selling from Rajiv Williams. Browse the library, share your details once, then download the PDFs you need.',
   },
   '/gallery': {
     title: 'Sales Video Gallery | Rajiv Williams',
@@ -196,7 +284,7 @@ export const ROUTE_SEO = {
   '/contact': {
     title: 'Contact Rajiv Williams, Hyderabad',
     description:
-      'Sales coaching, consulting, or a sales mandate. Based in Hyderabad, Telangana, India.',
+      'Contact Rajiv Williams in Hyderabad about sales training, sales consulting, a sales mandate, or buying a luxury home. Write to us, call, or message us on WhatsApp.',
   },
   '/privacy-policy': {
     title: 'Privacy Policy | Team RW · Rajiv Williams',
@@ -263,6 +351,62 @@ export const ROUTE_SEO = {
 }
 
 /** Project detail pages get their title from API data; this is the shape. */
+/**
+ * Admin location text comes in many shapes ("Neopolis – Kokapet – Hyderabad", " Near KIMS
+ * Hospital, At Raidurg, Gachibowli", "GREEN HILLS ROAD -  HITEC CITY"). Turn it into a short,
+ * clean "Locality, Area, Hyderabad" for titles and headings. Landmark parts ("Near ...") are
+ * dropped, "At X" becomes "X", shouting caps are calmed, and Hyderabad is added back only when
+ * the original text said Hyderabad.
+ */
+export function projectArea(loc, fallback) {
+  const raw = String(loc || fallback || '').trim()
+  if (!raw) return ''
+  const saysHyderabad = /hyderabad/i.test(raw)
+  const seen = new Set()
+  const parts = raw
+    .split(/\s*(?:,|–|—|\/|\s-\s|\s-|-\s)\s*/)
+    .map((p) => p.replace(/\s+/g, ' ').trim())
+    .filter((p) => p && !/^near\b/i.test(p))
+    .map((p) => p.replace(/^at\s+/i, ''))
+    .map((p) => (p === p.toUpperCase() && /[A-Z]{3}/.test(p) && !/^[A-Z]{2,5}$/.test(p)
+      ? p.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
+      : p))
+    .filter((p) => !/^(west|south|east|north|central)?\s*hyderabad$/i.test(p))
+    .filter((p) => {
+      const key = p.toLowerCase()
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
+    .slice(0, 2)
+  if (!parts.length) return saysHyderabad ? 'Hyderabad' : ''
+  return saysHyderabad ? `${parts.join(', ')}, Hyderabad` : parts.join(', ')
+}
+
+/* Builder brochure openings that tell Google nothing about the home ("Welcome to...", "At X, we believe..."). */
+const BROCHURE_OPENING = /^(welcome|discover|experience|live the|imagine|step into|created for|conceived to|at [^,]{2,40}, we\b)/i
+
+/**
+ * The project's Google description. Keeps the team's written summary when it reads as facts;
+ * when it is brochure copy, builds one from the project's own data (type, BHK, size, towers).
+ */
+export function projectDescription({ name, area, summary, details }) {
+  const text = String(summary || '').replace(/\s+/g, ' ').trim()
+  if (text.length >= 80 && !BROCHURE_OPENING.test(text)) return text
+  const d = details || {}
+  const bhk = [...new Set((d.bhk || []).filter(Boolean))].sort((a, b) => a - b)
+  const [lo, hi] = d.sqft || []
+  const fmt = (n) => Number(n).toLocaleString('en-IN')
+  const kind = /villa/i.test(d.propertyType || '') ? 'villas' : /apart/i.test(d.propertyType || '') ? 'apartments' : 'homes'
+  const facts = [
+    bhk.length ? `${bhk.join(', ')} BHK ${kind}` : `Luxury ${kind}`,
+    lo ? (hi && hi !== lo ? `of about ${fmt(lo)} to ${fmt(hi)} sq ft` : `of about ${fmt(lo)} sq ft`) : '',
+  ].filter(Boolean).join(' ')
+  const towers = Number(d.towers) > 1 && kind !== 'villas' ? ` across ${d.towers} towers` : ''
+  const where = area ? ` in ${area}` : ''
+  return `${name}${where}: ${facts}${towers}. See floor plans, amenities and location, and book a site visit with Rajiv Williams.`
+}
+
 export function projectSeo(project) {
   const name = project?.title || project?.name || 'Project'
   const area = project?.area || project?.location || 'Hyderabad'
@@ -275,13 +419,23 @@ export function projectSeo(project) {
 export const DEFAULT_SEO = ROUTE_SEO['/']
 
 /**
+ * Google cuts titles at about 60 characters. When the page's own words already fill that,
+ * drop the " | Rajiv Williams" tail so the part that matters is what shows in results.
+ */
+export function fitTitle(title) {
+  const t = String(title || '')
+  const tail = ' | Rajiv Williams'
+  return t.length > 62 && t.endsWith(tail) ? t.slice(0, -tail.length) : t
+}
+
+/**
  * The page's visible H1, as React renders it. The build prerender writes this
  * into each route's static HTML so crawlers that skip JavaScript still see the
  * same heading. Keep it in step with the page when the hero copy changes.
  */
 export const ROUTE_H1 = {
   '/': 'We make luxury real estate sell faster.',
-  '/developers/sales-training': 'Break your ticket-size ceiling. Work your live pipeline with Rajiv.',
+  '/developers/sales-training': 'Luxury real estate sales training in Hyderabad. Break your ticket-size ceiling. Work your live pipeline with Rajiv.',
   '/developers/sales-consulting': '₹2,700+ Cr sold, quietly. Built for absorption, not brochures.',
   '/developers/sales-mandate': 'We take ownership of the sale.',
   '/developers/investment-advisory': 'Projects with clarity and trust.',
@@ -295,7 +449,24 @@ export const ROUTE_H1 = {
   '/contact': 'Write to us. We read every note.',
   '/careers': 'Anyone can sell a flat. We are hiring people who can hold a room.',
   '/careers/apply': 'Apply to Team RW.',
+  '/areas/kokapet/villas': 'Luxury villas in Kokapet, Hyderabad',
+  '/areas/kokapet/apartments': 'Luxury apartments in Kokapet, Hyderabad',
+  '/areas/financial-district-neopolis/villas': 'Luxury villas in Financial District and Neopolis, Hyderabad',
+  '/areas/financial-district-neopolis/apartments': 'Luxury apartments in Financial District and Neopolis, Hyderabad',
+  '/areas/gandipet-mokila/villas': 'Luxury villas in Gandipet and Mokila, Hyderabad',
+  '/areas/gandipet-mokila/apartments': 'Luxury apartments in Gandipet and Mokila, Hyderabad',
+  '/areas/kollur/villas': 'Luxury villas in Kollur, Hyderabad',
+  '/areas/kollur/apartments': 'Luxury apartments in Kollur, Hyderabad',
+  '/areas/tellapur/villas': 'Luxury villas in Tellapur, Hyderabad',
+  '/areas/tellapur/apartments': 'Luxury apartments in Tellapur, Hyderabad',
+  '/areas/manikonda-puppalguda/villas': 'Luxury villas in Puppalaguda and Manikonda, Hyderabad',
+  '/areas/manikonda-puppalguda/apartments': 'Luxury apartments in Puppalaguda and Manikonda, Hyderabad',
   '/areas/kokapet': 'Luxury apartments and villas in Kokapet, Hyderabad',
+  '/areas/financial-district-neopolis': 'Luxury apartments in the Financial District and Neopolis, Hyderabad',
+  '/areas/manikonda-puppalguda': 'Luxury apartments in Puppalaguda and Manikonda, Hyderabad',
+  '/areas/kollur': 'Luxury villas and apartments in Kollur, Hyderabad',
+  '/areas/tellapur': 'Luxury apartments in Tellapur, Hyderabad',
+  '/areas/gandipet-mokila': 'Luxury villas in Gandipet and Mokila, Hyderabad',
   '/assessment': 'How ready are you for the interview?',
   '/articles': 'Readings from a live market.',
   '/content-library': 'Sales carousels to learn from.',
@@ -303,7 +474,7 @@ export const ROUTE_H1 = {
   '/faqs': 'The questions people ask first.',
   '/channelpartner': 'Sell luxury inventory with the people who move it.',
   '/vendorpartner': 'Tell us about your business.',
-  '/listings': 'Upload your property. 3% only when it sells.',
+  '/listings': 'Upload your property for free.',
   '/privacy-policy': 'Privacy Policy',
   '/terms': 'Terms of Use',
   '/channelpartner/terms': 'Channel Partner Terms',

@@ -6,6 +6,8 @@
  */
 import { getProjectsByType } from './api'
 import { fetchAllProjects, fetchProject, projectImage } from './projects'
+import { CARD_PHOTOS } from './card-photos'
+import { NEW_LAUNCHES } from './new-launches'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -49,7 +51,6 @@ export async function fetchProjectIndex() {
         title: String(p.title).trim(),
         location,
         locationKey: lower,
-        zone: lower.includes('neopolis') ? 'neopolis' : 'main',
         bhk: Array.isArray(p.bhk) ? p.bhk : [],
         sqft: Array.isArray(p.sqft) ? p.sqft : [],
         towers: p.towers || 0,
@@ -57,6 +58,9 @@ export async function fetchProjectIndex() {
         image: '', // real photo is filled in later by attachPhotos(); never the transparent hero cutout
         type: villaSlugs.has(p.slug) ? 'Villas' : apartmentSlugs.has(p.slug) ? 'Apartments' : '',
         ready: Boolean(p.ocReceived),
+        newLaunch: !p.ocReceived && NEW_LAUNCHES.includes(p.slug),
+        amenities: [], // filled in later by fetchDetails()
+        about: '', // project description (names the developer), for search
         possession: parsePossession(p.date),
       }
     })
@@ -88,7 +92,14 @@ export function formatSqft(sqft) {
  * interior or masterplan never ends up on a card as the project image.
  */
 const EXTERIOR_LABEL = /tower|elevation|exterior|facade|aerial|residence|crown|villa|entrance|day|night/i
-const photoCache = new Map()
+
+const detailCache = new Map()
+
+/** One detail request per project per visit, shared by photos, amenities and search text. */
+function fetchDetail(slug) {
+  if (!detailCache.has(slug)) detailCache.set(slug, fetchProject(slug).then((d) => d?.data || d).catch(() => null))
+  return detailCache.get(slug)
+}
 
 function pickPhoto(detail) {
   const gallery = detail?.gallerysection || {}
@@ -98,24 +109,56 @@ function pickPhoto(detail) {
   return projectImage(first) || ''
 }
 
-export function fetchProjectPhoto(slug) {
-  if (!photoCache.has(slug)) {
-    photoCache.set(slug, fetchProject(slug).then(pickPhoto).catch(() => ''))
-  }
-  return photoCache.get(slug)
+/**
+ * Amenity groups for the area filter. Builders name the same thing many ways ("Swimming Pool",
+ * "Infinity pool", "Lap Pool"), so each group matches the amenity names a project lists.
+ */
+export const AMENITY_GROUPS = [
+  { id: 'clubhouse', label: 'Clubhouse', test: /club/i },
+  { id: 'pool', label: 'Swimming pool', test: /pool/i },
+  { id: 'gym', label: 'Gym', test: /gym|fitness/i },
+  { id: 'kids', label: 'Kids play area', test: /kid|child|play ?(area|ground)|creche|tot ?lot/i },
+  { id: 'courts', label: 'Sports courts', test: /court|tennis|badminton|squash|pickleball|basketball|cricket|football|futsal/i },
+  { id: 'track', label: 'Jogging or walking track', test: /jog|walk|track|trail/i },
+  { id: 'theatre', label: 'Theatre', test: /theat|cinema|movie/i },
+  { id: 'spa', label: 'Spa or sauna', test: /spa|sauna|steam|jacuzzi/i },
+]
+
+function pickAmenities(detail) {
+  const names = (detail?.amenities?.data || []).map((a) => String(a?.h1 || '')).filter(Boolean)
+  return AMENITY_GROUPS.filter((g) => names.some((n) => g.test.test(n))).map((g) => g.id)
 }
 
-/** Fetch photos for the given rows (5 at a time) and return a slug -> url map. */
-export async function fetchPhotos(rows) {
+/**
+ * A real exterior photo for the project, or '' when we cannot be sure. The project's own labeled
+ * exterior shot always wins; the picked list is only a fallback for projects that would
+ * otherwise show a letter.
+ */
+export function fetchProjectPhoto(slug) {
+  return fetchDetail(slug).then((d) => pickPhoto(d) || CARD_PHOTOS[slug] || '')
+}
+
+/** Photo, amenity groups and description for the given rows (5 at a time): slug -> extras. */
+export async function fetchDetails(rows) {
   const out = {}
   const queue = [...rows]
   const worker = async () => {
     while (queue.length) {
       const row = queue.shift()
-      const url = await fetchProjectPhoto(row.slug)
-      if (url) out[row.slug] = url
+      const detail = await fetchDetail(row.slug)
+      out[row.slug] = {
+        image: pickPhoto(detail) || CARD_PHOTOS[row.slug] || '',
+        amenities: pickAmenities(detail),
+        about: String(detail?.projectdetails?.description || ''),
+      }
     }
   }
   await Promise.all([worker(), worker(), worker(), worker(), worker()])
   return out
+}
+
+/** Kept for other callers: slug -> photo url. */
+export async function fetchPhotos(rows) {
+  const details = await fetchDetails(rows)
+  return Object.fromEntries(Object.entries(details).filter(([, d]) => d.image).map(([slug, d]) => [slug, d.image]))
 }

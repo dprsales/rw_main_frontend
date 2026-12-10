@@ -4885,6 +4885,15 @@ html[lang="te"] .rw-contact-row {
   max-width: none;
   white-space: nowrap;
 }
+.rw-coaching-hero-title-kw {
+  margin-bottom: 0.5em;
+  color: rgba(242, 239, 233, .78);
+  font-size: 0.36em;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: .01em;
+  line-height: 1.35;
+}
 .rw-coaching-hero-title-sub {
   margin-top: 0.22em;
   color: rgba(242, 239, 233, .92);

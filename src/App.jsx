@@ -43,7 +43,7 @@ import HappeningHyderabad from './pages/HappeningHyderabad'
 import HappeningHyderabadForm from './pages/HappeningHyderabadForm'
 import WhatsAppFloat from './components/WhatsAppFloat'
 import SitemapHub from './pages/SitemapHub'
-import AreaPage from './pages/AreaPage'
+import AreaPage, { AreaTypeRoute } from './pages/AreaPage'
 import { AREAS } from './data/areas'
 
 const ListPropertyPage = lazy(() => import('./listings/pages/ListPropertyPage'))
@@ -142,17 +142,18 @@ export default function App() {
           <Route path="/projects" element={<SitemapHub />} />
           <Route path="/areas" element={<SitemapHub />} />
           <Route path="/areas/kokapet" element={<AreaPage area={AREAS.kokapet} />} />
-          <Route path="/areas/financial-district-neopolis" element={<SitemapHub />} />
+          <Route path="/areas/financial-district-neopolis" element={<AreaPage area={AREAS['financial-district-neopolis']} />} />
           <Route path="/areas/narsingi" element={<SitemapHub />} />
           <Route path="/areas/gachibowli" element={<SitemapHub />} />
-          <Route path="/areas/tellapur" element={<SitemapHub />} />
-          <Route path="/areas/kollur" element={<SitemapHub />} />
+          <Route path="/areas/tellapur" element={<AreaPage area={AREAS.tellapur} />} />
+          <Route path="/areas/kollur" element={<AreaPage area={AREAS.kollur} />} />
           <Route path="/areas/jubilee-hills" element={<SitemapHub />} />
-          <Route path="/areas/gandipet-mokila" element={<SitemapHub />} />
+          <Route path="/areas/gandipet-mokila" element={<AreaPage area={AREAS['gandipet-mokila']} />} />
           <Route path="/areas/banjara-hills" element={<SitemapHub />} />
-          <Route path="/areas/manikonda-puppalguda" element={<SitemapHub />} />
+          <Route path="/areas/manikonda-puppalguda" element={<AreaPage area={AREAS['manikonda-puppalguda']} />} />
           <Route path="/areas/shamshabad" element={<SitemapHub />} />
           <Route path="/areas/mucherla-fourth-city" element={<SitemapHub />} />
+          <Route path="/areas/:slug/:kind" element={<AreaTypeRoute />} />
           <Route path="/sell" element={<SitemapHub />} />
           <Route path="/sell/resale-villas-apartments" element={<SitemapHub />} />
           <Route path="/sell/rent-lease" element={<SitemapHub />} />

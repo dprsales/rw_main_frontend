@@ -5,10 +5,13 @@
  */
 
 export const AREA_NEARBY = [
+  { name: 'Kokapet', route: '/areas/kokapet', match: ['kokapet', 'neopolis'] },
   { name: 'Financial District & Neopolis', route: '/areas/financial-district-neopolis', match: ['financial district', 'nanakramguda', 'neopolis'] },
   { name: 'Narsingi', route: '/areas/narsingi', match: ['narsingi'] },
   { name: 'Gandipet & Mokila', route: '/areas/gandipet-mokila', match: ['gandipet', 'mokila'] },
   { name: 'Kollur', route: '/areas/kollur', match: ['kollur'] },
+  { name: 'Tellapur', route: '/areas/tellapur', match: ['tellapur', 'osman nagar', 'gopanpally'] },
+  { name: 'Puppalaguda & Manikonda', route: '/areas/manikonda-puppalguda', match: ['puppal', 'manikonda'] },
 ]
 
 export const AREAS = {
@@ -17,6 +20,13 @@ export const AREAS = {
     route: '/areas/kokapet',
     name: 'Kokapet',
     match: ['kokapet', 'neopolis'],
+    zones: {
+      label: 'Part of Kokapet',
+      parts: [
+        { id: 'neopolis', label: 'Neopolis', match: ['neopolis'] },
+        { id: 'main', label: 'Kokapet main road' },
+      ],
+    },
     h1: 'Luxury apartments and villas in Kokapet, Hyderabad',
     kicker: 'Luxury apartments in Kokapet · villas in Kokapet',
     intro: [
@@ -39,7 +49,7 @@ export const AREAS = {
       title: 'Luxury villas in Kokapet',
       body: [
         'Luxury villas in Kokapet are rare. Land here is among the most expensive in Hyderabad, so most developers build up rather than out. Alongside a few villa communities such as Aika, what you’ll mostly find are sky villas: duplex homes on the upper floors of premium towers, with private terraces, double-height living rooms and views towards Gandipet lake.',
-        'For buyers who want a villa’s space without the upkeep of an independent house, they’re the best of both worlds. If you’re set on a villa with its own land, we’ll also show you gated villa communities in neighbouring Gandipet and Mokila, 10 to 15 minutes away.',
+        'For buyers who want a villa’s space without the upkeep of an independent house, they’re the best of both worlds. If you’re set on a villa with its own land, we’ll also show you gated villa communities in neighbouring Gandipet and Mokila, a short drive west.',
       ],
       more: 'All luxury villas in Hyderabad',
       moreTo: '/buy/luxury-villas-hyderabad',
@@ -79,6 +89,7 @@ export const AREAS = {
         'The rest of Kokapet, along the main road and towards Gandipet, has more established gated communities, calmer streets and lake-facing projects. Want a brand-new tower and the shortest commute? Look at Neopolis. Prefer a settled neighbourhood with more green? Look at Kokapet main road and the Gandipet side.',
         'Worth knowing: with so much construction under way, some roads are dusty and peak-hour traffic can be slow. We’ll tell you honestly which towers are least affected.',
       ],
+      zoneLink: { id: 'neopolis', label: 'Neopolis projects in Kokapet' },
       guide: { label: 'Financial District & Neopolis area guide', to: '/areas/financial-district-neopolis' },
     },
     faqKicker: 'Questions people ask on Google',
@@ -93,6 +104,452 @@ export const AREAS = {
     cta: {
       title: 'Want the Kokapet shortlist?',
       body: 'Tell us villa or apartment, how many bedrooms, and when you want to move. We’ll send three Kokapet projects that fit, with floor plans, and set up the site visits.',
+    },
+  },
+  'gandipet-mokila': {
+    slug: 'gandipet-mokila',
+    route: '/areas/gandipet-mokila',
+    name: 'Gandipet & Mokila',
+    match: ['gandipet', 'mokila'],
+    zones: {
+      label: 'Gandipet or Mokila',
+      parts: [
+        { id: 'gandipet', label: 'Gandipet', match: ['gandipet'] },
+        { id: 'mokila', label: 'Mokila' },
+      ],
+    },
+    hero: {
+      src: 'https://dprstorage.b-cdn.net/dprstorage/gallery/1793365545134-srivari-meadows-hero-preview.jpg',
+      alt: 'Villas at Srivari Meadows, Mokila',
+    },
+    h1: 'Luxury villas in Gandipet and Mokila, Hyderabad',
+    kicker: 'Villas in Mokila · villas in Gandipet · gated villa communities',
+    intro: [
+      'Gandipet and Mokila are where west Hyderabad slows down. Just past Kokapet and Narsingi, on the road towards Shankarpally, this belt of gated villa communities sits near Osman Sagar lake, a short drive from the ORR and the Financial District.',
+    ],
+    introCount: (n) => (n
+      ? `RW Realty works with ${n} projects here, mostly gated villa communities with 4 and 5 BHK homes. Tell us what you’re looking for and we’ll walk you through the ones that fit.`
+      : 'RW Realty works with projects here, mostly gated villa communities with 4 and 5 BHK homes. Tell us what you’re looking for and we’ll walk you through the ones that fit.'),
+    facts: ['Gated villa communities', 'Near Osman Sagar lake', 'Close to the ORR'],
+    map: { query: 'Mokila, Hyderabad, Telangana', zoom: 12 },
+    reach: [['Financial District', 'about 20 km'], ['Kokapet', 'about 20 km'], ['Airport via the ORR', 'about 45 km']],
+    whatsapp: 'Hi, I would like the Gandipet and Mokila villa shortlist.',
+    projects: {
+      kicker: 'Projects in Gandipet and Mokila · gated communities in Mokila',
+      title: 'All projects in Gandipet and Mokila',
+      lede: 'Every project we represent in Gandipet and Mokila, in one place. Filter by villa or apartment, bedrooms, ready to move or under construction, and whether you prefer Gandipet or Mokila. Each project page has floor plans, RERA details and real site photos.',
+    },
+    villas: {
+      kicker: 'Villas in Mokila · villas in Gandipet · 4 and 5 BHK villas',
+      title: 'Luxury villas in Gandipet and Mokila',
+      body: [
+        'This is one of west Hyderabad’s main villa belts. Unlike Kokapet, where land prices push most developers into towers, here you’ll find independent villas on their own plots inside gated communities, most of them 4 and 5 BHK, from about 3,500 sq ft to well over 10,000 sq ft in the largest homes.',
+        'Communities come with clubhouses, landscaped streets and security, so you get the space of an independent house without managing it all yourself. We’ll help you compare plot sizes, facing, layouts and possession dates side by side.',
+      ],
+      more: 'All luxury villas in Hyderabad',
+      moreTo: '/buy/luxury-villas-hyderabad',
+      altLink: { label: 'Sky villas in Kokapet', to: '/areas/kokapet' },
+    },
+    apartments: {
+      kicker: 'Apartments in Mokila · 3 BHK flats in Mokila',
+      title: 'Apartments in Gandipet and Mokila',
+      body: [
+        'Apartments are fewer here. The ones we work with are gated communities with 2, 3 and 4 BHK homes, a good fit if you want the green and quiet of Mokila without the size of a villa.',
+      ],
+      more: 'All luxury apartments in Hyderabad',
+      moreTo: '/buy/luxury-apartments-hyderabad',
+    },
+    ready: {
+      kicker: 'Ready to move homes in Mokila',
+      title: 'Ready to move homes in Gandipet and Mokila',
+      body: 'Need to move in soon, or want to see exactly what you’re buying? These homes have their occupancy certificate, so you can walk through the actual home, check the finish and meet your future neighbours.',
+    },
+    living: {
+      kicker: 'Living in Mokila · living in Gandipet · connectivity',
+      title: 'Living in Gandipet and Mokila',
+      lede: 'Gandipet and Mokila sit west of Kokapet and Narsingi, between Osman Sagar lake and the road to Shankarpally. Here’s what everyday life looks like.',
+      cards: [
+        { h: 'Offices nearby', p: 'Kokapet and the Financial District are the nearest big office hubs, about 20 km from Mokila by road and closer from the Gandipet side. Gachibowli and HITEC City are a little further.' },
+        { h: 'Schools and colleges', p: 'Schools in Narsingi, Kokapet and the Financial District are the nearest choices for most families here. CBIT engineering college is in Gandipet, beside Osman Sagar lake.' },
+        { h: 'Hospitals', p: 'The nearest large hospitals are in the Financial District and Gachibowli. For day-to-day care there are clinics along the Narsingi and Kokapet roads.' },
+        { h: 'Getting around', p: 'The ORR at Kokapet and Narsingi is a short drive from most communities and gives signal-free access to the Financial District, Gachibowli and the airport. Public transport is limited, so most families here drive.' },
+      ],
+    },
+    compare: {
+      kicker: 'Gandipet vs Mokila · villas in west Hyderabad',
+      title: 'Gandipet or Mokila: which suits you',
+      body: [
+        'Gandipet sits closer to Osman Sagar lake and Kokapet, so it is nearer the ORR and the office corridor. Mokila is a little further west towards Shankarpally, with larger plots and a quieter, more open feel.',
+        'Both are mainly villa addresses. If a shorter commute matters most, start with Gandipet. If you want more space and greenery and don’t mind a longer drive, look at Mokila.',
+        'Worth knowing: roads inside the belt are still catching up with the new communities, and shops and restaurants are fewer than in Kokapet. We’ll tell you honestly how each project is placed.',
+      ],
+      zoneLink: { id: 'gandipet', label: 'Projects in Gandipet' },
+      guide: { label: 'Kokapet area guide', to: '/areas/kokapet' },
+    },
+    faqKicker: 'Questions people ask on Google',
+    faqTitle: 'Gandipet and Mokila property FAQs',
+    faqs: [
+      { q: 'Is Mokila a good place to buy a villa?', a: 'If you want an independent villa in a gated community with more space than the city allows, it’s one of the main villa belts in west Hyderabad. The trade-off is a longer drive to offices and fewer shops nearby than in Kokapet.' },
+      { q: 'What is the difference between Gandipet and Mokila?', a: 'Gandipet is closer to Osman Sagar lake, Kokapet and the ORR. Mokila is further west towards Shankarpally, with larger plots and a quieter feel. Both are mainly villa communities.' },
+      { q: 'How far is Mokila from the Financial District?', a: 'About 20 km by road. Drive time depends on the community and the traffic.' },
+      { q: 'Are there apartments in Mokila?', a: 'Yes, a few gated apartment communities with 2, 3 and 4 BHK homes, but most of what is here is villas.' },
+      { q: 'Are there ready to move villas in Gandipet and Mokila?', a: 'Some communities are complete and others are under construction. Use the status filter above, or message us and we’ll tell you which homes you can visit and move into soonest.' },
+    ],
+    cta: {
+      title: 'Want the Gandipet and Mokila shortlist?',
+      body: 'Tell us villa or apartment, how many bedrooms and when you want to move. We’ll send three projects that fit, with floor plans, and set up the site visits.',
+    },
+  },
+  'financial-district-neopolis': {
+    slug: 'financial-district-neopolis',
+    route: '/areas/financial-district-neopolis',
+    name: 'Financial District & Neopolis',
+    match: ['financial district', 'nanakramguda', 'neopolis'],
+    zones: {
+      label: 'Financial District or Neopolis',
+      parts: [
+        { id: 'neopolis', label: 'Neopolis', match: ['neopolis'] },
+        { id: 'fd', label: 'Financial District and Nanakramguda' },
+      ],
+    },
+    hero: {
+      src: 'https://dprstorage.b-cdn.net/gallery/1796314116932-hero-source-full-towers.jpg',
+      alt: 'Godrej Epoque towers, Neopolis',
+    },
+    h1: 'Luxury apartments in the Financial District and Neopolis, Hyderabad',
+    kicker: 'Apartments in the Financial District · flats in Neopolis · luxury towers in Nanakramguda',
+    intro: [
+      'The Financial District and Neopolis are where west Hyderabad works and, more and more, where it lives. Offices in Nanakramguda and the Financial District sit minutes from the new high-rise towers of Neopolis, with the ORR on one side and Gachibowli on the other.',
+    ],
+    introCount: (n) => (n
+      ? `RW Realty works with ${n} projects here, all of them luxury apartment towers, mostly 4 BHK, with some 3 BHK and a few 5 and 6 BHK homes. Tell us what you’re looking for and we’ll walk you through the ones that fit.`
+      : 'RW Realty works with projects here, all of them luxury apartment towers, mostly 4 BHK, with some 3 BHK and a few 5 and 6 BHK homes. Tell us what you’re looking for and we’ll walk you through the ones that fit.'),
+    facts: ['Short commute to offices', 'High-rise luxury towers', 'Next to the ORR'],
+    map: { query: 'Financial District, Nanakramguda, Hyderabad, Telangana', zoom: 13 },
+    reach: [['Gachibowli', 'about 4 km'], ['HITEC City', 'about 9 km'], ['Airport via the ORR', 'about 30 km']],
+    whatsapp: 'Hi, I would like the Financial District and Neopolis apartment shortlist.',
+    projects: {
+      kicker: 'Projects in the Financial District · projects in Neopolis',
+      title: 'All projects in the Financial District and Neopolis',
+      lede: 'Every project we represent in the Financial District, Nanakramguda and Neopolis, in one place. Filter by bedrooms, ready to move or under construction, and whether you prefer Neopolis or the Financial District. Each project page has floor plans, RERA details and real site photos.',
+    },
+    villas: {
+      kicker: 'Villas near the Financial District',
+      title: 'Looking for a villa near the Financial District?',
+      body: [
+        'Land here is priced for towers, so the Financial District and Neopolis are apartment addresses. If you want an independent villa with a short drive to these offices, the nearest villa belt is Gandipet and Mokila, just west of Kokapet.',
+      ],
+      more: 'All luxury villas in Hyderabad',
+      moreTo: '/buy/luxury-villas-hyderabad',
+      altLink: { label: 'Villas in Gandipet and Mokila', to: '/areas/gandipet-mokila' },
+    },
+    apartments: {
+      kicker: 'Apartments in the Financial District · 4 BHK flats in Neopolis',
+      title: 'Luxury apartments in the Financial District and Neopolis',
+      body: [
+        'Everything we represent here is a high-rise apartment community. Most homes are 4 BHK, from about 2,000 sq ft to around 12,000 sq ft, with some 3 BHK and a few 5 and 6 BHK homes, plus the clubhouses, pools and security you would expect at this level.',
+        'Towers here differ a lot in density, ceiling heights, views and possession dates. We’ll help you compare floor plans, homes per floor and builder track record side by side.',
+      ],
+      more: 'All luxury apartments in Hyderabad',
+      moreTo: '/buy/luxury-apartments-hyderabad',
+    },
+    ready: {
+      kicker: 'Ready to move apartments in the Financial District',
+      title: 'Ready to move homes in the Financial District and Neopolis',
+      body: 'Need to move in soon, or want to see exactly what you’re buying? These homes have their occupancy certificate, so you can walk through the actual home, check the finish and meet your future neighbours.',
+    },
+    living: {
+      kicker: 'Living in the Financial District · living in Neopolis · connectivity',
+      title: 'Living in the Financial District and Neopolis',
+      lede: 'The Financial District and Nanakramguda sit between Gachibowli and the ORR, with Neopolis just across in Kokapet. Here’s what everyday life looks like.',
+      cards: [
+        { h: 'Offices nearby', p: 'This is one of Hyderabad’s main office hubs. Many residents work in the Financial District itself, with Gachibowli and HITEC City a short drive away, so commutes are shorter than in most of the city.' },
+        { h: 'Schools and colleges', p: 'Schools in the Financial District, Gachibowli, Kokapet and Narsingi are within a short drive. The University of Hyderabad and other institutes in Gachibowli are close too.' },
+        { h: 'Hospitals', p: 'Large multi-speciality hospitals are in the Financial District and Gachibowli, so major care is close by for most homes here.' },
+        { h: 'Getting around', p: 'The ORR runs along the edge of the area, giving signal-free access to the airport and the rest of the city. Inside, peak-hour traffic on office roads is the main thing to plan around.' },
+      ],
+    },
+    compare: {
+      kicker: 'Financial District vs Neopolis · luxury apartments in west Hyderabad',
+      title: 'Financial District or Neopolis: which suits you',
+      body: [
+        'The Financial District and Nanakramguda are established: offices, hospitals and shops are already here. Neopolis is the newer layout in Kokapet planned by HMDA, where most towers are still being built, with a planned road network and its own ORR link at Narsingi.',
+        'If you want to be close to work in an area that is already built up, start with the Financial District. If you want a newer tower and can wait for possession, look at Neopolis.',
+        'Worth knowing: construction around Neopolis will go on for some years, and office-hour traffic in the Financial District is heavy. We’ll tell you honestly how each project is placed.',
+      ],
+      zoneLink: { id: 'neopolis', label: 'Projects in Neopolis' },
+      guide: { label: 'Kokapet area guide', to: '/areas/kokapet' },
+    },
+    faqKicker: 'Questions people ask on Google',
+    faqTitle: 'Financial District and Neopolis property FAQs',
+    faqs: [
+      { q: 'Is the Financial District a good place to buy an apartment?', a: 'If you or your family work in the Financial District, Gachibowli or HITEC City, it gives one of the shortest commutes in Hyderabad, with hospitals and schools close by. The trade-offs are office-hour traffic and higher prices than areas further out.' },
+      { q: 'Is Neopolis part of Kokapet?', a: 'Yes. Neopolis is a layout in Kokapet planned and auctioned by HMDA, next to the Financial District. Many new luxury towers in west Hyderabad are being built there.' },
+      { q: 'What is the difference between the Financial District and Neopolis?', a: 'The Financial District is the established office and residential area around Nanakramguda. Neopolis is newer, with mostly under-construction towers and a planned road layout.' },
+      { q: 'Are there villas in the Financial District?', a: 'The projects we represent here are all apartments. For villas with an easy drive to the Financial District, look at Gandipet and Mokila.' },
+      { q: 'Are there ready to move apartments in the Financial District?', a: 'Most of the projects we represent here are still under construction. Use the status filter above, or message us and we’ll tell you which homes you can visit and move into soonest.' },
+    ],
+    cta: {
+      title: 'Want the Financial District and Neopolis shortlist?',
+      body: 'Tell us how many bedrooms, your budget and when you want to move. We’ll send three projects that fit, with floor plans, and set up the site visits.',
+    },
+  },
+  'manikonda-puppalguda': {
+    slug: 'manikonda-puppalguda',
+    route: '/areas/manikonda-puppalguda',
+    name: 'Puppalaguda & Manikonda',
+    match: ['puppal', 'manikonda'],
+    hero: {
+      src: 'https://dprstorage.b-cdn.net/gallery/1794384018585-overview.webp',
+      alt: 'IWA towers, Puppalaguda',
+    },
+    h1: 'Luxury apartments in Puppalaguda and Manikonda, Hyderabad',
+    kicker: 'Apartments in Puppalaguda · flats in Manikonda · luxury towers near the Financial District',
+    intro: [
+      'Puppalaguda and Manikonda sit right behind the Financial District, between Narsingi, Gachibowli and the ORR. It is a more residential pocket that is still close to the offices, and a new set of luxury towers is rising here.',
+    ],
+    introCount: (n) => (n
+      ? `RW Realty works with ${n} projects here, all of them luxury apartment towers, mostly 3 and 4 BHK, with a few very large homes. Tell us what you’re looking for and we’ll walk you through the ones that fit.`
+      : 'RW Realty works with projects here, all of them luxury apartment towers, mostly 3 and 4 BHK, with a few very large homes. Tell us what you’re looking for and we’ll walk you through the ones that fit.'),
+    facts: ['Behind the Financial District', 'High-rise luxury towers', 'Close to the ORR'],
+    map: { query: 'Puppalaguda, Hyderabad, Telangana', zoom: 13 },
+    reach: [['Financial District', 'about 6 to 8 km'], ['Gachibowli', 'about 8 to 10 km'], ['Airport via the ORR', 'about 25 to 30 km']],
+    whatsapp: 'Hi, I would like the Puppalaguda and Manikonda apartment shortlist.',
+    projects: {
+      kicker: 'Projects in Puppalaguda · projects in Manikonda',
+      title: 'All projects in Puppalaguda and Manikonda',
+      lede: 'Every project we represent in Puppalaguda and Manikonda, in one place. Filter by bedrooms and by ready to move or under construction. Each project page has floor plans, RERA details and real site photos.',
+    },
+    villas: {
+      kicker: 'Villas near Puppalaguda',
+      title: 'Looking for a villa near Puppalaguda?',
+      body: [
+        'The projects we represent in Puppalaguda and Manikonda are all apartments. If you want an independent villa within an easy drive, the nearest villa belt is Gandipet and Mokila, just past Narsingi and Kokapet.',
+      ],
+      more: 'All luxury villas in Hyderabad',
+      moreTo: '/buy/luxury-villas-hyderabad',
+      altLink: { label: 'Villas in Gandipet and Mokila', to: '/areas/gandipet-mokila' },
+    },
+    apartments: {
+      kicker: 'Apartments in Puppalaguda · 4 BHK flats near the Financial District',
+      title: 'Luxury apartments in Puppalaguda and Manikonda',
+      body: [
+        'Everything we represent here is a high-rise apartment community. Most homes are 3 and 4 BHK, from about 2,300 sq ft to around 11,000 sq ft, and one project, The Twins, offers 6 BHK homes.',
+        'Towers here differ in density, views, amenities and possession dates. We’ll help you compare floor plans, homes per floor and builder track record side by side.',
+      ],
+      more: 'All luxury apartments in Hyderabad',
+      moreTo: '/buy/luxury-apartments-hyderabad',
+    },
+    ready: {
+      kicker: 'Ready to move apartments in Puppalaguda',
+      title: 'Ready to move homes in Puppalaguda and Manikonda',
+      body: 'Need to move in soon, or want to see exactly what you’re buying? These homes have their occupancy certificate, so you can walk through the actual home, check the finish and meet your future neighbours.',
+    },
+    living: {
+      kicker: 'Living in Puppalaguda · living in Manikonda · connectivity',
+      title: 'Living in Puppalaguda and Manikonda',
+      lede: 'Puppalaguda and Manikonda sit between the Financial District, Narsingi and Gachibowli. Here’s what everyday life looks like.',
+      cards: [
+        { h: 'Offices nearby', p: 'The Financial District is just next door, and Gachibowli and HITEC City are a short drive. For most people who work in west Hyderabad, the commute is short.' },
+        { h: 'Schools and colleges', p: 'Schools in Manikonda, Narsingi, Gachibowli and the Financial District are all within a short drive, so families have a good range of choices.' },
+        { h: 'Hospitals', p: 'Large multi-speciality hospitals in the Financial District and Gachibowli are close by, with clinics and pharmacies on the Manikonda side for everyday care.' },
+        { h: 'Getting around', p: 'The ORR is close by at the Narsingi interchange, giving signal-free access to the airport and the rest of the city. Approach roads differ from project to project, so check them on your site visit.' },
+      ],
+    },
+    compare: {
+      kicker: 'Puppalaguda vs Manikonda · apartments near the Financial District',
+      title: 'Puppalaguda or Manikonda: which suits you',
+      body: [
+        'Manikonda is the older, more built-up side, with more shops, restaurants and everyday conveniences already in place. Puppalaguda is where most of the new luxury towers are being built.',
+        'If you want everything on your doorstep, Manikonda feels more lived-in. If you want a newer tower and don’t mind a short drive for errands, look at Puppalaguda.',
+        'Worth knowing: a lot of construction is going on in Puppalaguda, and approach roads vary from project to project. We’ll tell you honestly how each project is placed.',
+      ],
+      guide: { label: 'Financial District and Neopolis guide', to: '/areas/financial-district-neopolis' },
+    },
+    faqKicker: 'Questions people ask on Google',
+    faqTitle: 'Puppalaguda and Manikonda property FAQs',
+    faqs: [
+      { q: 'Is Puppalaguda a good place to buy an apartment?', a: 'If you work in the Financial District, Gachibowli or HITEC City, it gives a short commute from a more residential setting than the office areas themselves. The trade-offs are ongoing construction and approach roads that vary by project.' },
+      { q: 'How far is Puppalaguda from the Financial District?', a: 'About 6 to 8 km by road, depending on the project. Drive time depends on the traffic.' },
+      { q: 'What is the difference between Puppalaguda and Manikonda?', a: 'Manikonda is the older, more built-up side with more shops and restaurants. Puppalaguda is where most of the new luxury towers are.' },
+      { q: 'Are there villas in Puppalaguda?', a: 'The projects we represent here are all apartments. For villas with an easy drive, look at Gandipet and Mokila.' },
+      { q: 'Are there ready to move apartments in Puppalaguda?', a: 'Most of the projects we represent here are still under construction. Use the status filter above, or message us and we’ll tell you which homes you can visit and move into soonest.' },
+    ],
+    cta: {
+      title: 'Want the Puppalaguda and Manikonda shortlist?',
+      body: 'Tell us how many bedrooms, your budget and when you want to move. We’ll send three projects that fit, with floor plans, and set up the site visits.',
+    },
+  },
+  kollur: {
+    slug: 'kollur',
+    route: '/areas/kollur',
+    name: 'Kollur',
+    match: ['kollur'],
+    hero: {
+      src: 'https://dprstorage.b-cdn.net/gallery/1796881382327-sage-card.jpg',
+      alt: 'Villas at Sage, Kollur',
+    },
+    h1: 'Luxury villas and apartments in Kollur, Hyderabad',
+    kicker: 'Villas in Kollur · apartments in Kollur · gated communities near the ORR',
+    intro: [
+      'Kollur sits at ORR exit 2 on the western edge of Hyderabad, next to Tellapur and Osman Nagar. Open land here has brought both gated villa communities and high-rise apartment communities, with the ORR connecting it to the Financial District, Gachibowli and the airport.',
+    ],
+    introCount: (n) => (n
+      ? `RW Realty works with ${n} projects here: gated villa communities with 4 BHK homes and apartment communities with 2.5 to 4 BHK homes. Tell us what you’re looking for and we’ll walk you through the ones that fit.`
+      : 'RW Realty works with projects here: gated villa communities with 4 BHK homes and apartment communities with 2.5 to 4 BHK homes. Tell us what you’re looking for and we’ll walk you through the ones that fit.'),
+    facts: ['On the ORR', 'Villas and apartments', 'Next to Tellapur'],
+    map: { query: 'Kollur, Hyderabad, Telangana', zoom: 13 },
+    reach: [['Tellapur', 'about 6 km'], ['Financial District', 'about 17 km'], ['Airport via the ORR', 'about 40 to 45 km']],
+    whatsapp: 'Hi, I would like the Kollur villa and apartment shortlist.',
+    projects: {
+      kicker: 'Projects in Kollur · gated communities in Kollur',
+      title: 'All projects in Kollur',
+      lede: 'Every project we represent in Kollur, in one place. Filter by villa or apartment, bedrooms, and ready to move or under construction. Each project page has floor plans, RERA details and real site photos.',
+    },
+    villas: {
+      kicker: 'Villas in Kollur · 4 BHK villas near the ORR',
+      title: 'Luxury villas in Kollur',
+      body: [
+        'The gated villa communities we work with in Kollur offer 4 BHK villas, from about 4,000 sq ft to around 6,400 sq ft, with clubhouses, landscaped streets and security.',
+        'You get the space of an independent home with an ORR ride to the office corridor. We’ll help you compare plot sizes, facing, layouts and possession dates side by side.',
+      ],
+      more: 'All luxury villas in Hyderabad',
+      moreTo: '/buy/luxury-villas-hyderabad',
+      altLink: { label: 'Villas in Gandipet and Mokila', to: '/areas/gandipet-mokila' },
+    },
+    apartments: {
+      kicker: 'Apartments in Kollur · 3 BHK flats in Kollur',
+      title: 'Apartments in Kollur',
+      body: [
+        'The apartment communities we work with in Kollur are high-rise, with 2.5, 3 and 4 BHK homes from about 1,400 sq ft to around 3,100 sq ft and large amenity spaces. They suit families who want new construction and plenty of open space.',
+      ],
+      more: 'All luxury apartments in Hyderabad',
+      moreTo: '/buy/luxury-apartments-hyderabad',
+    },
+    ready: {
+      kicker: 'Ready to move homes in Kollur',
+      title: 'Ready to move homes in Kollur',
+      body: 'Need to move in soon, or want to see exactly what you’re buying? These homes have their occupancy certificate, so you can walk through the actual home, check the finish and meet your future neighbours.',
+    },
+    living: {
+      kicker: 'Living in Kollur · connectivity',
+      title: 'Living in Kollur',
+      lede: 'Kollur sits on the western ORR, beside Tellapur and Osman Nagar. Here’s what everyday life looks like.',
+      cards: [
+        { h: 'Offices nearby', p: 'The Financial District, Gachibowli and Kokapet are reached over the ORR. The Financial District is about 17 km by road, and drive time depends on the project and traffic.' },
+        { h: 'Schools and colleges', p: 'Schools in Tellapur, Kollur and Nallagandla are within a short drive, and more are opening as the area fills in.' },
+        { h: 'Hospitals', p: 'For major care, the large hospitals in Gachibowli and the Financial District are the nearest. Clinics on the Tellapur side cover everyday needs.' },
+        { h: 'Getting around', p: 'The ORR is the big advantage: signal-free access to offices and the airport. Shops, restaurants and public transport are still catching up, so most families here drive.' },
+      ],
+    },
+    compare: {
+      kicker: 'Villa or apartment in Kollur',
+      title: 'Villa or apartment in Kollur: which suits you',
+      body: [
+        'In Kollur you can choose either. Villas give you your own plot and privacy; apartment communities give you large amenity spaces and less upkeep.',
+        'If space and privacy matter most, start with the villas. If you want a newer home with a big clubhouse and lower upkeep, look at the apartments.',
+        'Worth knowing: Kollur is still developing, so daily conveniences are fewer than in Tellapur or Kokapet for now. We’ll tell you honestly how each project is placed.',
+      ],
+      guide: { label: 'Tellapur area guide', to: '/areas/tellapur' },
+    },
+    faqKicker: 'Questions people ask on Google',
+    faqTitle: 'Kollur property FAQs',
+    faqs: [
+      { q: 'Is Kollur a good place to buy property?', a: 'If you want new construction and more space, with ORR access to the Financial District and Gachibowli, it is worth a look. The trade-off is that shops, schools and services are still catching up.' },
+      { q: 'How far is Kollur from the Financial District?', a: 'About 17 km by road over the ORR. Drive time depends on the project and the traffic.' },
+      { q: 'Are there villas in Kollur?', a: 'Yes. Kollur has gated villa communities with 4 BHK villas, as well as high-rise apartment communities.' },
+      { q: 'What is the difference between Kollur and Tellapur?', a: 'Tellapur is more established, with more schools, shops and completed communities. Kollur is next door, newer and more open, with both villas and apartments.' },
+      { q: 'Are there ready to move homes in Kollur?', a: 'Most of the projects we represent here are still under construction. Use the status filter above, or message us and we’ll tell you which homes you can visit and move into soonest.' },
+    ],
+    cta: {
+      title: 'Want the Kollur shortlist?',
+      body: 'Tell us villa or apartment, how many bedrooms and when you want to move. We’ll send three projects that fit, with floor plans, and set up the site visits.',
+    },
+  },
+  tellapur: {
+    slug: 'tellapur',
+    route: '/areas/tellapur',
+    name: 'Tellapur',
+    match: ['tellapur', 'osman nagar', 'gopanpally'],
+    hero: {
+      src: 'https://dprstorage.b-cdn.net/gallery/1796403420799-banner-wide.png',
+      alt: 'My Home Avali towers, Tellapur',
+    },
+    h1: 'Luxury apartments in Tellapur, Hyderabad',
+    kicker: 'Apartments in Tellapur · flats in Osman Nagar · gated communities near Gachibowli',
+    intro: [
+      'Tellapur is a popular family address in west Hyderabad. Between Gachibowli, Nallagandla and the ORR, it has grown into a belt of large gated apartment communities, with Gopanpally and Osman Nagar on either side.',
+    ],
+    introCount: (n) => (n
+      ? `RW Realty works with ${n} projects here, all of them gated apartment communities with 2, 3 and 4 BHK homes. Tell us what you’re looking for and we’ll walk you through the ones that fit.`
+      : 'RW Realty works with projects here, all of them gated apartment communities with 2, 3 and 4 BHK homes. Tell us what you’re looking for and we’ll walk you through the ones that fit.'),
+    facts: ['Gated apartment communities', 'Near Gachibowli', 'Close to the ORR'],
+    map: { query: 'Tellapur, Hyderabad, Telangana', zoom: 13 },
+    reach: [['Financial District', 'about 8 km'], ['Gachibowli', 'about 9 to 11 km'], ['Airport via the ORR', 'about 38 km']],
+    whatsapp: 'Hi, I would like the Tellapur apartment shortlist.',
+    projects: {
+      kicker: 'Projects in Tellapur · projects in Osman Nagar',
+      title: 'All projects in Tellapur',
+      lede: 'Every project we represent in Tellapur, Gopanpally and Osman Nagar, in one place. Filter by bedrooms and by ready to move or under construction. Each project page has floor plans, RERA details and real site photos.',
+    },
+    villas: {
+      kicker: 'Villas near Tellapur',
+      title: 'Looking for a villa near Tellapur?',
+      body: [
+        'The projects we represent in Tellapur are all apartments. For gated villa communities close by, look next door in Kollur, or at Gandipet and Mokila.',
+      ],
+      more: 'All luxury villas in Hyderabad',
+      moreTo: '/buy/luxury-villas-hyderabad',
+      altLink: { label: 'Villas in Kollur', to: '/areas/kollur' },
+    },
+    apartments: {
+      kicker: 'Apartments in Tellapur · 3 BHK flats in Tellapur',
+      title: 'Apartments in Tellapur',
+      body: [
+        'Tellapur is mostly large gated apartment communities from well-known builders, with 2, 3 and 4 BHK homes, big clubhouses and plenty of open space. Many are high-rise, with a few towers still under construction.',
+        'Communities here differ in size, density, amenities and possession dates. We’ll help you compare floor plans, homes per floor and builder track record side by side.',
+      ],
+      more: 'All luxury apartments in Hyderabad',
+      moreTo: '/buy/luxury-apartments-hyderabad',
+    },
+    ready: {
+      kicker: 'Ready to move apartments in Tellapur',
+      title: 'Ready to move homes in Tellapur',
+      body: 'Need to move in soon, or want to see exactly what you’re buying? These homes have their occupancy certificate, so you can walk through the actual home, check the finish and meet your future neighbours.',
+    },
+    living: {
+      kicker: 'Living in Tellapur · connectivity',
+      title: 'Living in Tellapur',
+      lede: 'Tellapur sits between Gachibowli, Nallagandla and the ORR, with Gopanpally and Osman Nagar on either side. Here’s what everyday life looks like.',
+      cards: [
+        { h: 'Offices nearby', p: 'The Financial District and Gachibowli are the nearest office hubs, about 8 to 11 km by road depending on the project. HITEC City is a little further.' },
+        { h: 'Schools and colleges', p: 'Tellapur and nearby Nallagandla have several schools within a short drive. The University of Hyderabad is close by in Gachibowli.' },
+        { h: 'Hospitals', p: 'Hospitals in Nallagandla and Gachibowli, including Citizens Hospital in Nallagandla, are within a short drive, with clinics and pharmacies around Tellapur for everyday care.' },
+        { h: 'Getting around', p: 'The ORR is a short drive away, giving signal-free access to the airport and the rest of the city. The Nallagandla road into Gachibowli gets busy at peak hours.' },
+      ],
+    },
+    compare: {
+      kicker: 'Tellapur vs Kollur · apartments in west Hyderabad',
+      title: 'Tellapur or Kollur: which suits you',
+      body: [
+        'Tellapur is the more established of the two, with more schools, shops and completed communities, and it is closer to Gachibowli. Kollur is next door on the ORR, newer and more open, with villas as well as apartments.',
+        'If you want an apartment in a settled neighbourhood with schools nearby, start with Tellapur. If you want more space or a villa, look at Kollur.',
+        'Worth knowing: Tellapur has grown fast, so some internal roads are busy at school and office hours. We’ll tell you honestly how each project is placed.',
+      ],
+      guide: { label: 'Kollur area guide', to: '/areas/kollur' },
+    },
+    faqKicker: 'Questions people ask on Google',
+    faqTitle: 'Tellapur property FAQs',
+    faqs: [
+      { q: 'Is Tellapur a good place to buy an apartment?', a: 'It is a popular family area, with large gated communities, schools nearby and about 8 to 11 km to the Financial District and Gachibowli. The trade-off is busy roads at peak hours.' },
+      { q: 'How far is Tellapur from Gachibowli?', a: 'About 9 to 11 km by road, depending on the project. Drive time depends on the traffic.' },
+      { q: 'Is Osman Nagar part of Tellapur?', a: 'Osman Nagar sits right next to Tellapur, near the ORR. Projects there are usually grouped with Tellapur, so we list them on this page.' },
+      { q: 'Are there villas in Tellapur?', a: 'The projects we represent here are all apartments. For villas close by, look at Kollur or Gandipet and Mokila.' },
+      { q: 'Are there ready to move apartments in Tellapur?', a: 'Most of the projects we represent here are still under construction. Use the status filter above, or message us and we’ll tell you which homes you can visit and move into soonest.' },
+    ],
+    cta: {
+      title: 'Want the Tellapur shortlist?',
+      body: 'Tell us how many bedrooms, your budget and when you want to move. We’ll send three projects that fit, with floor plans, and set up the site visits.',
     },
   },
 }

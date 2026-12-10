@@ -10,6 +10,7 @@ export default {
  "coach.hero.eyebrow.2": "డెవలపర్లు",
  "coach.hero.eyebrow.3": "సీనియర్ సేల్స్ లీడర్‌షిప్",
  "coach.hero.eyebrow.4": "టాప్ క్లోజర్లు",
+ "coach.hero.title.0": "హైదరాబాద్‌లో లగ్జరీ రియల్ ఎస్టేట్ సేల్స్ ట్రైనింగ్",
  "coach.hero.title.1": "మీ టికెట్-సైజ్ సీలింగ్‌ను బ్రేక్ చేయండి.",
  "coach.hero.title.2": "రాజీవ్‌తో మీ లైవ్ పైప్‌లైన్‌పై పని చేయండి.",
  "coach.hero.title.3": "",

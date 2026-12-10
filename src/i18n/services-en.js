@@ -10,6 +10,7 @@ export default {
   "coach.hero.eyebrow.2": "DEVELOPERS",
   "coach.hero.eyebrow.3": "SENIOR SALES LEADERSHIP",
   "coach.hero.eyebrow.4": "TOP CLOSERS",
+  "coach.hero.title.0": "Luxury real estate sales training in Hyderabad",
   "coach.hero.title.1": "Break your ticket-size ceiling.",
   "coach.hero.title.2": "Work your live pipeline with Rajiv.",
   "coach.hero.title.3": "",

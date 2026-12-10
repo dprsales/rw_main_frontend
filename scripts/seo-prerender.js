@@ -33,6 +33,9 @@ import {
   PRERENDER_SKIP,
   ROUTE_ALIASES,
   projectSeo,
+  projectArea,
+  projectDescription,
+  fitTitle,
 } from '../src/data/seo-config.js'
 import { HUB_ROUTES, leafMeta } from '../src/data/sitemap-hubs.js'
 
@@ -92,16 +95,16 @@ function stripHead(html, { replaceImage }) {
 
 function headTags(page) {
   const tags = [
-    `<title>${esc(page.title)}</title>`,
+    `<title>${esc(fitTitle(page.title))}</title>`,
     `<meta name="description" content="${esc(page.description)}">`,
     `<meta name="robots" content="${page.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">`,
     `<link rel="canonical" href="${esc(page.canonical)}">`,
-    `<meta property="og:title" content="${esc(page.title)}">`,
+    `<meta property="og:title" content="${esc(fitTitle(page.title))}">`,
     `<meta property="og:description" content="${esc(page.description)}">`,
     `<meta property="og:url" content="${esc(page.canonical)}">`,
     `<meta property="og:locale" content="${esc(SITE.locale)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
-    `<meta name="twitter:title" content="${esc(page.title)}">`,
+    `<meta name="twitter:title" content="${esc(fitTitle(page.title))}">`,
     `<meta name="twitter:description" content="${esc(page.description)}">`,
   ]
   if (page.image) {
@@ -212,9 +215,9 @@ async function projectPages() {
       const details = detail?.projectdetails || {}
       const name = (details.title || item.title || '').trim()
       if (!name) continue
-      const area = (hero.loc || details.location || item.location || '').trim() || undefined
+      const area = projectArea(hero.loc, details.location || item.location) || undefined
       const seo = projectSeo({ title: name, area })
-      const description = (detail?.aboutsection?.des || details.description || seo.description).trim()
+      const description = projectDescription({ name, area, summary: detail?.aboutsection?.des || details.description, details })
       const image = hero.projectimage || item.projectimage
       pages.push({
         route: `/projects/${item.slug}`,
@@ -268,6 +271,64 @@ async function careerUrls(root) {
   }
 }
 
+/* Same rule as careerRoleSlug() in src/data/jobs.js. */
+const roleSlug = (title) => String(title || '').toLowerCase().replace(/[^a-z0-9]/g, '')
+
+/**
+ * One page per open role (/careers/<role>) with the same title and description the app sets,
+ * so the role pages stop sharing the home page's title. Role names come from the live jobs feed
+ * plus the curated lists the careers page also uses (read as text: content.js imports images).
+ */
+async function careerPages(root, urls) {
+  const titles = new Map()
+  const descs = new Map()
+  try {
+    const jobs = await fetchJson(`${API_BASE}/jobs`)
+    for (const job of Array.isArray(jobs) ? jobs : jobs?.jobs || []) {
+      const title = String(job?.jobTitle || job?.title || '').trim()
+      if (!title) continue
+      titles.set(roleSlug(title), title)
+      if (job.description) descs.set(roleSlug(title), String(job.description))
+    }
+  } catch (err) {
+    console.warn(`[seo-prerender] jobs feed unavailable (${err.message}); using the curated role names.`)
+  }
+  for (const file of ['src/data/content.js', 'src/data/jobs.js']) {
+    try {
+      const src = await fs.readFile(path.join(root, file), 'utf8')
+      const isContent = file.endsWith('content.js')
+      const start = src.indexOf(isContent ? 'export const CAREER_ROLES' : 'const CURATED_SALES_HEADS')
+      if (start < 0) continue
+      const block = isContent
+        ? src.slice(start, src.indexOf('\nexport', start + 10))
+        : src.slice(start, src.indexOf(']', start))
+      const pattern = isContent ? /title:\s*'([^'\n]{3,80})'/g : /'([^'\n]{3,80})'/g
+      for (const m of block.matchAll(pattern)) {
+        const slug = roleSlug(m[1])
+        if (slug && !titles.has(slug)) titles.set(slug, m[1].trim())
+      }
+    } catch {
+      /* the role keeps the shell */
+    }
+  }
+  const pages = []
+  for (const url of urls) {
+    const route = url.replace(SITE.url, '')
+    const title = titles.get(route.split('/').pop())
+    if (!title) continue
+    pages.push({
+      route,
+      title: `Apply for ${title} | Rajiv Williams`,
+      description: clip(descs.get(roleSlug(title)) || `Apply for the ${title} role with Team Rajiv Williams in Hyderabad.`),
+      noindex: false,
+      canonical: url,
+      image: null,
+      h1: ROUTE_H1['/careers/apply'] || `Apply for ${title}`,
+    })
+  }
+  return pages
+}
+
 function sitemapXml(urls) {
   const today = new Date().toISOString().slice(0, 10)
   const rows = urls.map((loc) => `  <url><loc>${esc(loc)}</loc><lastmod>${today}</lastmod></url>`)
@@ -300,8 +361,9 @@ export default function seoPrerender() {
       await fs.writeFile(path.join(outDir, 'app-shell.html'), shell)
 
       /* Home stays at index.html; give it the shared home tags and H1 too. */
-      const [projects, articles] = await Promise.all([projectPages(), articlePages()])
-      const all = [...routePages(), ...projects, ...articles]
+      const roleUrls = await careerUrls(root)
+      const [projects, articles, careers] = await Promise.all([projectPages(), articlePages(), careerPages(root, roleUrls)])
+      const all = [...routePages(), ...projects, ...articles, ...careers]
       let written = 0
       for (const page of all) {
         const html = renderPage(template, page)
@@ -319,7 +381,7 @@ export default function seoPrerender() {
         all.filter((p) => !p.noindex && !ROUTE_ALIASES[p.route] && p.canonical === SITE.url + (p.route === '/' ? '/' : p.route))
           .map((p) => p.canonical),
       )
-      for (const url of await careerUrls(root)) urls.add(url)
+      for (const url of roleUrls) urls.add(url)
       await fs.writeFile(path.join(outDir, 'sitemap.xml'), sitemapXml([...urls]))
 
       console.log(`[seo-prerender] sitemap.xml lists ${urls.size} URLs.`)

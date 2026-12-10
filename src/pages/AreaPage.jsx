@@ -1,24 +1,29 @@
 /**
- * Area page template (wireframe: /areas/kokapet). Copy lives in data/areas.js; the project
- * list, counts and filters come live from the projects API. Poppins only, dark and copper.
+ * Area page template (wireframe: /areas/kokapet) and its villas / apartments pages
+ * (/areas/<area>/villas, /areas/<area>/apartments). Copy lives in data/areas.js; the project
+ * list, counts, amenities and filters come live from the projects API. Poppins only, dark and copper.
  */
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import Seo from '../components/Seo'
 import { BookButton } from '../components/BookingModal'
 import CtaButton from '../components/CtaButton'
-import { AREA_NEARBY } from '../data/areas'
+import { AREAS, AREA_NEARBY } from '../data/areas'
 import { SITE } from '../data/seo-config'
-import { fetchPhotos, fetchProjectIndex, formatBhk, formatSqft, projectsInArea } from '../data/area-projects'
+import { AMENITY_GROUPS, fetchDetails, fetchProjectIndex, formatBhk, formatSqft, projectsInArea } from '../data/area-projects'
 import { FOOTER_LINKS, WHATSAPP } from '../theme'
 import skyline from '../assets/site/kokapet-night-skyline.jpg'
 import './area-page.css'
 
 const TYPE_OPTIONS = [['', 'All types'], ['Villas', 'Villas'], ['Apartments', 'Apartments']]
 const BHK_OPTIONS = [['', 'Any BHK'], ['2', '2 BHK'], ['3', '3 BHK'], ['4', '4 BHK'], ['5', '5 BHK'], ['6', '6 BHK']]
-const STATUS_OPTIONS = [['', 'Any status'], ['ready', 'Ready to move'], ['construction', 'Under construction']]
+const STATUS_OPTIONS = [['', 'Any status'], ['new-launch', 'New launch'], ['construction', 'Under construction'], ['ready', 'Ready to move']]
+const KINDS = {
+  villas: { type: 'Villas', word: 'villas', label: 'Villas' },
+  apartments: { type: 'Apartments', word: 'apartments', label: 'Apartments' },
+}
 
 function whatsappHref(text) {
   return `${WHATSAPP}?text=${encodeURIComponent(text)}`
@@ -60,6 +65,7 @@ function ProjectCard({ p }) {
         )}
         <span className="rw-area-card-tags">
           {p.type && <span className="rw-area-tag">{p.type === 'Villas' ? 'Villas' : 'Apartments'}</span>}
+          {p.newLaunch && <span className="rw-area-tag is-ready">New launch</span>}
           {p.ready && <span className="rw-area-tag is-ready">Ready to move</span>}
         </span>
       </span>
@@ -96,33 +102,49 @@ function SelectBox({ label, value, onChange, options }) {
   )
 }
 
-export default function AreaPage({ area }) {
+/** Live projects in the area, each with its part of the area, photo, amenities and description. */
+function useAreaProjects(area) {
   const [index, setIndex] = useState(null) // null = loading
-  const [params, setParams] = useSearchParams()
 
   useEffect(() => {
     let live = true
+    setIndex(null)
     fetchProjectIndex()
       .then((rows) => {
         if (!live) return
         setIndex(rows)
-        fetchPhotos(projectsInArea(rows, area.match)).then((photos) => {
-          if (live) setIndex((cur) => cur && cur.map((r) => (photos[r.slug] ? { ...r, image: photos[r.slug] } : r)))
+        fetchDetails(projectsInArea(rows, area.match)).then((extras) => {
+          if (live) setIndex((cur) => cur && cur.map((r) => (extras[r.slug] ? { ...r, ...extras[r.slug] } : r)))
         })
       })
       .catch(() => { if (live) setIndex([]) })
     return () => { live = false }
   }, [area])
 
-  const all = useMemo(() => (index ? projectsInArea(index, area.match) : []), [index, area])
-  const loading = index === null
+  /** Each project's part of the area (Kokapet: Neopolis or main road). The part with no `match` is the default. */
+  const all = useMemo(() => {
+    if (!index) return []
+    const parts = area.zones?.parts || []
+    const fallback = parts.find((z) => !z.match)?.id || ''
+    return projectsInArea(index, area.match).map((p) => ({
+      ...p,
+      zone: parts.find((z) => z.match?.some((k) => p.locationKey.includes(k)))?.id || fallback,
+    }))
+  }, [index, area])
 
+  return { index, all, loading: index === null }
+}
+
+/** Filters kept in the address (?q=, ?type=, ?bhk=, ?status=, ?location=, ?amenity=) so a filtered list can be shared. */
+function useAreaFilters(all, area, fixedType = '') {
+  const [params, setParams] = useSearchParams()
   const filters = {
     q: params.get('q') || '',
-    type: params.get('type') || '',
+    type: fixedType ? '' : params.get('type') || '',
     bhk: params.get('bhk') || '',
     status: params.get('status') || '',
     location: params.get('location') || '',
+    amenity: params.get('amenity') || '',
   }
   const setFilter = (key, value) => {
     const next = new URLSearchParams(params)
@@ -138,24 +160,154 @@ export default function AreaPage({ area }) {
     window.setTimeout(() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30)
   }
 
+  const pool = useMemo(() => (fixedType ? all.filter((p) => p.type === fixedType) : all), [all, fixedType])
   const filtered = useMemo(() => {
     const q = filters.q.trim().toLowerCase()
-    return all.filter((p) => {
-      if (q && !`${p.title} ${p.location}`.toLowerCase().includes(q)) return false
+    return pool.filter((p) => {
+      if (q && !`${p.title} ${p.location} ${p.about || ''}`.toLowerCase().includes(q)) return false
       if (filters.type && p.type !== filters.type) return false
       if (filters.bhk && !p.bhk.some((b) => Math.floor(b) === Number(filters.bhk))) return false
       if (filters.status === 'ready' && !p.ready) return false
       if (filters.status === 'construction' && p.ready) return false
+      if (filters.status === 'new-launch' && !p.newLaunch) return false
       if (filters.location && p.zone !== filters.location) return false
+      if (filters.amenity && !(p.amenities || []).includes(filters.amenity)) return false
       return true
     })
-  }, [all, filters.q, filters.type, filters.bhk, filters.status, filters.location])
-  const hasFilter = Object.values(filters).some(Boolean)
+  }, [pool, filters.q, filters.type, filters.bhk, filters.status, filters.location, filters.amenity])
 
-  const villas = all.filter((p) => p.type === 'Villas').slice(0, 3)
-  const apartments = all.filter((p) => p.type === 'Apartments').slice(0, 4)
-  const ready = all.filter((p) => p.ready).slice(0, 4)
-  const hasNeopolis = all.some((p) => p.zone === 'neopolis')
+  /* Only offer amenities that at least one project here lists, and part filters that really split the list. */
+  const amenityOptions = AMENITY_GROUPS.filter((g) => pool.some((p) => (p.amenities || []).includes(g.id)))
+  const hasZones = Boolean(area.zones) && new Set(pool.map((p) => p.zone)).size > 1
+
+  return {
+    filters, setFilter, clearFilters, showFiltered, pool, filtered, amenityOptions, hasZones,
+    hasFilter: Object.values(filters).some(Boolean),
+  }
+}
+
+function ProjectFilters({ area, f, showType }) {
+  return (
+    <div className="rw-area-filters" role="search">
+      <label className="rw-area-search">
+        <span className="sr-only">Search project, developer or landmark</span>
+        <input
+          type="search"
+          placeholder="Search project, developer or landmark"
+          value={f.filters.q}
+          onChange={(e) => f.setFilter('q', e.target.value)}
+        />
+      </label>
+      {showType && <SelectBox label="Villa or apartment" value={f.filters.type} onChange={(v) => f.setFilter('type', v)} options={TYPE_OPTIONS} />}
+      <SelectBox label="Bedrooms" value={f.filters.bhk} onChange={(v) => f.setFilter('bhk', v)} options={BHK_OPTIONS} />
+      <SelectBox label="New launch or ready" value={f.filters.status} onChange={(v) => f.setFilter('status', v)} options={STATUS_OPTIONS} />
+      {f.hasZones && (
+        <SelectBox
+          label={area.zones.label}
+          value={f.filters.location}
+          onChange={(v) => f.setFilter('location', v)}
+          options={[['', 'All parts'], ...area.zones.parts.map((z) => [z.id, z.label])]}
+        />
+      )}
+      {f.amenityOptions.length > 0 && (
+        <SelectBox
+          label="Amenities"
+          value={f.filters.amenity}
+          onChange={(v) => f.setFilter('amenity', v)}
+          options={[['', 'Any amenities'], ...f.amenityOptions.map((g) => [g.id, g.label])]}
+        />
+      )}
+    </div>
+  )
+}
+
+function ProjectResults({ f, loading, total, wa }) {
+  return (
+    <>
+      <p className="rw-area-count" role="status" aria-live="polite">
+        {loading ? 'Loading projects' : `${f.filtered.length} of ${total} ${total === 1 ? 'project' : 'projects'}`}
+        {f.hasFilter && <button type="button" className="rw-area-linkbtn" onClick={f.clearFilters}>Clear filters</button>}
+      </p>
+      {loading ? (
+        <div className="rw-area-grid" aria-hidden>
+          {[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="rw-area-card is-skeleton" />)}
+        </div>
+      ) : f.filtered.length ? (
+        <div className="rw-area-grid">
+          {f.filtered.map((p) => <ProjectCard key={p.slug} p={p} />)}
+        </div>
+      ) : (
+        <div className="rw-area-empty">
+          <p>{total ? 'No project matches these filters.' : 'No project is listed here right now.'}</p>
+          {total ? (
+            <button type="button" className="rw-area-linkbtn" onClick={f.clearFilters}>Clear filters</button>
+          ) : (
+            <a className="rw-area-linkbtn" href={wa} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>
+          )}
+        </div>
+      )}
+    </>
+  )
+}
+
+function ClosingCta({ area, wa }) {
+  return (
+    <section className="rw-area-cta">
+      <div className="rw-area-wrap rw-area-cta-inner">
+        <h2 className="rw-area-h2">{area.cta.title}</h2>
+        <p className="rw-area-lede">{area.cta.body}</p>
+        <div className="rw-area-actions">
+          <CtaButton href={wa} target="_blank" rel="noopener noreferrer" live style={{ gap: 10, textTransform: 'uppercase' }}>
+            <WhatsAppIcon /> WhatsApp us
+          </CtaButton>
+          <BookButton specular interest={`${area.name} site visit`} source={area.slug}>
+            Book a site visit
+          </BookButton>
+        </div>
+        <p className="rw-area-nri">
+          Buying from abroad? <Link to="/buy/nri-property-investment-hyderabad">NRI guide <span aria-hidden>→</span></Link>
+        </p>
+      </div>
+    </section>
+  )
+}
+
+/** One half of the "New launch | Ready to move" pair from the wireframe. Never hidden: an empty half says so. */
+function StatusHalf({ id, kicker, title, body, items, empty, linkLabel, onLink, wa }) {
+  return (
+    <div id={id} className="rw-area-half">
+      <p className="rw-area-kicker">{kicker}</p>
+      <h2 className="rw-area-h2">{title}</h2>
+      <p className="rw-area-lede">{body}</p>
+      {items.length > 0 ? (
+        <>
+          <div className="rw-area-grid rw-area-grid--half">{items.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
+          <div className="rw-area-links">
+            <button type="button" className="rw-area-linkbtn" onClick={onLink}>{linkLabel} <span aria-hidden>→</span></button>
+          </div>
+        </>
+      ) : (
+        <div className="rw-area-empty rw-area-empty--left">
+          <p>{empty}</p>
+          <a className="rw-area-linkbtn" href={wa} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp <span aria-hidden>→</span></a>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default function AreaPage({ area }) {
+  const { index, all, loading } = useAreaProjects(area)
+  const f = useAreaFilters(all, area)
+
+  const villasAll = all.filter((p) => p.type === 'Villas')
+  const apartmentsAll = all.filter((p) => p.type === 'Apartments')
+  const villas = villasAll.slice(0, 3)
+  const apartments = apartmentsAll.slice(0, 4)
+  const ready = all.filter((p) => p.ready).slice(0, 2)
+  const launches = all.filter((p) => p.newLaunch).slice(0, 2)
+  const zoneLink = area.compare.zoneLink
+  const hasZoneLink = Boolean(zoneLink) && all.some((p) => p.zone === zoneLink.id)
 
   const nearby = useMemo(
     () => (index ? AREA_NEARBY.map((n) => ({ ...n, count: projectsInArea(index, n.match).length })).filter((n) => n.route !== area.route) : []),
@@ -175,10 +327,10 @@ export default function AreaPage({ area }) {
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: area.faqs.map((f) => ({
+      mainEntity: area.faqs.map((q) => ({
         '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
+        name: q.q,
+        acceptedAnswer: { '@type': 'Answer', text: q.a },
       })),
     },
   ]), [area])
@@ -205,7 +357,7 @@ export default function AreaPage({ area }) {
               {area.intro.map((p) => <p key={p} className="rw-area-lede">{p}</p>)}
               <p className="rw-area-lede">{area.introCount(count)}</p>
               <ul className="rw-area-facts">
-                {area.facts.map((f) => <li key={f}>{f}</li>)}
+                {area.facts.map((x) => <li key={x}>{x}</li>)}
                 {count > 0 && <li>{count} projects</li>}
               </ul>
               <div className="rw-area-actions">
@@ -218,7 +370,14 @@ export default function AreaPage({ area }) {
               </div>
             </div>
             <div className="rw-area-hero-art">
-              <img className="rw-area-hero-img" src={skyline} alt="" width="1600" height="1000" decoding="async" />
+              <img
+                className="rw-area-hero-img"
+                src={area.hero?.src || skyline}
+                alt={area.hero?.alt || ''}
+                width="1600"
+                height="1000"
+                decoding="async"
+              />
               {area.reach && (
                 <div className="rw-area-reach">
                   <p className="rw-area-reach-title">From {area.name}</p>
@@ -235,53 +394,8 @@ export default function AreaPage({ area }) {
 
         <Section id="projects" kicker={area.projects.kicker} title={area.projects.title} className="rw-area-projects">
           <p className="rw-area-lede">{area.projects.lede}</p>
-
-          <div className="rw-area-filters" role="search">
-            <label className="rw-area-search">
-              <span className="sr-only">Search project, developer or landmark</span>
-              <input
-                type="search"
-                placeholder="Search project or landmark"
-                value={filters.q}
-                onChange={(e) => setFilter('q', e.target.value)}
-              />
-            </label>
-            <SelectBox label="Villa or apartment" value={filters.type} onChange={(v) => setFilter('type', v)} options={TYPE_OPTIONS} />
-            <SelectBox label="Bedrooms" value={filters.bhk} onChange={(v) => setFilter('bhk', v)} options={BHK_OPTIONS} />
-            <SelectBox label="Status" value={filters.status} onChange={(v) => setFilter('status', v)} options={STATUS_OPTIONS} />
-            {hasNeopolis && (
-              <SelectBox
-                label="Part of Kokapet"
-                value={filters.location}
-                onChange={(v) => setFilter('location', v)}
-                options={[['', 'All parts'], ['neopolis', 'Neopolis'], ['main', 'Kokapet main road']]}
-              />
-            )}
-          </div>
-
-          <p className="rw-area-count" role="status" aria-live="polite">
-            {loading ? 'Loading projects' : `${filtered.length} of ${count} projects`}
-            {hasFilter && <button type="button" className="rw-area-linkbtn" onClick={clearFilters}>Clear filters</button>}
-          </p>
-
-          {loading ? (
-            <div className="rw-area-grid" aria-hidden>
-              {[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="rw-area-card is-skeleton" />)}
-            </div>
-          ) : filtered.length ? (
-            <div className="rw-area-grid">
-              {filtered.map((p) => <ProjectCard key={p.slug} p={p} />)}
-            </div>
-          ) : (
-            <div className="rw-area-empty">
-              <p>{count ? 'No project matches these filters.' : 'The project list is not available right now.'}</p>
-              {count ? (
-                <button type="button" className="rw-area-linkbtn" onClick={clearFilters}>Clear filters</button>
-              ) : (
-                <a className="rw-area-linkbtn" href={wa} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>
-              )}
-            </div>
-          )}
+          <ProjectFilters area={area} f={f} showType />
+          <ProjectResults f={f} loading={loading} total={count} wa={wa} />
         </Section>
 
         <Section id="villas" kicker={area.villas.kicker} title={area.villas.title}>
@@ -290,11 +404,13 @@ export default function AreaPage({ area }) {
           </div>
           {villas.length > 0 && <div className="rw-area-grid rw-area-grid--3">{villas.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>}
           <div className="rw-area-links">
-            <button type="button" className="rw-area-linkbtn" onClick={() => showFiltered({ type: 'Villas' })}>
-              See all villas in {area.name} <span aria-hidden>→</span>
-            </button>
+            {villasAll.length > 0 && (
+              <Link to={`${area.route}/villas`} className="rw-area-linkbtn">See all villas in {area.name} <span aria-hidden>→</span></Link>
+            )}
             <Link to={area.villas.moreTo} className="rw-area-linkbtn">{area.villas.more} <span aria-hidden>→</span></Link>
-            <Link to={area.villas.altLink.to} className="rw-area-linkbtn">{area.villas.altLink.label} <span aria-hidden>→</span></Link>
+            {area.villas.altLink && (
+              <Link to={area.villas.altLink.to} className="rw-area-linkbtn">{area.villas.altLink.label} <span aria-hidden>→</span></Link>
+            )}
           </div>
         </Section>
 
@@ -304,24 +420,39 @@ export default function AreaPage({ area }) {
           </div>
           {apartments.length > 0 && <div className="rw-area-grid rw-area-grid--4">{apartments.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>}
           <div className="rw-area-links">
-            <button type="button" className="rw-area-linkbtn" onClick={() => showFiltered({ type: 'Apartments' })}>
-              See all apartments in {area.name} <span aria-hidden>→</span>
-            </button>
+            {apartmentsAll.length > 0 && (
+              <Link to={`${area.route}/apartments`} className="rw-area-linkbtn">See all apartments in {area.name} <span aria-hidden>→</span></Link>
+            )}
             <Link to={area.apartments.moreTo} className="rw-area-linkbtn">{area.apartments.more} <span aria-hidden>→</span></Link>
           </div>
         </Section>
 
-        {ready.length > 0 && (
-          <Section id="ready" kicker={area.ready.kicker} title={area.ready.title}>
-            <p className="rw-area-lede">{area.ready.body}</p>
-            <div className="rw-area-grid rw-area-grid--4">{ready.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
-            <div className="rw-area-links">
-              <button type="button" className="rw-area-linkbtn" onClick={() => showFiltered({ status: 'ready' })}>
-                See ready-to-move homes in {area.name} <span aria-hidden>→</span>
-              </button>
-            </div>
-          </Section>
-        )}
+        <section className="rw-area-section">
+          <div className="rw-area-wrap rw-area-split">
+            <StatusHalf
+              id="new-launch"
+              kicker={`New launches in ${area.name} · RERA approved`}
+              title={`New launch projects in ${area.name}`}
+              body="Buying at launch gives you the widest choice of floors, views and layouts. We check RERA approval before we recommend a new launch, and we won’t show you a pre-launch project without it."
+              items={launches}
+              empty={`No project we represent in ${area.name} is marked as a new launch right now. Message us and we’ll tell you about the latest RERA-approved launches.`}
+              linkLabel={`See new launches in ${area.name}`}
+              onLink={() => f.showFiltered({ status: 'new-launch' })}
+              wa={wa}
+            />
+            <StatusHalf
+              id="ready"
+              kicker={area.ready.kicker}
+              title={area.ready.title}
+              body={area.ready.body}
+              items={ready}
+              empty={`None of the projects we represent in ${area.name} is marked ready to move yet. Message us and we’ll tell you which are closest to handover.`}
+              linkLabel={`See ready-to-move homes in ${area.name}`}
+              onLink={() => f.showFiltered({ status: 'ready' })}
+              wa={wa}
+            />
+          </div>
+        </section>
 
         <Section id="living" kicker={area.living.kicker} title={area.living.title}>
           <p className="rw-area-lede">{area.living.lede}</p>
@@ -341,21 +472,23 @@ export default function AreaPage({ area }) {
             {area.compare.body.map((p) => <p key={p}>{p}</p>)}
           </div>
           <div className="rw-area-links">
-            {hasNeopolis && (
-              <button type="button" className="rw-area-linkbtn" onClick={() => showFiltered({ location: 'neopolis' })}>
-                Neopolis projects in {area.name} <span aria-hidden>→</span>
+            {hasZoneLink && (
+              <button type="button" className="rw-area-linkbtn" onClick={() => f.showFiltered({ location: zoneLink.id })}>
+                {zoneLink.label} <span aria-hidden>→</span>
               </button>
             )}
-            <Link to={area.compare.guide.to} className="rw-area-linkbtn">{area.compare.guide.label} <span aria-hidden>→</span></Link>
+            {area.compare.guide && (
+              <Link to={area.compare.guide.to} className="rw-area-linkbtn">{area.compare.guide.label} <span aria-hidden>→</span></Link>
+            )}
           </div>
         </Section>
 
         <Section id="faqs" kicker={area.faqKicker} title={area.faqTitle}>
           <div className="rw-area-faqs">
-            {area.faqs.map((f) => (
-              <details key={f.q} className="rw-area-faq">
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
+            {area.faqs.map((q) => (
+              <details key={q.q} className="rw-area-faq">
+                <summary>{q.q}</summary>
+                <p>{q.a}</p>
               </details>
             ))}
           </div>
@@ -374,26 +507,99 @@ export default function AreaPage({ area }) {
           </Section>
         )}
 
-        <section className="rw-area-cta">
-          <div className="rw-area-wrap rw-area-cta-inner">
-            <h2 className="rw-area-h2">{area.cta.title}</h2>
-            <p className="rw-area-lede">{area.cta.body}</p>
-            <div className="rw-area-actions">
-              <CtaButton href={wa} target="_blank" rel="noopener noreferrer" live style={{ gap: 10, textTransform: 'uppercase' }}>
-                  <WhatsAppIcon /> WhatsApp us
-                </CtaButton>
-              <BookButton specular interest={`${area.name} site visit`} source={area.slug}>
-                Book a site visit
-              </BookButton>
-            </div>
-            <p className="rw-area-nri">
-              Buying from abroad? <Link to="/buy/nri-property-investment-hyderabad">NRI guide <span aria-hidden>→</span></Link>
-            </p>
-          </div>
-        </section>
+        <ClosingCta area={area} wa={wa} />
       </main>
 
       <Footer links={FOOTER_LINKS} />
     </div>
   )
+}
+
+/**
+ * /areas/<area>/villas and /areas/<area>/apartments: every project of one type in the area,
+ * with the same filters (minus type). The "See all villas / apartments" links on the area page
+ * land here, as in the wireframe.
+ */
+export function AreaTypePage({ area, kind }) {
+  const k = KINDS[kind]
+  const { all, loading } = useAreaProjects(area)
+  const f = useAreaFilters(all, area, k.type)
+  const copy = kind === 'villas' ? area.villas : area.apartments
+  const route = `${area.route}/${kind}`
+  const wa = whatsappHref(area.whatsapp)
+  const total = f.pool.length
+  const otherKind = kind === 'villas' ? 'apartments' : 'villas'
+  const otherCount = all.filter((p) => p.type === KINDS[otherKind].type).length
+
+  const jsonLd = useMemo(() => ([{
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Areas', item: `${SITE.url}/areas` },
+      { '@type': 'ListItem', position: 3, name: area.name, item: `${SITE.url}${area.route}` },
+      { '@type': 'ListItem', position: 4, name: k.label, item: `${SITE.url}${route}` },
+    ],
+  }]), [area, k, route])
+
+  return (
+    <div className="rw-area">
+      <Seo route={route} jsonLd={jsonLd} />
+      <Header />
+
+      <main>
+        <section className="rw-area-hero rw-area-hero--slim">
+          <div className="rw-area-wrap">
+            <nav className="rw-area-crumbs" aria-label="Breadcrumb">
+              <Link to="/">Home</Link><span aria-hidden>›</span>
+              <Link to="/areas">Areas</Link><span aria-hidden>›</span>
+              <Link to={area.route}>{area.name}</Link><span aria-hidden>›</span>
+              <span aria-current="page">{k.label}</span>
+            </nav>
+            <p className="rw-area-kicker">{copy.kicker}</p>
+            <h1 className="rw-area-h1">{copy.title}</h1>
+            <div className="rw-area-prose">
+              {copy.body.map((p) => <p key={p}>{p}</p>)}
+            </div>
+            <div className="rw-area-actions">
+              <CtaButton href={wa} target="_blank" rel="noopener noreferrer" live style={{ gap: 10, textTransform: 'uppercase' }}>
+                <WhatsAppIcon /> Get the {area.name} shortlist
+              </CtaButton>
+              <BookButton specular interest={`${area.name} ${k.word} site visit`} source={area.slug}>
+                Book a site visit
+              </BookButton>
+            </div>
+          </div>
+        </section>
+
+        <Section id="projects" title={`All ${k.word} in ${area.name}`} className="rw-area-projects">
+          <ProjectFilters area={area} f={f} />
+          <ProjectResults f={f} loading={loading} total={total} wa={wa} />
+          <div className="rw-area-links">
+            <Link to={area.route} className="rw-area-linkbtn">Everything in {area.name} <span aria-hidden>→</span></Link>
+            {otherCount > 0 && (
+              <Link to={`${area.route}/${otherKind}`} className="rw-area-linkbtn">{KINDS[otherKind].label} in {area.name} <span aria-hidden>→</span></Link>
+            )}
+            <Link to={copy.moreTo} className="rw-area-linkbtn">{copy.more} <span aria-hidden>→</span></Link>
+            {copy.altLink && (
+              <Link to={copy.altLink.to} className="rw-area-linkbtn">{copy.altLink.label} <span aria-hidden>→</span></Link>
+            )}
+          </div>
+        </Section>
+
+        <ClosingCta area={area} wa={wa} />
+      </main>
+
+      <Footer links={FOOTER_LINKS} />
+    </div>
+  )
+}
+
+/** Route element for /areas/:slug/:kind. Unknown area or kind goes back to the nearest real page. */
+export function AreaTypeRoute() {
+  const { slug, kind } = useParams()
+  const area = AREAS[slug]
+  if (!area) return <Navigate to="/areas" replace />
+  if (!KINDS[kind]) return <Navigate to={area.route} replace />
+  return <AreaTypePage key={`${slug}-${kind}`} area={area} kind={kind} />
 }

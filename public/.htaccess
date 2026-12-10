@@ -7,6 +7,16 @@
   RewriteEngine On
   RewriteBase /
 
+  # One address for Google: the bare domain answered with the full site, so every page
+  # existed twice. Send it to www (the canonical host). Only this exact host, so
+  # test.rajivwilliams.com and other subdomains are untouched.
+  RewriteCond %{HTTP_HOST} ^rajivwilliams\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.rajivwilliams.com/$1 [R=301,L]
+
+  # An old copy of the home page still lives in a /new folder and Google lists it.
+  # Point it (and anything under it) at the real home page.
+  RewriteRule ^new(/.*)?$ https://www.rajivwilliams.com/ [R=301,L]
+
   # A legacy WordPress install used to live in /coaching/ on the main domain
   # (coaching.rajivwilliams.com). A real folder named "coaching" still exists in
   # the web root, and Apache's automatic "add trailing slash" redirect handed

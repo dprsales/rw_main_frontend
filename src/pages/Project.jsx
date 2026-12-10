@@ -12,7 +12,7 @@ import { BookButton } from '../components/BookingModal'
 import { useParallax } from '../hooks/useParallax'
 import { useTilt } from '../hooks/useTilt'
 import { fetchProject, flattenGallery, projectImage } from '../data/projects'
-import { SITE, projectSeo } from '../data/seo-config'
+import { SITE, projectArea, projectDescription, projectSeo } from '../data/seo-config'
 import { AREAS } from '../data/areas'
 import { PROJECT_FOOTER_LINKS, cinzel, mono, text } from '../theme'
 import { fs, body, container, ctaInk, eyebrow, pageHeading, sectionRule } from '../styles'
@@ -188,7 +188,7 @@ function ProjectHero({ hero, details, name }) {
             {/* Project Logo. The logo is an image, so the page H1 (name + area) is screen-reader text. */}
             {logo ? (
               <>
-              <h1 className="sr-only">{name}{(hero?.loc || details?.location) ? `, ${(hero?.loc || details?.location).trim()}` : ''}</h1>
+              <h1 className="sr-only">{name}{projectArea(hero?.loc, details?.location) ? `, ${projectArea(hero?.loc, details?.location)}` : ''}</h1>
               <div
                 className="rw-projx-in rw-projx-logo"
                 style={{
@@ -421,7 +421,7 @@ export default function Project() {
   }, [slug])
 
   const name = data?.projectdetails?.title?.trim() || data?.herosection?.h1 || 'Project'
-  const area = data?.herosection?.loc || data?.projectdetails?.location
+  const area = projectArea(data?.herosection?.loc, data?.projectdetails?.location)
   const summary = data?.aboutsection?.des || data?.projectdetails?.description
 
   return (
@@ -429,7 +429,7 @@ export default function Project() {
       {data ? (
         <Seo
           {...projectSeo({ title: name, area })}
-          description={summary || undefined}
+          description={projectDescription({ name, area, summary, details: data?.projectdetails })}
           jsonLd={[{
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',

@@ -137,3 +137,17 @@
   .rw-area-card { transition: none; }
   .rw-area-card.is-skeleton { animation: none; }
 }
+
+/* New launch | Ready to move, side by side (wireframe) */
+.rw-area-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); }
+.rw-area-half { min-width: 0; scroll-margin-top: 90px; }
+.rw-area-grid--half { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.rw-area-empty--left { text-align: left; margin-top: 24px; }
+
+/* Villas / apartments pages */
+.rw-area-hero--slim .rw-area-h1 { max-width: 18em; }
+.rw-area-hero--slim .rw-area-prose { margin-top: 4px; }
+
+@media (max-width: 900px) {
+  .rw-area-split { grid-template-columns: 1fr; }
+}

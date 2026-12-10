@@ -162,8 +162,8 @@ export default function ListPropertyPage() {
 
   return (
     <ListingsShell
-      title="List your property free | RW Realty"
-      description="Upload your property for free. We verify it and show it to serious buyers."
+      title="List Your Property Free in Hyderabad | RW Realty"
+      description="Upload your Hyderabad property for free with RW Realty to sell or rent. We verify every listing and show it to serious buyers."
     >
       {screen === 'landing' && (
         <>

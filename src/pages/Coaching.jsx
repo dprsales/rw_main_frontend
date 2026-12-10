@@ -251,6 +251,7 @@ export default function Coaching() {
           </Reveal>
 
           <Reveal as="h1" delay={80} className="rw-coaching-hero-title" style={{ fontFamily: serif }}>
+            <span className="rw-coaching-hero-title-kw">{t('coach.hero.title.0')}</span>
             <span className="rw-coaching-hero-title-gold">{t('coach.hero.title.1')}</span>
             <span className="rw-coaching-hero-title-sub">{t('coach.hero.title.2')}</span>
           </Reveal>
