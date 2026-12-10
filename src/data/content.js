@@ -721,6 +721,16 @@ export const CAREER_ROLES = [
     requirements: ['3+ years in accounts or finance', 'Tally and comfort with everyday finance tools', 'Hindi and Telugu, and flexibility to travel', 'Real estate experience preferred'],
   },
   {
+    title: 'CRM Executive',
+    type: 'FULL-TIME · HYDERABAD',
+    category: 'Operations',
+    level: 'Junior',
+    experience: '1–3 years',
+    location: 'Hyderabad',
+    description: 'Manage bookings and client records, handle agreements and documents, follow up on payments, and see each customer through a smooth handover, for us in Hyderabad. Salary and incentives: industry-leading.',
+    requirements: ['1–3 years of CRM experience, real estate CRM preferred', 'Comfort with MS Excel and CRM software', 'Good communication skills'],
+  },
+  {
     title: 'GM - CRM',
     type: 'FULL-TIME · HYDERABAD',
     category: 'Operations',
