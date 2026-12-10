@@ -1,25 +1,13 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router-dom'
-import hireFinanceBanner from '../assets/site/hiring-finance-account-manager.jpg'
-import hireTraineeBanner from '../assets/site/hiring-management-trainee.jpg'
-import hirePresalesBanner from '../assets/site/presales.jpg'
-import hireDigitalBanner from '../assets/site/digital-maketing-exe.jpg'
-import hireSocialBanner from '../assets/site/hiring-social-media-manager.jpg'
 import CtaButton from './CtaButton'
-import { activeHiringCampaigns, showHiringRail } from '../data/content'
+import { showHiringRail } from '../data/content'
+import { useHiringCampaigns } from '../data/hiring'
 import { careerRolePath } from '../data/jobs'
 
 export const HIRE_OPEN = 'rw-open-hire'
 const SLIDE_MS = 5000
-
-const POSTERS = {
-  social: hireSocialBanner,
-  finance: hireFinanceBanner,
-  trainee: hireTraineeBanner,
-  presales: hirePresalesBanner,
-  digital: hireDigitalBanner,
-}
 
 export function openHiringModal(title) {
   window.dispatchEvent(new CustomEvent(HIRE_OPEN, { detail: { title } }))
@@ -42,13 +30,9 @@ function loaderBlocking() {
   return !!(el && !el.classList.contains('is-leaving'))
 }
 
-function posterFor(row) {
-  return POSTERS[row?.poster] || hireFinanceBanner
-}
-
 /** First-visit hiring poster. Close for the session; header rail can open it again. */
 export default function HiringModal() {
-  const campaigns = useMemo(() => activeHiringCampaigns(), [])
+  const { ready, campaigns } = useHiringCampaigns()
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
   const [index, setIndex] = useState(0)
@@ -76,7 +60,8 @@ export default function HiringModal() {
   }, [campaigns])
 
   useEffect(() => {
-    if (!campaigns.length || !showHiringRail(pathname)) return
+    // Wait for the API so a poster HR has switched off never flashes up.
+    if (!ready || !campaigns.length || !showHiringRail(pathname)) return
     if (wasSeen(campaigns)) return
 
     let interval
@@ -94,7 +79,7 @@ export default function HiringModal() {
     }
     interval = window.setInterval(tryOpen, 200)
     return () => { window.clearInterval(interval); window.clearTimeout(failsafe) }
-  }, [campaigns, pathname])
+  }, [ready, campaigns, pathname])
 
   useEffect(() => {
     if (!open || paused || campaigns.length < 2) return
@@ -126,7 +111,16 @@ export default function HiringModal() {
       <div className="rw-hire-modal-card">
         <button type="button" className="rw-hire-modal-x" onClick={close} aria-label="Close">×</button>
         <Link className="rw-hire-modal-poster" to={href} onClick={close}>
-          <img key={row.title} src={posterFor(row)} alt={`${row.title}, apply now`} />
+          {row.imageUrl ? (
+            <img key={row.title} src={row.imageUrl} alt={`${row.title}, apply now`} />
+          ) : (
+            <span className="rw-hire-modal-text">
+              <span className="rw-hire-modal-kicker">We are hiring</span>
+              <strong>{row.title}</strong>
+              {row.location ? <span>{row.location}</span> : null}
+              {row.line ? <span>{row.line}</span> : null}
+            </span>
+          )}
         </Link>
         {campaigns.length > 1 && (
           <div className="rw-hire-modal-dots" role="group" aria-label="Hiring slides">

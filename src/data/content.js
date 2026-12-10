@@ -65,45 +65,37 @@ export const MARQUEE_ITEMS = [
   '16+ years at the top',
 ]
 
-/* Urgent-hiring rail on `/careers` only (not home). Rows past `until` (inclusive, local date)
-   hide themselves. Add another object to rotate; empty the array to take the rail down. */
-/* Careers urgent rail: live roles only. Expired rows removed (Revamap Day 2). */
+/* Fallback only. Hiring posters now live in MongoDB (hiring_posts) and HR edits them in
+   admin (Careers → Hiring posters). The site reads them through src/data/hiring.js and uses
+   this list only when the API cannot be reached. Posters are on the Bunny CDN under careers/. */
+const HIRING_CDN = 'https://dprstorage.b-cdn.net/careers/'
 export const HIRING_CAMPAIGNS = [
   {
     title: 'Social Media Manager',
     location: 'Hyderabad',
     line: 'Calendar, reels, growth, and insights. Salary ₹30K – ₹45K.',
     until: '2026-12-31',
-    poster: 'social',
+    imageUrl: `${HIRING_CDN}1796902390600-hiring-social.webp`,
   },
   {
     title: 'Digital Marketing Executive',
     location: 'Hyderabad',
     line: 'Plan campaigns. Social, leads, and performance.',
     until: '2026-12-31',
-    poster: 'digital',
+    imageUrl: `${HIRING_CDN}1796902393772-hiring-digital.webp`,
   },
   {
     title: 'Pre Sales Executive',
     location: 'Hyderabad',
     line: 'Call and qualify leads. Site visits. CRM follow-up.',
     until: '2026-12-31',
-    poster: 'presales',
+    imageUrl: `${HIRING_CDN}1796902393368-hiring-presales.webp`,
   },
 ]
 
 export function showHiringRail(pathname) {
   const path = String(pathname || '').replace(/\/+$/, '') || '/'
   return path === '/careers' || path.startsWith('/careers/')
-}
-
-export function activeHiringCampaigns(now = new Date()) {
-  return HIRING_CAMPAIGNS.filter((row) => {
-    if (!row?.title) return false
-    if (!row.until) return true
-    const end = new Date(`${row.until}T23:59:59`)
-    return !Number.isNaN(end.getTime()) && end >= now
-  })
 }
 
 /* Order is Z-scan display order: 1 2 3 on row one, 4 5 6 on row two. */

@@ -2447,6 +2447,13 @@ html[lang="te"] .sy-root .btn-secondary {
   color: #F2EFE9; font-size: 26px; line-height: 1; cursor: pointer;
 }
 .rw-hire-modal-poster { display: block; }
+/* Poster without an image (HR added text only). */
+.rw-hire-modal-text {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 56px 28px 36px; color: #F2EFE9; text-decoration: none;
+}
+.rw-hire-modal-text strong { font-size: 28px; line-height: 1.2; font-weight: 500; }
+.rw-hire-modal-kicker { color: var(--copper); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
 .rw-hire-modal-poster img {
   display: block; width: 100%; height: auto; max-width: none;
 }

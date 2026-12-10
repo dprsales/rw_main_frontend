@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
-import { activeHiringCampaigns, showHiringRail } from '../data/content'
+import { showHiringRail } from '../data/content'
+import { useHiringCampaigns } from '../data/hiring'
 import { careerRolePath } from '../data/jobs'
 import { useLang } from '../i18n/LangProvider'
 import { hireLineKey } from '../i18n/pages'
@@ -10,7 +11,7 @@ import { openHiringModal } from './HiringModal'
 export default function HiringBanner() {
   const { t } = useLang()
   const { pathname } = useLocation()
-  const campaigns = activeHiringCampaigns()
+  const { campaigns } = useHiringCampaigns()
   const onRail = showHiringRail(pathname)
 
   if (!onRail || !campaigns.length) return null
