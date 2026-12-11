@@ -34,6 +34,11 @@
   # Each route's own SEO copy (title, description, canonical, H1), written at
   # build time by scripts/seo-prerender.js as <route>.html. Serve it first, so
   # "view source", Google and link previews see that page, not the home page.
+  # Never add .html to an address that already ends in .html. Without this, a deeper address
+  # whose first part has a page (e.g. /realty/listings/<name>, where realty.html exists) was
+  # rewritten to .html, then .html.html and so on until the server gave up with a 500. Now that
+  # first try simply finds no file and the request falls through to the app below.
+  RewriteCond %{REQUEST_URI} !\.html$
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.+)$ $1.html [L]
 
