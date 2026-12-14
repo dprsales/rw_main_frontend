@@ -413,6 +413,16 @@ export const CAREER_ROLES = [
     requirements: ['Experience leading a real estate sales team', 'Strong pipeline management and forecasting skills', 'Ability to coach, motivate, and hold a team accountable'],
   },
   {
+    title: 'Assistant Sales Manager',
+    type: 'FULL-TIME · HYDERABAD',
+    category: 'Sales',
+    level: 'Assistant Manager',
+    experience: '3–5 years',
+    location: 'Hyderabad',
+    description: 'Support the sales manager on live mandates. Handle your own buyers from first call to site visit and close, and help keep the team’s follow-ups on track.',
+    requirements: ['Experience in real estate or high-value consultative sales', 'Comfort running site visits and closing conversations', 'Disciplined follow-up and clear daily reporting'],
+  },
+  {
     title: 'Senior Sales Manager',
     category: 'Sales',
     level: 'Senior Manager',
