@@ -101,8 +101,11 @@ export function StepCard({ step, title, subtitle, children, footer }) {
 
 const STATUS = {
   pending: { label: 'Pending approval', cls: 'border-amber-400/40 bg-amber-400/10 text-amber-300', dot: 'bg-amber-400' },
+  changes_requested: { label: 'Changes requested', cls: 'border-sky-400/40 bg-sky-400/10 text-sky-300', dot: 'bg-sky-400' },
   approved: { label: 'Approved · Live', cls: 'border-emerald-400/40 bg-emerald-400/10 text-emerald-300', dot: 'bg-emerald-400' },
-  rejected: { label: 'Not approved', cls: 'border-red-400/40 bg-red-400/10 text-red-300', dot: 'bg-red-400' },
+  sold: { label: 'Sold', cls: 'border-violet-400/40 bg-violet-400/10 text-violet-300', dot: 'bg-violet-400' },
+  rented: { label: 'Rented', cls: 'border-teal-400/40 bg-teal-400/10 text-teal-300', dot: 'bg-teal-400' },
+  rejected: { label: 'Not accepted', cls: 'border-red-400/40 bg-red-400/10 text-red-300', dot: 'bg-red-400' },
 }
 
 export function StatusBadge({ status }) {

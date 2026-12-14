@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import ListingsShell from '../components/ListingsShell'
 import { StatusBadge } from '../components/ui'
 import { useListingAuth } from '../AuthContext'
-import { deleteListing, getMyListings, updateMe } from '../api'
+import { deleteListing, getMyListings, setMyListingStatus, updateMe } from '../api'
 import { ErrorNote } from '../components/ui'
 import { formatDate, formatPrice, imgUrl, listingTitle, timeAgo } from '../format'
 
@@ -31,11 +31,22 @@ export default function DashboardPage() {
 
   if (ready && !user) return <Navigate to="/listings/login?next=%2Flistings%2Fdashboard" replace />
 
-  const counts = {
-    all: listings.length,
-    approved: listings.filter((l) => l.status === 'approved').length,
-    pending: listings.filter((l) => l.status === 'pending').length,
-    rejected: listings.filter((l) => l.status === 'rejected').length,
+  const STATUS_FILTERS = ['approved', 'pending', 'changes_requested', 'sold', 'rented', 'rejected']
+  const FILTER_LABEL = { all: 'All', approved: 'Live', pending: 'Pending', changes_requested: 'Changes requested', sold: 'Sold', rented: 'Rented', rejected: 'Not accepted' }
+  const counts = { all: listings.length }
+  STATUS_FILTERS.forEach((s) => { counts[s] = listings.filter((l) => l.status === s).length })
+
+  const changeStatus = async (listing, status) => {
+    const msg = status === 'approved'
+      ? 'Put this listing back live on the website?'
+      : `Mark this listing as ${status}? It leaves the active list and its page shows ${status === 'sold' ? 'Sold' : 'Rented'}.`
+    if (!window.confirm(msg)) return
+    try {
+      const updated = await setMyListingStatus(listing._id, status)
+      setListings((ls) => ls.map((l) => (l._id === listing._id ? { ...l, ...updated } : l)))
+    } catch (err) {
+      setError(err.message)
+    }
   }
   const enquiries = listings.reduce((s, l) => s + (l.enquiryCount || 0), 0)
   const shown = filter === 'all' ? listings : listings.filter((l) => l.status === filter)
@@ -95,10 +106,10 @@ export default function DashboardPage() {
         </p>
 
         <div className="mt-8 flex gap-2 overflow-x-auto scrollbar-none">
-          {['all', 'approved', 'pending', 'rejected'].map((f) => (
+          {['all', ...STATUS_FILTERS].filter((f) => f === 'all' || counts[f] > 0 || filter === f).map((f) => (
             <button key={f} onClick={() => setFilter(f)}
-              className={`chip whitespace-nowrap capitalize ${filter === f ? 'selected' : ''}`}>
-              {f === 'approved' ? 'Live' : f} · {counts[f]}
+              className={`chip whitespace-nowrap ${filter === f ? 'selected' : ''}`}>
+              {FILTER_LABEL[f]} · {counts[f]}
             </button>
           ))}
         </div>
@@ -113,7 +124,7 @@ export default function DashboardPage() {
               <Link to="/listings" className="btn-primary mt-6">List a property</Link>
             </div>
           )}
-          {!loading && shown.map((l) => <ListingRow key={l._id} listing={l} onDelete={() => remove(l._id)} />)}
+          {!loading && shown.map((l) => <ListingRow key={l._id} listing={l} onDelete={() => remove(l._id)} onStatus={(s) => changeStatus(l, s)} />)}
         </div>
         </>)}
       </div>
@@ -121,7 +132,7 @@ export default function DashboardPage() {
   )
 }
 
-function ListingRow({ listing, onDelete }) {
+function ListingRow({ listing, onDelete, onStatus }) {
   const d = listing.details || {}
   const cover = imgUrl(d.images?.[0])
   const enquiryCount = listing.enquiryCount || 0
@@ -144,9 +155,19 @@ function ListingRow({ listing, onDelete }) {
           {listing.status === 'pending' && (
             <p className="mt-3 text-xs text-faded">Awaiting admin verification — you'll get an email as soon as it's reviewed.</p>
           )}
+          {listing.status === 'changes_requested' && (
+            <p className="mt-3 rounded-md border border-sky-400/30 bg-sky-400/10 px-3 py-2 text-xs text-sky-200">
+              Our team asked for changes{listing.rejectionReason ? `: ${listing.rejectionReason}` : '.'} Click Fix and resubmit to update it.
+            </p>
+          )}
           {listing.status === 'rejected' && (
             <p className="mt-3 rounded-md border border-red-400/30 bg-red-400/10 px-3 py-2 text-xs text-red-300">
-              Not approved{listing.rejectionReason ? `: ${listing.rejectionReason}` : '.'} Click Edit to fix it and resubmit.
+              Not accepted{listing.rejectionReason ? `: ${listing.rejectionReason}` : '.'} This listing will not be published. Reply to our email if you think this is a mistake.
+            </p>
+          )}
+          {(listing.status === 'sold' || listing.status === 'rented') && (
+            <p className="mt-3 text-xs text-faded">
+              Marked {listing.status}{listing.closedAt ? ` ${timeAgo(listing.closedAt)}` : ''}. It is off the active list and its page shows {listing.status === 'sold' ? 'Sold' : 'Rented'}.
             </p>
           )}
           {listing.updatedAt && listing.createdAt && new Date(listing.updatedAt) - new Date(listing.createdAt) > 60000 && (
@@ -160,12 +181,24 @@ function ListingRow({ listing, onDelete }) {
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2 border-t border-line px-5 py-3">
-        {listing.status === 'approved' && (
-          <Link to={`/realty/listings/${listing.slug || listing._id}`} className="btn-secondary !px-4 !py-2 !text-xs">View live listing ↗</Link>
+        {['approved', 'sold', 'rented'].includes(listing.status) && (
+          <Link to={`/realty/listings/${listing.slug || listing._id}`} className="btn-secondary !px-4 !py-2 !text-xs">
+            {listing.status === 'approved' ? 'View live listing ↗' : 'View page ↗'}
+          </Link>
         )}
-        <Link to={`/listings/edit/${listing._id}`} className="btn-primary !px-4 !py-2 !text-xs">
-          ✏️ Edit {listing.status === 'approved' ? 'live listing' : 'listing'}
-        </Link>
+        {listing.status !== 'rejected' && (
+          <Link to={`/listings/edit/${listing._id}`} className="btn-primary !px-4 !py-2 !text-xs">
+            ✏️ {listing.status === 'changes_requested' ? 'Fix and resubmit' : listing.status === 'approved' ? 'Edit live listing' : 'Edit listing'}
+          </Link>
+        )}
+        {listing.status === 'approved' && (
+          <button onClick={() => onStatus(listing.listingType === 'Rent' ? 'rented' : 'sold')} className="btn-secondary !px-4 !py-2 !text-xs">
+            {listing.listingType === 'Rent' ? 'Mark as rented' : 'Mark as sold'}
+          </button>
+        )}
+        {(listing.status === 'sold' || listing.status === 'rented') && (
+          <button onClick={() => onStatus('approved')} className="btn-secondary !px-4 !py-2 !text-xs">Put back live</button>
+        )}
         <button onClick={onDelete} className="ml-auto text-xs text-red-300 hover:underline">Delete</button>
       </div>
       {enquiryCount > 0 && (

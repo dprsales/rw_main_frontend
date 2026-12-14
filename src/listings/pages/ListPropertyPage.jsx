@@ -81,7 +81,7 @@ export default function ListPropertyPage() {
           useMedia: !!saved.useMedia,
           runAds: !!saved.runAds,
         })
-        setEditInfo({ status: l.status, reason: l.rejectionReason, slug: l.slug })
+        setEditInfo({ status: l.status, reason: l.rejectionReason, slug: l.slug, hiddenMedia: l.hiddenMedia || [] })
         setScreen('wizard')
       })
       .catch((err) => alive && setLoadError(err.message))
@@ -253,10 +253,14 @@ export default function ListPropertyPage() {
 
           {editing && editInfo && (
             <p className={`mt-3 rounded-md border px-4 py-2.5 text-xs leading-relaxed ${
-              editInfo.status === 'rejected' ? 'border-red-400/30 bg-red-400/10 text-red-200' : 'border-gold-500/30 bg-gold-500/[0.07] text-gold-300'}`}>
+              editInfo.status === 'rejected' ? 'border-red-400/30 bg-red-400/10 text-red-200'
+                : editInfo.status === 'changes_requested' ? 'border-sky-400/30 bg-sky-400/10 text-sky-200'
+                : 'border-gold-500/30 bg-gold-500/[0.07] text-gold-300'}`}>
               {editInfo.status === 'approved' && '✏️ You are editing a live listing. Saved changes appear on the website and our team is notified.'}
               {editInfo.status === 'pending' && '✏️ This listing is awaiting verification. Saving sends the updated version to our team.'}
-              {editInfo.status === 'rejected' && `✏️ Not approved${editInfo.reason ? `: ${editInfo.reason}` : '.'} Fix the details and save to resubmit for verification.`}
+              {editInfo.status === 'changes_requested' && `✏️ Our team asked for changes${editInfo.reason ? `: ${editInfo.reason}` : '.'} Fix the details and save to resubmit for verification.`}
+              {(editInfo.status === 'sold' || editInfo.status === 'rented') && `✏️ This listing is marked ${editInfo.status}. Saved changes show on its page.`}
+              {editInfo.status === 'rejected' && `Not accepted${editInfo.reason ? `: ${editInfo.reason}` : '.'} This listing cannot be changed. Reply to our email if you think this is a mistake.`}
             </p>
           )}
 
@@ -264,7 +268,7 @@ export default function ListPropertyPage() {
             <div className="min-w-0">
               {step === 1 && <Step1BasicInfo data={data} update={update} onNext={() => goToStep(2)} />}
               {step === 2 && <Step2BasicConfig data={data} update={update} onNext={() => goToStep(3)} onPrev={() => setStep(1)} />}
-              {step === 3 && <Step3Media data={data} update={update} onNext={() => goToStep(4)} onPrev={() => setStep(2)} />}
+              {step === 3 && <Step3Media data={data} update={update} hiddenMedia={editInfo?.hiddenMedia || []} onNext={() => goToStep(4)} onPrev={() => setStep(2)} />}
               {step === 4 && <Step4DetailedConfig data={data} update={update} onNext={() => goToStep(5)} onPrev={() => setStep(3)} />}
               {step === 5 && (
                 <Step5Description data={data} update={update} onSubmit={handleSubmit} onPrev={() => setStep(4)}

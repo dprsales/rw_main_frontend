@@ -1,12 +1,15 @@
 import { MultiSelect, Select, StepCard, StepField } from '../components/ui'
 import MediaUploader from '../components/MediaUploader'
+import { imgUrl } from '../format'
 import {
   FLOORING_OPTIONS, LOCATION_ADVANTAGES, NEARBY_OPTIONS, NEGATIVE_HIGHLIGHTS,
   OWNERSHIP_TYPES, PRICE_ADVANTAGES, PROPERTY_HIGHLIGHTS,
 } from '../options'
 
-export default function Step3Media({ data, update, onNext, onPrev }) {
-  const hasImage = (data.images || []).length > 0
+export default function Step3Media({ data, update, onNext, onPrev, hiddenMedia = [] }) {
+  // Need at least one photo the website can show.
+  const hasImage = (data.images || []).some((img) => !hiddenMedia.includes(imgUrl(img)))
+  const hasHidden = [...(data.images || []), ...(data.videos || [])].some((m) => hiddenMedia.includes(imgUrl(m)))
   const setNearby = (key, v) => update('locationAdvantages', { ...(data.locationAdvantages || {}), [key]: v ? [v] : [] })
 
   return (
@@ -18,18 +21,23 @@ export default function Step3Media({ data, update, onNext, onPrev }) {
         <>
           <button className="btn-secondary" onClick={onPrev}>← Previous</button>
           <div className="flex items-center gap-3">
-            {!hasImage && <span className="text-xs text-amber-300">Add at least 1 photo</span>}
+            {!hasImage && <span className="text-xs text-amber-300">{(data.images || []).length ? 'Add at least 1 photo that is not hidden' : 'Add at least 1 photo'}</span>}
             <button className="btn-primary" disabled={!hasImage} onClick={onNext}>Next →</button>
           </div>
         </>
       }
     >
+      {hasHidden && (
+        <p className="mb-4 rounded-md border border-gold-500/30 bg-gold-500/[0.07] px-4 py-2.5 text-xs leading-relaxed text-gold-300">
+          Some photos or videos are marked Hidden by our team. They stay on your listing but do not show on the website. Reply to our email if you want one shown again.
+        </p>
+      )}
       <div className="grid grid-cols-1 gap-x-4 lg:grid-cols-[3fr_2fr]">
         <StepField label="Photos" required>
-          <MediaUploader kind="image" value={data.images || []} onChange={(v) => update('images', v)} />
+          <MediaUploader kind="image" value={data.images || []} onChange={(v) => update('images', v)} hidden={hiddenMedia} />
         </StepField>
         <StepField label="Video walkthrough">
-          <MediaUploader kind="video" value={data.videos || []} onChange={(v) => update('videos', v)} />
+          <MediaUploader kind="video" value={data.videos || []} onChange={(v) => update('videos', v)} hidden={hiddenMedia} />
         </StepField>
       </div>
 

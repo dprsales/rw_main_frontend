@@ -78,6 +78,9 @@ export const updateProperty = (id, { city, listingType, details, commissionAccep
   })
 export const getMyListing = (id) => request(`/properties/mine/${id}`, { auth: true })
 export const getMyListings = () => request('/properties/mine', { auth: true })
+/** Owner: mark own live listing sold / rented, or put it back live ('approved'). */
+export const setMyListingStatus = (id, status) =>
+  request(`/properties/${id}/status`, { method: 'PATCH', body: { status }, auth: true })
 export const deleteListing = (id) => request(`/properties/${id}`, { method: 'DELETE', auth: true })
 export const getListingEnquiries = (id) => request(`/properties/${id}/enquiries`, { auth: true })
 

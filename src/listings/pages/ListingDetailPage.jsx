@@ -120,6 +120,8 @@ export default function ListingDetailPage() {
   ].filter(Boolean)
 
   const goEnquire = () => enquiryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  const closed = project.status === 'sold' || project.status === 'rented'
+  const closedLabel = project.status === 'rented' ? 'Rented' : 'Sold'
 
   return (
     <ListingsShell title={`${title} | RW Realty`} description={(d.description || project.title || '').slice(0, 160)}>
@@ -130,12 +132,25 @@ export default function ListingDetailPage() {
           <span className="text-ink">{[d.locality, project.city].filter(Boolean).join(', ')}</span>
         </nav>
 
+        {closed && (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gold-500/40 bg-gold-500/10 px-4 py-3">
+            <p className="text-sm text-ink">
+              <span className="font-semibold text-gold-300">{closedLabel}.</span> This property is no longer available{project.status === 'rented' ? ' for rent' : ''}.
+            </p>
+            <Link to="/listings#listings" className="btn-secondary !px-4 !py-2 !text-xs">See available properties</Link>
+          </div>
+        )}
+
         {/* Gallery */}
         <div className="grid grid-cols-1 gap-1.5 overflow-hidden rounded-xl md:grid-cols-4 md:grid-rows-2 md:h-[420px]">
           <button onClick={() => setLightbox(true)} className="relative col-span-1 aspect-[16/10] overflow-hidden bg-chip md:col-span-3 md:row-span-2 md:aspect-auto">
             {images[active] && <img src={images[active]} alt={title} className="h-full w-full object-cover" />}
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-            <VerifiedBadge className="absolute left-3 top-3" />
+            {closed ? (
+              <span className="absolute left-3 top-3 rounded-full bg-gold-500 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-night">{closedLabel}</span>
+            ) : (
+              <VerifiedBadge className="absolute left-3 top-3" />
+            )}
             {images.length > 0 && (
               <span className="absolute bottom-3 left-3 rounded-full bg-night/80 px-3 py-1.5 text-xs text-ink backdrop-blur">📷 View all {images.length} photos</span>
             )}
@@ -292,7 +307,16 @@ export default function ListingDetailPage() {
 
           <aside>
             <div ref={enquiryRef} id="enquiry" className="lg:sticky lg:top-[var(--rw-header-h,76px)] lg:pt-2">
-              <EnquiryForm project={project} />
+              {closed ? (
+                <div className="card p-6">
+                  <p className="eyebrow">{closedLabel}</p>
+                  <p className="mt-2 font-serif text-2xl text-ink">This property is no longer available</p>
+                  <p className="mt-2 text-sm text-faded">Looking for something similar? Browse verified properties or tell us what you need.</p>
+                  <Link to="/listings#listings" className="btn-primary mt-5 w-full justify-center">Browse properties</Link>
+                </div>
+              ) : (
+                <EnquiryForm project={project} />
+              )}
               <p className="mt-3 rounded-lg border border-line px-4 py-3 text-xs leading-relaxed text-faded">
                 <span className="text-ink">✓ Verified by RW Realty</span> · Listed by <span className="text-ink">{project.ownerName}</span>. Always visit the site and verify documents before paying.
               </p>
@@ -312,7 +336,7 @@ export default function ListingDetailPage() {
       </div>
 
       {/* Mobile quick-enquire bar */}
-      {showBar && (
+      {showBar && !closed && (
         <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-line bg-night/95 px-4 py-2.5 backdrop-blur lg:hidden">
           <div>
             <p className="gold-text font-serif text-2xl leading-none">{formatPrice(d.price, { perMonth: rent })}</p>

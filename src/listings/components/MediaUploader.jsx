@@ -11,7 +11,10 @@ const MAX_VIDEO = 100 * 1024 * 1024
  * Uploads straight to Bunny CDN (through the backend) as soon as files are picked.
  * `value` is an array of { url, path, name } — the first image is the cover photo.
  */
-export default function MediaUploader({ kind = 'image', value = [], onChange, max = kind === 'image' ? 30 : 5 }) {
+export default function MediaUploader({ kind = 'image', value = [], onChange, max = kind === 'image' ? 30 : 5, hidden = [] }) {
+  // Photos / videos our team hid from the website. The owner sees them but cannot show them again.
+  const hiddenSet = new Set(hidden)
+  const coverUrl = value.map(imgUrl).find((u) => !hiddenSet.has(u))
   const inputRef = useRef(null)
   const [uploading, setUploading] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -96,19 +99,25 @@ export default function MediaUploader({ kind = 'image', value = [], onChange, ma
       {value.length > 0 && (
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
           {value.map((item, i) => (
-            <div key={imgUrl(item)} className="group relative aspect-[4/3] overflow-hidden rounded-md border border-line bg-chip">
+            <div key={imgUrl(item)} className={`group relative aspect-[4/3] overflow-hidden rounded-md border bg-chip ${hiddenSet.has(imgUrl(item)) ? 'border-dashed border-gold-500/50' : 'border-line'}`}>
               {kind === 'image' ? (
-                <img src={imgUrl(item)} alt={item.name || `Photo ${i + 1}`} className="h-full w-full object-cover" loading="lazy" />
+                <img src={imgUrl(item)} alt={item.name || `Photo ${i + 1}`} className={`h-full w-full object-cover ${hiddenSet.has(imgUrl(item)) ? 'opacity-35 grayscale' : ''}`} loading="lazy" />
               ) : (
-                <video src={imgUrl(item)} className="h-full w-full object-cover" muted />
+                <video src={imgUrl(item)} className={`h-full w-full object-cover ${hiddenSet.has(imgUrl(item)) ? 'opacity-35 grayscale' : ''}`} muted />
               )}
-              {kind === 'image' && i === 0 && (
+              {hiddenSet.has(imgUrl(item)) && (
+                <span className="absolute left-2 top-2 rounded border border-gold-500/60 bg-night/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-gold-300"
+                  title="Our team hid this from the website. It stays on your listing.">
+                  Hidden by our team
+                </span>
+              )}
+              {kind === 'image' && imgUrl(item) === coverUrl && (
                 <span className="absolute left-2 top-2 rounded bg-gold-500 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-night">
                   Cover
                 </span>
               )}
               <div className="absolute inset-x-0 bottom-0 flex justify-between gap-1 bg-gradient-to-t from-black/85 to-transparent p-2 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
-                {kind === 'image' && i !== 0 ? (
+                {kind === 'image' && imgUrl(item) !== coverUrl && !hiddenSet.has(imgUrl(item)) ? (
                   <button type="button" onClick={() => makeCover(item)} className="rounded bg-white/15 px-2 py-1 text-[11px] text-white hover:bg-white/25">
                     Set cover
                   </button>
