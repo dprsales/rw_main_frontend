@@ -30,7 +30,7 @@ export default {
   "projects.map.filterAria": "Filter the map by area",
   "projects.map.aria": "Map of project localities across west Hyderabad",
   "projects.map.note": "Luxury and premium developments across the city. Open a locality to see the projects.",
-  "projects.map.caption": "HYDERABAD · WEST CORRIDOR · SCHEMATIC",
+  "projects.map.caption": "HYDERABAD · SCHEMATIC · NOT TO SCALE",
   "projects.search.placeholder": "Search projects by name…",
   "projects.search.clear": "Clear search",
   "projects.search.soon": "page coming soon",

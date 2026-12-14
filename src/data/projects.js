@@ -60,6 +60,7 @@ export const PROJECT_SLUGS = {
   'Prestige Clairmont': 'prestige-clairemont',
   'DSR Ciel': 'dsr-ciel',
   'Alekhya Rise': 'alekhya-rise',
+  'Vajra West City': 'vajra-west-city',
   'Dukes Deevyashakti': 'dukes-deevyashakti',
   'Sree Varaaha Aurum': 'sree-varaaha-aurum',
   'Sree Varaha Aurum': 'sree-varaaha-aurum',
