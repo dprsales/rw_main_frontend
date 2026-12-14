@@ -151,7 +151,7 @@ export default function Step5Description({ data, update, onSubmit, onPrev, submi
         <p className="mt-2 text-sm leading-relaxed text-faded">
           Listing and verification are free. Enquiries come to us first. We introduce you when there is a serious match.{' '}
           {isRent
-            ? 'Any professional fee for a tenancy is confirmed in writing before it applies.'
+            ? 'A professional fee of one month’s rent applies only if a tenancy is completed with our support.'
             : 'A 3% professional fee applies only if a sale closes with our support.'}
         </p>
         <label className="mt-4 flex cursor-pointer items-start gap-3">
