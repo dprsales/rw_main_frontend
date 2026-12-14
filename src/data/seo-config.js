@@ -226,6 +226,21 @@ export const ROUTE_SEO = {
     description:
       'Every luxury villa project we represent in Narsingi and Manchirevula, Hyderabad, with BHK, size and possession. Filter by status and amenities, then get a shortlist and site visit.',
   },
+  '/areas/shamshabad': {
+    title: 'Luxury Villas in Shamshabad and Tukkuguda, Hyderabad | Rajiv Williams',
+    description:
+      'Gated villa communities near Hyderabad airport in Shamshabad, Tukkuguda, Mamidipally and Thummaloor. Browse every project we represent and get a shortlist with site visits.',
+  },
+  '/areas/shamshabad/villas': {
+    title: 'Luxury Villas in Shamshabad and Tukkuguda | Rajiv Williams',
+    description:
+      'Every luxury villa project we represent around Shamshabad and Tukkuguda, Hyderabad, with BHK, size and possession. Filter by status and amenities, then book a site visit.',
+  },
+  '/areas/shamshabad/apartments': {
+    title: 'Apartments near Shamshabad, Hyderabad | Rajiv Williams',
+    description:
+      'Luxury apartment homes we represent near Shamshabad, at Gaganpahad on the Bengaluru highway, with BHK, size and possession. Get a shortlist and book a site visit.',
+  },
   '/areas/narsingi/apartments': {
     title: 'Luxury Apartments in Narsingi, Hyderabad | Rajiv Williams',
     description:
@@ -489,6 +504,9 @@ export const ROUTE_H1 = {
   '/areas/narsingi': 'Luxury apartments and villas in Narsingi, Hyderabad',
   '/areas/narsingi/villas': 'Luxury villas in Narsingi, Hyderabad',
   '/areas/narsingi/apartments': 'Luxury apartments in Narsingi, Hyderabad',
+  '/areas/shamshabad': 'Luxury villas in Shamshabad and Tukkuguda, Hyderabad',
+  '/areas/shamshabad/villas': 'Luxury villas in Shamshabad and Tukkuguda, Hyderabad',
+  '/areas/shamshabad/apartments': 'Apartments near Shamshabad, Hyderabad',
   '/areas/tellapur': 'Luxury apartments in Tellapur, Hyderabad',
   '/areas/gandipet-mokila': 'Luxury villas in Gandipet and Mokila, Hyderabad',
   '/assessment': 'How ready are you for the interview?',

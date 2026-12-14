@@ -310,7 +310,7 @@ export default function AreaPage({ area }) {
   const hasZoneLink = Boolean(zoneLink) && all.some((p) => p.zone === zoneLink.id)
 
   const nearby = useMemo(
-    () => (index ? AREA_NEARBY.map((n) => ({ ...n, count: projectsInArea(index, n.match).length })).filter((n) => n.route !== area.route) : []),
+    () => (index ? AREA_NEARBY.map((n) => ({ ...n, count: projectsInArea(index, n.match).length })).filter((n) => n.route !== area.route && (!area.nearby || area.nearby.includes(n.route))) : []),
     [index, area],
   )
 

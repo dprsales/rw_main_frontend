@@ -44,6 +44,11 @@ const PICKS = [
     routes: ['/areas/tellapur', '/areas/kollur', '/areas/narsingi'],
   },
   {
+    h: 'Close to the airport',
+    p: 'Gated villa communities around Shamshabad and Tukkuguda, about 7 to 10 km from the airport by road.',
+    routes: ['/areas/shamshabad'],
+  },
+  {
     h: 'Next to Gandipet lake',
     p: 'Kokapet sits between the Financial District and Gandipet lake, with its own ORR exit.',
     routes: ['/areas/kokapet', '/areas/gandipet-mokila'],

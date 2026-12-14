@@ -647,4 +647,99 @@ export const AREAS = {
       body: 'Tell us villa or apartment, how many bedrooms, your budget and when you want to move. We’ll send three projects that fit, with floor plans, and set up the site visits.',
     },
   },
+  shamshabad: {
+    slug: 'shamshabad',
+    route: '/areas/shamshabad',
+    name: 'Shamshabad',
+    match: ['shamshabad', 'tukkuguda', 'mamidpally', 'mamidipally', 'gaganpahad', 'thummaloor'],
+    nearby: [], // the other area pages are all on the west side, so none is "near" here
+    zones: {
+      label: 'Part of the airport side',
+      parts: [
+        { id: 'airport', label: 'Shamshabad, Mamidipally and Gaganpahad', match: ['shamshabad', 'mamid', 'gaganpahad'] },
+        { id: 'srisailam', label: 'Tukkuguda and the Srisailam Highway' },
+      ],
+    },
+    hero: {
+      src: 'https://dprstorage.b-cdn.net/gallery/1793854750783-view09.jpg',
+      alt: 'Villas at Issara Belmond, Shamshabad',
+    },
+    h1: 'Luxury villas in Shamshabad and Tukkuguda, Hyderabad',
+    kicker: 'Villas in Shamshabad · villas in Tukkuguda · gated communities near the airport',
+    intro: [
+      'Shamshabad is home to Hyderabad’s Rajiv Gandhi International Airport, on the city’s southern edge. Around it, along the ORR, the Bengaluru highway and the Srisailam Highway towards Tukkuguda, open land has brought gated villa communities on large plots.',
+    ],
+    introCount: (n) => (n
+      ? `RW Realty works with ${n} projects on this side of the city, mostly gated villa communities with 4 and 5 BHK homes. Tell us what you’re looking for and we’ll walk you through the ones that fit.`
+      : 'RW Realty works with projects on this side of the city, mostly gated villa communities with 4 and 5 BHK homes. Tell us what you’re looking for and we’ll walk you through the ones that fit.'),
+    facts: ['Next to the airport', 'Gated villa communities', 'On the ORR'],
+    map: { query: 'Shamshabad, Hyderabad, Telangana', zoom: 12 },
+    reach: [['Airport', 'about 7 to 10 km'], ['Charminar and the old city', 'about 17 to 20 km'], ['Financial District', 'about 24 to 37 km']],
+    whatsapp: 'Hi, I would like the Shamshabad and Tukkuguda villa shortlist.',
+    projects: {
+      kicker: 'Projects in Shamshabad · projects in Tukkuguda',
+      title: 'All projects in Shamshabad and Tukkuguda',
+      lede: 'Every project we represent around Shamshabad, Mamidipally, Gaganpahad, Tukkuguda and Thummaloor, in one place. Filter by villa or apartment, bedrooms, status and the part of the area you prefer. Each project page has floor plans, RERA details and site photos.',
+    },
+    villas: {
+      kicker: 'Villas in Shamshabad · villas in Tukkuguda · 4 and 5 BHK villas',
+      title: 'Luxury villas in Shamshabad and Tukkuguda',
+      body: [
+        'Villas are what this side of Hyderabad does best. The gated communities we work with here have 4 and 5 BHK homes, from about 3,900 sq ft to around 6,900 sq ft, many on plots of 300 square yards and more, with clubhouses and landscaped streets.',
+        'If you want an independent home with room around it and a short drive to the airport, start here. We’ll help you compare plot sizes, facing, layouts and possession dates side by side.',
+      ],
+      more: 'All luxury villas in Hyderabad',
+      moreTo: '/buy/luxury-villas-hyderabad',
+      altLink: { label: 'Villas in Gandipet and Mokila', to: '/areas/gandipet-mokila' },
+    },
+    apartments: {
+      kicker: 'Apartments in Gaganpahad · flats near Shamshabad',
+      title: 'Apartments near Shamshabad',
+      body: [
+        'Most of what we represent on this side is villas. The apartment homes we work with here are at Gaganpahad, on the Bengaluru highway between the city and Shamshabad, with 3 and 4 BHK homes from about 2,160 sq ft to around 3,700 sq ft.',
+        'For a wider choice of apartment towers, the west side has far more. We’ll show you both if you’re undecided.',
+      ],
+      more: 'All luxury apartments in Hyderabad',
+      moreTo: '/buy/luxury-apartments-hyderabad',
+    },
+    ready: {
+      kicker: 'Ready to move villas near the airport',
+      title: 'Ready to move homes in Shamshabad',
+      body: 'Need to move in soon, or want to see exactly what you’re buying? These homes have their occupancy certificate, so you can walk through the actual home, check the finish and meet your future neighbours.',
+    },
+    living: {
+      kicker: 'Living in Shamshabad · living in Tukkuguda · connectivity',
+      title: 'Living in Shamshabad and Tukkuguda',
+      lede: 'This is the airport side of Hyderabad: open, quieter and built around the highways. Here’s what everyday life looks like.',
+      cards: [
+        { h: 'The airport', p: 'Shamshabad, Mamidipally and Tukkuguda are about 7 to 10 km from the airport by road, so flights are a short drive away. It suits frequent flyers and families who travel often.' },
+        { h: 'Getting around', p: 'The ORR runs past Shamshabad and Tukkuguda, the Bengaluru highway runs through Shamshabad and Gaganpahad, and the Srisailam Highway runs through Tukkuguda and Thummaloor. Most families here drive.' },
+        { h: 'Offices', p: 'The Financial District is about 24 km from Shamshabad and about 37 km from Tukkuguda by road, mostly over the ORR. Daily office commuters to the west side should weigh this.' },
+        { h: 'Schools, hospitals and shops', p: 'Everyday shops and clinics are in Shamshabad town. For a wider choice of schools and larger hospitals, families often look towards the city. Ask us what is closest to each project.' },
+      ],
+    },
+    compare: {
+      kicker: 'Shamshabad or Tukkuguda · airport side or west side',
+      title: 'Shamshabad or Tukkuguda: which suits you',
+      body: [
+        'Shamshabad, Mamidipally and Gaganpahad sit closest to the airport and the Bengaluru highway, and Gaganpahad is the nearest to the city. Tukkuguda and Thummaloor are further out on the Srisailam Highway, where most of the villa communities we represent here are.',
+        'If you travel often or want a villa with more space around it, this side is worth a look. If you go to the Financial District every day, the west side is closer. We’ll tell you honestly how each project is placed.',
+      ],
+      zoneLink: { id: 'airport', label: 'See projects closest to the airport' },
+      guide: { label: 'Villas in Gandipet and Mokila', to: '/areas/gandipet-mokila' },
+    },
+    faqKicker: 'Questions people ask on Google',
+    faqTitle: 'Shamshabad and Tukkuguda property FAQs',
+    faqs: [
+      { q: 'Is Shamshabad a good place to buy a villa?', a: 'If you want a gated villa with more space and quick access to the airport, it is worth a look. The trade-off is a longer drive to the Financial District and fewer schools and shops nearby than on the west side.' },
+      { q: 'How far is Shamshabad from the airport?', a: 'Shamshabad town is about 9 km from the airport by road, Mamidipally about 7 km and Tukkuguda about 10 km. Drive time depends on the project and the traffic.' },
+      { q: 'How far is Tukkuguda from the Financial District?', a: 'About 37 km by road, mostly over the ORR. From Shamshabad it is about 24 km.' },
+      { q: 'Are there apartments in Shamshabad?', a: 'Most of the projects we represent on this side are villas. The apartment homes we work with are at Gaganpahad, on the Bengaluru highway towards the city.' },
+      { q: 'Are there ready to move villas in Shamshabad or Tukkuguda?', a: 'The projects we represent here are still under construction. Use the status filter above, or message us and we’ll tell you which homes are closest to handover.' },
+    ],
+    cta: {
+      title: 'Want the Shamshabad and Tukkuguda shortlist?',
+      body: 'Tell us villa or apartment, how many bedrooms, your budget and when you want to move. We’ll send three projects that fit, with floor plans, and set up the site visits.',
+    },
+  },
 }
