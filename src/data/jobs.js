@@ -106,6 +106,7 @@ export async function fetchRoles() {
 
 /** Seats that must stay on the careers page even when the live feed is a full set of other jobs. */
 const CURATED_SALES_HEADS = [
+  'Assistant Sales Manager',
   'Channel Partner Closing Sales Manager',
   'Asst. Channel Sales Manager - Commercial',
   'Asst. Channel Sales Manager - Residential',
