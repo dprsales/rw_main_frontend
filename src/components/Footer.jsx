@@ -292,7 +292,7 @@ export default function Footer({ links = [], chip = false }) {
             </Link>
             <p className="rw-footer-brand-name">{t('brand.legalName')}</p>
             <p className="rw-footer-lede">{t('footer.lede')}</p>
-            <BookButton interest="Footer" className="rw-footer-cta rw-cta">
+            <BookButton className="rw-footer-cta rw-cta">
               <span className="rw-footer-cta-ico" aria-hidden>
                 <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M3.2 10.1 16.8 4.4 12.1 16.6l-2-4.6-4.6-1.9Z" />
