@@ -30,7 +30,7 @@ export default {
  "projects.map.filterAria": "ఏరియా వారీగా మ్యాప్ ఫిల్టర్",
  "projects.map.aria": "వెస్ట్ హైదరాబాద్ ప్రాజెక్ట్ లొకాలిటీల మ్యాప్",
  "projects.map.note": "నగరం అంతటా లగ్జరీ, ప్రీమియం డెవలప్‌మెంట్లు. ప్రాజెక్టులు చూడడానికి లొకాలిటీ తెరవండి.",
- "projects.map.caption": "హైదరాబాద్ · వెస్ట్ కారిడార్ · స్కీమాటిక్",
+ "projects.map.caption": "హైదరాబాద్ · స్కీమాటిక్ · స్కేల్ ప్రకారం కాదు",
  "projects.search.placeholder": "పేరుతో ప్రాజెక్ట్ వెతకండి…",
  "projects.search.clear": "సెర్చ్ క్లియర్",
  "projects.search.soon": "పేజీ త్వరలో",

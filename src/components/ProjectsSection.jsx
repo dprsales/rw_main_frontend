@@ -22,37 +22,34 @@ const STATUS_MARK = {
 const LABEL_FLIP_X = 68
 
 /**
- * Every locality on this map sits in the west corridor of Hyderabad — that's the
- * roster's real footprint, not a data gap, and the section's own eyebrow already
- * says so ("HYDERABAD · WEST CORRIDOR · SCHEMATIC"). So these quadrant labels are
- * NOT a claim about true city-wide compass geography — Kollur being "North" doesn't
- * mean north Hyderabad. They describe position on THIS schematic diagram, derived
- * from each locality's own x/y here, split around the map's own midpoint. Verify
- * against local knowledge before treating this as authoritative — flagging Kokapet
- * and Neopolis specifically: both sit close to the map's center, where the
- * north/south split is least confident.
+ * Real side of Hyderabad for each locality (checked 14 Dec 2026), not position on the
+ * schematic. The whole west corridor, Kollur and Tellapur included, is West; the airport
+ * side is South; Uppal is East. A direction with no project is hidden from the pills.
  */
 const LOCALITY_QUADRANT = {
   'Shankarpally': 'West',
   'Mokila': 'West',
   'Gandipet': 'West',
-  'Kollur': 'North',
-  'Neopolis': 'North',
-  'Kokapet': 'North',
-  'Raidurgam': 'North',
-  'Financial District': 'North',
-  'HITEC City': 'North',
-  'Narsingi': 'East',
-  'Puppalaguda': 'East',
-  'Shaikpet': 'East',
-  'APPA Junction': 'East',
-  'Tukkuguda': 'East',
-  'Manchirevula': 'South',
-  'TGSPA Junction': 'South',
+  'Kollur': 'West',
+  'Tellapur': 'West',
+  'Gopanpally': 'West',
+  'Neopolis': 'West',
+  'Kokapet': 'West',
+  'Raidurgam': 'West',
+  'Financial District': 'West',
+  'HITEC City': 'West',
+  'Narsingi': 'West',
+  'Manchirevula': 'West',
+  'Puppalaguda': 'West',
+  'Shaikpet': 'West',
+  'Jubilee Hills': 'West',
+  'APPA Junction': 'West',
+  'Tukkuguda': 'South',
   'Mamidipally': 'South',
   'Gaganpahad': 'South',
-  'Tellapur': 'North',
-  'Gopanpally': 'North',
+  'Shamshabad': 'South',
+  'Thummaloor': 'South',
+  'Uppal': 'East',
 }
 const QUADRANTS = ['All', 'West', 'East', 'North', 'South']
 
@@ -242,7 +239,7 @@ export default function ProjectsSection({ id = 'projects' }) {
   const nodes = useMemo(() => {
     const byLocality = new Map(LOCALITIES.map((l) => [l.name, []]))
     for (const p of shown) {
-      const key = AREA_TO_LOCALITY[p.area]
+      const key = AREA_TO_LOCALITY[p.area] || resolveLocality(p.area)
       if (byLocality.has(key)) byLocality.get(key).push(p)
     }
     const max = Math.max(1, ...[...byLocality.values()].map((v) => v.length))
@@ -257,6 +254,16 @@ export default function ProjectsSection({ id = 'projects' }) {
       return { ...l, projects, r: projects.length ? 1.1 + weight * 2.3 : 0.8 }
     })
   }, [shown, quadrant])
+
+  /* Only offer a direction that has at least one project on the map. */
+  const quadrantsWithProjects = useMemo(() => {
+    const has = new Set()
+    for (const p of shown) {
+      const key = AREA_TO_LOCALITY[p.area] || resolveLocality(p.area)
+      if (LOCALITY_QUADRANT[key]) has.add(LOCALITY_QUADRANT[key])
+    }
+    return QUADRANTS.filter((q) => q === 'All' || has.has(q))
+  }, [shown])
 
   /* Keep the panel on a locality that still has something in it. */
   const activeNode =
@@ -314,7 +321,7 @@ export default function ProjectsSection({ id = 'projects' }) {
             <ProjectSearch shown={shown} slugs={slugs} />
 
             <div className="rw-quadrant-pills" role="group" aria-label={t('projects.map.filterAria')}>
-              {QUADRANTS.map((q) => (
+              {quadrantsWithProjects.map((q) => (
                 <button
                   key={q}
                   type="button"

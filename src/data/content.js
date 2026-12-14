@@ -891,8 +891,9 @@ export const ASSOCIATIONS = [
  * mentored on, or held mandates for across Hyderabad. */
 
 /**
- * The territory map. `x`/`y` are percentages on a 100×100 canvas matching the
- * relative geography of Hyderabad's western corridor. SCHEMATIC only - not survey coordinates.
+ * The territory map. `x`/`y` are percentages on a 100×100 canvas, roughly matching where each
+ * locality sits relative to the others (west corridor on the left, airport side bottom right,
+ * Uppal far right). SCHEMATIC only, not to scale and not survey coordinates.
  */
 export const LOCALITIES = [
   { name: 'Shankarpally', x: 6, y: 26 },
@@ -908,13 +909,16 @@ export const LOCALITIES = [
   { name: 'Puppalaguda', x: 68, y: 41 },
   { name: 'HITEC City', x: 64, y: 8 },
   { name: 'Shaikpet', x: 76, y: 22 },
-  { name: 'TGSPA Junction', x: 58, y: 68 },
-  { name: 'APPA Junction', x: 73, y: 58 },
+  { name: 'APPA Junction', x: 60, y: 64 },
   { name: 'Tukkuguda', x: 90, y: 74 },
   { name: 'Mamidipally', x: 76, y: 84 },
   { name: 'Tellapur', x: 25, y: 14 },
-  { name: 'Gaganpahad', x: 48, y: 64 },
+  { name: 'Gaganpahad', x: 74, y: 70 },
   { name: 'Gopanpally', x: 42, y: 20 },
+  { name: 'Jubilee Hills', x: 86, y: 14 },
+  { name: 'Shamshabad', x: 64, y: 86 },
+  { name: 'Thummaloor', x: 96, y: 88 },
+  { name: 'Uppal', x: 97, y: 30 },
 ]
 
 /** Collapses sub-localities and alternate spellings to one node per real place. */
@@ -938,7 +942,7 @@ export const AREA_TO_LOCALITY = {
   'Puppalaguda': 'Puppalaguda',
   'Shankarpally': 'Shankarpally',
   'APPA Junction': 'APPA Junction',
-  'TGSPA Junction': 'TGSPA Junction',
+  'TGSPA Junction': 'APPA Junction',
   'Tukkuguda': 'Tukkuguda',
   'Mamidipally': 'Mamidipally',
   'Tellapur': 'Tellapur',
@@ -947,6 +951,14 @@ export const AREA_TO_LOCALITY = {
   'Gopanpally': 'Gopanpally',
   'Velimela / Tellapur': 'Tellapur',
   'Narsingi / Golconda': 'Narsingi',
+  'Nanakramguda': 'Financial District',
+  'Raidurg': 'Raidurgam',
+  'Osman Nagar, Tellapur': 'Tellapur',
+  'Tellapur, Gopanpally': 'Tellapur',
+  'Jubilee Hills': 'Jubilee Hills',
+  'Shamshabad': 'Shamshabad',
+  'Thummaloor': 'Thummaloor',
+  'Uppal': 'Uppal',
 }
 
 /** Maps free-text `location` strings from the API onto the curated locality keys. */
@@ -970,8 +982,8 @@ const LOCATION_TO_LOCALITY = {
   'puppalaguda': 'Puppalaguda',
   'shankarpally': 'Shankarpally',
   'appa junction': 'APPA Junction',
-  'tspa': 'TGSPA Junction',
-  'tgpa': 'TGSPA Junction',
+  'tspa': 'APPA Junction',
+  'tgpa': 'APPA Junction',
   'appa': 'APPA Junction',
   'tukkuguda': 'Tukkuguda',
   'mamidpally': 'Mamidipally',
@@ -980,6 +992,11 @@ const LOCATION_TO_LOCALITY = {
   'rajendranagar': 'Gaganpahad',
   'gopanpally': 'Gopanpally',
   'velimela': 'Tellapur',
+  'osman nagar': 'Tellapur',
+  'jubilee hills': 'Jubilee Hills',
+  'shamshabad': 'Shamshabad',
+  'thummaloor': 'Thummaloor',
+  'uppal': 'Uppal',
 }
 
 /**
@@ -1013,13 +1030,13 @@ export const PROJECTS = [
   { name: 'Iris', area: 'Raidurgam', status: 'Under Construction' },
   { name: 'Trilight', area: 'Golden Mile, Kokapet', status: 'Mandate' },
   { name: 'Skyline', area: 'Financial District', status: 'Under Construction' },
-  { name: 'Songs of the Sun', area: 'Puppalaguda', status: 'Under Construction' },
+  { name: 'Songs of the Sun', area: 'Nanakramguda', status: 'Under Construction' },
   { name: 'Rise With 9', area: 'Kokapet', status: 'Under Construction' },
   { name: 'Bayleaf', area: 'Manchirevula', status: 'Under Construction' },
   { name: 'Yula Globus', area: 'Kokapet', status: 'Under Construction' },
   { name: 'Sage', area: 'Kollur', status: 'Mandate' },
   { name: 'Bridge Epsilon', area: 'Tukkuguda', status: 'Mandate' },
-  { name: 'Allura', area: 'Gandipet', status: 'Mandate' },
+  { name: 'Allura', area: 'Kokapet', status: 'Mandate' },
   { name: 'Luxury Park II', area: 'Mamidipally', status: 'Mandate' },
   { name: 'ONE OAK', area: 'Manchirevula', status: 'Mandate' },
   { name: 'The Twins', area: 'Puppalaguda', status: 'Mandate' },
@@ -1034,17 +1051,17 @@ export const PROJECTS = [
   { name: 'Brigade Barcelona', area: 'Neopolis, Kokapet', status: 'Mandate' },
   { name: 'Cascades', area: 'Neopolis', status: 'Mandate' },
   { name: 'Bliss in the Woods', area: 'Tukkuguda', status: 'Mandate' },
-  { name: 'Mirai Mist', area: 'Gandipet', status: 'Mandate' },
-  { name: 'High9', area: 'Kollur', status: 'Under Construction' },
+  { name: 'Mirai Mist', area: 'Kokapet', status: 'Mandate' },
+  { name: 'High9', area: 'Tellapur', status: 'Under Construction' },
   { name: 'IWA', area: 'Puppalaguda', status: 'Mandate' },
   { name: 'Prestige Clairemont', area: 'Neopolis, Kokapet', status: 'Mandate' },
-  { name: 'Alekhya Rise', area: 'Kokapet', status: 'Mandate' },
+  { name: 'Alekhya Rise', area: 'Narsingi', status: 'Mandate' },
   { name: 'Dukes Deevyashakti', area: 'Kokapet', status: 'Mandate' },
   { name: 'Sree Varaaha Aurum', area: 'Nanakramguda', status: 'Mandate' },
   { name: 'DSR Ciel', area: 'Gopanpally', status: 'Mandate' },
   { name: 'Vantage', area: 'Manchirevula', status: 'Mandate' },
   { name: 'Amora', area: 'Narsingi', status: 'Mandate' },
-  { name: 'Prestige Golden Grove', area: 'Tellapur', status: 'Mandate' },
+  { name: 'Prestige Golden Grove', area: 'Velimela / Tellapur', status: 'Mandate' },
   { name: 'Amaracasa', area: 'Mokila', status: 'Mandate' },
   { name: 'Srivari Meadows', area: 'Mokila', status: 'Mandate' },
   { name: 'Alora', area: 'Mokila', status: 'Mandate' },
@@ -1054,11 +1071,12 @@ export const PROJECTS = [
   { name: 'Sonthalia', area: 'Kokapet', status: 'Mandate' },
   { name: 'Issara Belmond', area: 'Shamshabad', status: 'Mandate' },
   { name: 'Vanamaali', area: 'Thummaloor', status: 'Mandate' },
-  { name: 'Pavani Mirai', area: 'Financial District', status: 'Mandate' },
+  { name: 'Pavani Mirai', area: 'Puppalaguda', status: 'Mandate' },
   { name: 'SAS Crown', area: 'Kokapet', status: 'Mandate' },
   { name: 'Trump Towers', area: 'Kokapet', status: 'Mandate' },
   { name: 'Western Marina', area: 'Puppalaguda', status: 'Mandate' },
   { name: 'Brigade Gateway', area: 'Neopolis, Kokapet', status: 'Mandate' },
   { name: 'The World', area: 'Jubilee Hills', status: 'Mandate' },
   { name: 'My Home Avali', area: 'Tellapur, Gopanpally', status: 'Mandate' },
+  { name: 'Vajra West City', area: 'Osman Nagar, Tellapur', status: 'Mandate' },
 ]
