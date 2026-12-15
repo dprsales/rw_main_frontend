@@ -584,7 +584,7 @@ function BookingModal({ preset, onClose }) {
               {isApplying && (
                 <label className="rw-career-consent">
                   <input type="checkbox" checked={form.privacyConsent} onChange={setConsent} required />
-                  <span>I consent to Team Rajiv Williams using my information for recruitment and selection purposes.</span>
+                  <span>I consent to Rajiv Williams using my information for recruitment and selection purposes.</span>
                 </label>
               )}
 

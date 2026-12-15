@@ -493,7 +493,7 @@ export const ROUTE_H1 = {
   '/about': 'The practitioner behind the standard.',
   '/contact': 'Write to us. We read every note.',
   '/careers': 'Anyone can sell a flat. We are hiring people who can hold a room.',
-  '/careers/apply': 'Apply to Team RW.',
+  '/careers/apply': 'Apply Now.',
   '/areas/kokapet/villas': 'Luxury villas in Kokapet, Hyderabad',
   '/areas/kokapet/apartments': 'Luxury apartments in Kokapet, Hyderabad',
   '/areas/financial-district-neopolis/villas': 'Luxury villas in Financial District and Neopolis, Hyderabad',
