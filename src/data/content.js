@@ -106,9 +106,11 @@ export const HIRING_CAMPAIGNS = [
   },
 ]
 
+/** Hiring strip and first-visit poster: the main careers page only. Role apply links
+ *  (/careers/apply, /careers/<role>) skip them so the applicant goes straight to the form. */
 export function showHiringRail(pathname) {
   const path = String(pathname || '').replace(/\/+$/, '') || '/'
-  return path === '/careers' || path.startsWith('/careers/')
+  return path === '/careers'
 }
 
 /* Order is Z-scan display order: 1 2 3 on row one, 4 5 6 on row two. */

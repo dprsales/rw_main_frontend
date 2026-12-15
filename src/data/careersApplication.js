@@ -28,7 +28,7 @@ export const CHARACTER_QUESTIONS = [
   },
   {
     id: 'qMotivation',
-    label: 'Why Team Rajiv Williams, and why this role now?',
+    label: 'Why Rajiv Williams, and why this role now?',
     placeholder: 'What draws you to luxury real estate and to us specifically, and why this is the right move at this point in your career.',
     required: true,
   },

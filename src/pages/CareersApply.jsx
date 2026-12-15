@@ -1349,7 +1349,7 @@ export default function CareersApply() {
       <Seo
         route={applyPath}
         title={slugRole ? `Apply for ${slugRole.title} | Rajiv Williams` : undefined}
-        description={slugRole ? `Apply for the ${slugRole.title} role with Team Rajiv Williams in Hyderabad.` : undefined}
+        description={slugRole ? `Apply for the ${slugRole.title} role with Rajiv Williams in Hyderabad.` : undefined}
       />
       {showDisclaimer && status !== 'done' && createPortal(
         <div
@@ -1509,7 +1509,7 @@ export default function CareersApply() {
                   <SelectField label={t('apply.mode')} id="workMode" values={values} set={set} setValues={setValues} options={workMode.options} required invalid={invalidField === 'workMode'} hint={workMode.hint} />
                   <SelectField label={t('apply.source')} id="applicationSource" values={values} set={set} setValues={setValues} options={SOURCE_OPTIONS} required invalid={invalidField === 'applicationSource'} hint={t('apply.sourceHint')} />
                   {values.applicationSource === 'Employee referral' && (
-                    <TextField label={t('apply.who')} id="referredBy" values={values} set={set} setValues={setValues} required invalid={invalidField === 'referredBy'} placeholder="Team RW name" hint={t('apply.whoHint')} />
+                    <TextField label={t('apply.who')} id="referredBy" values={values} set={set} setValues={setValues} required invalid={invalidField === 'referredBy'} placeholder="Their name" hint={t('apply.whoHint')} />
                   )}
                   {values.applicationSource === 'Other' && (
                     <TextField label={t('apply.specify')} id="applicationSourceOther" values={values} set={set} setValues={setValues} required invalid={invalidField === 'applicationSourceOther'} placeholder="e.g. Naukri, a friend outside the team" hint={t('apply.specifyHint')} />

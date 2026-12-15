@@ -341,7 +341,7 @@ export const ROUTE_H1 = {
   '/realty': 'We take ownership of the sale.',
   '/listings': 'Upload your property for free.',
   '/careers': 'Anyone can sell a flat. We are hiring people who can hold a room.',
-  '/careers/apply': 'Apply to Team RW.',
+  '/careers/apply': 'Apply Now.',
   '/vendorpartner': 'Vendors, freelancers & consultants. Register with us now.',
   '/channelpartner': 'Sell luxury inventory with the people who move it.',
   '/articles': 'Readings from a live market.',
