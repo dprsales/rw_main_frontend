@@ -44,6 +44,11 @@ const PICKS = [
     routes: ['/areas/tellapur', '/areas/kollur', '/areas/narsingi'],
   },
   {
+    h: 'An established address',
+    p: 'Luxury towers in Jubilee Hills and Shaikpet, next to Banjara Hills and a short drive from HITEC City.',
+    routes: ['/areas/jubilee-hills'],
+  },
+  {
     h: 'Close to the airport',
     p: 'Gated villa communities around Shamshabad and Tukkuguda, about 7 to 10 km from the airport by road.',
     routes: ['/areas/shamshabad'],

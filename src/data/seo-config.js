@@ -226,6 +226,16 @@ export const ROUTE_SEO = {
     description:
       'Every luxury villa project we represent in Narsingi and Manchirevula, Hyderabad, with BHK, size and possession. Filter by status and amenities, then get a shortlist and site visit.',
   },
+  '/areas/jubilee-hills': {
+    title: 'Luxury Apartments in Jubilee Hills and Shaikpet, Hyderabad | Rajiv Williams',
+    description:
+      'Luxury 3, 4 and 5 BHK apartment towers in Jubilee Hills and Shaikpet, next to Banjara Hills. Browse every project we represent and get a shortlist with site visits.',
+  },
+  '/areas/jubilee-hills/apartments': {
+    title: 'Luxury Apartments in Jubilee Hills and Shaikpet | Rajiv Williams',
+    description:
+      'Every luxury apartment project we represent in Jubilee Hills and Shaikpet, Hyderabad, with BHK, size and possession. Filter by bedrooms and status, then book a site visit.',
+  },
   '/areas/gachibowli': {
     title: 'Luxury Apartments in Gachibowli and Raidurg, Hyderabad | Rajiv Williams',
     description:
@@ -514,6 +524,8 @@ export const ROUTE_H1 = {
   '/areas/narsingi': 'Luxury apartments and villas in Narsingi, Hyderabad',
   '/areas/narsingi/villas': 'Luxury villas in Narsingi, Hyderabad',
   '/areas/narsingi/apartments': 'Luxury apartments in Narsingi, Hyderabad',
+  '/areas/jubilee-hills': 'Luxury apartments in Jubilee Hills and Shaikpet, Hyderabad',
+  '/areas/jubilee-hills/apartments': 'Luxury apartments in Jubilee Hills and Shaikpet, Hyderabad',
   '/areas/gachibowli': 'Luxury apartments in Gachibowli and Raidurg, Hyderabad',
   '/areas/gachibowli/apartments': 'Luxury apartments in Raidurg and Gachibowli, Hyderabad',
   '/areas/shamshabad': 'Luxury villas in Shamshabad and Tukkuguda, Hyderabad',

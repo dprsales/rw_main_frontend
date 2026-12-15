@@ -7,12 +7,13 @@
 export const AREA_NEARBY = [
   { name: 'Kokapet', route: '/areas/kokapet', match: ['kokapet', 'neopolis'] },
   { name: 'Financial District & Neopolis', route: '/areas/financial-district-neopolis', match: ['financial district', 'nanakramguda', 'neopolis'] },
-  { name: 'Narsingi', route: '/areas/narsingi', match: ['narsingi', 'manchirevula'] },
-  { name: 'Gandipet & Mokila', route: '/areas/gandipet-mokila', match: ['gandipet', 'mokila'] },
+  { name: 'Narsingi', route: '/areas/narsingi', match: ['narsingi', 'manchirevula', 'appa junction', 'tgpa', 'tspa'] },
+  { name: 'Gandipet & Mokila', route: '/areas/gandipet-mokila', match: ['gandipet', 'mokila', 'shankarpally'] },
   { name: 'Kollur', route: '/areas/kollur', match: ['kollur'] },
   { name: 'Tellapur', route: '/areas/tellapur', match: ['tellapur', 'osman nagar', 'gopanpally'] },
   { name: 'Puppalaguda & Manikonda', route: '/areas/manikonda-puppalguda', match: ['puppal', 'manikonda'] },
   { name: 'Gachibowli & Raidurg', route: '/areas/gachibowli', match: ['raidurg', 'rai durg', 'gachibowli'] },
+  { name: 'Jubilee Hills & Shaikpet', route: '/areas/jubilee-hills', match: ['jubilee hills', 'shaikpet'] },
 ]
 
 export const AREAS = {
@@ -111,11 +112,12 @@ export const AREAS = {
     slug: 'gandipet-mokila',
     route: '/areas/gandipet-mokila',
     name: 'Gandipet & Mokila',
-    match: ['gandipet', 'mokila'],
+    match: ['gandipet', 'mokila', 'shankarpally'],
     zones: {
-      label: 'Gandipet or Mokila',
+      label: 'Gandipet, Mokila or Shankarpally',
       parts: [
         { id: 'gandipet', label: 'Gandipet', match: ['gandipet'] },
+        { id: 'shankarpally', label: 'Shankarpally', match: ['shankarpally'] },
         { id: 'mokila', label: 'Mokila' },
       ],
     },
@@ -557,11 +559,12 @@ export const AREAS = {
     slug: 'narsingi',
     route: '/areas/narsingi',
     name: 'Narsingi',
-    match: ['narsingi', 'manchirevula'],
+    match: ['narsingi', 'manchirevula', 'appa junction', 'tgpa', 'tspa'],
     zones: {
-      label: 'Narsingi or Manchirevula',
+      label: 'Narsingi, Manchirevula or Appa Junction',
       parts: [
         { id: 'narsingi', label: 'Narsingi', match: ['narsingi'] },
+        { id: 'appa', label: 'Appa Junction', match: ['appa junction', 'tgpa', 'tspa'] },
         { id: 'manchirevula', label: 'Manchirevula' },
       ],
     },
@@ -826,6 +829,92 @@ export const AREAS = {
     ],
     cta: {
       title: 'Want the Gachibowli and Raidurg shortlist?',
+      body: 'Tell us how many bedrooms, your budget and when you want to move. We’ll send the projects that fit, with floor plans, and set up the site visits.',
+    },
+  },
+  'jubilee-hills': {
+    slug: 'jubilee-hills',
+    route: '/areas/jubilee-hills',
+    name: 'Jubilee Hills & Shaikpet',
+    match: ['jubilee hills', 'shaikpet'],
+    hero: {
+      src: 'https://dprstorage.b-cdn.net/gallery/1796403270227-hero-source-elevation.jpg',
+      alt: 'The World towers, Jubilee Hills',
+    },
+    h1: 'Luxury apartments in Jubilee Hills and Shaikpet, Hyderabad',
+    kicker: 'Apartments in Jubilee Hills · flats in Shaikpet · luxury towers near Banjara Hills',
+    intro: [
+      'Jubilee Hills is one of Hyderabad’s most established addresses, next to Banjara Hills and a short drive from HITEC City. New homes here are rare, and the luxury towers we represent stand on its western side, in Shaikpet.',
+    ],
+    introCount: (n) => (n
+      ? `RW Realty works with ${n} projects here, all luxury towers with 3, 4 and 5 BHK homes. Tell us what you’re looking for and we’ll walk you through the ones that fit.`
+      : 'RW Realty works with luxury towers here with 3, 4 and 5 BHK homes. Tell us what you’re looking for and we’ll walk you through the ones that fit.'),
+    facts: ['Next to Banjara Hills', 'High-rise luxury towers', 'Close to HITEC City'],
+    map: { query: 'Shaikpet, Jubilee Hills, Hyderabad, Telangana', zoom: 14 },
+    reach: [['Banjara Hills', 'about 4 to 7 km'], ['HITEC City', 'about 4 to 8 km'], ['Financial District', 'about 9 to 11 km']],
+    whatsapp: 'Hi, I would like the Jubilee Hills and Shaikpet apartment shortlist.',
+    projects: {
+      kicker: 'Projects in Jubilee Hills · projects in Shaikpet',
+      title: 'All projects in Jubilee Hills and Shaikpet',
+      lede: 'Every project we represent in Jubilee Hills and Shaikpet, in one place. Filter by bedrooms, status and amenities. Each project page has floor plans, RERA details and site photos.',
+    },
+    villas: {
+      kicker: 'Villas near Jubilee Hills',
+      title: 'Looking for a villa near Jubilee Hills?',
+      body: [
+        'Jubilee Hills is known for independent bungalows, but these rarely come up as new projects. The new projects we represent here are all apartment towers.',
+        'If you want a villa in a gated community, the ones we work with are to the west, in Gandipet, Mokila and Kollur.',
+      ],
+      more: 'All luxury villas in Hyderabad',
+      moreTo: '/buy/luxury-villas-hyderabad',
+      altLink: { label: 'Villas in Gandipet and Mokila', to: '/areas/gandipet-mokila' },
+    },
+    apartments: {
+      kicker: '4 BHK flats in Shaikpet · luxury apartments in Jubilee Hills',
+      title: 'Luxury apartments in Jubilee Hills and Shaikpet',
+      body: [
+        'The towers we work with here range from 3 and 4 BHK homes of about 2,900 sq ft to 5 BHK residences of around 13,000 sq ft, in gated communities with clubhouses and large amenity spaces.',
+        'They suit families who want a new home at an established address, close to Banjara Hills and HITEC City. We’ll help you compare layouts, floors, views and possession dates side by side.',
+      ],
+      more: 'All luxury apartments in Hyderabad',
+      moreTo: '/buy/luxury-apartments-hyderabad',
+    },
+    ready: {
+      kicker: 'Ready to move apartments in Jubilee Hills',
+      title: 'Ready to move homes in Jubilee Hills',
+      body: 'Need to move in soon, or want to see exactly what you’re buying? These homes have their occupancy certificate, so you can walk through the actual home, check the finish and meet your future neighbours.',
+    },
+    living: {
+      kicker: 'Living in Jubilee Hills · living in Shaikpet · connectivity',
+      title: 'Living in Jubilee Hills and Shaikpet',
+      lede: 'An established part of the city, between the old centre and the office corridor. Here’s what everyday life looks like.',
+      cards: [
+        { h: 'Offices nearby', p: 'HITEC City is about 4 to 8 km away by road and the Financial District about 9 to 11 km, depending on the project. Banjara Hills is next door.' },
+        { h: 'Schools and hospitals', p: 'Well-known schools and large hospitals in Jubilee Hills, Banjara Hills and nearby are a short drive away. Ask us what is closest to each project.' },
+        { h: 'Shops and dining', p: 'Jubilee Hills and Banjara Hills have many of the city’s restaurants, cafes and shops, so daily life does not depend on a long drive.' },
+        { h: 'Getting around', p: 'Roads here are busy at peak hours. The airport is about 32 to 38 km by road, depending on the project.' },
+      ],
+    },
+    compare: {
+      kicker: 'Jubilee Hills vs Shaikpet · apartments in central west Hyderabad',
+      title: 'Jubilee Hills or Shaikpet: what’s the difference',
+      body: [
+        'Jubilee Hills is the established, leafy address, with Banjara Hills next door. Shaikpet sits on its western side, towards Gachibowli, and is where the towers we represent here stand. Some are marketed as Jubilee Hills.',
+        'If you want an established neighbourhood with shops and services all around and a reasonable drive to HITEC City, this side is worth a look. If you go to the Financial District every day, compare it with Raidurg and Gachibowli. We’ll tell you honestly how each project is placed.',
+      ],
+      guide: { label: 'Gachibowli and Raidurg guide', to: '/areas/gachibowli' },
+    },
+    faqKicker: 'Questions people ask on Google',
+    faqTitle: 'Jubilee Hills and Shaikpet property FAQs',
+    faqs: [
+      { q: 'Are there new apartments in Jubilee Hills?', a: 'Yes, though new projects here are few. The luxury towers we represent are on the Shaikpet side of Jubilee Hills, with 3, 4 and 5 BHK homes.' },
+      { q: 'Is Shaikpet part of Jubilee Hills?', a: 'Shaikpet is next to Jubilee Hills, on its western side. Projects there are often marketed as Jubilee Hills, so we list both on this page.' },
+      { q: 'How far is Jubilee Hills from HITEC City?', a: 'About 4 to 8 km by road, depending on the project. Drive time depends on the traffic.' },
+      { q: 'Are there villas in Jubilee Hills?', a: 'Jubilee Hills is known for independent bungalows, but the new projects we represent here are apartment towers. For gated villa communities, look at Gandipet, Mokila or Kollur.' },
+      { q: 'Are there ready to move homes in Jubilee Hills?', a: 'The projects we represent here are still under construction. Use the status filter above, or message us and we’ll tell you which homes are closest to handover.' },
+    ],
+    cta: {
+      title: 'Want the Jubilee Hills shortlist?',
       body: 'Tell us how many bedrooms, your budget and when you want to move. We’ll send the projects that fit, with floor plans, and set up the site visits.',
     },
   },

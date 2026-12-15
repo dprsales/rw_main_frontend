@@ -206,7 +206,7 @@ function ProjectFilters({ area, f, showType }) {
           label={area.zones.label}
           value={f.filters.location}
           onChange={(v) => f.setFilter('location', v)}
-          options={[['', 'All parts'], ...area.zones.parts.map((z) => [z.id, z.label])]}
+          options={[['', 'All parts'], ...area.zones.parts.filter((z) => f.pool.some((p) => p.zone === z.id)).map((z) => [z.id, z.label])]}
         />
       )}
       {f.amenityOptions.length > 0 && (
