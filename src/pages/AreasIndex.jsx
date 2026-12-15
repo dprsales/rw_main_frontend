@@ -30,8 +30,8 @@ const LIST = HUBS['/areas'].links.map(({ to, label }) => ({ route: to, label, ar
 const PICKS = [
   {
     h: 'Close to the office',
-    p: 'High-rise apartment towers a short drive from the Financial District and Nanakramguda.',
-    routes: ['/areas/financial-district-neopolis', '/areas/manikonda-puppalguda', '/areas/narsingi'],
+    p: 'High-rise apartment towers a short drive from HITEC City, Gachibowli and the Financial District.',
+    routes: ['/areas/gachibowli', '/areas/financial-district-neopolis', '/areas/manikonda-puppalguda', '/areas/narsingi'],
   },
   {
     h: 'A villa in a gated community',

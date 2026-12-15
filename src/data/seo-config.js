@@ -226,6 +226,16 @@ export const ROUTE_SEO = {
     description:
       'Every luxury villa project we represent in Narsingi and Manchirevula, Hyderabad, with BHK, size and possession. Filter by status and amenities, then get a shortlist and site visit.',
   },
+  '/areas/gachibowli': {
+    title: 'Luxury Apartments in Gachibowli and Raidurg, Hyderabad | Rajiv Williams',
+    description:
+      'Luxury 4, 5 and 6 BHK apartment towers in Raidurg, next to Gachibowli and HITEC City. Browse every project we represent and get a shortlist with site visits.',
+  },
+  '/areas/gachibowli/apartments': {
+    title: 'Luxury Apartments in Raidurg and Gachibowli | Rajiv Williams',
+    description:
+      'Every luxury apartment project we represent in Raidurg and Gachibowli, Hyderabad, with BHK, size and possession. Filter by bedrooms and status, then book a site visit.',
+  },
   '/areas/shamshabad': {
     title: 'Luxury Villas in Shamshabad and Tukkuguda, Hyderabad | Rajiv Williams',
     description:
@@ -504,6 +514,8 @@ export const ROUTE_H1 = {
   '/areas/narsingi': 'Luxury apartments and villas in Narsingi, Hyderabad',
   '/areas/narsingi/villas': 'Luxury villas in Narsingi, Hyderabad',
   '/areas/narsingi/apartments': 'Luxury apartments in Narsingi, Hyderabad',
+  '/areas/gachibowli': 'Luxury apartments in Gachibowli and Raidurg, Hyderabad',
+  '/areas/gachibowli/apartments': 'Luxury apartments in Raidurg and Gachibowli, Hyderabad',
   '/areas/shamshabad': 'Luxury villas in Shamshabad and Tukkuguda, Hyderabad',
   '/areas/shamshabad/villas': 'Luxury villas in Shamshabad and Tukkuguda, Hyderabad',
   '/areas/shamshabad/apartments': 'Apartments near Shamshabad, Hyderabad',

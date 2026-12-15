@@ -12,6 +12,7 @@ export const AREA_NEARBY = [
   { name: 'Kollur', route: '/areas/kollur', match: ['kollur'] },
   { name: 'Tellapur', route: '/areas/tellapur', match: ['tellapur', 'osman nagar', 'gopanpally'] },
   { name: 'Puppalaguda & Manikonda', route: '/areas/manikonda-puppalguda', match: ['puppal', 'manikonda'] },
+  { name: 'Gachibowli & Raidurg', route: '/areas/gachibowli', match: ['raidurg', 'rai durg', 'gachibowli'] },
 ]
 
 export const AREAS = {
@@ -740,6 +741,92 @@ export const AREAS = {
     cta: {
       title: 'Want the Shamshabad and Tukkuguda shortlist?',
       body: 'Tell us villa or apartment, how many bedrooms, your budget and when you want to move. We’ll send three projects that fit, with floor plans, and set up the site visits.',
+    },
+  },
+  gachibowli: {
+    slug: 'gachibowli',
+    route: '/areas/gachibowli',
+    name: 'Gachibowli & Raidurg',
+    match: ['raidurg', 'rai durg', 'gachibowli'],
+    hero: {
+      src: 'https://dprstorage.b-cdn.net/gallery/1795799708809-ext-towers-official.jpg',
+      alt: 'Auro Anantha towers, Raidurg',
+    },
+    h1: 'Luxury apartments in Gachibowli and Raidurg, Hyderabad',
+    kicker: 'Apartments in Raidurg · flats near Gachibowli · luxury towers near HITEC City',
+    intro: [
+      'Raidurg sits between Gachibowli, HITEC City and Jubilee Hills, at the heart of Hyderabad’s office corridor. Land here is scarce, so the homes are in high-rise towers, and the ones we represent offer only large residences.',
+    ],
+    introCount: (n) => (n
+      ? `RW Realty works with ${n} projects here, all luxury towers with 4, 5 and 6 BHK homes. Tell us what you’re looking for and we’ll walk you through the ones that fit.`
+      : 'RW Realty works with luxury towers here with 4, 5 and 6 BHK homes. Tell us what you’re looking for and we’ll walk you through the ones that fit.'),
+    facts: ['Next to HITEC City', 'High-rise luxury towers', 'Large 4 BHK and up'],
+    map: { query: 'Raidurg, Hyderabad, Telangana', zoom: 14 },
+    reach: [['HITEC City', 'about 2 to 7 km'], ['Gachibowli', 'about 6 km'], ['Financial District', 'about 8 to 9 km']],
+    whatsapp: 'Hi, I would like the Gachibowli and Raidurg apartment shortlist.',
+    projects: {
+      kicker: 'Projects in Raidurg · projects near Gachibowli',
+      title: 'All projects in Gachibowli and Raidurg',
+      lede: 'Every project we represent in Gachibowli and Raidurg, in one place. Filter by bedrooms, status and amenities. Each project page has floor plans, RERA details and site photos.',
+    },
+    villas: {
+      kicker: 'Villas near Gachibowli',
+      title: 'Looking for a villa near Gachibowli?',
+      body: [
+        'This close to HITEC City, land is too scarce for villa communities, so the projects we represent here are all apartment towers.',
+        'If you want a villa with its own plot, the nearest gated villa communities we work with are to the west, in Gandipet, Mokila and Kollur.',
+      ],
+      more: 'All luxury villas in Hyderabad',
+      moreTo: '/buy/luxury-villas-hyderabad',
+      altLink: { label: 'Villas in Gandipet and Mokila', to: '/areas/gandipet-mokila' },
+    },
+    apartments: {
+      kicker: '4 BHK flats in Raidurg · 5 BHK apartments near Gachibowli',
+      title: 'Luxury apartments in Raidurg',
+      body: [
+        'The towers we work with in Raidurg have 4, 5 and 6 BHK homes, from about 3,600 sq ft to around 8,000 sq ft, with few homes on each floor. One overlooks Malkam Cheruvu lake.',
+        'They suit families who want a large home a short drive from HITEC City and Gachibowli. We’ll help you compare layouts, floors, views and possession dates side by side.',
+      ],
+      more: 'All luxury apartments in Hyderabad',
+      moreTo: '/buy/luxury-apartments-hyderabad',
+    },
+    ready: {
+      kicker: 'Ready to move apartments in Raidurg',
+      title: 'Ready to move homes in Raidurg',
+      body: 'Need to move in soon, or want to see exactly what you’re buying? These homes have their occupancy certificate, so you can walk through the actual home, check the finish and meet your future neighbours.',
+    },
+    living: {
+      kicker: 'Living in Raidurg · living near Gachibowli · connectivity',
+      title: 'Living in Gachibowli and Raidurg',
+      lede: 'This is the middle of Hyderabad’s office corridor. Here’s what everyday life looks like.',
+      cards: [
+        { h: 'Offices nearby', p: 'HITEC City is about 2 to 7 km away by road, Gachibowli about 6 km and the Financial District about 8 to 9 km, depending on the project. Short commutes are the main reason people buy here.' },
+        { h: 'Metro and roads', p: 'Raidurg has a station on the Hyderabad Metro, and the ORR is reached through Gachibowli and the Financial District. The airport is about 35 km by road.' },
+        { h: 'Schools and hospitals', p: 'Schools, colleges and large hospitals in Gachibowli, Kondapur and HITEC City are a short drive away. Ask us what is closest to each project.' },
+        { h: 'Shops and lakes', p: 'Malls, restaurants and everyday shops are all around. Malkam Cheruvu lake in Raidurg is a green break in a busy area.' },
+      ],
+    },
+    compare: {
+      kicker: 'Raidurg vs Financial District · apartments in west Hyderabad',
+      title: 'Raidurg or the Financial District: which suits you',
+      body: [
+        'Raidurg is closer to HITEC City, Jubilee Hills and the Metro, and is more established, with shops and services all around. Homes here are fewer and only in towers.',
+        'The Financial District and Neopolis have more new towers and more choice, closer to the ORR. If your office is in HITEC City, start here; if it is in the Financial District, compare both. We’ll tell you honestly how each project is placed.',
+      ],
+      guide: { label: 'Financial District and Neopolis guide', to: '/areas/financial-district-neopolis' },
+    },
+    faqKicker: 'Questions people ask on Google',
+    faqTitle: 'Gachibowli and Raidurg property FAQs',
+    faqs: [
+      { q: 'Is Raidurg a good place to buy an apartment?', a: 'If you work in HITEC City or Gachibowli and want a large home with a short commute, it is worth a look. The trade-off is busy roads at peak hours and fewer projects to choose from.' },
+      { q: 'How far is Raidurg from HITEC City?', a: 'About 2 to 7 km by road, depending on the project. Drive time depends on the traffic.' },
+      { q: 'Is Raidurg part of Gachibowli?', a: 'Raidurg is next to Gachibowli, between it and Jubilee Hills. Projects here are often marketed as Gachibowli, so we list both on this page.' },
+      { q: 'Are there villas in Gachibowli or Raidurg?', a: 'The projects we represent here are all apartment towers. For gated villa communities, look at Gandipet, Mokila or Kollur.' },
+      { q: 'Are there ready to move homes in Raidurg?', a: 'The projects we represent here are still under construction. Use the status filter above, or message us and we’ll tell you which homes are closest to handover.' },
+    ],
+    cta: {
+      title: 'Want the Gachibowli and Raidurg shortlist?',
+      body: 'Tell us how many bedrooms, your budget and when you want to move. We’ll send the projects that fit, with floor plans, and set up the site visits.',
     },
   },
 }
