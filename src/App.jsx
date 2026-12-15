@@ -45,6 +45,7 @@ import WhatsAppFloat from './components/WhatsAppFloat'
 import SitemapHub from './pages/SitemapHub'
 import AreaPage, { AreaTypeRoute } from './pages/AreaPage'
 import AreasIndex from './pages/AreasIndex'
+import BuyTypePage, { BUY_PAGES } from './pages/BuyTypePage'
 import { AREAS } from './data/areas'
 
 const ListPropertyPage = lazy(() => import('./listings/pages/ListPropertyPage'))
@@ -135,7 +136,7 @@ export default function App() {
 
           {/* Local SEO sitemap hubs and leaves (stubs until full copy). */}
           <Route path="/buy" element={<SitemapHub />} />
-          <Route path="/buy/luxury-villas-hyderabad" element={<SitemapHub />} />
+          <Route path="/buy/luxury-villas-hyderabad" element={<BuyTypePage page={BUY_PAGES.villas} />} />
           <Route path="/buy/luxury-apartments-hyderabad" element={<SitemapHub />} />
           <Route path="/buy/plots-hyderabad" element={<SitemapHub />} />
           <Route path="/buy/new-launch-projects-hyderabad" element={<SitemapHub />} />

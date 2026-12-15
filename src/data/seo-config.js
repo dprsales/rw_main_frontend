@@ -191,6 +191,11 @@ export const ROUTE_SEO = {
     description:
       'Every luxury apartment project we represent in Puppalaguda and Manikonda, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
   },
+  '/buy/luxury-villas-hyderabad': {
+    title: 'Luxury Villas in Hyderabad: Gated Villa Communities | Rajiv Williams',
+    description:
+      'Every luxury villa project we represent in Hyderabad, from Mokila, Kokapet and Narsingi to Kollur and Shamshabad. 4 and 5 BHK villas, filter by area and status, book a site visit.',
+  },
   '/areas': {
     title: 'Luxury Homes in Hyderabad by Area | Rajiv Williams',
     description:
@@ -516,6 +521,7 @@ export const ROUTE_H1 = {
   '/areas/tellapur/apartments': 'Luxury apartments in Tellapur, Hyderabad',
   '/areas/manikonda-puppalguda/villas': 'Luxury villas in Puppalaguda and Manikonda, Hyderabad',
   '/areas/manikonda-puppalguda/apartments': 'Luxury apartments in Puppalaguda and Manikonda, Hyderabad',
+  '/buy/luxury-villas-hyderabad': 'Luxury villas in Hyderabad',
   '/areas': 'Luxury homes in Hyderabad, area by area',
   '/areas/kokapet': 'Luxury apartments and villas in Kokapet, Hyderabad',
   '/areas/financial-district-neopolis': 'Luxury apartments in the Financial District and Neopolis, Hyderabad',

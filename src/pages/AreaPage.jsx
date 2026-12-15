@@ -79,7 +79,7 @@ function ProjectCard({ p }) {
   )
 }
 
-function Section({ id, kicker, title, children, className = '' }) {
+export function Section({ id, kicker, title, children, className = '' }) {
   return (
     <section id={id} className={`rw-area-section ${className}`}>
       <div className="rw-area-wrap">
@@ -103,7 +103,7 @@ function SelectBox({ label, value, onChange, options }) {
 }
 
 /** Live projects in the area, each with its part of the area, photo, amenities and description. */
-function useAreaProjects(area) {
+export function useAreaProjects(area) {
   const [index, setIndex] = useState(null) // null = loading
 
   useEffect(() => {
@@ -113,7 +113,7 @@ function useAreaProjects(area) {
       .then((rows) => {
         if (!live) return
         setIndex(rows)
-        fetchDetails(projectsInArea(rows, area.match)).then((extras) => {
+        fetchDetails(projectsInArea(rows, area.match).filter((r) => !area.type || r.type === area.type)).then((extras) => {
           if (live) setIndex((cur) => cur && cur.map((r) => (extras[r.slug] ? { ...r, ...extras[r.slug] } : r)))
         })
       })
@@ -126,7 +126,7 @@ function useAreaProjects(area) {
     if (!index) return []
     const parts = area.zones?.parts || []
     const fallback = parts.find((z) => !z.match)?.id || ''
-    return projectsInArea(index, area.match).map((p) => ({
+    return projectsInArea(index, area.match).filter((p) => !area.type || p.type === area.type).map((p) => ({
       ...p,
       zone: parts.find((z) => z.match?.some((k) => p.locationKey.includes(k)))?.id || fallback,
     }))
@@ -136,7 +136,7 @@ function useAreaProjects(area) {
 }
 
 /** Filters kept in the address (?q=, ?type=, ?bhk=, ?status=, ?location=, ?amenity=) so a filtered list can be shared. */
-function useAreaFilters(all, area, fixedType = '') {
+export function useAreaFilters(all, area, fixedType = '') {
   const [params, setParams] = useSearchParams()
   const filters = {
     q: params.get('q') || '',
@@ -186,7 +186,7 @@ function useAreaFilters(all, area, fixedType = '') {
   }
 }
 
-function ProjectFilters({ area, f, showType }) {
+export function ProjectFilters({ area, f, showType }) {
   return (
     <div className="rw-area-filters" role="search">
       <label className="rw-area-search">
@@ -206,7 +206,7 @@ function ProjectFilters({ area, f, showType }) {
           label={area.zones.label}
           value={f.filters.location}
           onChange={(v) => f.setFilter('location', v)}
-          options={[['', 'All parts'], ...area.zones.parts.filter((z) => f.pool.some((p) => p.zone === z.id)).map((z) => [z.id, z.label])]}
+          options={[['', area.zones.allLabel || 'All parts'], ...area.zones.parts.filter((z) => f.pool.some((p) => p.zone === z.id)).map((z) => [z.id, z.label])]}
         />
       )}
       {f.amenityOptions.length > 0 && (
@@ -221,7 +221,7 @@ function ProjectFilters({ area, f, showType }) {
   )
 }
 
-function ProjectResults({ f, loading, total, wa }) {
+export function ProjectResults({ f, loading, total, wa }) {
   return (
     <>
       <p className="rw-area-count" role="status" aria-live="polite">
@@ -250,7 +250,7 @@ function ProjectResults({ f, loading, total, wa }) {
   )
 }
 
-function ClosingCta({ area, wa }) {
+export function ClosingCta({ area, wa }) {
   return (
     <section className="rw-area-cta">
       <div className="rw-area-wrap rw-area-cta-inner">
