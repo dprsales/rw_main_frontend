@@ -36,6 +36,7 @@ export const SITE_MENU = [
   {
     id: 'areas',
     key: 'nav.areas',
+    hub: { to: '/areas', key: 'mega.viewAreas' },
     paths: ['/areas'],
     items: [
       { key: 'nav.areaKokapet', to: '/areas/kokapet' },
