@@ -62,7 +62,7 @@ export const TERMS_OF_USE = {
     { k: 'p', t: 'You may share links to public pages. Project images & third-party marks remain the property of their owners.' },
 
     { k: 'h2', t: '8. Third-party services & links' },
-    { k: 'p', t: 'The site may use or link to third-party tools such as Kenyt chat or CRM, WhatsApp, social networks, payment gateways, map or scheduling tools & external blogs. Those services have their own terms & privacy notices. Team RW is not responsible for their content or practices.' },
+    { k: 'p', t: 'The site may use or link to third-party tools such as Kenyt CRM, WhatsApp, social networks, payment gateways, map or scheduling tools & external blogs. Those services have their own terms & privacy notices. Team RW is not responsible for their content or practices.' },
     { k: 'p', t: 'Dual WhatsApp entry points on the site (published number & chat widget) are intentional Team RW channels.' },
 
     { k: 'h2', t: '9. Disclaimers' },

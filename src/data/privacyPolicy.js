@@ -20,7 +20,7 @@ export const PRIVACY_POLICY = {
       'Pre-consultation assessments & guided service finders',
       'Channel partner applications',
       'Careers applications & related assessments',
-      'WhatsApp, phone, email & chat (including Kenyt) conversations that start from the site',
+      'WhatsApp, phone & email conversations that start from the site',
       'Coaching module payments processed through the site [to confirm which checkout paths are live]',
     ] },
     { k: 'p', t: 'It does not replace separate agreements for a coaching engagement, consulting mandate, sales mandate or channel partner arrangement. Those agreements may add specific terms.' },
@@ -48,7 +48,7 @@ export const PRIVACY_POLICY = {
     ] },
     { k: 'p', t: 'Analytics events may be prepared for Google Analytics 4 or Google Tag Manager via a data layer. A live tracker may or may not be active at any time. [to confirm whether GA4 or GTM is currently live]' },
     { k: 'h3', t: '2.3 Information from chat & messaging' },
-    { k: 'p', t: 'If you use on-site chat (Kenyt) or WhatsApp links from the site, the chat or messaging provider processes the conversation content & your contact details under their own terms. We use that information to respond & route your enquiry.' },
+    { k: 'p', t: 'If you use WhatsApp links from the site, the messaging provider processes the conversation content & your contact details under their own terms. We use that information to respond & route your enquiry.' },
     { k: 'p', t: '**WhatsApp numbers:** The site may show more than one WhatsApp entry point (for example the published team number & a chat-widget number). Both are intentional Team RW channels. [to confirm published list of numbers for the live footer]' },
 
     { k: 'h2', t: '3. Why we use your information' },
@@ -80,7 +80,7 @@ export const PRIVACY_POLICY = {
     { k: 'p', t: 'We share information only as needed with:' },
     { k: 'ul', items: [
       '**Team RW staff** who handle coaching, consulting, realty mandates, channel partners, careers or operations',
-      '**Kenyt (Kenyt.AI)** for on-site chat, CRM delivery & related lead tools',
+      '**Kenyt (Kenyt.AI)** for CRM delivery & related lead tools',
       '**Our website & API hosts** (including api.rajivwilliams.com) that store form & application data',
       '**Payment providers** such as Razorpay for coaching checkout [to confirm live payment providers]',
       '**Messaging providers** for email, WhatsApp & phone communications',
