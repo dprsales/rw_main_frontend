@@ -1,4 +1,4 @@
-import { WHATSAPP } from '../theme'
+import { WHATSAPP_CHAT } from '../theme'
 import { useLang } from '../i18n/LangProvider'
 
 /** Single floating chat entry (Revamap Day 1). Replaces Kenyt / multi-widget clutter. */
@@ -7,7 +7,7 @@ export default function WhatsAppFloat() {
   return (
     <a
       className="rw-wa-float"
-      href={WHATSAPP}
+      href={WHATSAPP_CHAT}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t('cta.whatsappFloat')}
