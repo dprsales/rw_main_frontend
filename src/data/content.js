@@ -561,6 +561,16 @@ export const CAREER_ROLES = [
     requirements: ['Experience in brand strategy or brand management', 'Strong storytelling and positioning skills', 'Ability to translate brand thinking into campaigns'],
   },
   {
+    title: 'Brand Manager',
+    type: 'FULL-TIME · HYDERABAD',
+    category: 'Marketing',
+    level: 'Manager',
+    experience: '4–7 years',
+    location: 'Hyderabad',
+    description: 'Own the Rajiv Williams brand and the brands of the projects we market. Keep every launch, campaign, and post on brand, and work with the design, social, and sales teams to deliver it.',
+    requirements: ['Experience managing a brand, ideally in real estate or a premium category', 'Strong judgement on positioning, tone, and visual identity', 'Comfort running briefs with designers, agencies, and the social team'],
+  },
+  {
     title: 'Digital Marketing Manager',
     type: 'FULL-TIME · HYDERABAD',
     category: 'Marketing',
