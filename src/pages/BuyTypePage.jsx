@@ -46,6 +46,9 @@ export const BUY_PAGES = {
       'The villas are mostly 4 and 5 BHK homes, from about 3,200 sq ft to around 13,800 sq ft. Filter by area, bedrooms, status and amenities, or tell us what you need and we’ll send a shortlist.',
     ],
     whatsapp: 'Hi, I would like the luxury villa shortlist for Hyderabad.',
+    shortlist: 'Get the villa shortlist',
+    countWord: ['villa project', 'villa projects'],
+    other: { label: 'Luxury apartments in Hyderabad', to: '/buy/luxury-apartments-hyderabad' },
     listTitle: 'All luxury villa projects in Hyderabad',
     byArea: {
       kicker: 'Villas in Mokila · villas in Kokapet · villas in Shamshabad',
@@ -73,6 +76,54 @@ export const BUY_PAGES = {
     cta: {
       title: 'Want a villa shortlist?',
       body: 'Tell us the area, how many bedrooms, your budget and when you want to move. We’ll send the villas that fit, with floor plans, and set up the site visits.',
+    },
+  },
+  apartments: {
+    slug: 'buy-apartments',
+    route: '/buy/luxury-apartments-hyderabad',
+    name: 'Hyderabad',
+    label: 'Luxury apartments',
+    type: 'Apartments',
+    kind: 'apartments',
+    match: [''],
+    zones: CITY_ZONES,
+    kicker: 'Luxury apartments in Hyderabad · high-rise towers · 3, 4 and 5 BHK flats',
+    h1: 'Luxury apartments in Hyderabad',
+    intro: [
+      'Every luxury apartment project RW Realty represents in Hyderabad, in one list. Most are high-rise towers in the west of the city, with the largest number in Kokapet, followed by Narsingi, Tellapur, the Financial District and Puppalaguda.',
+      'Most homes are 3 and 4 BHK, with a few 2 BHK and larger 5 and 6 BHK residences of over 10,000 sq ft. Filter by area, bedrooms, status and amenities, or tell us what you need and we’ll send a shortlist.',
+    ],
+    whatsapp: 'Hi, I would like the luxury apartment shortlist for Hyderabad.',
+    shortlist: 'Get the apartment shortlist',
+    countWord: ['apartment project', 'apartment projects'],
+    other: { label: 'Luxury villas in Hyderabad', to: '/buy/luxury-villas-hyderabad' },
+    listTitle: 'All luxury apartment projects in Hyderabad',
+    byArea: {
+      kicker: 'Apartments in Kokapet · flats in Narsingi · apartments in Tellapur',
+      title: 'Apartments by area',
+      lede: 'Each area guide covers the apartment projects there, with distances, schools and how the area compares.',
+    },
+    choose: {
+      kicker: 'How to choose a luxury apartment in Hyderabad',
+      title: 'What to weigh before you shortlist',
+      cards: [
+        { h: 'Your daily drive', p: 'Most luxury towers are in the west, close to the Financial District, HITEC City and the ORR. Check the drive to your office at peak hours, not just the distance on a map.' },
+        { h: 'Homes per floor', p: 'Fewer homes on a floor usually means more privacy, more open sides and less waiting for lifts. Ask how many homes share each floor and each lift.' },
+        { h: 'Floor and view', p: 'The same layout can feel very different on a low and a high floor, or facing a lake or the next tower. We help you compare floors and views before you decide.' },
+        { h: 'Possession and approvals', p: 'Check the RERA number, the stage of construction and the promised handover date. We show the RERA details on every project page.' },
+      ],
+    },
+    faqKicker: 'Questions people ask on Google',
+    faqTitle: 'Luxury apartments in Hyderabad: FAQs',
+    faqs: [
+      { q: 'Where are the best areas to buy a luxury apartment in Hyderabad?', a: 'Most luxury towers are in the west of the city: Kokapet, the Financial District and Neopolis, Narsingi, Tellapur and Puppalaguda, close to the office corridor and the ORR. Raidurg and Jubilee Hills have a few towers closer to HITEC City and Banjara Hills.' },
+      { q: 'What sizes do luxury apartments in Hyderabad come in?', a: 'Most of the projects we represent have 3 and 4 BHK homes. Some have 2 BHK homes, and a few have 5 and 6 BHK residences of over 10,000 sq ft.' },
+      { q: 'Are there ready to move luxury apartments in Hyderabad?', a: 'Most of the projects we represent are still under construction. Use the status filter above, or message us and we’ll tell you which homes are ready or closest to handover.' },
+      { q: 'Can I visit several apartment projects in one day?', a: 'Yes. Many towers in Kokapet, Narsingi and the Financial District are close to each other, so we plan the visits in one route and come with you.' },
+    ],
+    cta: {
+      title: 'Want an apartment shortlist?',
+      body: 'Tell us the area, how many bedrooms, your budget and when you want to move. We’ll send the apartments that fit, with floor plans, and set up the site visits.',
     },
   },
 }
@@ -125,7 +176,7 @@ export default function BuyTypePage({ page }) {
             </div>
             <div className="rw-area-actions">
               <CtaButton href={wa} target="_blank" rel="noopener noreferrer" live style={{ gap: 10, textTransform: 'uppercase' }}>
-                <WhatsAppIcon /> Get the villa shortlist
+                <WhatsAppIcon /> {page.shortlist}
               </CtaButton>
               <BookButton specular interest={`${page.label} site visit`} source={page.slug}>
                 Book a site visit
@@ -138,7 +189,7 @@ export default function BuyTypePage({ page }) {
           <ProjectFilters area={page} f={f} />
           <ProjectResults f={f} loading={loading} total={f.pool.length} wa={wa} />
           <div className="rw-area-links">
-            <Link to="/buy/luxury-apartments-hyderabad" className="rw-area-linkbtn">Luxury apartments in Hyderabad <span aria-hidden>→</span></Link>
+            <Link to={page.other.to} className="rw-area-linkbtn">{page.other.label} <span aria-hidden>→</span></Link>
             <Link to="/projects" className="rw-area-linkbtn">All projects <span aria-hidden>→</span></Link>
           </div>
         </Section>
@@ -150,7 +201,7 @@ export default function BuyTypePage({ page }) {
               {byArea.map((a) => (
                 <Link key={a.route} to={`${a.route}/${page.kind}`} className="rw-area-near">
                   <span className="rw-area-near-name">{a.name}</span>
-                  <span className="rw-area-near-count">{a.count} {a.count === 1 ? 'villa project' : 'villa projects'}</span>
+                  <span className="rw-area-near-count">{a.count} {page.countWord[a.count === 1 ? 0 : 1]}</span>
                 </Link>
               ))}
             </div>

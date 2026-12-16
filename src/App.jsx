@@ -136,8 +136,8 @@ export default function App() {
 
           {/* Local SEO sitemap hubs and leaves (stubs until full copy). */}
           <Route path="/buy" element={<SitemapHub />} />
-          <Route path="/buy/luxury-villas-hyderabad" element={<BuyTypePage page={BUY_PAGES.villas} />} />
-          <Route path="/buy/luxury-apartments-hyderabad" element={<SitemapHub />} />
+          <Route path="/buy/luxury-villas-hyderabad" element={<BuyTypePage key="villas" page={BUY_PAGES.villas} />} />
+          <Route path="/buy/luxury-apartments-hyderabad" element={<BuyTypePage key="apartments" page={BUY_PAGES.apartments} />} />
           <Route path="/buy/plots-hyderabad" element={<SitemapHub />} />
           <Route path="/buy/new-launch-projects-hyderabad" element={<SitemapHub />} />
           <Route path="/buy/nri-property-investment-hyderabad" element={<SitemapHub />} />
