@@ -4,6 +4,7 @@ import { BookingProvider } from './components/BookingModal'
 import ScrollProgress from './components/ScrollProgress'
 import SiteLoader from './components/SiteLoader'
 import HiringModal from './components/HiringModal'
+import WhatsAppFloat from './components/WhatsAppFloat'
 import { ThemeProvider } from './components/ThemeProvider'
 import { LangProvider } from './i18n/LangProvider'
 import { ListingAuthProvider } from './listings/AuthContext'
@@ -123,6 +124,7 @@ export default function App() {
           <MetaPageView />
           <ScrollProgress />
           <HiringModal />
+          <WhatsAppFloat />
           <Suspense fallback={<div style={{ minHeight: '100vh', background: 'var(--bg)' }} />}>
           <Routes>
           <Route path="/" element={<Home />} />

@@ -91,6 +91,7 @@ export const chrome = {
     'mega.rentalsDesc': 'Hyderabad rentals',
 
     'cta.bookCall': 'Book a call',
+    'cta.whatsappFloat': 'Chat on WhatsApp',
     'cta.enquireNow': 'Enquire now',
     'cta.applyNow': 'Apply now',
     'cta.viewMore': 'View more',
@@ -248,6 +249,7 @@ export const chrome = {
     'mega.rentalsDesc': '\u0c39\u0c48\u0c26\u0c30\u0c3e\u0c2c\u0c3e\u0c26\u0c4d \u0c05\u0c26\u0c4d\u0c26\u0c46\u0c32\u0c41',
 
     'cta.bookCall': '\u0c15\u0c3e\u0c32\u0c4d \u0c2c\u0c41\u0c15\u0c4d \u0c1a\u0c47\u0c2f\u0c02\u0c21\u0c3f',
+    'cta.whatsappFloat': 'WhatsApp',
     'cta.enquireNow': '\u0c07\u0c2a\u0c4d\u0c2a\u0c41\u0c21\u0c47 \u0c35\u0c3f\u0c1a\u0c3e\u0c30\u0c3f\u0c02\u0c1a\u0c02\u0c21\u0c3f',
     'cta.applyNow': '\u0c07\u0c2a\u0c4d\u0c2a\u0c41\u0c21\u0c47 \u0c05\u0c2a\u0c4d\u0c32\u0c48 \u0c1a\u0c47\u0c2f\u0c02\u0c21\u0c3f',
     'cta.viewMore': '\u0c07\u0c02\u0c15\u0c3e \u0c1a\u0c42\u0c21\u0c02\u0c21\u0c3f',
