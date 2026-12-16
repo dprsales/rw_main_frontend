@@ -2,6 +2,8 @@
  * Sitemap hub and coming-soon routes. Shared by SitemapHub.jsx (render) and the
  * build-time SEO prerender (vite.config.js), so keep this file free of JSX.
  */
+import { AREAS_SOON } from './areas-soon.js'
+
 export const HUBS = {
   '/buy': {
     title: 'Buy property in Hyderabad',
@@ -27,10 +29,9 @@ export const HUBS = {
       { to: '/areas/kollur', label: 'Kollur' },
       { to: '/areas/jubilee-hills', label: 'Jubilee Hills' },
       { to: '/areas/gandipet-mokila', label: 'Gandipet & Mokila' },
-      { to: '/areas/banjara-hills', label: 'Banjara Hills' },
       { to: '/areas/manikonda-puppalguda', label: 'Manikonda & Puppalguda' },
       { to: '/areas/shamshabad', label: 'Shamshabad' },
-      { to: '/areas/mucherla-fourth-city', label: 'Mucherla / Fourth City' },
+      { to: '/areas/tukkuguda', label: 'Tukkuguda' },
     ],
   },
   '/sell': {
@@ -111,10 +112,9 @@ export const HUBS = {
   '/areas/kollur': { title: 'Kollur', parent: '/areas' },
   '/areas/jubilee-hills': { title: 'Jubilee Hills', parent: '/areas' },
   '/areas/gandipet-mokila': { title: 'Gandipet & Mokila', parent: '/areas' },
-  '/areas/banjara-hills': { title: 'Banjara Hills', parent: '/areas' },
   '/areas/manikonda-puppalguda': { title: 'Manikonda & Puppalguda', parent: '/areas' },
   '/areas/shamshabad': { title: 'Shamshabad', parent: '/areas' },
-  '/areas/mucherla-fourth-city': { title: 'Mucherla / Fourth City', parent: '/areas' },
+  '/areas/tukkuguda': { title: 'Tukkuguda', parent: '/areas' },
   '/sell/resale-villas-apartments': { title: 'Resale villas and apartments', parent: '/sell' },
   '/sell/rent-lease': { title: 'Rent and lease', parent: '/sell' },
   '/insights/hyderabad-luxury-market-report': {
@@ -133,6 +133,7 @@ export function leafMeta(pathname) {
     }
   }
   if (hub.links) return hub
+  if (hub.lede) return { ...hub, links: [{ to: hub.parent || '/', label: 'Back' }] }
   const parent = hub.parent ? HUBS[hub.parent] : null
   return {
     title: hub.title,
@@ -142,6 +143,11 @@ export function leafMeta(pathname) {
       { to: '/contact', label: 'Contact' },
     ],
   }
+}
+
+/* Areas with no guide yet: noindex coming soon pages (see data/areas-soon.js). */
+for (const x of AREAS_SOON) {
+  HUBS[x.route] = { title: `Homes in ${x.name}, Hyderabad`, parent: '/areas', lede: `Our ${x.name} area guide is coming soon. Tell us what you are looking for in ${x.name} and we will share what we have.` }
 }
 
 export const HUB_ROUTES = Object.keys(HUBS)

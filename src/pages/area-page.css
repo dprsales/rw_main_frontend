@@ -174,3 +174,10 @@
   .rw-areas-card { transition: none; }
 }
 .rw-areas-picks { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+/* Coming soon areas, grouped by side of the city */
+.rw-areas-soon-group { margin-top: 28px; }
+.rw-areas-soon-side { margin: 0; font-size: 1rem; font-weight: 500; color: var(--copper); letter-spacing: 0.02em; }
+.rw-areas-soon-group .rw-areas-soon-grid { margin-top: 12px; }
+.rw-areas-soon-link { color: inherit; text-decoration: none; }
+.rw-areas-soon-link:hover, .rw-areas-soon-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }

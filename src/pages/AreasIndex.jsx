@@ -13,6 +13,7 @@ import CtaButton from '../components/CtaButton'
 import { WhatsAppIcon, whatsappHref } from './AreaPage'
 import { AREAS } from '../data/areas'
 import { HUBS } from '../data/sitemap-hubs'
+import { AREA_SIDES, AREAS_SOON } from '../data/areas-soon'
 import { ROUTE_H1, SITE } from '../data/seo-config'
 import { fetchProjectIndex, projectsInArea } from '../data/area-projects'
 import { FOOTER_LINKS, WHATSAPP } from '../theme'
@@ -50,8 +51,8 @@ const PICKS = [
   },
   {
     h: 'Close to the airport',
-    p: 'Gated villa communities around Shamshabad and Tukkuguda, about 7 to 10 km from the airport by road.',
-    routes: ['/areas/shamshabad'],
+    p: 'Villas and apartments around Shamshabad, and gated villa communities in Tukkuguda, about 7 to 10 km from the airport by road.',
+    routes: ['/areas/shamshabad', '/areas/tukkuguda'],
   },
   {
     h: 'Next to Gandipet lake',
@@ -122,10 +123,10 @@ function AreaCard({ area, counts, loading }) {
   )
 }
 
-function SoonCard({ label }) {
+function SoonCard({ label, route }) {
   return (
     <article className="rw-areas-soon">
-      <span className="rw-areas-card-name">{label}</span>
+      <Link to={route} className="rw-areas-card-name rw-areas-soon-link">{label}</Link>
       <span className="rw-area-tag">Guide coming soon</span>
       <a
         className="rw-area-linkbtn"
@@ -143,7 +144,7 @@ function SoonCard({ label }) {
 export default function AreasIndex() {
   const { loading, byArea, total } = useAreaCounts()
   const built = LIST.filter((x) => x.area)
-  const soon = LIST.filter((x) => !x.area)
+  const soon = AREAS_SOON
   const wa = whatsappHref('Hi, I would like help choosing an area in Hyderabad.')
 
   const jsonLd = useMemo(() => ([
@@ -243,11 +244,19 @@ export default function AreasIndex() {
               <p className="rw-area-kicker">More areas</p>
               <h2 className="rw-area-h2">Guides on the way</h2>
               <p className="rw-area-lede">
-                We are writing these guides now. Looking in one of these areas already? Message us and we’ll share what we have.
+                Every part of Hyderabad, side by side. We are writing these guides now. Looking in one of these areas already? Message us and we’ll share what we have.
               </p>
-              <div className="rw-areas-soon-grid">
-                {soon.map((x) => <SoonCard key={x.route} label={x.label} />)}
-              </div>
+              {AREA_SIDES.map((side) => {
+                const list = soon.filter((x) => x.side === side.id)
+                return list.length > 0 && (
+                  <div key={side.id} className="rw-areas-soon-group">
+                    <h3 className="rw-areas-soon-side">{side.label}</h3>
+                    <div className="rw-areas-soon-grid">
+                      {list.map((x) => <SoonCard key={x.route} label={x.name} route={x.route} />)}
+                    </div>
+                  </div>
+                )
+              })}
             </div>
           </section>
         )}

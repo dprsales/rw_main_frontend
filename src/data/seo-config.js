@@ -257,14 +257,24 @@ export const ROUTE_SEO = {
       'Every luxury apartment project we represent in Raidurg and Gachibowli, Hyderabad, with BHK, size and possession. Filter by bedrooms and status, then book a site visit.',
   },
   '/areas/shamshabad': {
-    title: 'Luxury Villas in Shamshabad and Tukkuguda, Hyderabad | Rajiv Williams',
+    title: 'Luxury Homes in Shamshabad, Hyderabad | Rajiv Williams',
     description:
-      'Gated villa communities near Hyderabad airport in Shamshabad, Tukkuguda, Mamidipally and Thummaloor. Browse every project we represent and get a shortlist with site visits.',
+      'Villas and apartments near Hyderabad airport in Shamshabad, Mamidipally and Gaganpahad. Browse every project we represent and get a shortlist with site visits.',
   },
   '/areas/shamshabad/villas': {
-    title: 'Luxury Villas in Shamshabad and Tukkuguda | Rajiv Williams',
+    title: 'Luxury Villas in Shamshabad, Hyderabad | Rajiv Williams',
     description:
-      'Every luxury villa project we represent around Shamshabad and Tukkuguda, Hyderabad, with BHK, size and possession. Filter by status and amenities, then book a site visit.',
+      'Every luxury villa project we represent around Shamshabad and Mamidipally, Hyderabad, with BHK, size and possession. Filter by status and amenities, then book a site visit.',
+  },
+  '/areas/tukkuguda': {
+    title: 'Luxury Villas in Tukkuguda, Hyderabad | Rajiv Williams',
+    description:
+      'Gated villa communities in Tukkuguda and Thummaloor on the Srisailam Highway, about 10 km from Hyderabad airport. Browse every project we represent and book site visits.',
+  },
+  '/areas/tukkuguda/villas': {
+    title: 'Villas in Tukkuguda, Hyderabad | Rajiv Williams',
+    description:
+      'Every villa project we represent in Tukkuguda, Hyderabad, with BHK, size and possession. Filter by status and amenities, then book a site visit.',
   },
   '/areas/shamshabad/apartments': {
     title: 'Apartments near Shamshabad, Hyderabad | Rajiv Williams',
@@ -540,8 +550,10 @@ export const ROUTE_H1 = {
   '/areas/jubilee-hills/apartments': 'Luxury apartments in Jubilee Hills and Shaikpet, Hyderabad',
   '/areas/gachibowli': 'Luxury apartments in Gachibowli and Raidurg, Hyderabad',
   '/areas/gachibowli/apartments': 'Luxury apartments in Raidurg and Gachibowli, Hyderabad',
-  '/areas/shamshabad': 'Luxury villas in Shamshabad and Tukkuguda, Hyderabad',
-  '/areas/shamshabad/villas': 'Luxury villas in Shamshabad and Tukkuguda, Hyderabad',
+  '/areas/shamshabad': 'Luxury homes in Shamshabad, Hyderabad',
+  '/areas/shamshabad/villas': 'Luxury villas in Shamshabad, Hyderabad',
+  '/areas/tukkuguda': 'Luxury villas in Tukkuguda, Hyderabad',
+  '/areas/tukkuguda/villas': 'Villas in Tukkuguda, Hyderabad',
   '/areas/shamshabad/apartments': 'Apartments near Shamshabad, Hyderabad',
   '/areas/tellapur': 'Luxury apartments in Tellapur, Hyderabad',
   '/areas/gandipet-mokila': 'Luxury villas in Gandipet and Mokila, Hyderabad',
