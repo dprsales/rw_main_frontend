@@ -50,7 +50,7 @@ html[lang="te"] .rw-te-display {
 /* Initial-load brand cover. It mounts once with App and never runs on route changes. */
 .rw-site-loader {
   position: fixed;
-  z-index: 2147483647; /* above the Kenyt chat widget (2147483646) until the cover lifts */
+  z-index: 2147483647; /* above everything until the cover lifts */
   inset: 0;
   display: grid;
   place-items: center;
@@ -6225,44 +6225,7 @@ html[lang="te"] .rw-contact-row {
   .rw-role-row { grid-template-columns: minmax(180px, .8fr) 1.2fr; padding: 24px; }
   .rw-role-row .rw-role-apply { grid-column: 2; justify-self: start; }
 }
-/* Kenyt pops a "Hello there / Chat now" card on load. That covers the hero
-   and feels cheap on a luxury site. Keep the bubble; open only on click. */
-#messageWrapperBox {
-  display: none !important;
-}
-
-/* Hold the Kenyt window closed until the bubble is clicked (kenyt-delay.js).
-   Kenyt hides the bubble when it auto-opens the panel — keep the bubble on. */
-html.rw-kenyt-wait #chatbox-container {
-  display: none !important;
-}
-html.rw-kenyt-wait #kenytChatBubble,
-html.rw-kenyt-wait #kenytChatBubble.k-hide {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
-}
-
-/* The Kenyt window is a fixed box with no "kenyt" in its id, and it sits on Apply and Load more. Keep the chat on other pages. */
-body.rw-careers-page iframe[src*="kenyt"],
-body.rw-careers-page [id*="kenyt"],
-body.rw-careers-page [class*="kenyt"],
-body.rw-careers-page #chatbox-container,
-body.rw-careers-page #kenytBubbleContainer,
-body.rw-careers-page #messageWrapperBox,
-body.rw-templates-page iframe[src*="kenyt"],
-body.rw-templates-page [id*="kenyt"],
-body.rw-templates-page [class*="kenyt"],
-body.rw-templates-page #chatbox-container,
-body.rw-templates-page #kenytBubbleContainer,
-body.rw-templates-page #messageWrapperBox,
-body.rw-faqs-page iframe[src*="kenyt"],
-body.rw-faqs-page [id*="kenyt"],
-body.rw-faqs-page [class*="kenyt"],
-body.rw-faqs-page #chatbox-container,
-body.rw-faqs-page #kenytBubbleContainer,
-body.rw-faqs-page #messageWrapperBox,
+/* Facebook widgets sit on the FAQ accordions. */
 body.rw-faqs-page iframe[src*="facebook"],
 body.rw-faqs-page [class*="fb_"] {
   display: none !important;
