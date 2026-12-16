@@ -1905,7 +1905,7 @@ a.rw-panel-link:hover .rw-panel-chevron { color: var(--copper); transform: trans
   border-radius: 999px;
   color: #fff;
   background: #25d366;
-  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, .55);
+  box-shadow: 0 8px 22px -6px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .08);
   transition: transform .2s ease, box-shadow .2s ease;
 }
 .rw-wa-float:hover {
