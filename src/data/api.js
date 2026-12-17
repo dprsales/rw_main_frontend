@@ -178,6 +178,9 @@ export const requestIntroHappeningHyderabad = (data) =>
 /** Published team stills for the Gallery page. */
 export const fetchGalleryPhotos = () => request('/gallery-photos')
 
+/** Content Library carousels: { months, items } (live, not hidden). */
+export const fetchCarousels = () => request('/carousels', { timeoutMs: 8000 })
+
 // 6. WHATSAPP — session confirmation, sent through the backend proxy
 
 // Sender identity shown to recipients; not secret.
