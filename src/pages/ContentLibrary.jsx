@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ChevronLeft, ChevronRight, Download, Search, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Download, X } from 'lucide-react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import PageIntro from '../components/PageIntro'
 import Reveal from '../components/Reveal'
 import Seo from '../components/Seo'
+import TopicSearch from '../components/TopicSearch'
 import { useLang } from '../i18n/LangProvider'
 import {
   ALL_CAROUSELS_ITEM,
@@ -17,6 +18,7 @@ import {
 } from '../data/carousels'
 import { isValidPhone, submitBooking } from '../data/booking'
 import { fetchCarousels, getErrorMessage } from '../data/api'
+import { matchTopics } from '../data/carousel-topic-words'
 import { FOOTER_LINKS, mono } from '../theme'
 import './ContentLibrary.css'
 import { container, fs, note } from '../styles'
@@ -299,6 +301,7 @@ export default function ContentLibrary() {
   const month = 'all' // month tabs removed; API still accepts ?month=
   const [audience, setAudience] = useState('all')
   const [topic, setTopic] = useState('all')
+  const [topicPanelOpen, setTopicPanelOpen] = useState(false)
   const [gate, setGate] = useState(() => (typeof window !== 'undefined' ? readGate() : null))
   const [pending, setPending] = useState(null) // { mode: 'one'|'all', item? }
   // Built-in list shows at once; the API (database) list replaces it when it arrives.
@@ -364,6 +367,12 @@ export default function ContentLibrary() {
     () => facets.topics.filter((tp) => audience === 'all' || tp.audiences?.includes(audience)),
     [facets.topics, audience],
   )
+
+  // Nothing found for typed words: offer the one topic those words point to, if any.
+  const suggestTopic = useMemo(() => {
+    if (!debouncedQuery || topic !== 'all') return null
+    return matchTopics(topicOptions, debouncedQuery)[0]?.name || null
+  }, [debouncedQuery, topic, topicOptions])
 
   function chooseAudience(next) {
     setAudience(next)
@@ -431,7 +440,7 @@ export default function ContentLibrary() {
 
       <section className="rw-pad rw-cl-section" style={{ ...container, padding: '10px 40px var(--rw-sy-lg)' }}>
         <div className="rw-cl-toolbar" ref={listTop}>
-          {(facets.audiences.length > 0 || topicOptions.length > 0) && (
+          {facets.audiences.length > 0 && (
             <div className="rw-cl-filters">
               {facets.audiences.length > 0 && (
                 <div className="rw-cl-months" role="group" aria-label={t('cl.audAria')}>
@@ -456,31 +465,18 @@ export default function ContentLibrary() {
                   ))}
                 </div>
               )}
-              {topicOptions.length > 0 && (
-                <label className="rw-cl-topic">
-                  <span className="sr-only">{t('cl.topic')}</span>
-                  <select value={topic} onChange={(e) => setTopic(e.target.value)} style={{ fontFamily: mono, fontSize: fs('12px') }}>
-                    <option value="all">{t('cl.topicAll')}</option>
-                    {topicOptions.map((tp) => (
-                      <option key={tp.name} value={tp.name}>{tp.name}</option>
-                    ))}
-                  </select>
-                </label>
-              )}
             </div>
           )}
 
-          <label className="rw-cl-search">
-            <Search size={16} strokeWidth={1.7} aria-hidden="true" />
-            <span className="sr-only">{t('cl.search')}</span>
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t('cl.searchPh')}
-              style={{ fontFamily: mono, fontSize: fs('13px') }}
-            />
-          </label>
+          <TopicSearch
+            t={t}
+            query={query}
+            onQuery={setQuery}
+            topic={topic}
+            onTopic={setTopic}
+            topics={topicOptions}
+            onOpenChange={setTopicPanelOpen}
+          />
         </div>
 
         <div className="rw-cl-dl-bar">
@@ -494,9 +490,21 @@ export default function ContentLibrary() {
         </div>
 
         {shown.length === 0 ? (
-          <p style={{ ...note, fontFamily: mono, fontSize: fs('13px'), letterSpacing: '.08em', marginTop: 28 }}>
-            {debouncedQuery ? t('cl.noMatch', { q: debouncedQuery }) : t('cl.empty')}
-          </p>
+          <div className="rw-cl-nomatch">
+            <p style={{ ...note, fontFamily: mono, fontSize: fs('13px'), letterSpacing: '.08em', margin: 0 }}>
+              {debouncedQuery ? t('cl.noMatch', { q: debouncedQuery }) : t('cl.empty')}
+            </p>
+            <div className="rw-cl-nomatch-acts">
+              {suggestTopic && !topicPanelOpen && (
+                <button type="button" className="rw-cl-month is-on" onClick={() => { setTopic(suggestTopic); setQuery('') }}>
+                  {t('cl.tryTopic', { topic: suggestTopic })}
+                </button>
+              )}
+              <button type="button" className="rw-cl-month" onClick={() => { setQuery(''); setTopic('all'); setAudience('all') }}>
+                {t('cl.clearAll')}
+              </button>
+            </div>
+          </div>
         ) : (
           <Reveal delay={60}>
             <div className="rw-cl-grid">
