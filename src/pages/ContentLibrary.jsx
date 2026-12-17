@@ -18,6 +18,7 @@ import {
 import { isValidPhone, submitBooking } from '../data/booking'
 import { fetchCarousels, getErrorMessage } from '../data/api'
 import { FOOTER_LINKS, mono } from '../theme'
+import './ContentLibrary.css'
 import { container, fs, note } from '../styles'
 
 const GATE_KEY = 'rw-cl-download-gate'
@@ -76,6 +77,38 @@ function recordContentDownload(person, item, website = '') {
   })
 }
 
+/** Multiples of 2 and 3 so the last row is always full (grid is 3 / 2 / 1 columns). */
+const PAGE_SIZES = [12, 24, 48, 96]
+
+/** Page numbers with gaps: 1 … 4 5 6 … 20 */
+function pageList(page, pages) {
+  const want = new Set([1, pages, page - 1, page, page + 1])
+  const nums = [...want].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b)
+  const out = []
+  nums.forEach((n, i) => {
+    if (i && n - nums[i - 1] > 1) out.push(`gap-${n}`)
+    out.push(n)
+  })
+  return out
+}
+
+const AUDIENCE_KEYS = { developers: 'cl.audDev', 'home buyers': 'cl.audHome' }
+const audienceLabel = (t, a) => (AUDIENCE_KEYS[a] ? t(AUDIENCE_KEYS[a]) : a)
+
+/** Offline fallback: same idea as the server search, on the built-in list. */
+function filterBuiltIn(items, { q, month, audience, topic }) {
+  const norm = (x) => String(x || '').toLowerCase().replace(/['\u2018\u2019`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
+  const words = norm(q).split(' ').filter(Boolean)
+  return items.filter((item) => {
+    if (month !== 'all' && item.month !== month) return false
+    if (audience !== 'all' && item.audience !== audience) return false
+    if (topic !== 'all' && item.topic !== topic) return false
+    if (!words.length) return true
+    const text = norm([item.title, item.hook, item.subline, item.topic, item.audience, item.number, item.date, item.slug].join(' '))
+    return words.every((w) => text.includes(w))
+  })
+}
+
 function CarouselCard({ item, t, onDownload }) {
   return (
     <article className="rw-cl-card">
@@ -91,6 +124,14 @@ function CarouselCard({ item, t, onDownload }) {
 
       <div className="rw-cl-body">
         <h3 className="rw-cl-title">{item.title}</h3>
+        {(item.hook || item.subline) && (
+          <p className="rw-cl-hook">{item.hook || item.subline}</p>
+        )}
+        {(item.audience || item.topic) && (
+          <p className="rw-cl-tags">
+            {[item.audience && audienceLabel(t, item.audience), item.topic].filter(Boolean).join(' · ')}
+          </p>
+        )}
         <p className="rw-cl-meta">
           <span>{item.sizeLabel}</span>
           <span aria-hidden="true">·</span>
@@ -253,28 +294,80 @@ function DownloadGateModal({ mode, item, t, initial, onClose, onUnlocked }) {
 export default function ContentLibrary() {
   const { t } = useLang()
   const [query, setQuery] = useState('')
+  const [debouncedQuery, setDebouncedQuery] = useState('')
   const [month, setMonth] = useState('all')
+  const [audience, setAudience] = useState('all')
+  const [topic, setTopic] = useState('all')
   const [gate, setGate] = useState(() => (typeof window !== 'undefined' ? readGate() : null))
   const [pending, setPending] = useState(null) // { mode: 'one'|'all', item? }
-  // Built-in list shows at once; the API list (DB) replaces it when it arrives.
-  const [library, setLibrary] = useState({ months: CAROUSEL_MONTHS, items: CAROUSELS })
+  // Built-in list shows at once; the API (database) list replaces it when it arrives.
+  const [facets, setFacets] = useState(() => {
+    const present = new Set(CAROUSELS.map((c) => c.month))
+    return { months: CAROUSEL_MONTHS.filter((m) => present.has(m.id)), audiences: [], topics: [] }
+  })
+  const [result, setResult] = useState({ source: 'built-in', items: CAROUSELS, total: CAROUSELS.length, page: 1 })
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(PAGE_SIZES[0])
+  const requestId = useRef(0)
+  const listTop = useRef(null)
 
   useEffect(() => {
-    let alive = true
-    fetchCarousels()
-      .then((data) => {
-        if (alive && Array.isArray(data?.items) && data.items.length) {
-          setLibrary({ months: Array.isArray(data.months) ? data.months : CAROUSEL_MONTHS, items: data.items })
-        }
-      })
-      .catch(() => { /* keep the built-in list */ })
-    return () => { alive = false }
-  }, [])
+    const id = window.setTimeout(() => setDebouncedQuery(query.trim()), 250)
+    return () => window.clearTimeout(id)
+  }, [query])
 
-  const months = useMemo(() => {
-    const present = new Set(library.items.map((c) => c.month))
-    return library.months.filter((m) => present.has(m.id))
-  }, [library])
+  const filters = useMemo(
+    () => ({ q: debouncedQuery, month, audience, topic }),
+    [debouncedQuery, month, audience, topic],
+  )
+
+  // New search, filter or page size: back to page 1.
+  useEffect(() => { setPage(1) }, [filters, pageSize])
+
+  useEffect(() => {
+    const id = ++requestId.current
+    const unfiltered = !filters.q && filters.month === 'all' && filters.audience === 'all' && filters.topic === 'all'
+    fetchCarousels({ ...filters, page, limit: pageSize })
+      .then((data) => {
+        if (id !== requestId.current) return
+        if (!Array.isArray(data?.items) || (unfiltered && page === 1 && !data.items.length)) throw new Error('empty')
+        setFacets({
+          months: Array.isArray(data.months) ? data.months : [],
+          audiences: Array.isArray(data.audiences) ? data.audiences : [],
+          topics: Array.isArray(data.topics) ? data.topics : [],
+        })
+        // An older server ignores search and paging (no total): filter and page here.
+        if (typeof data.total !== 'number') {
+          const all = filterBuiltIn(data.items, filters)
+          setResult({ source: 'api', items: all.slice((page - 1) * pageSize, page * pageSize), total: all.length, page })
+          return
+        }
+        setResult({ source: 'api', items: data.items, total: data.total, page })
+      })
+      .catch(() => {
+        if (id !== requestId.current) return
+        const all = filterBuiltIn(CAROUSELS, filters)
+        setResult({ source: 'built-in', items: all.slice((page - 1) * pageSize, page * pageSize), total: all.length, page })
+      })
+  }, [filters, page, pageSize])
+
+  const topicOptions = useMemo(
+    () => facets.topics.filter((tp) => audience === 'all' || tp.audiences?.includes(audience)),
+    [facets.topics, audience],
+  )
+
+  function chooseAudience(next) {
+    setAudience(next)
+    if (next !== 'all' && topic !== 'all') {
+      const tp = facets.topics.find((x) => x.name === topic)
+      if (tp && !tp.audiences?.includes(next)) setTopic('all')
+    }
+  }
+
+  function goToPage(next) {
+    setPage(next)
+    listTop.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   const headline = useMemo(() => [
     { text: t('cl.h1.a') },
@@ -282,21 +375,10 @@ export default function ContentLibrary() {
     { text: t('cl.h1.b'), italic: true, copper: true },
   ], [t])
 
-  const catalog = useMemo(() => {
-    if (month === 'all') return library.items
-    return library.items.filter((item) => item.month === month)
-  }, [month, library])
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    if (!q) return catalog
-    return catalog.filter((item) => (
-      item.title.toLowerCase().includes(q)
-      || item.date.includes(q)
-      || item.name.toLowerCase().includes(q)
-      || item.slug?.toLowerCase().includes(q)
-    ))
-  }, [catalog, query])
+  const shown = result.items
+  const pages = Math.max(1, Math.ceil(result.total / pageSize))
+  const firstShown = result.total ? (page - 1) * pageSize + 1 : 0
+  const lastShown = (page - 1) * pageSize + shown.length
 
   function runDownload(item) {
     startDownload(downloadTarget(item))
@@ -339,7 +421,7 @@ export default function ContentLibrary() {
       />
 
       <section className="rw-pad rw-cl-section" style={{ ...container, padding: '10px 40px var(--rw-sy-lg)' }}>
-        <div className="rw-cl-toolbar">
+        <div className="rw-cl-toolbar" ref={listTop}>
           <div className="rw-cl-months" role="tablist" aria-label="Month">
             <button
               type="button"
@@ -350,7 +432,7 @@ export default function ContentLibrary() {
             >
               All
             </button>
-            {months.map((m) => (
+            {facets.months.map((m) => (
               <button
                 key={m.id}
                 type="button"
@@ -377,9 +459,48 @@ export default function ContentLibrary() {
           </label>
         </div>
 
+        {(facets.audiences.length > 0 || facets.topics.length > 0) && (
+          <div className="rw-cl-filters">
+            {facets.audiences.length > 0 && (
+              <div className="rw-cl-months" role="group" aria-label={t('cl.audAria')}>
+                <button
+                  type="button"
+                  aria-pressed={audience === 'all'}
+                  className={`rw-cl-month${audience === 'all' ? ' is-on' : ''}`}
+                  onClick={() => chooseAudience('all')}
+                >
+                  {t('cl.all')}
+                </button>
+                {facets.audiences.map((a) => (
+                  <button
+                    key={a}
+                    type="button"
+                    aria-pressed={audience === a}
+                    className={`rw-cl-month${audience === a ? ' is-on' : ''}`}
+                    onClick={() => chooseAudience(a)}
+                  >
+                    {audienceLabel(t, a)}
+                  </button>
+                ))}
+              </div>
+            )}
+            {topicOptions.length > 0 && (
+              <label className="rw-cl-topic">
+                <span className="sr-only">{t('cl.topic')}</span>
+                <select value={topic} onChange={(e) => setTopic(e.target.value)} style={{ fontFamily: mono, fontSize: fs('12px') }}>
+                  <option value="all">{t('cl.topicAll')}</option>
+                  {topicOptions.map((tp) => (
+                    <option key={tp.name} value={tp.name}>{tp.name}</option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+        )}
+
         <div className="rw-cl-dl-bar">
           <p className="rw-cl-showing" style={{ ...note, fontFamily: mono, fontSize: fs('12px'), letterSpacing: '.08em', margin: 0 }}>
-            {t('cl.showing', { n: filtered.length, total: catalog.length })}
+            {t('cl.showing', { n: shown.length ? `${firstShown}–${lastShown}` : 0, total: result.total })}
           </p>
           <button type="button" className="rw-cl-btn is-dl rw-cl-dl-all" onClick={requestDownloadAll}>
             <Download size={14} strokeWidth={1.8} aria-hidden="true" />
@@ -387,14 +508,14 @@ export default function ContentLibrary() {
           </button>
         </div>
 
-        {filtered.length === 0 ? (
+        {shown.length === 0 ? (
           <p style={{ ...note, fontFamily: mono, fontSize: fs('13px'), letterSpacing: '.08em', marginTop: 28 }}>
-            {t('cl.empty')}
+            {debouncedQuery ? t('cl.noMatch', { q: debouncedQuery }) : t('cl.empty')}
           </p>
         ) : (
           <Reveal delay={60}>
             <div className="rw-cl-grid">
-              {filtered.map((item) => (
+              {shown.map((item) => (
                 <CarouselCard
                   key={item.id}
                   item={item}
@@ -404,6 +525,39 @@ export default function ContentLibrary() {
               ))}
             </div>
           </Reveal>
+        )}
+
+        {result.total > PAGE_SIZES[0] && (
+          <div className="rw-cl-pager">
+            <nav className="rw-cl-pages" aria-label={t('cl.pageAria')}>
+              <button type="button" className="rw-cl-month" onClick={() => goToPage(page - 1)} disabled={page <= 1}>
+                {t('cl.prev')}
+              </button>
+              {pageList(page, pages).map((n) => (typeof n === 'number' ? (
+                <button
+                  key={n}
+                  type="button"
+                  className={`rw-cl-month rw-cl-pnum${n === page ? ' is-on' : ''}`}
+                  aria-current={n === page ? 'page' : undefined}
+                  aria-label={t('cl.pageN', { n })}
+                  onClick={() => goToPage(n)}
+                >
+                  {n}
+                </button>
+              ) : (
+                <span key={n} className="rw-cl-gap" aria-hidden="true">…</span>
+              )))}
+              <button type="button" className="rw-cl-month" onClick={() => goToPage(page + 1)} disabled={page >= pages}>
+                {t('cl.next')}
+              </button>
+            </nav>
+            <label className="rw-cl-topic rw-cl-size">
+              <span style={{ fontFamily: mono, fontSize: fs('11px'), letterSpacing: '.08em' }}>{t('cl.perPage')}</span>
+              <select value={pageSize} onChange={(e) => setPageSize(Number(e.target.value))} style={{ fontFamily: mono, fontSize: fs('12px') }}>
+                {PAGE_SIZES.map((n) => <option key={n} value={n}>{n}</option>)}
+              </select>
+            </label>
+          </div>
         )}
       </section>
 
