@@ -59,6 +59,7 @@ html[data-lang='te'] .rw-cl-card .rw-cl-title {
   align-items: center;
 }
 .rw-cl-pnum { min-width: 40px; padding: 0 10px; }
+.rw-cl-parrow { display: inline-flex; align-items: center; gap: 6px; }
 .rw-cl-pages .rw-cl-month:disabled { opacity: .4; cursor: default; border-color: var(--line); color: var(--faded); }
 .rw-cl-gap { color: var(--faded); padding: 0 2px; }
 .rw-cl-size {
@@ -72,6 +73,11 @@ html[data-lang='te'] .rw-cl-card .rw-cl-title {
 @media (max-width: 720px) {
   .rw-cl-filters { flex-direction: column; align-items: stretch; }
   .rw-cl-topic select { width: 100%; }
-  .rw-cl-pager { justify-content: center; }
+  .rw-cl-pager { flex-direction: column; align-items: center; gap: 16px; }
+  .rw-cl-pages { flex-wrap: nowrap; justify-content: center; gap: 6px; max-width: 100%; }
+  .rw-cl-pages .rw-cl-month { height: 40px; }
+  .rw-cl-pnum { min-width: 38px; padding: 0 6px; }
+  .rw-cl-parrow { width: 40px; padding: 0; justify-content: center; }
+  .rw-cl-ptext { display: none; }
   .rw-cl-size select { width: auto; }
 }

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Download, Search, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Download, Search, X } from 'lucide-react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import PageIntro from '../components/PageIntro'
@@ -80,9 +80,9 @@ function recordContentDownload(person, item, website = '') {
 /** Multiples of 2 and 3 so the last row is always full (grid is 3 / 2 / 1 columns). */
 const PAGE_SIZES = [12, 24, 48, 96]
 
-/** Page numbers with gaps: 1 … 4 5 6 … 20 */
-function pageList(page, pages) {
-  const want = new Set([1, pages, page - 1, page, page + 1])
+/** Page numbers with gaps: 1 … 4 5 6 … 20 (small phones: 1 … 5 … 20) */
+function pageList(page, pages, compact = false) {
+  const want = new Set(compact ? [1, pages, page] : [1, pages, page - 1, page, page + 1])
   const nums = [...want].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b)
   const out = []
   nums.forEach((n, i) => {
@@ -311,6 +311,14 @@ export default function ContentLibrary() {
   const [pageSize, setPageSize] = useState(PAGE_SIZES[0])
   const requestId = useRef(0)
   const listTop = useRef(null)
+  const [compactPager, setCompactPager] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 400px)').matches)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 400px)')
+    const onChange = () => setCompactPager(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
 
   useEffect(() => {
     const id = window.setTimeout(() => setDebouncedQuery(query.trim()), 250)
@@ -507,10 +515,11 @@ export default function ContentLibrary() {
         {result.total > PAGE_SIZES[0] && (
           <div className="rw-cl-pager">
             <nav className="rw-cl-pages" aria-label={t('cl.pageAria')}>
-              <button type="button" className="rw-cl-month" onClick={() => goToPage(page - 1)} disabled={page <= 1}>
-                {t('cl.prev')}
+              <button type="button" className="rw-cl-month rw-cl-parrow" onClick={() => goToPage(page - 1)} disabled={page <= 1} aria-label={t('cl.prev')}>
+                <ChevronLeft size={16} strokeWidth={1.8} aria-hidden="true" />
+                <span className="rw-cl-ptext">{t('cl.prev')}</span>
               </button>
-              {pageList(page, pages).map((n) => (typeof n === 'number' ? (
+              {pageList(page, pages, compactPager).map((n) => (typeof n === 'number' ? (
                 <button
                   key={n}
                   type="button"
@@ -524,8 +533,9 @@ export default function ContentLibrary() {
               ) : (
                 <span key={n} className="rw-cl-gap" aria-hidden="true">…</span>
               )))}
-              <button type="button" className="rw-cl-month" onClick={() => goToPage(page + 1)} disabled={page >= pages}>
-                {t('cl.next')}
+              <button type="button" className="rw-cl-month rw-cl-parrow" onClick={() => goToPage(page + 1)} disabled={page >= pages} aria-label={t('cl.next')}>
+                <span className="rw-cl-ptext">{t('cl.next')}</span>
+                <ChevronRight size={16} strokeWidth={1.8} aria-hidden="true" />
               </button>
             </nav>
             <label className="rw-cl-topic rw-cl-size">
