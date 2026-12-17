@@ -16,7 +16,7 @@ import {
   carouselDownloadUrl,
 } from '../data/carousels'
 import { isValidPhone, submitBooking } from '../data/booking'
-import { getErrorMessage } from '../data/api'
+import { fetchCarousels, getErrorMessage } from '../data/api'
 import { FOOTER_LINKS, mono } from '../theme'
 import { container, fs, note } from '../styles'
 
@@ -256,11 +256,25 @@ export default function ContentLibrary() {
   const [month, setMonth] = useState('all')
   const [gate, setGate] = useState(() => (typeof window !== 'undefined' ? readGate() : null))
   const [pending, setPending] = useState(null) // { mode: 'one'|'all', item? }
+  // Built-in list shows at once; the API list (DB) replaces it when it arrives.
+  const [library, setLibrary] = useState({ months: CAROUSEL_MONTHS, items: CAROUSELS })
+
+  useEffect(() => {
+    let alive = true
+    fetchCarousels()
+      .then((data) => {
+        if (alive && Array.isArray(data?.items) && data.items.length) {
+          setLibrary({ months: Array.isArray(data.months) ? data.months : CAROUSEL_MONTHS, items: data.items })
+        }
+      })
+      .catch(() => { /* keep the built-in list */ })
+    return () => { alive = false }
+  }, [])
 
   const months = useMemo(() => {
-    const present = new Set(CAROUSELS.map((c) => c.month))
-    return CAROUSEL_MONTHS.filter((m) => present.has(m.id))
-  }, [])
+    const present = new Set(library.items.map((c) => c.month))
+    return library.months.filter((m) => present.has(m.id))
+  }, [library])
 
   const headline = useMemo(() => [
     { text: t('cl.h1.a') },
@@ -269,9 +283,9 @@ export default function ContentLibrary() {
   ], [t])
 
   const catalog = useMemo(() => {
-    if (month === 'all') return CAROUSELS
-    return CAROUSELS.filter((item) => item.month === month)
-  }, [month])
+    if (month === 'all') return library.items
+    return library.items.filter((item) => item.month === month)
+  }, [month, library])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
