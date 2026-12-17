@@ -39,8 +39,9 @@ export const PHONE = { label: '+91 95495 46568', href: 'tel:+919549546568' }
 
 /* WhatsApp deep link on the primary number. Append `?text=…` for a prefilled message. */
 export const WHATSAPP = 'https://wa.me/+919549546568'
-/** Floating chat icon: the AiSensy WhatsApp agent. */
-export const WHATSAPP_CHAT = 'https://wa.aisensy.com/+918523801485'
+/** Floating chat icon. For now the primary number (team replies by hand).
+ * After the AiSensy AI agent goes live, switch back to 'https://wa.aisensy.com/+918523801485'. */
+export const WHATSAPP_CHAT = WHATSAPP
 
 /* HH feature landing on www (LinkedIn profile stays in SOCIAL_LINKS / page CTAs). */
 export const HH_LINK = { label: 'Happening Hyderabad', to: '/happeninghyderabad', muted: true }
