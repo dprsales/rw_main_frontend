@@ -124,18 +124,19 @@ function CarouselCard({ item, t, onDownload }) {
 
       <div className="rw-cl-body">
         <h3 className="rw-cl-title">{item.title}</h3>
-        {(item.hook || item.subline) && (
-          <p className="rw-cl-hook">{item.hook || item.subline}</p>
-        )}
         {(item.audience || item.topic) && (
           <p className="rw-cl-tags">
             {[item.audience && audienceLabel(t, item.audience), item.topic].filter(Boolean).join(' · ')}
           </p>
         )}
         <p className="rw-cl-meta">
-          <span>{item.sizeLabel}</span>
-          <span aria-hidden="true">·</span>
-          <span>{item.slideCount ? `${item.slideCount} slides` : 'ZIP'}</span>
+          {item.slideCount > 0 && (
+            <>
+              <span>{t('cl.slides', { n: item.slideCount })}</span>
+              <span aria-hidden="true">·</span>
+            </>
+          )}
+          <span>{item.pdfUrl ? t('cl.fmtPdf') : t('cl.fmtImg')}</span>
         </p>
         <div className="rw-cl-actions">
           <button type="button" className="rw-cl-btn is-dl" onClick={() => onDownload(item)}>
@@ -295,7 +296,7 @@ export default function ContentLibrary() {
   const { t } = useLang()
   const [query, setQuery] = useState('')
   const [debouncedQuery, setDebouncedQuery] = useState('')
-  const [month, setMonth] = useState('all')
+  const month = 'all' // month tabs removed; API still accepts ?month=
   const [audience, setAudience] = useState('all')
   const [topic, setTopic] = useState('all')
   const [gate, setGate] = useState(() => (typeof window !== 'undefined' ? readGate() : null))
@@ -422,29 +423,44 @@ export default function ContentLibrary() {
 
       <section className="rw-pad rw-cl-section" style={{ ...container, padding: '10px 40px var(--rw-sy-lg)' }}>
         <div className="rw-cl-toolbar" ref={listTop}>
-          <div className="rw-cl-months" role="tablist" aria-label="Month">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={month === 'all'}
-              className={`rw-cl-month${month === 'all' ? ' is-on' : ''}`}
-              onClick={() => setMonth('all')}
-            >
-              All
-            </button>
-            {facets.months.map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                role="tab"
-                aria-selected={month === m.id}
-                className={`rw-cl-month${month === m.id ? ' is-on' : ''}`}
-                onClick={() => setMonth(m.id)}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
+          {(facets.audiences.length > 0 || topicOptions.length > 0) && (
+            <div className="rw-cl-filters">
+              {facets.audiences.length > 0 && (
+                <div className="rw-cl-months" role="group" aria-label={t('cl.audAria')}>
+                  <button
+                    type="button"
+                    aria-pressed={audience === 'all'}
+                    className={`rw-cl-month${audience === 'all' ? ' is-on' : ''}`}
+                    onClick={() => chooseAudience('all')}
+                  >
+                    {t('cl.all')}
+                  </button>
+                  {facets.audiences.map((a) => (
+                    <button
+                      key={a}
+                      type="button"
+                      aria-pressed={audience === a}
+                      className={`rw-cl-month${audience === a ? ' is-on' : ''}`}
+                      onClick={() => chooseAudience(a)}
+                    >
+                      {audienceLabel(t, a)}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {topicOptions.length > 0 && (
+                <label className="rw-cl-topic">
+                  <span className="sr-only">{t('cl.topic')}</span>
+                  <select value={topic} onChange={(e) => setTopic(e.target.value)} style={{ fontFamily: mono, fontSize: fs('12px') }}>
+                    <option value="all">{t('cl.topicAll')}</option>
+                    {topicOptions.map((tp) => (
+                      <option key={tp.name} value={tp.name}>{tp.name}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
+            </div>
+          )}
 
           <label className="rw-cl-search">
             <Search size={16} strokeWidth={1.7} aria-hidden="true" />
@@ -458,45 +474,6 @@ export default function ContentLibrary() {
             />
           </label>
         </div>
-
-        {(facets.audiences.length > 0 || facets.topics.length > 0) && (
-          <div className="rw-cl-filters">
-            {facets.audiences.length > 0 && (
-              <div className="rw-cl-months" role="group" aria-label={t('cl.audAria')}>
-                <button
-                  type="button"
-                  aria-pressed={audience === 'all'}
-                  className={`rw-cl-month${audience === 'all' ? ' is-on' : ''}`}
-                  onClick={() => chooseAudience('all')}
-                >
-                  {t('cl.all')}
-                </button>
-                {facets.audiences.map((a) => (
-                  <button
-                    key={a}
-                    type="button"
-                    aria-pressed={audience === a}
-                    className={`rw-cl-month${audience === a ? ' is-on' : ''}`}
-                    onClick={() => chooseAudience(a)}
-                  >
-                    {audienceLabel(t, a)}
-                  </button>
-                ))}
-              </div>
-            )}
-            {topicOptions.length > 0 && (
-              <label className="rw-cl-topic">
-                <span className="sr-only">{t('cl.topic')}</span>
-                <select value={topic} onChange={(e) => setTopic(e.target.value)} style={{ fontFamily: mono, fontSize: fs('12px') }}>
-                  <option value="all">{t('cl.topicAll')}</option>
-                  {topicOptions.map((tp) => (
-                    <option key={tp.name} value={tp.name}>{tp.name}</option>
-                  ))}
-                </select>
-              </label>
-            )}
-          </div>
-        )}
 
         <div className="rw-cl-dl-bar">
           <p className="rw-cl-showing" style={{ ...note, fontFamily: mono, fontSize: fs('12px'), letterSpacing: '.08em', margin: 0 }}>
