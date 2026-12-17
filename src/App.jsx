@@ -47,6 +47,7 @@ import AreaPage, { AreaTypeRoute } from './pages/AreaPage'
 import AreasIndex from './pages/AreasIndex'
 import AreaSoonRoute from './pages/AreaSoonPage'
 import BuyTypePage, { BUY_PAGES } from './pages/BuyTypePage'
+import BuyHub from './pages/BuyHub'
 import { AREAS } from './data/areas'
 
 const ListPropertyPage = lazy(() => import('./listings/pages/ListPropertyPage'))
@@ -136,7 +137,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
 
           {/* Local SEO sitemap hubs and leaves (stubs until full copy). */}
-          <Route path="/buy" element={<SitemapHub />} />
+          <Route path="/buy" element={<BuyHub />} />
           <Route path="/buy/luxury-villas-hyderabad" element={<BuyTypePage key="villas" page={BUY_PAGES.villas} />} />
           <Route path="/buy/luxury-apartments-hyderabad" element={<BuyTypePage key="apartments" page={BUY_PAGES.apartments} />} />
           <Route path="/buy/plots-hyderabad" element={<SitemapHub />} />

@@ -62,7 +62,7 @@ const PICKS = [
 ]
 
 /** Live counts per finished area: all projects, villas, apartments. Null while loading. */
-function useAreaCounts() {
+export function useAreaCounts() {
   const [index, setIndex] = useState(null)
   useEffect(() => {
     let live = true
@@ -71,7 +71,7 @@ function useAreaCounts() {
   }, [])
 
   return useMemo(() => {
-    if (!index) return { loading: true, byArea: {}, total: 0 }
+    if (!index) return { loading: true, byArea: {}, total: 0, city: null }
     const byArea = {}
     const seen = new Set()
     BUILT.forEach((a) => {
@@ -83,7 +83,10 @@ function useAreaCounts() {
         apartments: list.filter((p) => p.type === 'Apartments').length,
       }
     })
-    return { loading: false, byArea, total: seen.size }
+    return {
+      loading: false, byArea, total: seen.size,
+      city: { all: index.length, villas: index.filter((p) => p.type === 'Villas').length, apartments: index.filter((p) => p.type === 'Apartments').length },
+    }
   }, [index])
 }
 
@@ -91,7 +94,7 @@ function plural(n, one, many) {
   return `${n} ${n === 1 ? one : many}`
 }
 
-function AreaCard({ area, counts, loading }) {
+export function AreaCard({ area, counts, loading }) {
   const c = counts || { all: 0, villas: 0, apartments: 0 }
   return (
     <article className="rw-areas-card">

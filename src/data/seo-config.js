@@ -191,6 +191,11 @@ export const ROUTE_SEO = {
     description:
       'Every luxury apartment project we represent in Puppalaguda and Manikonda, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
   },
+  '/buy': {
+    title: 'Buy Luxury Property in Hyderabad: Villas and Apartments | Rajiv Williams',
+    description:
+      'Browse every luxury villa and apartment project we represent in Hyderabad, by home type or by area, with floor plans and RERA details. Get a shortlist and book site visits.',
+  },
   '/buy/luxury-villas-hyderabad': {
     title: 'Luxury Villas in Hyderabad: Gated Villa Communities | Rajiv Williams',
     description:
@@ -536,6 +541,7 @@ export const ROUTE_H1 = {
   '/areas/tellapur/apartments': 'Luxury apartments in Tellapur, Hyderabad',
   '/areas/manikonda-puppalguda/villas': 'Luxury villas in Puppalaguda and Manikonda, Hyderabad',
   '/areas/manikonda-puppalguda/apartments': 'Luxury apartments in Puppalaguda and Manikonda, Hyderabad',
+  '/buy': 'Buy luxury property in Hyderabad',
   '/buy/luxury-villas-hyderabad': 'Luxury villas in Hyderabad',
   '/buy/luxury-apartments-hyderabad': 'Luxury apartments in Hyderabad',
   '/areas': 'Luxury homes in Hyderabad, area by area',
