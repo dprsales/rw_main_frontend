@@ -1090,5 +1090,7 @@ export const PROJECTS = [
   { name: 'Brigade Gateway', area: 'Neopolis, Kokapet', status: 'Mandate' },
   { name: 'The World', area: 'Jubilee Hills', status: 'Mandate' },
   { name: 'My Home Avali', area: 'Tellapur, Gopanpally', status: 'Mandate' },
+  { name: 'Anvita Ivana', area: 'Kollur', status: 'Mandate' },
+  { name: 'Hallmark Pinnacle', area: 'Kollur', status: 'Mandate' },
   { name: 'Vajra West City', area: 'Osman Nagar, Tellapur', status: 'Mandate' },
 ]
