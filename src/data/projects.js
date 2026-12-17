@@ -89,6 +89,9 @@ export const PROJECT_SLUGS = {
   'The World': 'the-world',
   'My Home Avali': 'my-home-avali',
   'Avali': 'my-home-avali',
+  'Anvita Ivana': 'anvita-ivana',
+  'Ivana': 'anvita-ivana',
+  'Hallmark Pinnacle': 'hallmark-pinnacle',
 }
 
 /** Resolve a CDN path (or absolute URL) from the API to a loadable image URL. */
