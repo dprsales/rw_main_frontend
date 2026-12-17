@@ -5469,8 +5469,16 @@ html[lang="te"] .rw-contact-row {
 /* --- The wordmark -------------------------------------------------------- */
 /* Capped, not set: `max-height` beats the inline `height` without !important,
    and leaves the footer's smaller mark alone rather than scaling it up. `width: auto` reflows to hold the aspect ratio. */
-@media (max-width: 700px) { .rw-wordmark { max-height: 56px; } }
-@media (max-width: 420px) { .rw-wordmark { max-height: 46px; } }
+.rw-wordmark {
+  flex-shrink: 0;           /* never squeezed by the menu row */
+  max-width: none;          /* a global img { max-width:100% } must not narrow it */
+  aspect-ratio: 461 / 357;  /* gold1.png's own shape, even before it loads */
+  object-fit: contain;      /* if a box ever disagrees, fit inside it: no stretch, no crop */
+}
+/* Header size steps: 72 desktop, 64 tablet and small laptop, 56 phone, 46 small phone. */
+@media (max-width: 1099px) { .rw-header .rw-wordmark { max-height: 64px; } }
+@media (max-width: 700px) { .rw-wordmark, .rw-header .rw-wordmark { max-height: 56px; } }
+@media (max-width: 420px) { .rw-wordmark, .rw-header .rw-wordmark { max-height: 46px; } }
 
 /* Visible legal name for Meta WhatsApp / FBM display-name checks (must match WABA name). */
 .rw-header-brand {
