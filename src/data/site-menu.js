@@ -31,6 +31,7 @@ export const SITE_MENU = [
       { key: 'nav.buyApartments', to: '/buy/luxury-apartments-hyderabad' },
       { key: 'nav.nriBuyers', to: '/buy/nri-property-investment-hyderabad' },
       { key: 'nav.projectsHub', to: '/projects' },
+      { key: 'nav.propertyEnquiry', to: '/enquire' },
     ],
   },
   {

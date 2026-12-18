@@ -361,6 +361,11 @@ export const ROUTE_SEO = {
     description:
       '16+ years, ₹2,700 Cr generated, 1,200 professionals coached. We lead coaching and consulting. Our team runs mandates and brand delivery.',
   },
+  '/enquire': {
+    title: 'Property Enquiry: Buy, Sell or Rent in Hyderabad | Rajiv Williams',
+    description:
+      'Tell Rajiv Williams what property you want to buy, sell or rent in Hyderabad. Plots, apartments, villas and commercial. No signup, our team calls you back.',
+  },
   '/contact': {
     title: 'Contact Rajiv Williams, Hyderabad',
     description:

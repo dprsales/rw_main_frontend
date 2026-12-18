@@ -28,6 +28,7 @@ export const chrome = {
     'nav.buyNewLaunch': 'New launches',
     'nav.buyNri': 'NRI investment',
     'nav.projectsHub': 'All projects',
+    'nav.propertyEnquiry': 'Property enquiry',
     'nav.areasHub': 'Areas hub',
     'nav.areaKokapet': 'Kokapet',
     'nav.areaFd': 'Financial District',

@@ -174,11 +174,13 @@ const BUYER_LINKS = [
   { labelKey: 'nav.buyNri', to: '/buy/nri-property-investment-hyderabad', icon: 'about' },
   { labelKey: 'nav.projectsHub', to: '/projects', icon: 'projects' },
   { labelKey: 'nav.areas', to: '/areas', icon: 'place' },
+  { labelKey: 'nav.propertyEnquiry', to: '/enquire', icon: 'market' },
 ]
 
 const OWNER_LINKS = [
   { labelKey: 'nav.sellHub', to: '/sell', icon: 'market' },
   { labelKey: 'footer.listProperty', to: '/listings', icon: 'market' },
+  { labelKey: 'nav.propertyEnquiry', to: '/enquire?want=sell', icon: 'market' },
   { labelKey: 'nav.sellResale', to: '/sell/resale-villas-apartments', icon: 'projects' },
   { labelKey: 'nav.sellRent', to: '/sell/rent-lease', icon: 'market' },
 ]

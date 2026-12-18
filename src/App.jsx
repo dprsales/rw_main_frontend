@@ -36,6 +36,7 @@ import Terms from './pages/Terms'
 import Faqs from './pages/Faqs'
 import ContentLibrary from './pages/ContentLibrary'
 import Gallery from './pages/Gallery'
+import PropertyEnquiry from './pages/PropertyEnquiry'
 import BrandConsulting from './pages/BrandConsulting'
 import BrandConsultingChecklist from './pages/BrandConsultingChecklist'
 import SocialMedia from './pages/SocialMedia'
@@ -206,6 +207,7 @@ export default function App() {
           <Route path="/articles/:slug" element={<Article />} />
           <Route path="/content-library" element={<ContentLibrary />} />
           <Route path="/gallery" element={<Gallery />} />
+          <Route path="/enquire" element={<PropertyEnquiry />} />
           <Route path="/faqs" element={<Faqs />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
