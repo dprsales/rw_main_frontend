@@ -170,6 +170,7 @@ const WORK_LINKS = [
   { labelKey: 'nav.socialMedia', to: '/socialmedia', icon: 'library' },
   { labelKey: 'nav.mandate', to: '/realty', icon: 'mandate' },
   { labelKey: 'footer.listProperty', to: '/listings', icon: 'market' },
+  { labelKey: 'nav.propertyEnquiry', to: '/enquire', icon: 'market' },
   { labelKey: 'nav.advisory', to: '/investmentadvisory', icon: 'projects' },
   { labelKey: 'nav.happeningHyderabad', to: '/happeninghyderabad', icon: 'happening' },
   { labelKey: 'nav.coaching', to: '/coaching', icon: 'coaching' },

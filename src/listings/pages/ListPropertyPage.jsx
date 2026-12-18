@@ -196,7 +196,13 @@ export default function ListPropertyPage() {
                   </div>
                 ))}
               </div>
-              <a href="#listings" className="mt-6 inline-block text-sm text-gold-300 hover:underline">
+              <p className="mt-6 text-sm text-faded">
+                Not ready to list?{' '}
+                <Link to="/enquire?want=sell" className="text-gold-300 hover:underline">
+                  Just send an enquiry and we'll call you →
+                </Link>
+              </p>
+              <a href="#listings" className="mt-3 inline-block text-sm text-gold-300 hover:underline">
                 Browse listed properties ↓
               </a>
             </div>

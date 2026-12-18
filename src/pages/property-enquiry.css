@@ -1,0 +1,9 @@
+/* Home page pointer to the Property Enquiry form (/enquire). The form itself uses the shared brief styles. */
+.rw-pe-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  max-width: 1240px; margin: 0 auto; padding: 22px 26px;
+  border: 1px solid rgba(195, 155, 83, .3); border-radius: 6px; background: var(--card);
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+}
+.rw-pe-strip p { margin: 0; color: var(--ink); font-size: 16px; }
+.rw-pe-strip span { color: var(--faded); font-size: 14px; }

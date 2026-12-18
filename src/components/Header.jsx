@@ -30,6 +30,7 @@ const SITE_NAV = [
   { key: 'nav.mandate', label: 'Sales Mandate', to: '/realty' },
   { key: 'nav.advisory', label: 'Investment Advisory', to: '/investmentadvisory' },
   { key: 'mega.listProperty', label: 'Buy, Sell, Rent', to: '/listings' },
+  { key: 'nav.propertyEnquiry', label: 'Property Enquiry', to: '/enquire' },
   { key: 'nav.portfolio', label: 'About', to: '/about' },
   { key: 'nav.careers', label: 'Careers', to: '/careers' },
   { key: 'nav.gallery', label: 'Gallery', to: '/gallery' },
@@ -71,6 +72,7 @@ const MEGA_GROWTH_ITEMS = [
       { key: 'nav.mandate', label: 'Sales Mandate', to: '/realty', descKey: 'mega.mandateDesc', icon: FileSignature },
       { key: 'nav.advisory', label: 'Investment Advisory', to: '/investmentadvisory', descKey: 'mega.advisoryDesc', icon: Target },
       { key: 'mega.listProperty', label: 'Buy, Sell, Rent', to: '/listings', descKey: 'mega.listDesc', icon: House },
+      { key: 'nav.propertyEnquiry', label: 'Property Enquiry', to: '/enquire', descKey: 'mega.enquiryDesc', icon: Handshake },
     ],
   },
 ]

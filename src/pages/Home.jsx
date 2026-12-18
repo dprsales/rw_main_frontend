@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import './property-enquiry.css'
 import heroImage from '../assets/site/hero-rajiv.webp'
 import heroCoaching from '../assets/site/hero-slider-coaching.jpeg'
 import heroConsulting from '../assets/site/hero-slider-consulting.webp'
@@ -581,6 +582,17 @@ He helps developers and their sales teams<br />
               )
             })}
           </div>
+        </div>
+      </section>
+
+      {/* Property Enquiry: one short form for buy, sell and rent (/enquire). */}
+      <section className="rw-pad" style={{ padding: '0 40px var(--rw-sy-lg, 64px)' }}>
+        <div className="rw-pe-strip">
+          <div>
+            <p>Looking to buy, sell or rent in Hyderabad?</p>
+            <span>Tell us in 1 minute. No signup, our team calls you back.</span>
+          </div>
+          <Link to="/enquire" className="rw-cta" style={ctaCopper}>Enquire</Link>
         </div>
       </section>
 
