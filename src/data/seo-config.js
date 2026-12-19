@@ -615,4 +615,9 @@ export const PRERENDER_SKIP = [
 /** Second address for the same page. The static copy points its canonical at the main one. */
 export const ROUTE_ALIASES = {
   '/developers/project-marketing': '/brandconsulting',
+  /* Old addresses that now forward to /sell. A fresh copy is written on every build so the server
+     never keeps serving a stale page from an older deploy; its canonical points at /sell. */
+  '/listings': '/sell',
+  '/sell/resale-villas-apartments': '/sell',
+  '/sell/rent-lease': '/sell',
 }
