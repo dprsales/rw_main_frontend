@@ -434,7 +434,7 @@ export default function Home() {
       </section>
 
       {/* Property Enquiry: one short form for buy, sell and rent (/enquire). */}
-      <section className="rw-pad" style={{ padding: '0 40px var(--rw-sy-lg, 64px)' }}>
+      <section className="rw-pad rw-pe-strip-wrap" style={{ padding: 'clamp(40px, 5vw, 64px) 40px' }}>
         <div className="rw-pe-strip">
           <div>
             <p>Looking to buy, sell or rent in Hyderabad?</p>
