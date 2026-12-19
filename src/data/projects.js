@@ -92,6 +92,8 @@ export const PROJECT_SLUGS = {
   'Anvita Ivana': 'anvita-ivana',
   'Ivana': 'anvita-ivana',
   'Hallmark Pinnacle': 'hallmark-pinnacle',
+  'Hallmark 5A': 'hallmark-5a',
+  'Hallmark Vesta': 'hallmark-vesta',
 }
 
 /** Resolve a CDN path (or absolute URL) from the API to a loadable image URL. */
