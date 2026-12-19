@@ -681,6 +681,16 @@ export const CAREER_ROLES = [
     requirements: ['Experience across HR operations and recruitment', 'Strong communication and discretion', 'Careful handling of people processes'],
   },
   {
+    title: 'HR Executive',
+    type: 'FULL-TIME · HYDERABAD',
+    category: 'Operations',
+    level: 'Executive',
+    experience: '3+ years',
+    location: 'Hyderabad',
+    description: 'Run day-to-day HR for the team: end-to-end recruitment and hiring, onboarding and employee records, attendance, leave and payroll inputs, and employee engagement and policies.',
+    requirements: ['3+ years of HR experience', 'MBA / PG in HR preferred', 'Good communication skills', 'Real estate experience preferred'],
+  },
+  {
     title: 'Head of Human Resources',
     type: 'FULL-TIME · HYDERABAD',
     category: 'Operations',
