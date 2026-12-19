@@ -132,7 +132,7 @@ export default function Consulting() {
     { v: '260', l: t('consult.stat.2') },
   ], [t])
 
-  if (hash === '#investment-advisory') return <Navigate to="/investmentadvisory" replace />
+  if (hash === '#investment-advisory') return <Navigate to="/projects" replace />
 
   return (
     <>

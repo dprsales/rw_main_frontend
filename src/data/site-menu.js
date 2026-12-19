@@ -17,7 +17,6 @@ export const SITE_MENU = [
       { key: 'nav.devMarketing', to: '/brandconsulting' },
       { key: 'nav.devConsulting', to: '/developers/sales-consulting' },
       { key: 'nav.devTraining', to: '/developers/sales-training' },
-      { key: 'nav.advisory', to: '/developers/investment-advisory' },
       { key: 'nav.devCases', to: '/developers/case-studies' },
       { key: 'nav.channelPartners', to: '/channelpartner' },
     ],
@@ -63,7 +62,8 @@ export const SITE_MENU = [
     paths: ['/insights', '/articles', '/notes', '/faqs', '/happeninghyderabad'],
     items: [
       { key: 'nav.articles', to: '/articles' },
-      { key: 'nav.marketReport', to: '/insights/hyderabad-luxury-market-report' },
+      // Market report hidden from the menu for now (page still at /insights/hyderabad-luxury-market-report).
+      // { key: 'nav.marketReport', to: '/insights/hyderabad-luxury-market-report' },
       { key: 'nav.happeningHyderabad', to: '/happeninghyderabad' },
       { key: 'nav.notes', to: '/notes' },
       { key: 'nav.faqs', to: '/faqs' },

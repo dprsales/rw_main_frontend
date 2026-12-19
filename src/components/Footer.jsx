@@ -188,7 +188,6 @@ const DEVELOPER_LINKS = [
   { labelKey: 'nav.brandConsulting', to: '/brandconsulting', icon: 'consulting' },
   { labelKey: 'nav.socialMedia', to: '/socialmedia', icon: 'library' },
   { labelKey: 'nav.mandate', to: '/developers/sales-mandate', icon: 'mandate' },
-  { labelKey: 'nav.advisory', to: '/developers/investment-advisory', icon: 'projects' },
   { labelKey: 'nav.happeningHyderabad', to: '/happeninghyderabad', icon: 'happening' },
   { labelKey: 'nav.coaching', to: '/developers/sales-training', icon: 'coaching' },
   { labelKey: 'nav.consulting', to: '/developers/sales-consulting', icon: 'consulting' },

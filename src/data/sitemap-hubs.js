@@ -42,7 +42,6 @@ export const HUBS = {
       { to: '/developers/project-marketing', label: 'Project marketing' },
       { to: '/developers/sales-consulting', label: 'Sales consulting' },
       { to: '/developers/sales-training', label: 'Sales training' },
-      { to: '/developers/investment-advisory', label: 'Investment advisory' },
       { to: '/developers/case-studies', label: 'Case studies' },
       { to: '/channelpartner', label: 'Channel partners' },
     ],
@@ -62,9 +61,8 @@ export const HUBS = {
   },
   '/projects': {
     title: 'All projects',
-    lede: 'Live Hyderabad projects. Open a project page from advisory or area guides.',
+    lede: 'Live Hyderabad projects. Open a project page, or browse by area.',
     links: [
-      { to: '/developers/investment-advisory', label: 'Projects in Hyderabad' },
       { to: '/buy', label: 'Buy hub' },
       { to: '/areas', label: 'Areas hub' },
     ],

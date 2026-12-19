@@ -24,7 +24,6 @@ import Contact from './pages/Contact'
 import Form from './pages/Form'
 import Home from './pages/Home'
 import Portfolio from './pages/Portfolio'
-import ProjectHyderabad from './pages/ProjectHyderabad'
 import Project from './pages/Project'
 import Realty from './pages/Realty'
 import Start from './pages/Start'
@@ -175,7 +174,7 @@ export default function App() {
           <Route path="/developers/project-marketing" element={<BrandConsulting />} />
           <Route path="/developers/sales-consulting" element={<Consulting />} />
           <Route path="/developers/sales-training" element={<Coaching />} />
-          <Route path="/developers/investment-advisory" element={<ProjectHyderabad />} />
+          <Route path="/developers/investment-advisory" element={<Navigate to="/projects" replace />} />
           <Route path="/developers/case-studies" element={<SitemapHub />} />
           <Route path="/insights" element={<SitemapHub />} />
           <Route path="/insights/hyderabad-luxury-market-report" element={<SitemapHub />} />
@@ -200,7 +199,7 @@ export default function App() {
           <Route path="/socialmedia" element={<SocialMedia />} />
           <Route path="/happeninghyderabad" element={<HappeningHyderabad />} />
           <Route path="/happeninghyderabad/form" element={<HappeningHyderabadForm />} />
-          <Route path="/investmentadvisory" element={<Navigate to="/developers/investment-advisory" replace />} />
+          <Route path="/investmentadvisory" element={<Navigate to="/projects" replace />} />
           <Route path="/realty" element={<Navigate to="/developers/sales-mandate" replace />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/hiring" element={<Navigate to="/careers" replace />} />
@@ -248,7 +247,7 @@ export default function App() {
           <Route path="/social-media" element={<Navigate to="/socialmedia" replace />} />
           <Route path="/socialmediamanagement" element={<Navigate to="/socialmedia" replace />} />
           <Route path="/services/social-media" element={<Navigate to="/socialmedia" replace />} />
-          <Route path="/project-hyderabad" element={<Navigate to="/developers/investment-advisory" replace />} />
+          <Route path="/project-hyderabad" element={<Navigate to="/projects" replace />} />
           {/* Project detail pages, keyed by API slug; both bare and realty-nested paths resolve here */}
           <Route path="/projects/:slug" element={<Project />} />
           <Route path="/realty/projects/:slug" element={<Project />} />

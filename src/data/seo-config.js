@@ -37,12 +37,7 @@ export const ROUTE_SEO = {
     description:
       'One-to-one sales mentoring with Rajiv Williams for CXOs, senior sales leaders and ambitious real estate sales professionals in Hyderabad, built on your own deals.',
   },
-  '/developers/investment-advisory': {
-    title: 'Investment Advisory | Projects in Hyderabad | Rajiv Williams',
-    description:
-      'Browse luxury and premium homes across Hyderabad by area. Open a project for a closer look, or talk to an expert.',
-  },
-  /* Legacy path; app redirects to /investmentadvisory. */
+  /* Legacy path; app redirects to /projects. */
   '/project-hyderabad': {
     title: 'Investment Advisory | Projects in Hyderabad | Rajiv Williams',
     description:
@@ -533,7 +528,6 @@ export const ROUTE_H1 = {
   '/developers/sales-training': 'Luxury real estate sales training in Hyderabad. Break your ticket-size ceiling. Work your live pipeline with Rajiv.',
   '/developers/sales-consulting': '₹2,700+ Cr sold, quietly. Built for absorption, not brochures.',
   '/developers/sales-mandate': 'We take ownership of the sale.',
-  '/developers/investment-advisory': 'Projects with clarity and trust.',
   '/brandconsulting': 'Brand consulting for developers who sell on trust',
   '/socialmedia': 'Social media that sells for Hyderabad real estate brands',
   '/happeninghyderabad': 'Reach the people who build Hyderabad.',
@@ -605,6 +599,7 @@ export const PRERENDER_SKIP = [
   '/consulting',
   '/realty',
   '/investmentadvisory',
+  '/developers/investment-advisory',
   '/project-hyderabad',
   '/brandingconsulting',
   '/consulting/brand-consulting',
