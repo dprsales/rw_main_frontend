@@ -1115,5 +1115,7 @@ export const PROJECTS = [
   { name: 'My Home Avali', area: 'Tellapur, Gopanpally', status: 'Mandate' },
   { name: 'Anvita Ivana', area: 'Kollur', status: 'Mandate' },
   { name: 'Hallmark Pinnacle', area: 'Kollur', status: 'Mandate' },
+  { name: 'Hallmark 5A', area: 'Kollur', status: 'Mandate' },
+  { name: 'Hallmark Vesta', area: 'Kollur', status: 'Mandate' },
   { name: 'Vajra West City', area: 'Osman Nagar, Tellapur', status: 'Mandate' },
 ]
