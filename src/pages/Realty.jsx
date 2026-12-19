@@ -135,7 +135,7 @@ export default function Realty() {
                 alt="Priyanka Panda"
                 width="1016"
                 height="1548"
-                fetchPriority="high"
+                fetchpriority="high"
               />
             </div>
             <figcaption className="rw-realty-portrait-caption">

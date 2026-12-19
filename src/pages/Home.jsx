@@ -285,7 +285,7 @@ function HeroCinematic() {
               sizes="100vw"
               loading="eager"
               decoding="sync"
-              fetchPriority="high"
+              fetchpriority="high"
             />
           </picture>
         </div>

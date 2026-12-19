@@ -163,7 +163,7 @@ export default function Careers() {
           src={careersHero}
           alt=""
           aria-hidden
-          fetchPriority="high"
+          fetchpriority="high"
           style={{
             position: 'absolute', inset: 0,
             width: '100%', height: '100%',
