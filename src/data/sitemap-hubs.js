@@ -39,9 +39,9 @@ export const HUBS = {
     lede: 'Mandates, project marketing, consulting, training, and advisory.',
     links: [
       { to: '/developers/sales-mandate', label: 'Sales mandate' },
-      { to: '/developers/project-marketing', label: 'Project marketing' },
+      { to: '/developers/project-marketing', label: 'Branding & Marketing' },
       { to: '/developers/sales-consulting', label: 'Sales consulting' },
-      { to: '/developers/sales-training', label: 'Sales training' },
+      { to: '/developers/sales-training', label: 'Sales Coaching' },
       { to: '/developers/case-studies', label: 'Case studies' },
       { to: '/channelpartner', label: 'Channel partners' },
     ],
@@ -104,10 +104,6 @@ export const HUBS = {
   '/areas/manikonda-puppalguda': { title: 'Manikonda & Puppalguda', parent: '/areas' },
   '/areas/shamshabad': { title: 'Shamshabad', parent: '/areas' },
   '/areas/tukkuguda': { title: 'Tukkuguda', parent: '/areas' },
-  '/insights/hyderabad-luxury-market-report': {
-    title: 'Hyderabad luxury market report',
-    parent: '/insights',
-  },
 }
 
 export function leafMeta(pathname) {

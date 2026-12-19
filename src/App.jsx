@@ -177,7 +177,7 @@ export default function App() {
           <Route path="/developers/investment-advisory" element={<Navigate to="/projects" replace />} />
           <Route path="/developers/case-studies" element={<SitemapHub />} />
           <Route path="/insights" element={<SitemapHub />} />
-          <Route path="/insights/hyderabad-luxury-market-report" element={<SitemapHub />} />
+          <Route path="/insights/hyderabad-luxury-market-report" element={<Navigate to="/insights" replace />} />
           <Route path="/notes" element={<SitemapHub />} />
           <Route path="/about/team" element={<SitemapHub />} />
           <Route path="/reviews" element={<SitemapHub />} />

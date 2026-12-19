@@ -62,8 +62,6 @@ export const SITE_MENU = [
     paths: ['/insights', '/articles', '/notes', '/faqs', '/happeninghyderabad'],
     items: [
       { key: 'nav.articles', to: '/articles' },
-      // Market report hidden from the menu for now (page still at /insights/hyderabad-luxury-market-report).
-      // { key: 'nav.marketReport', to: '/insights/hyderabad-luxury-market-report' },
       { key: 'nav.happeningHyderabad', to: '/happeninghyderabad' },
       { key: 'nav.notes', to: '/notes' },
       { key: 'nav.faqs', to: '/faqs' },
