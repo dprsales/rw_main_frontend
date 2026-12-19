@@ -273,15 +273,15 @@ export const MANDATE_SCOPE = [
   { n: '08', title: 'Market narrative & perception building with HNI & NRI segments' },
 ]
 
-/** Organisations Team Rajiv Williams has worked with. Names/order follow the client-supplied logo sheet. */
+/** Organisations Team Rajiv Williams has worked with. Order follows the brochure Clients page; names without a logo come last. */
 export const ORGANISATIONS_WORKED = [
-  'Vamsiram', 'Vamsiram Homes', 'The Cascades Neopolis', 'The Trilight', 'Sri Aditya',
-  'Blue Fin Realty', 'Tribhuja', 'Candeur Constructions', 'IRA', 'Manbhum',
- 'Zuari Infraworld', 'Landmark Group', 'Suchirindia', 'Kolla',
-  'Nesta Developers', 'Tejase Developers', 'Haneesh Constructions', 'Vibrant Developers', 'Anantha Projects',
-  'Avani', 'Gangothri', 'Identity', 'Rohas Ventures', 'CSK Builders & Developers',
-  'Mirai Infracon', 'e-Infra', 'Celestial', 'Navanaami', 'Promenade Villas',
-  'SkyMarq by DSR', 'Skyline by Candeur', 'Skyven', 'The Twins by DSR', 'Trump Tower', 'Vantage',
+  'Trump Tower', 'Tribhuja', 'Skyven', 'MSN One', 'Skyline by Candeur', 'Vamsiram',
+  'Vamsiram Homes', 'The Trilight', 'Sri Aditya', 'Blue Fin Realty', 'IRA', 'Zuari Infraworld',
+  'Landmark Group', 'Suchirindia', 'Kolla', 'Haneesh Constructions', 'Anantha Projects', 'Gangothri',
+  'Rohas Ventures', 'e-Infra', 'Celestial', 'Navanaami', 'Promenade Villas', 'Vantage',
+  'The Twins by DSR', 'SkyMarq by DSR', 'Sridhaam', 'Brigade Gateway', 'Candeur Constructions', 'Manbhum',
+  'Nesta Developers', 'Tejase Developers', 'Avani', 'Identity', 'CSK Builders & Developers',
+  'Mirai Infracon',
 ]
 
 /** The full testimonial wall - every brochure review, condensed. `highlight: true` marks the lines pulled out large. */
