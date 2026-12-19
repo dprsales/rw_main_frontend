@@ -178,11 +178,9 @@ const BUYER_LINKS = [
 ]
 
 const OWNER_LINKS = [
-  { labelKey: 'nav.sellHub', to: '/sell', icon: 'market' },
+  /* One Sell page now (wireframe 06): its form covers sell and rent / lease, so resale and rent links are gone. */
   { labelKey: 'footer.listProperty', to: '/sell', icon: 'market' },
   { labelKey: 'nav.propertyEnquiry', to: '/enquire?want=sell', icon: 'market' },
-  { labelKey: 'nav.sellResale', to: '/sell/resale-villas-apartments', icon: 'projects' },
-  { labelKey: 'nav.sellRent', to: '/sell/rent-lease', icon: 'market' },
 ]
 
 const DEVELOPER_LINKS = [

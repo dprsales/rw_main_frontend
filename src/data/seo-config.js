@@ -191,6 +191,11 @@ export const ROUTE_SEO = {
     description:
       'Every luxury apartment project we represent in Puppalaguda and Manikonda, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
   },
+  '/projects': {
+    title: 'All Luxury Projects in Hyderabad: Villas and Apartments | Rajiv Williams',
+    description:
+      'Every luxury villa community and apartment project we represent in Hyderabad, live. Filter by area, BHK and status, then open floor plans, RERA details and photos.',
+  },
   '/buy/nri-property-investment-hyderabad': {
     title: 'NRI Property Investment in Hyderabad | Rajiv Williams',
     description:
@@ -552,6 +557,7 @@ export const ROUTE_H1 = {
   '/areas/manikonda-puppalguda/villas': 'Luxury villas in Puppalaguda and Manikonda, Hyderabad',
   '/areas/manikonda-puppalguda/apartments': 'Luxury apartments in Puppalaguda and Manikonda, Hyderabad',
   '/buy': 'Buy luxury property in Hyderabad',
+  '/projects': 'Every luxury project we represent in Hyderabad',
   '/buy/nri-property-investment-hyderabad': 'NRI property investment in Hyderabad',
   '/buy/luxury-villas-hyderabad': 'Luxury villas in Hyderabad',
   '/buy/luxury-apartments-hyderabad': 'Luxury apartments in Hyderabad',

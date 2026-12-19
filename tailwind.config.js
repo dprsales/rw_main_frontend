@@ -1,15 +1,17 @@
 /**
- * Tailwind is used ONLY by the property-listing module (src/listings).
+ * Tailwind is used by the property-listing module (src/listings) and the All projects page
+ * (src/pages/ProjectsIndex.jsx).
  *
  * - preflight is off so the existing Rajiv Williams pages keep their own reset
- * - content paths only scan listings files, so unused site pages do not mint utilities
+ * - content paths only scan the files listed below, so other site pages do not mint utilities
  * - important: true is required because global.css is unlayered (`* { padding: 0 }`)
  *   and would otherwise beat Tailwind's layered utilities (padding/grid/flex vanish)
  * - listing pages still wrap UI in `.sy-root` for the mini-reset and component classes
  */
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./src/listings/**/*.{js,jsx}'],
+  /* Listings module, plus Revamap pages built with Tailwind (test branch). */
+  content: ['./src/listings/**/*.{js,jsx}', './src/pages/ProjectsIndex.jsx'],
   important: true,
   corePlugins: { preflight: false },
   theme: {
@@ -26,6 +28,8 @@ export default {
       fontFamily: {
         sans: ["'Jost'", 'system-ui', '-apple-system', 'sans-serif'],
         serif: ["'Cormorant Garamond'", "'Times New Roman'", 'serif'],
+        poppins: ["'Poppins'", 'system-ui', '-apple-system', 'sans-serif'],
+        jost: ["'Jost'", 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
         card: '0 20px 50px rgba(0,0,0,.55)',

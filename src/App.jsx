@@ -50,6 +50,7 @@ import AreaSoonRoute from './pages/AreaSoonPage'
 import BuyTypePage, { BUY_PAGES } from './pages/BuyTypePage'
 import BuyHub from './pages/BuyHub'
 import NriPage from './pages/NriPage'
+import ProjectsIndex from './pages/ProjectsIndex'
 import { AREAS } from './data/areas'
 
 const ListPropertyPage = lazy(() => import('./listings/pages/ListPropertyPage'))
@@ -151,7 +152,7 @@ export default function App() {
           <Route path="/buy/plots-hyderabad" element={<SitemapHub />} />
           <Route path="/buy/new-launch-projects-hyderabad" element={<SitemapHub />} />
           <Route path="/buy/nri-property-investment-hyderabad" element={<NriPage />} />
-          <Route path="/projects" element={<SitemapHub />} />
+          <Route path="/projects" element={<ProjectsIndex />} />
           <Route path="/areas" element={<AreasIndex />} />
           <Route path="/areas/kokapet" element={<AreaPage area={AREAS.kokapet} />} />
           <Route path="/areas/financial-district-neopolis" element={<AreaPage area={AREAS['financial-district-neopolis']} />} />
