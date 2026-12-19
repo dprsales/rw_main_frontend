@@ -1,6 +1,9 @@
 import anantha from '../assets/site/LOGOS/anantha.svg'
+import brigadeGateway from '../assets/site/LOGOS/brigade-gateway.png'
+import msnOne from '../assets/site/LOGOS/msn-one.svg'
+import sridhaam from '../assets/site/LOGOS/sridhaam.png'
+import tribhuja from '../assets/site/LOGOS/tribhuja.png'
 import blueFin from '../assets/site/LOGOS/blue-fin.svg'
-import cascadesNeopolis from '../assets/site/LOGOS/cascades-neopolis.svg'
 import celestial from '../assets/site/LOGOS/celestial.svg'
 import eInfra from '../assets/site/LOGOS/e-infra.svg'
 import gangothri from '../assets/site/LOGOS/gangothri.svg'
@@ -31,10 +34,10 @@ import { ORGANISATIONS_WORKED } from './content'
 export const ORG_LOGOS = {
   'Vamsiram': vamsiram,
   'Vamsiram Homes': vamsiramHomes,
-  'The Cascades Neopolis': cascadesNeopolis,
   'The Trilight': trilight,
   'Sri Aditya': sriAditya,
   'Blue Fin Realty': blueFin,
+  'Tribhuja': tribhuja,
   'IRA': ira,
   'Zuari Infraworld': zuari,
   'Landmark Group': landmark,
@@ -56,6 +59,9 @@ export const ORG_LOGOS = {
   'The Twins by DSR': theTwins,
   'Trump Tower': trumpTower,
   'Vantage': vantage,
+  'MSN One': msnOne,
+  'Sridhaam': sridhaam,
+  'Brigade Gateway': brigadeGateway,
 }
 
 /** White-on-transparent artwork needs a dark tile. */
