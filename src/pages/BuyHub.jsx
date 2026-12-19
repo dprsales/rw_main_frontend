@@ -27,7 +27,6 @@ const TYPES = [
 const SOON = [
   { label: 'Plots and farm land', to: '/buy/plots-hyderabad' },
   { label: 'New launch projects', to: '/buy/new-launch-projects-hyderabad' },
-  { label: 'NRI buyers', to: '/buy/nri-property-investment-hyderabad' },
 ]
 
 const HELP = [
@@ -40,7 +39,7 @@ const FAQS = [
   { q: 'Which areas of Hyderabad are best for luxury homes?', a: 'Most luxury projects are on the west side: Kokapet, the Financial District and Neopolis, Narsingi, Tellapur and Gachibowli for apartments, and Gandipet, Mokila and Kollur for villas. Shamshabad and Tukkuguda suit buyers who want space near the airport. Each area guide lists every project we represent there.' },
   { q: 'Should I buy a villa or an apartment in Hyderabad?', a: 'Apartments put you closer to the office hubs, with clubhouses and security built in. Villas give you your own plot and more space, usually a little further out. Tell us how you live and we’ll show you both if you’re undecided.' },
   { q: 'Are there ready to move luxury homes in Hyderabad?', a: 'Yes, some projects already have their occupancy certificate. Use the status filter on the villa and apartment pages, or message us and we’ll tell you which homes are ready or closest to handover.' },
-  { q: 'Can you help if I am buying from abroad?', a: 'Yes. We can share project details, video walkthroughs and documents over WhatsApp and set up visits for family on your behalf. An NRI buying guide is coming soon.' },
+  { q: 'Can you help if I am buying from abroad?', a: 'Yes. We can share project details, video walkthroughs and documents over WhatsApp and set up visits for family on your behalf. Our NRI buyers page explains each step.' },
 ]
 
 function plural(n, w) {

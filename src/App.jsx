@@ -49,6 +49,7 @@ import AreasIndex from './pages/AreasIndex'
 import AreaSoonRoute from './pages/AreaSoonPage'
 import BuyTypePage, { BUY_PAGES } from './pages/BuyTypePage'
 import BuyHub from './pages/BuyHub'
+import NriPage from './pages/NriPage'
 import { AREAS } from './data/areas'
 
 const ListPropertyPage = lazy(() => import('./listings/pages/ListPropertyPage'))
@@ -143,7 +144,7 @@ export default function App() {
           <Route path="/buy/luxury-apartments-hyderabad" element={<BuyTypePage key="apartments" page={BUY_PAGES.apartments} />} />
           <Route path="/buy/plots-hyderabad" element={<SitemapHub />} />
           <Route path="/buy/new-launch-projects-hyderabad" element={<SitemapHub />} />
-          <Route path="/buy/nri-property-investment-hyderabad" element={<SitemapHub />} />
+          <Route path="/buy/nri-property-investment-hyderabad" element={<NriPage />} />
           <Route path="/projects" element={<SitemapHub />} />
           <Route path="/areas" element={<AreasIndex />} />
           <Route path="/areas/kokapet" element={<AreaPage area={AREAS.kokapet} />} />
@@ -204,6 +205,7 @@ export default function App() {
           {/* Canonical About page (former Portfolio). Old portfolio URLs redirect here. */}
           <Route path="/about" element={<Portfolio />} />
           <Route path="/articles" element={<Articles />} />
+          <Route path="/articles/why-nris-are-investing-in-hyderabad-real-estate-in-2025-unlock-high-returns-with-a-strong-dollar-advantage" element={<Navigate to="/buy/nri-property-investment-hyderabad" replace />} />
           <Route path="/articles/:slug" element={<Article />} />
           <Route path="/content-library" element={<ContentLibrary />} />
           <Route path="/gallery" element={<Gallery />} />
