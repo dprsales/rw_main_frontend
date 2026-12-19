@@ -60,13 +60,19 @@ const ListingDetailPage = lazy(() => import('./listings/pages/ListingDetailPage'
 
 function ListingsRedirect() {
   const { search } = useLocation()
-  return <Navigate to={{ pathname: '/listings', search, hash: '#listings' }} replace />
+  return <Navigate to={{ pathname: '/sell', search, hash: '#listings' }} replace />
 }
 
-/** Old /list-property URLs stay indexed; send them to /listings. */
+/** The owner listings page moved from /listings to /sell (wireframe 06). Keep the search and hash. */
+function ListingsToSell() {
+  const { search, hash } = useLocation()
+  return <Navigate to={{ pathname: '/sell', search, hash }} replace />
+}
+
+/** Old /list-property URLs stay indexed; send them to /sell (sub-pages to /listings/...). */
 function LegacyListPropertyRedirect() {
   const { pathname, search, hash } = useLocation()
-  const next = pathname.replace(/^\/list-property/, '/listings') || '/listings'
+  const next = pathname === '/list-property' ? '/sell' : pathname.replace(/^\/list-property/, '/listings')
   return <Navigate to={`${next}${search}${hash}`} replace />
 }
 
@@ -160,9 +166,9 @@ export default function App() {
           <Route path="/areas/tukkuguda" element={<AreaPage area={AREAS.tukkuguda} />} />
           <Route path="/areas/:slug" element={<AreaSoonRoute />} />
           <Route path="/areas/:slug/:kind" element={<AreaTypeRoute />} />
-          <Route path="/sell" element={<SitemapHub />} />
-          <Route path="/sell/resale-villas-apartments" element={<SitemapHub />} />
-          <Route path="/sell/rent-lease" element={<SitemapHub />} />
+          <Route path="/sell" element={<ListPropertyPage key="new" />} />
+          <Route path="/sell/resale-villas-apartments" element={<Navigate to="/sell" replace />} />
+          <Route path="/sell/rent-lease" element={<Navigate to="/sell" replace />} />
           <Route path="/developers" element={<SitemapHub />} />
           <Route path="/developers/sales-mandate" element={<Realty />} />
           <Route path="/developers/project-marketing" element={<BrandConsulting />} />
@@ -247,7 +253,7 @@ export default function App() {
           <Route path="/realty/projects/:slug" element={<Project />} />
 
           {/* Property listings: builders list, team approves by email, approved ones go live */}
-          <Route path="/listings" element={<ListPropertyPage key="new" />} />
+          <Route path="/listings" element={<ListingsToSell />} />
           <Route path="/listings/edit/:id" element={<ListPropertyPage key="edit" />} />
           <Route path="/listings/login" element={<LoginPage />} />
           <Route path="/login" element={<Navigate to="/listings/login" replace />} />

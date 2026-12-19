@@ -171,7 +171,7 @@ export default function ListPropertyPage() {
           <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(60% 55% at 85% 0%, rgba(195,155,83,0.14) 0%, rgba(11,10,9,0) 70%)' }} />
           <div id="list-form" className="relative mx-auto grid max-w-[1320px] scroll-mt-[var(--rw-header-h,76px)] grid-cols-1 gap-12 px-5 pb-12 pt-14 sm:px-10 lg:grid-cols-[1.1fr_0.9fr] lg:pt-20">
             <div>
-              <p className="eyebrow">RW Realty · Owner listings</p>
+              <nav className="eyebrow" aria-label="Breadcrumb"><Link to="/">Home</Link> <span aria-hidden>›</span> Sell your property</nav>
               <h1 className="mt-5 font-serif text-5xl font-normal leading-[1.02] text-ink sm:text-6xl lg:text-7xl">
                 Upload your property
                 <br />

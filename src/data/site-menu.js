@@ -54,7 +54,7 @@ export const SITE_MENU = [
     /* One item on the wireframe ("Sell your property"), so Sell is a plain link. */
     id: 'sell',
     key: 'nav.sell',
-    to: '/listings',
+    to: '/sell',
     paths: ['/sell', '/listings', '/list-property', '/realty/listings'],
   },
   {

@@ -34,15 +34,6 @@ export const HUBS = {
       { to: '/areas/tukkuguda', label: 'Tukkuguda' },
     ],
   },
-  '/sell': {
-    title: 'Sell or list your property',
-    lede: 'Owner listings, resale, and rent or lease paths with Team RW.',
-    links: [
-      { to: '/listings', label: 'Owner listings' },
-      { to: '/sell/resale-villas-apartments', label: 'Resale' },
-      { to: '/sell/rent-lease', label: 'Rent and lease' },
-    ],
-  },
   '/developers': {
     title: 'For developers',
     lede: 'Mandates, project marketing, consulting, training, and advisory.',
@@ -115,8 +106,6 @@ export const HUBS = {
   '/areas/manikonda-puppalguda': { title: 'Manikonda & Puppalguda', parent: '/areas' },
   '/areas/shamshabad': { title: 'Shamshabad', parent: '/areas' },
   '/areas/tukkuguda': { title: 'Tukkuguda', parent: '/areas' },
-  '/sell/resale-villas-apartments': { title: 'Resale villas and apartments', parent: '/sell' },
-  '/sell/rent-lease': { title: 'Rent and lease', parent: '/sell' },
   '/insights/hyderabad-luxury-market-report': {
     title: 'Hyderabad luxury market report',
     parent: '/insights',

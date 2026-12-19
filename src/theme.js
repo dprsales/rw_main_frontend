@@ -80,7 +80,7 @@ const LEGAL_LINKS = [
 ]
 
 const VENDOR_PARTNER_LINK = { label: 'Vendor Partner', to: '/vendorpartner', muted: true }
-const MARKET_LINK = { label: 'Owner listings', to: '/listings', muted: true }
+const MARKET_LINK = { label: 'Owner listings', to: '/sell', muted: true }
 
 /** The interior pages - Coaching, Consulting, Realty, Careers, Portfolio. */
 export const FOOTER_LINKS = [

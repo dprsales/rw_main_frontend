@@ -105,8 +105,8 @@ export const ROUTE_SEO = {
     description:
       'Browse verified apartments, villas and plots. Every listing is reviewed by the RW Realty team before it goes live.',
   },
-  '/listings': {
-    title: 'List Your Property Free in Hyderabad | RW Realty',
+  '/sell': {
+    title: 'Sell or Rent Your Property in Hyderabad, List Free | RW Realty',
     description:
       'Upload your Hyderabad property for free with RW Realty to sell or rent. We verify every listing and show it to serious buyers.',
   },
@@ -581,7 +581,7 @@ export const ROUTE_H1 = {
   '/faqs': 'The questions people ask first.',
   '/channelpartner': 'Sell luxury inventory with the people who move it.',
   '/vendorpartner': 'Tell us about your business.',
-  '/listings': 'Upload your property for free.',
+  '/sell': 'Upload your property for free.',
   '/privacy-policy': 'Privacy Policy',
   '/terms': 'Terms of Use',
   '/channelpartner/terms': 'Channel Partner Terms',
