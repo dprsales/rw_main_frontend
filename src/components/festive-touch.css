@@ -1,0 +1,74 @@
+/* Seasonal header touch (see FestiveTouch.jsx). Only rendered in the festive window. */
+
+/* Logo wrapper so the cap can sit on the monogram. */
+.rw-festive-logo { position: relative; display: inline-block; line-height: 0; }
+.rw-festive-cap {
+  position: absolute;
+  width: 46%;
+  top: -22%;
+  right: -10%;
+  transform: rotate(16deg);
+  transform-origin: 30% 80%;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .45));
+  pointer-events: none;
+}
+
+/* Greeting under the brand name. */
+.rw-festive-greeting {
+  display: block;
+  margin-top: 3px;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: .04em;
+  color: var(--copper, #c39b53);
+  white-space: nowrap;
+}
+
+/* Flakes live inside the header box only. */
+.rw-festive-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1; /* behind menu text, above the header fill */
+}
+.rw-festive-snow span {
+  position: absolute;
+  top: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f6e3b4 0%, #c39b53 70%, transparent 100%);
+  animation-name: rw-festive-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes rw-festive-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--rw-drift, 0px), var(--rw-fall, 140px), 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rw-festive-snow { display: none; }
+}
+
+/* Footer: its own layer so the snow sits above the fill and below the text. */
+.rw-footer.is-festive { isolation: isolate; overflow: hidden; }
+.rw-festive-baubles {
+  position: absolute;
+  top: 0;
+  right: clamp(16px, 4vw, 64px);
+  width: clamp(130px, 14vw, 200px);
+  height: auto;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45));
+}
+.rw-festive-bauble {
+  animation: rw-festive-sway 5.5s ease-in-out infinite alternate;
+}
+@keyframes rw-festive-sway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rw-festive-bauble { animation: none; }
+}
