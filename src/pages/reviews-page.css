@@ -1,18 +1,18 @@
 /* Reviews page (/reviews). Selectors start with .rw-pi main so they beat the site's base border reset.
 
    TYPE SCALE (one source for the whole page)
-   title   Jost 300   36 to 56   line 1.15   tracking -0.01em
-   h2      Jost 300   24 to 32   line 1.25   tracking -0.01em
+   title   Jost 300   34 to 56   line 1.15   tracking -0.01em
+   h2      Jost 400   24 to 30   line 1.25   tracking -0.01em
    name    Jost 300   20 to 24   line 1.30   tracking -0.01em   (gold when open and in the list)
    quote   Jost 300   18 to 20   line 1.55   tracking 0
-   lede    Poppins    15 to 17   line 1.60   tracking 0
+   lede    Poppins    16 to 18   line 1.60   tracking 0   max 650px, warm grey
    desig   Poppins 600  16 white     line 1.40   (designation)
    org     Poppins 400  15 grey      line 1.50   (organization)
    meta    Poppins    13         line 1.50   tracking 0
    SPACING  multiples of 8px only. ALIGNMENT  one left edge; person on the left third, text on the right two thirds. */
-.rw-pi main .rv-title { font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
-.rw-pi main .rv-h2 { font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
-.rw-pi main .rv-lede { font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.6; letter-spacing: 0; color: var(--faded); margin: 0; max-width: 58ch; }
+.rw-pi main .rv-title { font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: clamp(34px, 4.3vw, 56px); line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
+.rw-pi main .rv-h2 { font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 400; font-size: clamp(24px, 2.3vw, 30px); line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
+.rw-pi main .rv-lede { font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: clamp(16px, 1.35vw, 18px); line-height: 1.6; letter-spacing: 0; color: var(--rv-muted); margin: 0; max-width: 650px; }
 .rw-pi main .rv-quote { font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.55; letter-spacing: 0; color: var(--ink); margin: 0; max-width: 60ch; }
 .rw-pi main .rv-name { font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 500; font-size: 15px; line-height: 1.4; color: var(--ink); }
 .rw-pi main .rv-meta { font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 13px; line-height: 1.5; letter-spacing: 0; color: var(--faded); }
@@ -20,6 +20,12 @@
 .rw-pi main .rv-meta-co { color: var(--faded); font-weight: 400; }
 
 .rw-pi main { --rv-gold: #CBA85D; --rv-muted: #AAA69F; }
+
+/* Breadcrumb: small and muted; the current page is a little brighter. */
+.rw-pi main .rv-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 12px; line-height: 1.5; letter-spacing: 0.04em; text-transform: uppercase; color: var(--rv-muted); }
+.rw-pi main .rv-crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--rv-muted); text-decoration: none; transition: color .25s ease; }
+.rw-pi main .rv-crumbs a:hover { color: var(--rv-gold); }
+.rw-pi main .rv-crumbs [aria-current] { color: color-mix(in srgb, var(--ink) 88%, transparent); }
 
 /* Recommendation rows. md and up: the person (name, designation, organization) is one stack in the left third, the quote starts level
    with the name in the right two thirds. Phone: one column, person first, then the quote. */
