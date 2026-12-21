@@ -11,6 +11,7 @@ export const SITE_MENU = [
   {
     id: 'developers',
     key: 'nav.forDevelopers',
+    hub: { to: '/developers', key: 'mega.viewDevelopers' },
     paths: ['/developers', '/brandconsulting', '/socialmedia', '/channelpartner'],
     items: [
       { key: 'nav.mandate', to: '/developers/sales-mandate' },
@@ -24,6 +25,7 @@ export const SITE_MENU = [
   {
     id: 'buy',
     key: 'nav.buy',
+    hub: { to: '/buy', key: 'mega.viewBuy' },
     paths: ['/buy', '/projects'],
     items: [
       { key: 'nav.buyVillas', to: '/buy/luxury-villas-hyderabad' },

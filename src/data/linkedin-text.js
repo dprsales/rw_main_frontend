@@ -55,5 +55,17 @@ export const ON_LINKEDIN = [
   "Sateesh Kakarla",
   "Sherly Billa",
   "Shoban Babu",
-  "Sridhar Reddy Gudati"
+  "Sridhar Reddy Gudati",
+  "Samson Arthur",
+  "Jayasimha Reddy S",
+  "Vijay Prakash",
+  "Raghunath Kadri",
+  "Pranay Gandhi",
+  "Sandeep Sista",
+  "Kiran Kumar Reddy N",
+  "Ashok Rao",
+  "Surya Gedela",
+  "Ishika Agarwal",
+  "Rakesh Reddy Ch",
+  "Ravi Vydyula"
 ]

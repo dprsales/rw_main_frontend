@@ -76,6 +76,7 @@
 .rw-pi main .rv-desig,
 .rw-pi main .rv-org { display: block; font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 400; font-size: 13px; line-height: 1.45; color: var(--faded); }
 .rw-pi main .rv-desig { margin-top: 2px; }
+.rw-pi main .rv-org { color: var(--ink, #F2EFE9); font-weight: 500; }
 
 /* Avatar: person icon until a photo is added. Quiet, not illustrative. */
 .rw-pi main .rv-avatar { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 999px; border: 1px solid rgba(204, 170, 97, 0.4); background: rgba(204, 170, 97, 0.08); color: var(--rv-gold); font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 500; font-size: 13px; letter-spacing: .06em; }

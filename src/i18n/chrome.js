@@ -101,6 +101,7 @@ export const chrome = {
     'mega.company': 'Company',
     'mega.read': 'Read',
     'mega.viewBuy': 'All buying guides',
+    'mega.viewDevelopers': 'All developer services',
     'mega.viewAreas': 'All areas',
     'mega.viewSell': 'Sell with RW',
     'mega.viewDev': 'Developer hub',
