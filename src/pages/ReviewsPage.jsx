@@ -184,15 +184,15 @@ export default function ReviewsPage() {
         {/* 1. Hero: short and text-only, so the first review shows on the first screen */}
         <section>
           <div className={cx(tw.wrap, 'pt-3')}>
-            <nav aria-label="Breadcrumb" className="rv-crumbs">
-              <Link to="/" className={tw.focus}>Home</Link><span aria-hidden>›</span>
-              <Link to="/about" className={tw.focus}>About</Link><span aria-hidden>›</span>
-              <span aria-current="page">Reviews</span>
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-poppins text-[13px] text-[var(--faded)]">
+              <Link to="/" className={cx('inline-flex min-h-[44px] items-center rounded-sm text-[var(--faded)] no-underline hover:text-[var(--copper)]', tw.focus)}>Home</Link><span aria-hidden>›</span>
+              <Link to="/about" className={cx('inline-flex min-h-[44px] items-center rounded-sm text-[var(--faded)] no-underline hover:text-[var(--copper)]', tw.focus)}>About</Link><span aria-hidden>›</span>
+              <span aria-current="page" className="text-[var(--ink)]">Reviews</span>
             </nav>
 
             <h1 className="rv-title mt-4 md:mt-8">
               <span className="sr-only">{ROUTE_H1[ROUTE]}. </span>
-              <span aria-hidden>Trusted Voices. Genuine Experiences.</span>
+              <span aria-hidden>Trusted Voices. <span className="rv-hl">Genuine</span> Experiences.</span>
             </h1>
             <p className="rv-lede mt-4 md:mt-6">
               Authentic recommendations from industry leaders, professionals and colleagues who have worked with Rajiv Williams.

@@ -21,11 +21,8 @@
 
 .rw-pi main { --rv-gold: #CBA85D; --rv-muted: #AAA69F; }
 
-/* Breadcrumb: small and muted; the current page is a little brighter. */
-.rw-pi main .rv-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 12px; line-height: 1.5; letter-spacing: 0.04em; text-transform: uppercase; color: var(--rv-muted); }
-.rw-pi main .rv-crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--rv-muted); text-decoration: none; transition: color .25s ease; }
-.rw-pi main .rv-crumbs a:hover { color: var(--rv-gold); }
-.rw-pi main .rv-crumbs [aria-current] { color: color-mix(in srgb, var(--ink) 88%, transparent); }
+/* One word in the title picks up the gold. */
+.rw-pi main .rv-hl { color: var(--rv-gold); }
 
 /* Recommendation rows. md and up: the person (name, designation, organization) is one stack in the left third, the quote starts level
    with the name in the right two thirds. Phone: one column, person first, then the quote. */
