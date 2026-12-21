@@ -42,11 +42,6 @@ export const HUBS = {
       { to: '/faqs', label: 'Buyer and seller FAQs' },
     ],
   },
-  '/notes': {
-    title: "Rajiv's Notes",
-    lede: 'Mindset and personal writing, separate from property Insights.',
-    links: [{ to: '/articles', label: 'Browse articles for now' }],
-  },
   '/projects': {
     title: 'All projects',
     lede: 'Live Hyderabad projects. Open a project page, or browse by area.',

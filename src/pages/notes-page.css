@@ -1,0 +1,66 @@
+/* Rajiv's Notes (/notes). Reuses .rv-title / .rv-lede / .rv-h2 / .rv-hero-grid from reviews-page.css.
+   Selectors start with .rw-pi main so they beat the site's base resets.
+
+   TYPE SCALE
+   question  Poppins 600  19-22  line 1.35  white
+   lead      Jost 300     19-21  line 1.50  white, gold rule on the left (his opening line)
+   body      Poppins 400  16     line 1.70  warm grey
+   meta      Poppins 400  13     grey
+   No cards: notes are a reading list split by hairlines. Spacing on 4/8px steps. */
+
+.rw-pi main { --rn-hair: rgba(242, 239, 233, 0.08); }
+
+/* ---------- Hero ---------- */
+@media (min-width: 1024px) { .rw-pi main .rn-hero-grid { align-items: start; } }
+
+.rw-pi main .rn-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.rw-pi main .rn-topic { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid rgba(204, 170, 97, 0.3); border-radius: 999px; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 14px; font-weight: 500; line-height: 1.2; color: var(--ink); text-decoration: none; transition: border-color .25s ease, color .25s ease; }
+.rw-pi main .rn-topic:hover { border-color: var(--rv-gold); color: var(--rv-gold); }
+
+.rw-pi main .rn-letters { display: flex; flex-direction: column; }
+@media (min-width: 1024px) { .rw-pi main .rn-letters { padding-left: 40px; border-left: 1px solid var(--rv-edge); } }
+.rw-pi main .rn-letters-h { margin: 0 0 4px; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--rv-muted); }
+.rw-pi main .rn-letter { padding: 20px 0 6px; border-bottom: 1px solid var(--rn-hair); }
+.rw-pi main .rn-letter-name { margin: 0; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.rw-pi main .rn-letter-line { margin: 6px 0 0; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 15px; line-height: 1.6; color: var(--rv-muted); max-width: 44ch; }
+.rw-pi main .rn-letter-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-top: 4px; }
+.rw-pi main .rn-letter-readers { font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 13px; color: var(--faded); }
+.rw-pi main .rn-subscribe { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; border-radius: 4px; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 14px; font-weight: 500; color: var(--rv-gold); text-decoration: none; }
+.rw-pi main .rn-subscribe:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rw-pi main .rn-letters-note { margin: 16px 0 0; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 14px; line-height: 1.6; color: var(--faded); }
+.rw-pi main .rn-inline { color: var(--rv-gold); text-decoration: underline; text-decoration-color: rgba(204, 170, 97, 0.45); text-underline-offset: 4px; border-radius: 2px; }
+.rw-pi main .rn-inline:hover { text-decoration-color: var(--rv-gold); }
+
+/* ---------- Topics ---------- */
+.rw-pi main .rn-body { padding-top: 40px; }
+@media (min-width: 768px) { .rw-pi main .rn-body { padding-top: 64px; } }
+
+.rw-pi main .rn-topic-sec { display: grid; gap: 16px; padding: 40px 0 8px; border-top: 1px solid var(--rv-edge); scroll-margin-top: calc(var(--rw-header-h, 76px) + 16px); }
+@media (min-width: 1024px) {
+  .rw-pi main .rn-topic-sec { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; padding-top: 56px; }
+  .rw-pi main .rn-side { position: sticky; top: calc(var(--rw-header-h, 76px) + 32px); align-self: start; }
+}
+.rw-pi main .rn-side-line { margin: 10px 0 0; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 15px; line-height: 1.6; color: var(--rv-muted); max-width: 34ch; }
+
+/* ---------- One note ---------- */
+.rw-pi main .rn-notes { min-width: 0; max-width: 720px; }
+.rw-pi main .rn-note { padding: 28px 0 20px; border-bottom: 1px solid var(--rn-hair); scroll-margin-top: calc(var(--rw-header-h, 76px) + 16px); }
+.rw-pi main .rn-note:first-child { padding-top: 8px; }
+.rw-pi main .rn-note:last-child { border-bottom: 0; }
+@media (min-width: 768px) { .rw-pi main .rn-note { padding: 36px 0 24px; } }
+
+.rw-pi main .rn-q { margin: 0; font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 600; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.35; letter-spacing: -0.005em; color: var(--ink); }
+.rw-pi main .rn-lead { margin: 14px 0 0; padding-left: 16px; border-left: 2px solid var(--rv-gold); font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: clamp(19px, 1.5vw, 21px); line-height: 1.5; color: var(--ink); }
+.rw-pi main .rn-p { margin: 14px 0 0; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 16px; line-height: 1.7; color: var(--rv-muted); max-width: 65ch; }
+.rw-pi main .rn-list { margin: 14px 0 0; padding: 0; list-style: none; max-width: 65ch; }
+.rw-pi main .rn-list li { position: relative; padding-left: 22px; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 16px; line-height: 1.7; color: var(--rv-muted); }
+.rw-pi main .rn-list li + li { margin-top: 6px; }
+.rw-pi main .rn-list li::before { content: ''; position: absolute; left: 2px; top: 0.85em; width: 10px; height: 1px; background: var(--rv-gold); }
+
+.rw-pi main .rn-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 10px; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 13px; color: var(--faded); }
+.rw-pi main .rn-src { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; border-radius: 4px; color: var(--faded); text-decoration: none; transition: color .25s ease; }
+.rw-pi main .rn-src:hover { color: var(--rv-gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-pi main .rn-topic, .rw-pi main .rn-src { transition: none; }
+}
