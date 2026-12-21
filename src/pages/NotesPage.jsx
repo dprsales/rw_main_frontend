@@ -4,12 +4,20 @@
  * Short notes in Rajiv Williams' own words, taken from his LinkedIn posts, grouped by who they
  * help: buyers, site visits, sales teams, developers. Each note is a question (our heading),
  * his opening line, a few lines of his text and a link to the original post.
- * The two newsletters sit in the hero so readers can subscribe; their long essays stay on /articles.
+ *
+ * Layout reads like a journal, not a card grid:
+ * 1. Hero: title, one line, his signature and the latest note on the left; his portrait on the right.
+ * 2. A sticky contents bar: plain topic tabs, the one you are reading underlined in gold, "Open all".
+ * 3. Each topic: its name, then entries with the date in the margin. An entry shows the question and
+ *    his opening line; a tap opens the rest. /notes#note-id opens that entry.
+ *    Closed text uses hidden="until-found", so find-in-page reaches it and opens the entry.
+ * 4. His two newsletters, then the booking close.
  *
  * Every note is in the page and in FAQ structured data, so search and AI tools can quote it.
  */
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Link2, Plus, Share2 } from 'lucide-react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import Seo from '../components/Seo'
@@ -20,6 +28,8 @@ import { ALL_NOTES, NEWSLETTERS, NOTE_TOPICS } from '../data/notes'
 import { ROUTE_H1 } from '../data/seo-config'
 import { FOOTER_LINKS } from '../theme'
 import { WhatsAppIcon, whatsappHref } from './AreaPage'
+import portrait from '../assets/site/portrait-rajiv.webp'
+import signature from '../assets/site/gold2.png'
 import './area-page.css'
 import './projects-index.css'
 import './reviews-page.css'
@@ -35,8 +45,12 @@ const tw = {
 const cx = (...a) => a.filter(Boolean).join(' ')
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-const dateLabel = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}` }
+const parts = (iso) => { const [y, m, d] = iso.split('-').map(Number); return { d, m: MONTHS[m - 1], y } }
+const dateLabel = (iso) => { const p = parts(iso); return `${p.d} ${p.m} ${p.y}` }
 const plain = (block) => (typeof block === 'string' ? block : block.list.join(' '))
+
+const NOTE_IDS = new Set(ALL_NOTES.map((n) => n.id))
+const LATEST = [...ALL_NOTES].sort((a, b) => b.date.localeCompare(a.date))[0]
 
 /** FAQ structured data: one question per note, answered by Rajiv Williams. Built once. */
 const JSON_LD = {
@@ -70,24 +84,149 @@ function Body({ blocks }) {
   )
 }
 
-function Note({ n }) {
+/** Closed panels use hidden="until-found" (React 18 cannot pass that value, so set it here). */
+function usePanel(ref, open, onFound) {
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (open) el.removeAttribute('hidden')
+    else el.setAttribute('hidden', 'until-found')
+  }, [ref, open])
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    el.addEventListener('beforematch', onFound)
+    return () => el.removeEventListener('beforematch', onFound)
+  }, [ref, onFound])
+}
+
+function Note({ n, open, onToggle, onShare, canShare }) {
+  const panelRef = useRef(null)
+  const panelId = `${n.id}-panel`
+  const found = useCallback(() => onToggle(n.id, true), [n.id, onToggle])
+  usePanel(panelRef, open, found)
+  const p = parts(n.date)
+
   return (
-    <article id={n.id} className="rn-note" aria-labelledby={`${n.id}-q`}>
-      <h3 id={`${n.id}-q`} className="rn-q">{n.q}</h3>
-      <p className="rn-lead">{n.lead}</p>
-      <Body blocks={n.body} />
-      <footer className="rn-meta">
-        <time dateTime={n.date}>{dateLabel(n.date)}</time>
-        <a href={n.post} target="_blank" rel="noopener noreferrer" className={cx('rn-src', tw.focus)} aria-label={`Read "${n.q}" on LinkedIn (opens in a new tab)`}>
-          Original post on LinkedIn <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden />
-        </a>
-      </footer>
+    <article id={n.id} className={cx('rn-note', open && 'is-open')}>
+      <time dateTime={n.date} className="rn-date">
+        <span className="rn-date-d">{p.d}</span>
+        <span className="rn-date-m">{p.m}</span>
+      </time>
+      <div className="rn-entry">
+        <div className="rn-head">
+          <h3 className="rn-q">
+            <button type="button" aria-expanded={open} aria-controls={panelId} onClick={() => onToggle(n.id)} className={cx('rn-q-btn', tw.focus)}>
+              {n.q}
+            </button>
+          </h3>
+          <p className="rn-lead">{n.lead}</p>
+          <span className="rn-icon" aria-hidden><Plus size={18} strokeWidth={1.5} /></span>
+        </div>
+        <div ref={panelRef} id={panelId} className="rn-panel">
+          <Body blocks={n.body} />
+          <footer className="rn-meta">
+            <span className="sr-only">Posted {dateLabel(n.date)}. </span>
+            <a href={n.post} target="_blank" rel="noopener noreferrer" className={cx('rn-act', tw.focus)} aria-label={`Read "${n.q}" on LinkedIn (opens in a new tab)`}>
+              Original post on LinkedIn <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden />
+            </a>
+            <button type="button" onClick={() => onShare(n)} className={cx('rn-act', tw.focus)} aria-label={`${canShare ? 'Share' : 'Copy a link to'} "${n.q}"`}>
+              {canShare ? <Share2 size={14} strokeWidth={1.75} aria-hidden /> : <Link2 size={14} strokeWidth={1.75} aria-hidden />}
+              {canShare ? 'Share' : 'Copy link'}
+            </button>
+          </footer>
+        </div>
+      </div>
     </article>
   )
 }
 
+/** The topic being read: the section crossing a band in the upper part of the screen. */
+function useActiveTopic() {
+  const [active, setActive] = useState(NOTE_TOPICS[0].id)
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return undefined
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) }),
+      { rootMargin: '-28% 0px -62% 0px' },
+    )
+    NOTE_TOPICS.forEach((t) => { const el = document.getElementById(t.id); if (el) io.observe(el) })
+    return () => io.disconnect()
+  }, [])
+  return active
+}
+
 export default function NotesPage() {
   const wa = whatsappHref("Hi Team RW, I read Rajiv's Notes on your website and would like to talk to Rajiv Williams.")
+  const tabsRef = useRef(null)
+  const active = useActiveTopic()
+  const [open, setOpen] = useState(() => new Set())
+  const [status, setStatus] = useState('')
+  const [toast, setToast] = useState('')
+  const [canShare, setCanShare] = useState(false)
+  const allOpen = open.size === ALL_NOTES.length
+
+  useEffect(() => {
+    setCanShare(typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches)
+  }, [])
+
+  const toggle = useCallback((id, force) => {
+    setOpen((prev) => {
+      const next = new Set(prev)
+      const want = force ?? !next.has(id)
+      if (want) next.add(id)
+      else next.delete(id)
+      return next
+    })
+  }, [])
+
+  const toggleAll = () => {
+    setOpen(allOpen ? new Set() : new Set(NOTE_IDS))
+    setStatus(allOpen ? 'All notes closed.' : 'All notes open.')
+  }
+
+  // A link to /notes#note-id opens that note and brings it into view.
+  useEffect(() => {
+    const openFromHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1))
+      if (!NOTE_IDS.has(id)) return
+      toggle(id, true)
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }))
+    }
+    openFromHash()
+    window.addEventListener('hashchange', openFromHash)
+    return () => window.removeEventListener('hashchange', openFromHash)
+  }, [toggle])
+
+  // On phones the tabs scroll sideways: keep the current one in view.
+  useEffect(() => {
+    const row = tabsRef.current
+    const tab = row?.querySelector(`[data-topic="${active}"]`)
+    if (!row || !tab || row.scrollWidth <= row.clientWidth) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    row.scrollTo({ left: tab.offsetLeft - 20, behavior: reduced ? 'auto' : 'smooth' })
+  }, [active])
+
+  useEffect(() => {
+    if (!toast) return undefined
+    const t = window.setTimeout(() => setToast(''), 2400)
+    return () => window.clearTimeout(t)
+  }, [toast])
+
+  const share = async (n) => {
+    const url = `${window.location.origin}${ROUTE}#${n.id}`
+    if (canShare) {
+      try { await navigator.share({ title: n.q, text: `${n.q} (Rajiv Williams)`, url }) } catch { /* sheet closed */ }
+      return
+    }
+    try {
+      await navigator.clipboard.writeText(url)
+      setStatus('Link copied.')
+      setToast('Link copied')
+    } catch {
+      setStatus(`Copy this link: ${url}`)
+    }
+  }
 
   return (
     <div className="rw-area rw-pi font-poppins">
@@ -95,7 +234,7 @@ export default function NotesPage() {
       <Header />
 
       <main>
-        {/* 1. Hero: what the notes are, left; his two newsletters to subscribe to, right */}
+        {/* 1. Hero: what this is, in his hand; his portrait on the right (desktop) */}
         <section className="rv-hero">
           <div className={cx(tw.wrap, 'pt-3')}>
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-poppins text-[13px] text-[var(--faded)]">
@@ -103,60 +242,88 @@ export default function NotesPage() {
               <span aria-current="page" className="text-[var(--ink)]">Rajiv&apos;s Notes</span>
             </nav>
 
-            <div className="rv-hero-grid rn-hero-grid">
-              <div>
-                <h1 className="rv-title">
+            <div className="rn-hero">
+              <div className="rn-hero-text">
+                <h1 className="rv-title rn-title">
                   <span className="sr-only">{ROUTE_H1[ROUTE]}. </span>
                   <span aria-hidden>Rajiv&apos;s Notes</span>
                 </h1>
-                <p className="rv-lede rv-hero-lede">
-                  Short notes on luxury buyers, site visits and leading sales teams, in Rajiv Williams&apos; own words. Each one answers a question we hear from buyers, sales heads and developers.
+                <p className="rv-lede rn-hero-lede">
+                  Short answers to the questions buyers, sales heads and developers ask Rajiv most, in his own words.
                 </p>
-                <nav aria-label="Topics" className="rn-topics">
-                  {NOTE_TOPICS.map((t) => (
-                    <a key={t.id} href={`#${t.id}`} className={cx('rn-topic', tw.focus)}>{t.title}</a>
-                  ))}
-                </nav>
+                <img src={signature} alt="Signed, Rajiv Williams" width="461" height="169" className="rn-sign" />
+                <a href={`#${LATEST.id}`} className={cx('rn-latest', tw.focus)}>
+                  <span className="rn-latest-k">Latest note</span>
+                  <span className="rn-latest-q">{LATEST.q}</span>
+                </a>
               </div>
-
-              <aside aria-labelledby="rn-nl-h" className="rn-letters">
-                <h2 id="rn-nl-h" className="rn-letters-h">He also writes two newsletters on LinkedIn</h2>
-                {NEWSLETTERS.map((nl) => (
-                  <div key={nl.name} className="rn-letter">
-                    <p className="rn-letter-name">{nl.name}</p>
-                    <p className="rn-letter-line">{nl.line}</p>
-                    <div className="rn-letter-foot">
-                      <span className="rn-letter-readers">{nl.readers}</span>
-                      <a href={nl.href} target="_blank" rel="noopener noreferrer" className={cx('rn-subscribe', tw.focus)} aria-label={`Subscribe to ${nl.name} on LinkedIn (opens in a new tab)`}>
-                        Subscribe <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden />
-                      </a>
-                    </div>
-                  </div>
-                ))}
-                <p className="rn-letters-note">
-                  Past editions are on <Link to="/articles" className={cx('rn-inline', tw.focus)}>Articles</Link>.
-                </p>
-              </aside>
+              <figure className="rn-portrait">
+                <img src={portrait} alt="Rajiv Williams" width="677" height="713" fetchpriority="high" />
+              </figure>
             </div>
           </div>
         </section>
 
-        {/* 2. Notes, one section per topic. Topic name stays in view while you read its notes. */}
+        {/* 2. Contents bar: stays under the header while you read */}
+        <div className="rn-bar">
+          <div className={cx(tw.wrap, 'rn-bar-in')}>
+            <nav aria-label="Topics" className="rn-tabs" ref={tabsRef}>
+              {NOTE_TOPICS.map((t) => (
+                <a key={t.id} href={`#${t.id}`} data-topic={t.id} aria-current={active === t.id ? 'true' : undefined} className={cx('rn-tab', tw.focus)}>
+                  {t.title}
+                </a>
+              ))}
+            </nav>
+            <button type="button" onClick={toggleAll} aria-pressed={allOpen} className={cx('rn-all', tw.focus)}>
+              {allOpen ? 'Close all' : 'Open all'}
+            </button>
+          </div>
+        </div>
+        <p className="sr-only" role="status" aria-live="polite">{status}</p>
+        {toast && <div className="rn-toast" aria-hidden>{toast}</div>}
+
+        {/* 3. The notes */}
         <div className={cx(tw.wrap, 'rn-body')}>
           {NOTE_TOPICS.map((t) => (
-            <section key={t.id} id={t.id} aria-labelledby={`${t.id}-h`} className="rn-topic-sec">
-              <div className="rn-side">
-                <h2 id={`${t.id}-h`} className="rv-h2">{t.title}</h2>
-                <p className="rn-side-line">{t.line}</p>
-              </div>
+            <section key={t.id} id={t.id} aria-labelledby={`${t.id}-h`} className="rn-topic">
+              <header className="rn-topic-head">
+                <h2 id={`${t.id}-h`} className="rn-topic-title">{t.title}</h2>
+                <p className="rn-topic-line">{t.line}</p>
+              </header>
               <div className="rn-notes">
-                {t.notes.map((n) => <Note key={n.id} n={n} />)}
+                {t.notes.map((n) => <Note key={n.id} n={n} open={open.has(n.id)} onToggle={toggle} onShare={share} canShare={canShare} />)}
               </div>
             </section>
           ))}
         </div>
 
-        {/* 3. Closing CTA: same booking flow as the header, WhatsApp as the second way in */}
+        {/* 4. Newsletters: after reading, the next step is to follow him */}
+        <section aria-labelledby="rn-nl-h" className="rn-letters-band">
+          <div className={cx(tw.wrap, 'rn-letters-grid')}>
+            <div>
+              <h2 id="rn-nl-h" className="rv-h2">Two newsletters on LinkedIn</h2>
+              <p className="rn-letters-lede">
+                New notes start there. Past editions are on <Link to="/articles" className={cx('rn-inline', tw.focus)}>Articles</Link>.
+              </p>
+            </div>
+            <ul className="rn-letters">
+              {NEWSLETTERS.map((nl) => (
+                <li key={nl.name} className="rn-letter">
+                  <p className="rn-letter-name">{nl.name}</p>
+                  <p className="rn-letter-line">{nl.line}</p>
+                  <div className="rn-letter-foot">
+                    <span className="rn-letter-readers">{nl.readers}</span>
+                    <a href={nl.href} target="_blank" rel="noopener noreferrer" className={cx('rn-subscribe', tw.focus)} aria-label={`Subscribe to ${nl.name} on LinkedIn (opens in a new tab)`}>
+                      Subscribe <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden />
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* 5. Closing CTA: same booking flow as the header, WhatsApp as the second way in */}
         <section className="rw-area-cta mt-14 md:mt-20">
           <div className="rw-area-wrap rw-area-cta-inner">
             <h2 className="rw-area-h2">Want to talk through your project or team?</h2>
