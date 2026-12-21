@@ -34,18 +34,6 @@ export const HUBS = {
       { to: '/areas/tukkuguda', label: 'Tukkuguda' },
     ],
   },
-  '/developers': {
-    title: 'For developers',
-    lede: 'Mandates, project marketing, consulting, training, and advisory.',
-    links: [
-      { to: '/developers/sales-mandate', label: 'Sales mandate' },
-      { to: '/developers/project-marketing', label: 'Branding & Marketing' },
-      { to: '/developers/sales-consulting', label: 'Sales consulting' },
-      { to: '/developers/sales-training', label: 'Sales Coaching' },
-      { to: '/developers/case-studies', label: 'Case studies' },
-      { to: '/channelpartner', label: 'Channel partners' },
-    ],
-  },
   '/insights': {
     title: 'Insights',
     lede: 'Property posts, market notes, and buyer and seller FAQs.',

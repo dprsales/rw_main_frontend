@@ -51,6 +51,7 @@ import BuyHub from './pages/BuyHub'
 import NriPage from './pages/NriPage'
 import ProjectsIndex from './pages/ProjectsIndex'
 import ReviewsPage from './pages/ReviewsPage'
+import DevelopersPage from './pages/DevelopersPage'
 import { AREAS } from './data/areas'
 
 const ListPropertyPage = lazy(() => import('./listings/pages/ListPropertyPage'))
@@ -170,7 +171,7 @@ export default function App() {
           <Route path="/sell" element={<ListPropertyPage key="new" />} />
           <Route path="/sell/resale-villas-apartments" element={<Navigate to="/sell" replace />} />
           <Route path="/sell/rent-lease" element={<Navigate to="/sell" replace />} />
-          <Route path="/developers" element={<SitemapHub />} />
+          <Route path="/developers" element={<DevelopersPage />} />
           <Route path="/developers/sales-mandate" element={<Realty />} />
           <Route path="/developers/project-marketing" element={<BrandConsulting />} />
           <Route path="/developers/sales-consulting" element={<Consulting />} />

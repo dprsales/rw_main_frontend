@@ -191,6 +191,11 @@ export const ROUTE_SEO = {
     description:
       'Every luxury villa community and apartment project we represent in Hyderabad, live. Filter by area, BHK and status, then open floor plans, RERA details and photos.',
   },
+  '/developers': {
+    title: 'For Developers: Sales Mandate, Marketing and Sales Consulting in Hyderabad | Rajiv Williams',
+    description:
+      'Hyderabad developers work with Team Rajiv Williams to sell whole projects, launch with a strong brand, lift site-visit closures, coach sales teams and bring in channel partners.',
+  },
   '/reviews': {
     title: 'Reviews: What Hyderabad Real Estate Leaders Say | Rajiv Williams',
     description:
@@ -558,6 +563,7 @@ export const ROUTE_H1 = {
   '/buy': 'Buy luxury property in Hyderabad',
   '/projects': 'Every luxury project we represent in Hyderabad',
   '/reviews': 'Reviews of Rajiv Williams from Hyderabad real estate leaders',
+  '/developers': 'Real estate sales services for Hyderabad developers',
   '/buy/nri-property-investment-hyderabad': 'NRI property investment in Hyderabad',
   '/buy/luxury-villas-hyderabad': 'Luxury villas in Hyderabad',
   '/buy/luxury-apartments-hyderabad': 'Luxury apartments in Hyderabad',
