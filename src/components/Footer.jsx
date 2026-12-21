@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import Wordmark from './Wordmark'
+import { FooterFestive, useFestive } from './FestiveTouch'
 import { BookButton } from './BookingModal'
 import { useLang } from '../i18n/LangProvider'
 import { FOOTER_LABEL_KEYS } from '../i18n/chrome'
@@ -254,11 +255,13 @@ function FooterNavList({ items, t }) {
  */
 export default function Footer({ links = [], chip = false }) {
   const { t } = useLang()
+  const festive = useFestive()
   const labelOf = (label) => (FOOTER_LABEL_KEYS[label] ? t(FOOTER_LABEL_KEYS[label]) : label)
   const back = links.find((link) => typeof link.label === 'string' && link.label.trim().startsWith('←') && link.to)
 
   return (
-    <footer className={`rw-footer${chip ? ' is-chip' : ''}`}>
+    <footer className={`rw-footer${chip ? ' is-chip' : ''}${festive ? ' is-festive' : ''}`}>
+      {festive && <FooterFestive />}
       <div className="rw-pad rw-footer-inner">
         {back && (
           <div className="rw-footer-back">
