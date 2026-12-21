@@ -35,48 +35,53 @@
 }
 
 /* ---------- 2. Contents bar ---------- */
-.rw-pi main .rn-bar { position: sticky; top: var(--rw-header-h, 76px); z-index: 20; margin-top: 56px; background: var(--bg); border-bottom: 1px solid var(--rv-edge); }
+.rw-pi main .rn-bar { position: sticky; top: var(--rw-header-h, 76px); z-index: 20; margin-top: 56px; background: var(--bg); }
 @media (min-width: 900px) { .rw-pi main .rn-bar { margin-top: 72px; } }
-.rw-pi main .rn-bar-in { display: flex; align-items: stretch; gap: 16px; }
+/* The bar's line sits inside the content width, like every other line on the page. */
+.rw-pi main .rn-bar-in { display: flex; align-items: stretch; gap: 16px; border-bottom: 1px solid var(--rv-edge); }
 .rw-pi main .rn-tabs { display: flex; gap: 28px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .rw-pi main .rn-tabs::-webkit-scrollbar { display: none; }
-.rw-pi main .rn-tab { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 56px; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 14px; white-space: nowrap; color: var(--faded); text-decoration: none; transition: color .2s ease; }
+.rw-pi main .rn-tab { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 56px; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: pointer; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 14px; white-space: nowrap; color: var(--faded); text-decoration: none; transition: color .2s ease; }
 .rw-pi main .rn-tab::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--rv-gold); transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1); }
 .rw-pi main .rn-tab:hover { color: var(--ink); }
-.rw-pi main .rn-tab[aria-current="true"] { color: var(--ink); }
-.rw-pi main .rn-tab[aria-current="true"]::after { transform: scaleX(1); }
-.rw-pi main .rn-all { flex: 0 0 auto; align-self: center; min-height: 44px; padding: 0 0 0 16px; border: 0; border-left: 1px solid var(--rv-edge); background: transparent; cursor: pointer; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 14px; color: var(--rv-gold); white-space: nowrap; border-radius: 0; }
+.rw-pi main .rn-tab[aria-selected="true"] { color: var(--ink); }
+.rw-pi main .rn-tab[aria-selected="true"]::after { transform: scaleX(1); }
+.rw-pi main .rn-all { flex: 0 0 auto; align-self: center; min-height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 14px; color: var(--rv-gold); white-space: nowrap; border-radius: 0; }
 .rw-pi main .rn-all:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Phones: tabs scroll sideways; soft edges show there is more, "Open all" keeps its own space. */
+@media (max-width: 899px) {
+  .rw-pi main .rn-tabs { padding-right: 24px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+  .rw-pi main .rn-tabs.is-scrolled { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent); }
+}
 @media (max-width: 599px) { .rw-pi main .rn-tabs { gap: 22px; } .rw-pi main .rn-tab, .rw-pi main .rn-all { font-size: 13px; } }
 
 .rn-toast { position: fixed; left: 50%; bottom: 28px; z-index: 90; transform: translateX(-50%); padding: 10px 18px; border: 1px solid rgba(204, 170, 97, 0.45); border-radius: 12px; background: #15130F; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 14px; color: var(--ink); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); animation: rn-in .25s ease both; }
 
-/* ---------- 3. Topics ---------- */
-.rw-pi main .rn-body { padding-top: 8px; }
-.rw-pi main .rn-topic { padding: 56px 0 8px; scroll-margin-top: var(--rn-offset); }
-@media (min-width: 900px) { .rw-pi main .rn-topic { padding-top: 80px; } }
-.rw-pi main .rn-topic-head { max-width: 640px; margin-bottom: 20px; }
-@media (min-width: 900px) { .rw-pi main .rn-topic-head { margin-left: 120px; margin-bottom: 28px; } }
-.rw-pi main .rn-topic-title { margin: 0; font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: clamp(28px, 2.8vw, 36px); line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
-.rw-pi main .rn-topic-line { margin: 8px 0 0; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 15px; line-height: 1.6; color: var(--rv-muted); }
+/* ---------- 3. Topics: one at a time under the tabs ---------- */
+.rw-pi main .rn-body { padding-top: 32px; min-height: 60vh; scroll-margin-top: var(--rn-offset); }
+@media (min-width: 900px) { .rw-pi main .rn-body { padding-top: 48px; } }
+.rw-pi main .rn-topic { padding-bottom: 8px; }
+/* Restarts each time a hidden panel is shown, so a tab switch fades the new notes in. */
+.rw-pi main .rn-topic:not([hidden]) { animation: rn-in .3s cubic-bezier(0.16, 1, 0.3, 1) both; }
+/* The tab names the topic, so the panel opens with its one line, aligned with the questions. */
+.rw-pi main .rn-topic-line { margin: 0 0 20px; max-width: 62ch; font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.45; color: var(--rv-muted); }
+@media (min-width: 900px) { .rw-pi main .rn-topic-line { margin-bottom: 24px; } }
 
 /* ---------- One entry: date in the margin, then the question ---------- */
-.rw-pi main .rn-notes { max-width: 900px; }
+/* Rows run the full content width, so their lines match the bar; the text keeps a reading width
+   and the + sits under "Open all". */
+.rw-pi main .rn-notes { max-width: none; }
 .rw-pi main .rn-note { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 24px 0; border-top: 1px solid var(--rn-hair); scroll-margin-top: calc(var(--rn-offset) + 12px); transition: background-color 1.2s ease; }
-@media (min-width: 900px) { .rw-pi main .rn-note { grid-template-columns: 96px minmax(0, 1fr); gap: 0 24px; padding: 30px 0; } }
+@media (min-width: 900px) { .rw-pi main .rn-note { padding: 30px 0; } }
 .rw-pi main .rn-note:target { background: rgba(204, 170, 97, 0.05); }
 
-/* Phones: the date sits small above the question, so the text keeps the full width.
-   Desktop: it moves into the margin as a large day over the month. */
-.rw-pi main .rn-date { display: flex; align-items: baseline; gap: 6px; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 12px; line-height: 1; color: var(--faded); }
+/* One left edge for everything: the date sits small above its question on every screen size. */
+.rw-pi main .rn-date { display: flex; align-items: baseline; gap: 6px; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 13px; line-height: 1; color: var(--faded); }
 .rw-pi main .rn-date-d { color: var(--rv-muted); }
-@media (min-width: 900px) {
-  .rw-pi main .rn-date { flex-direction: column; align-items: flex-end; gap: 4px; padding-top: 2px; }
-  .rw-pi main .rn-date-d { font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: 26px; color: var(--ink); }
-}
 
 /* The whole head is one tap target: the button's ::after covers question, lead and icon. */
-.rw-pi main .rn-head { position: relative; padding-right: 40px; }
+.rw-pi main .rn-head { position: relative; padding-right: 56px; }
+.rw-pi main .rn-q { max-width: 30em; }
 .rw-pi main .rn-q { margin: 0; font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 400; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.3; letter-spacing: -0.005em; color: var(--ink); }
 .rw-pi main .rn-q-btn { display: inline; padding: 0; border: 0; background: transparent; cursor: pointer; text-align: left; font: inherit; color: inherit; border-radius: 4px; transition: color .2s ease; }
 .rw-pi main .rn-q-btn::after { content: ''; position: absolute; inset: -8px 0; }
@@ -84,7 +89,7 @@
 .rw-pi main .rn-lead { margin: 8px 0 0; max-width: 62ch; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: clamp(15px, 1.2vw, 16px); line-height: 1.6; color: var(--rv-muted); }
 .rw-pi main .rn-note.is-open .rn-lead { color: var(--ink); }
 
-.rw-pi main .rn-icon { position: absolute; top: 2px; right: 0; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; color: var(--rv-gold); transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1), background-color .2s ease; pointer-events: none; }
+.rw-pi main .rn-icon { position: absolute; top: 2px; right: -7px; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; color: var(--rv-gold); transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1), background-color .2s ease; pointer-events: none; }
 .rw-pi main .rn-head:hover .rn-icon { background: rgba(204, 170, 97, 0.1); }
 .rw-pi main .rn-note.is-open .rn-icon { transform: rotate(45deg); }
 
@@ -103,8 +108,8 @@
 @keyframes rn-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
 /* ---------- 4. Newsletters ---------- */
-.rw-pi main .rn-letters-band { margin-top: 72px; padding: 56px 0 8px; border-top: 1px solid var(--rv-edge); }
-.rw-pi main .rn-letters-grid { display: grid; gap: 28px; }
+.rw-pi main .rn-letters-band { margin-top: 72px; padding-bottom: 8px; }
+.rw-pi main .rn-letters-grid { display: grid; gap: 28px; padding-top: 56px; border-top: 1px solid var(--rv-edge); }
 @media (min-width: 900px) { .rw-pi main .rn-letters-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; } }
 .rw-pi main .rn-letters-lede { margin: 12px 0 0; max-width: 36ch; font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 16px; line-height: 1.6; color: var(--rv-muted); }
 .rw-pi main .rn-inline { color: var(--rv-gold); text-decoration: underline; text-decoration-color: rgba(204, 170, 97, 0.45); text-underline-offset: 4px; border-radius: 2px; }
@@ -121,5 +126,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .rw-pi main .rn-tab::after, .rw-pi main .rn-icon, .rw-pi main .rn-q-btn, .rw-pi main .rn-act, .rw-pi main .rn-note, .rw-pi main .rn-latest-q { transition: none; }
-  .rw-pi main .rn-note.is-open .rn-panel, .rn-toast { animation: none; }
+  .rw-pi main .rn-note.is-open .rn-panel, .rw-pi main .rn-topic:not([hidden]), .rn-toast { animation: none; }
 }
+
+/* End of a topic: carry on to the next one instead of scrolling back up */
+.rw-pi main .rn-next { display: grid; justify-items: start; gap: 6px; width: 100%; margin-top: 8px; padding: 28px 0 8px; border: 0; border-top: 1px solid var(--rn-hair); background: transparent; cursor: pointer; text-align: left; border-radius: 0; }
+.rw-pi main .rn-next-k { font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 13px; color: var(--faded); }
+.rw-pi main .rn-next-t { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: clamp(22px, 2vw, 28px); line-height: 1.25; color: var(--ink); transition: color .2s ease; }
+.rw-pi main .rn-next-t svg { color: var(--rv-gold); transition: transform .25s cubic-bezier(0.16, 1, 0.3, 1); }
+.rw-pi main .rn-next:hover .rn-next-t { color: var(--rv-gold); }
+.rw-pi main .rn-next:hover .rn-next-t svg { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .rw-pi main .rn-next-t, .rw-pi main .rn-next-t svg { transition: none; } }

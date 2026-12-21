@@ -7,17 +7,19 @@
  *
  * Layout reads like a journal, not a card grid:
  * 1. Hero: title, one line, his signature and the latest note on the left; his portrait on the right.
- * 2. A sticky contents bar: plain topic tabs, the one you are reading underlined in gold, "Open all".
- * 3. Each topic: its name, then entries with the date in the margin. An entry shows the question and
- *    his opening line; a tap opens the rest. /notes#note-id opens that entry.
- *    Closed text uses hidden="until-found", so find-in-page reaches it and opens the entry.
+ * 2. Sticky topic tabs. A tab swaps the notes below in place (one topic at a time) and brings you
+ *    back to the top of that topic; arrow keys move between tabs. "Open all" works on the open tab.
+ * 3. Entries with the date in the margin. An entry shows the question and his opening line; a tap
+ *    opens the rest. /notes#note-id selects its tab and opens it; /notes#topic-id selects a tab.
+ *    Hidden topics and closed entries use hidden="until-found": search engines and find-in-page still
+ *    reach every word, and a find match switches to its tab and opens its entry.
  * 4. His two newsletters, then the booking close.
  *
  * Every note is in the page and in FAQ structured data, so search and AI tools can quote it.
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Link2, Plus, Share2 } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Link2, Plus, Share2 } from 'lucide-react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import Seo from '../components/Seo'
@@ -50,6 +52,10 @@ const dateLabel = (iso) => { const p = parts(iso); return `${p.d} ${p.m} ${p.y}`
 const plain = (block) => (typeof block === 'string' ? block : block.list.join(' '))
 
 const NOTE_IDS = new Set(ALL_NOTES.map((n) => n.id))
+const TOPIC_OF = Object.fromEntries(ALL_NOTES.map((n) => [n.id, n.topic]))
+const TOPIC_IDS = NOTE_TOPICS.map((t) => t.id)
+/** Newest first inside each topic, like a journal: the dates sit in the margin, so order shows. */
+const byDate = (notes) => [...notes].sort((a, b) => b.date.localeCompare(a.date))
 const LATEST = [...ALL_NOTES].sort((a, b) => b.date.localeCompare(a.date))[0]
 
 /** FAQ structured data: one question per note, answered by Rajiv Williams. Built once. */
@@ -141,30 +147,39 @@ function Note({ n, open, onToggle, onShare, canShare }) {
   )
 }
 
-/** The topic being read: the section crossing a band in the upper part of the screen. */
-function useActiveTopic() {
-  const [active, setActive] = useState(NOTE_TOPICS[0].id)
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return undefined
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) }),
-      { rootMargin: '-28% 0px -62% 0px' },
-    )
-    NOTE_TOPICS.forEach((t) => { const el = document.getElementById(t.id); if (el) io.observe(el) })
-    return () => io.disconnect()
-  }, [])
-  return active
+/** One topic's notes. Hidden (until found) when its tab is not selected. */
+function TopicPanel({ t, next, selected, onFound, onNext, children }) {
+  const ref = useRef(null)
+  const found = useCallback(() => onFound(t.id), [t.id, onFound])
+  usePanel(ref, selected, found)
+  return (
+    <section ref={ref} id={t.id} role="tabpanel" aria-labelledby={`tab-${t.id}`} className="rn-topic">
+      <h2 className="sr-only">{t.title}</h2>
+      <p className="rn-topic-line">{t.line}</p>
+      <div className="rn-notes">{children}</div>
+      {next && (
+        <button type="button" onClick={() => onNext(next.id)} className={cx('rn-next', tw.focus)}>
+          <span className="rn-next-k">Next topic</span>
+          <span className="rn-next-t">{next.title} <ArrowRight size={18} strokeWidth={1.5} aria-hidden /></span>
+        </button>
+      )}
+    </section>
+  )
 }
 
 export default function NotesPage() {
   const wa = whatsappHref("Hi Team RW, I read Rajiv's Notes on your website and would like to talk to Rajiv Williams.")
   const tabsRef = useRef(null)
-  const active = useActiveTopic()
+  const barRef = useRef(null)
+  const bodyRef = useRef(null)
+  const [active, setActive] = useState(TOPIC_IDS[0])
+  const [tabsScrolled, setTabsScrolled] = useState(false)
   const [open, setOpen] = useState(() => new Set())
   const [status, setStatus] = useState('')
   const [toast, setToast] = useState('')
   const [canShare, setCanShare] = useState(false)
-  const allOpen = open.size === ALL_NOTES.length
+  const activeNotes = NOTE_TOPICS.find((t) => t.id === active).notes
+  const allOpen = activeNotes.every((n) => open.has(n.id))
 
   useEffect(() => {
     setCanShare(typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches)
@@ -181,22 +196,56 @@ export default function NotesPage() {
   }, [])
 
   const toggleAll = () => {
-    setOpen(allOpen ? new Set() : new Set(NOTE_IDS))
-    setStatus(allOpen ? 'All notes closed.' : 'All notes open.')
+    setOpen((prev) => {
+      const next = new Set(prev)
+      activeNotes.forEach((n) => (allOpen ? next.delete(n.id) : next.add(n.id)))
+      return next
+    })
+    setStatus(allOpen ? 'Notes in this topic closed.' : 'Notes in this topic open.')
   }
+
+  /** If the reader is below the top of the notes, bring them back to it (just under the sticky bar). */
+  const toTopOfNotes = useCallback(() => {
+    requestAnimationFrame(() => {
+      const body = bodyRef.current
+      const bar = barRef.current
+      if (!body || !bar) return
+      const target = body.getBoundingClientRect().top + window.scrollY - bar.getBoundingClientRect().height - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rw-header-h')) || 76)
+      if (window.scrollY > target + 1) window.scrollTo({ top: target, behavior: 'auto' })
+    })
+  }, [])
+
+  const selectTab = useCallback((id, { scroll = true, focus = false } = {}) => {
+    setActive(id)
+    if (scroll) toTopOfNotes()
+    if (focus) requestAnimationFrame(() => document.getElementById(`tab-${id}`)?.focus())
+  }, [toTopOfNotes])
+
+  const onTabKey = (e) => {
+    const i = TOPIC_IDS.indexOf(active)
+    const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: TOPIC_IDS.length - 1 }[e.key]
+    if (to === undefined) return
+    e.preventDefault()
+    selectTab(TOPIC_IDS[(to + TOPIC_IDS.length) % TOPIC_IDS.length], { focus: true })
+  }
+
+  // A find-in-page match inside a hidden topic: show that topic, leave the scroll to the browser.
+  const foundTopic = useCallback((id) => setActive(id), [])
 
   // A link to /notes#note-id opens that note and brings it into view.
   useEffect(() => {
     const openFromHash = () => {
       const id = decodeURIComponent(window.location.hash.slice(1))
+      if (TOPIC_IDS.includes(id)) { selectTab(id); return }
       if (!NOTE_IDS.has(id)) return
+      setActive(TOPIC_OF[id])
       toggle(id, true)
-      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }))
+      requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' })))
     }
     openFromHash()
     window.addEventListener('hashchange', openFromHash)
     return () => window.removeEventListener('hashchange', openFromHash)
-  }, [toggle])
+  }, [toggle, selectTab])
 
   // On phones the tabs scroll sideways: keep the current one in view.
   useEffect(() => {
@@ -204,7 +253,7 @@ export default function NotesPage() {
     const tab = row?.querySelector(`[data-topic="${active}"]`)
     if (!row || !tab || row.scrollWidth <= row.clientWidth) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    row.scrollTo({ left: tab.offsetLeft - 20, behavior: reduced ? 'auto' : 'smooth' })
+    row.scrollTo({ left: Math.max(0, tab.offsetLeft - row.offsetLeft - 16), behavior: reduced ? 'auto' : 'smooth' })
   }, [active])
 
   useEffect(() => {
@@ -265,41 +314,49 @@ export default function NotesPage() {
         </section>
 
         {/* 2. Contents bar: stays under the header while you read */}
-        <div className="rn-bar">
-          <div className={cx(tw.wrap, 'rn-bar-in')}>
-            <nav aria-label="Topics" className="rn-tabs" ref={tabsRef}>
+        <div className="rn-bar" ref={barRef}>
+          <div className={tw.wrap}>
+           <div className="rn-bar-in">
+            <div role="tablist" aria-label="Topics" className={cx('rn-tabs', tabsScrolled && 'is-scrolled')} ref={tabsRef} onKeyDown={onTabKey} onScroll={(e) => setTabsScrolled(e.currentTarget.scrollLeft > 4)}>
               {NOTE_TOPICS.map((t) => (
-                <a key={t.id} href={`#${t.id}`} data-topic={t.id} aria-current={active === t.id ? 'true' : undefined} className={cx('rn-tab', tw.focus)}>
+                <button
+                  key={t.id}
+                  id={`tab-${t.id}`}
+                  type="button"
+                  role="tab"
+                  data-topic={t.id}
+                  aria-selected={active === t.id}
+                  aria-controls={t.id}
+                  tabIndex={active === t.id ? 0 : -1}
+                  onClick={() => selectTab(t.id)}
+                  className={cx('rn-tab', tw.focus)}
+                >
                   {t.title}
-                </a>
+                </button>
               ))}
-            </nav>
+            </div>
             <button type="button" onClick={toggleAll} aria-pressed={allOpen} className={cx('rn-all', tw.focus)}>
               {allOpen ? 'Close all' : 'Open all'}
             </button>
+           </div>
           </div>
         </div>
         <p className="sr-only" role="status" aria-live="polite">{status}</p>
         {toast && <div className="rn-toast" aria-hidden>{toast}</div>}
 
-        {/* 3. The notes */}
-        <div className={cx(tw.wrap, 'rn-body')}>
-          {NOTE_TOPICS.map((t) => (
-            <section key={t.id} id={t.id} aria-labelledby={`${t.id}-h`} className="rn-topic">
-              <header className="rn-topic-head">
-                <h2 id={`${t.id}-h`} className="rn-topic-title">{t.title}</h2>
-                <p className="rn-topic-line">{t.line}</p>
-              </header>
-              <div className="rn-notes">
-                {t.notes.map((n) => <Note key={n.id} n={n} open={open.has(n.id)} onToggle={toggle} onShare={share} canShare={canShare} />)}
-              </div>
-            </section>
+        {/* 3. The notes: one topic at a time */}
+        <div ref={bodyRef} className={cx(tw.wrap, 'rn-body')}>
+          {NOTE_TOPICS.map((t, i) => (
+            <TopicPanel key={t.id} t={t} next={NOTE_TOPICS[i + 1]} selected={active === t.id} onFound={foundTopic} onNext={(id) => selectTab(id, { focus: true })}>
+              {byDate(t.notes).map((n) => <Note key={n.id} n={n} open={open.has(n.id)} onToggle={toggle} onShare={share} canShare={canShare} />)}
+            </TopicPanel>
           ))}
         </div>
 
         {/* 4. Newsletters: after reading, the next step is to follow him */}
         <section aria-labelledby="rn-nl-h" className="rn-letters-band">
-          <div className={cx(tw.wrap, 'rn-letters-grid')}>
+          <div className={tw.wrap}>
+           <div className="rn-letters-grid">
             <div>
               <h2 id="rn-nl-h" className="rv-h2">Two newsletters on LinkedIn</h2>
               <p className="rn-letters-lede">
@@ -320,6 +377,7 @@ export default function NotesPage() {
                 </li>
               ))}
             </ul>
+           </div>
           </div>
         </section>
 
