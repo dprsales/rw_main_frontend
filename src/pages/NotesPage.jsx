@@ -30,6 +30,7 @@ import { ALL_NOTES, NEWSLETTERS, NOTE_TOPICS } from '../data/notes'
 import { ROUTE_H1 } from '../data/seo-config'
 import { FOOTER_LINKS } from '../theme'
 import { WhatsAppIcon, whatsappHref } from './AreaPage'
+import { LinkedInGlyph } from './ReviewsPage'
 import portrait from '../assets/site/portrait-rajiv.webp'
 import signature from '../assets/site/gold2.png'
 import './area-page.css'
@@ -49,6 +50,11 @@ const cx = (...a) => a.filter(Boolean).join(' ')
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const parts = (iso) => { const [y, m, d] = iso.split('-').map(Number); return { d, m: MONTHS[m - 1], y } }
 const dateLabel = (iso) => { const p = parts(iso); return `${p.d} ${p.m} ${p.y}` }
+/** WhatsApp with the question and this note's link ready to send (no number: the reader picks a chat). */
+const waShare = (n) => {
+  const origin = typeof window === 'undefined' ? SITE : window.location.origin
+  return `https://wa.me/?text=${encodeURIComponent(`${n.q} (Rajiv Williams)\n${origin}${ROUTE}#${n.id}`)}`
+}
 const plain = (block) => (typeof block === 'string' ? block : block.list.join(' '))
 
 const NOTE_IDS = new Set(ALL_NOTES.map((n) => n.id))
@@ -134,10 +140,15 @@ function Note({ n, open, onToggle, onShare, canShare }) {
           <footer className="rn-meta">
             <span className="sr-only">Posted {dateLabel(n.date)}. </span>
             <a href={n.post} target="_blank" rel="noopener noreferrer" className={cx('rn-act', tw.focus)} aria-label={`Read "${n.q}" on LinkedIn (opens in a new tab)`}>
+              <span className="rn-ico rn-ico-li"><LinkedInGlyph /></span>
               Original post on LinkedIn <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden />
             </a>
+            <a href={waShare(n)} target="_blank" rel="noopener noreferrer" className={cx('rn-act', tw.focus)} aria-label={`Share "${n.q}" on WhatsApp (opens WhatsApp)`}>
+              <span className="rn-ico rn-ico-wa"><WhatsAppIcon /></span>
+              WhatsApp
+            </a>
             <button type="button" onClick={() => onShare(n)} className={cx('rn-act', tw.focus)} aria-label={`${canShare ? 'Share' : 'Copy a link to'} "${n.q}"`}>
-              {canShare ? <Share2 size={14} strokeWidth={1.75} aria-hidden /> : <Link2 size={14} strokeWidth={1.75} aria-hidden />}
+              <span className="rn-ico rn-ico-share">{canShare ? <Share2 strokeWidth={1.75} aria-hidden /> : <Link2 strokeWidth={1.75} aria-hidden />}</span>
               {canShare ? 'Share' : 'Copy link'}
             </button>
           </footer>
