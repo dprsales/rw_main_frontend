@@ -494,6 +494,11 @@ export default function Home() {
           <Reveal delay={60}>
             <VoicesStrip t={t} />
             </Reveal>
+          <div style={{ marginTop: 28 }}>
+            <Link to="/reviews" className="rw-inline-cta" style={{ ...ctaInline, color: '#F2EFE9' }}>
+              {t('home.words.all')}
+            </Link>
+          </div>
         </div>
       </section>
 

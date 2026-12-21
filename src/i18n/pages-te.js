@@ -65,6 +65,7 @@ export const te = {
  'home.words.title.a': 'పరిశ్రమ ',
  'home.words.title.b': 'స్వరాలు.',
  'home.voices.aria': 'రాజీవ్ విలియమ్స్ గురించి క్లయింట్ స్వరాలు',
+ 'home.words.all': 'అన్ని సిఫార్సులు చదవండి',
  'home.videos.eyebrow': 'ఫ్లోర్‌పై',
  'home.videos.title.a': 'క్లయింట్ ',
  'home.videos.title.b': 'టెస్టిమోనియల్స్.',

@@ -9,6 +9,7 @@
  * only, never reworded. No stars, ratings or dates (LinkedIn recommendations have none).
  * A person icon stands in for photos; add a `photo` URL in data/reviews.js once a person says yes.
  * Every quote stays in the page for search engines; "Show more" only reveals the rest.
+ * Structured data: one Review per quote, about Rajiv Williams, with no rating (there is none).
  */
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -21,7 +22,7 @@ import CtaButton from '../components/CtaButton'
 import { ctaCopper } from '../styles'
 import { FEATURED, LINKEDIN_PROFILE, REVIEWS } from '../data/reviews'
 import { ON_LINKEDIN } from '../data/linkedin-text'
-import { ROUTE_H1 } from '../data/seo-config'
+import { ROUTE_H1, SITE } from '../data/seo-config'
 import { FOOTER_LINKS } from '../theme'
 import { WhatsAppIcon, whatsappHref } from './AreaPage'
 import './area-page.css'
@@ -41,14 +42,49 @@ const GAP = 24
 const ALL = [FEATURED, ...REVIEWS.filter((r) => r.name !== FEATURED.name)]
 const STACK = ALL.slice(0, 5)
 
+/** Brochure names come in capitals; show every name the same way. */
+const properName = (n) => (n === n.toUpperCase() ? n.toLowerCase().replace(/(^|[\s.(-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()) : n)
+
+/** What search engines read: the breadcrumb, and every quote as a Review of Rajiv Williams. */
+const JSON_LD = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'About', item: `${SITE.url}/about` },
+      { '@type': 'ListItem', position: 3, name: 'Reviews', item: `${SITE.url}${ROUTE}` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Recommendations for Rajiv Williams',
+    numberOfItems: ALL.length,
+    itemListElement: ALL.map((r, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'Review',
+        reviewBody: r.text,
+        itemReviewed: { '@type': 'Person', name: 'Rajiv Williams', url: `${SITE.url}/about`, sameAs: [LINKEDIN_PROFILE] },
+        author: {
+          '@type': 'Person',
+          name: properName(r.name),
+          ...(r.role && { jobTitle: r.role }),
+          ...(r.company && { worksFor: { '@type': 'Organization', name: r.company } }),
+        },
+      },
+    })),
+  },
+]
+
 const tw = {
   wrap: 'mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10',
   focus: 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--copper)]',
 }
 const cx = (...a) => a.filter(Boolean).join(' ')
 
-/** Brochure names come in capitals; show every name the same way. */
-const properName = (n) => (n === n.toUpperCase() ? n.toLowerCase().replace(/(^|[\s.(-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()) : n)
 
 /** Real photo when one is on file, otherwise a plain person icon. */
 function Avatar({ r, size = 44 }) {
@@ -145,7 +181,7 @@ export default function ReviewsPage() {
 
   return (
     <div className="rw-area rw-pi font-poppins">
-      <Seo route={ROUTE} />
+      <Seo route={ROUTE} jsonLd={JSON_LD} />
       <Header />
 
       <main>
