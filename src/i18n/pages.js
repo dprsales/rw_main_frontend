@@ -78,6 +78,7 @@ export const pages = {
     'home.words.title.a': 'Industry ',
     'home.words.title.b': 'voices.',
     'home.voices.aria': 'Client voices about Rajiv Williams',
+    'home.words.all': 'Read all recommendations',
     'home.videos.eyebrow': 'ON THE FLOOR',
     'home.videos.title.a': 'Client ',
     'home.videos.title.b': 'testimonials.',
