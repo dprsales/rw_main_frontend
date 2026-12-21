@@ -21,6 +21,7 @@
 .rw-pi-sheet-in { animation: rw-pi-sheet .32s cubic-bezier(.16,1,.3,1) both; }
 @keyframes rw-pi-sheet { from { transform: translateY(100%); } }
 .rw-pi-nudge { animation: rw-pi-nudge 2.4s ease-in-out infinite; }
+@keyframes rw-rv-fade { from { opacity: 0; } }
 @keyframes rw-pi-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 
 /* Search inputs: drop the browser's own clear button styling clash. */

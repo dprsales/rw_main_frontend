@@ -11,7 +11,7 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   /* Listings module, plus Revamap pages built with Tailwind (test branch). */
-  content: ['./src/listings/**/*.{js,jsx}', './src/pages/ProjectsIndex.jsx'],
+  content: ['./src/listings/**/*.{js,jsx}', './src/pages/ProjectsIndex.jsx', './src/pages/ReviewsPage.jsx'],
   important: true,
   corePlugins: { preflight: false },
   theme: {

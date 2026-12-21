@@ -119,7 +119,7 @@
 .rw-area-cta .rw-area-lede { margin-inline: auto; }
 .rw-area-cta .rw-area-actions { justify-content: center; }
 .rw-area-nri { margin: 28px 0 0; font-size: 14px; color: var(--faded); }
-.rw-area-nri a { color: var(--copper); text-decoration: none; }
+.rw-area-nri a { color: var(--copper); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (max-width: 900px) {
   .rw-area-hero-grid { grid-template-columns: 1fr; }

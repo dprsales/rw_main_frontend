@@ -72,14 +72,6 @@ export const HUBS = {
     lede: 'Dedicated team page is next. Meet us on About for now.',
     links: [{ to: '/about', label: 'About Rajiv Williams' }],
   },
-  '/reviews': {
-    title: 'Client reviews',
-    lede: 'Master review list is coming. Reach out if you need references meanwhile.',
-    links: [
-      { to: '/about', label: 'About' },
-      { to: '/contact', label: 'Contact' },
-    ],
-  },
   '/developers/case-studies': {
     title: 'Case studies',
     lede: 'Anonymised absorption stories will land here once approved.',

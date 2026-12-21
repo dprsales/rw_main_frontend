@@ -10,7 +10,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Link, useLocation } from 'react-router-dom'
 import gsap from 'gsap'
 import {
-  ArrowRight, BedDouble, ChevronDown, ChevronLeft, ChevronRight, Heart, MapPin, Ruler, Search, SlidersHorizontal, X,
+  ArrowRight, BedDouble, ChevronDown, ChevronLeft, ChevronRight, Heart, MapPin, Pause, Play, Ruler, Search, SlidersHorizontal, X,
 } from 'lucide-react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
@@ -73,7 +73,7 @@ const tw = {
   ink: 'text-[var(--ink)]',
   faded: 'text-[var(--faded)]',
   seg: 'inline-flex rounded-full border border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_55%,transparent)] p-1 backdrop-blur-md',
-  segBtn: 'min-h-[40px] rounded-full border-0 px-4 font-poppins text-[14px] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--copper)] cursor-pointer',
+  segBtn: 'min-h-[44px] rounded-full border-0 px-4 font-poppins text-[14px] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--copper)] cursor-pointer',
   segOn: 'bg-[var(--copper)] text-[var(--bg)] font-medium',
   segOff: 'bg-transparent text-[var(--faded)] hover:text-[var(--ink)]',
   ctl: 'inline-flex min-h-[44px] appearance-none items-center gap-2 whitespace-nowrap rounded-full border px-4 font-poppins text-[14px] text-[var(--ink)] transition-colors duration-200 hover:border-[color-mix(in_srgb,var(--copper)_60%,var(--line))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--copper)] cursor-pointer',
@@ -171,7 +171,7 @@ function Featured({ items }) {
           <img key={cur.slug} src={cur.image} alt="" decoding="async" className="rw-pi-fade absolute inset-0 h-full w-full max-w-none object-cover" />
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className={cx(tw.eyebrow, 'hidden whitespace-nowrap sm:block')}>Featured project</span>
+          <span className="hidden whitespace-nowrap font-poppins text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--copper)] sm:block">Featured project</span>
           <span className="truncate font-jost text-[18px] font-normal leading-tight text-[var(--ink)] sm:text-[22px]">{cur.title}</span>
           <span className="flex items-center gap-2 truncate font-poppins text-[13px] text-[var(--faded)]">
             <MapPin size={14} aria-hidden className="shrink-0 text-[var(--copper)]" /> {area ? area.name : cur.location}
@@ -207,12 +207,12 @@ function ProjectCard({ p, n, saved, onSave }) {
           <img src={p.image} alt={`${p.title}, ${p.location}`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full max-w-none object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]" />
           <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[color-mix(in_srgb,var(--bg)_92%,transparent)] via-[color-mix(in_srgb,var(--bg)_20%,transparent)] via-40% to-transparent" />
           <span className="absolute left-4 top-4 flex flex-wrap gap-1.5 pr-14">
-            {p.newLaunch && <span className="rounded-full bg-[var(--copper)] px-3 py-1 font-poppins text-[11px] font-medium text-[var(--bg)]">New launch</span>}
-            {p.ready && <span className="rounded-full bg-[var(--copper)] px-3 py-1 font-poppins text-[11px] font-medium text-[var(--bg)]">Ready to move</span>}
-            {p.type && <span className="rounded-full border border-[color-mix(in_srgb,var(--ink)_16%,transparent)] bg-[color-mix(in_srgb,var(--bg)_60%,transparent)] px-3 py-1 font-poppins text-[11px] text-[var(--ink)] backdrop-blur-md">{p.type === 'Villas' ? 'Villa' : 'Apartment'}</span>}
+            {p.newLaunch && <span className="rounded-full bg-[var(--copper)] px-3 py-1 font-poppins text-[12px] font-medium text-[var(--bg)]">New launch</span>}
+            {p.ready && <span className="rounded-full bg-[var(--copper)] px-3 py-1 font-poppins text-[12px] font-medium text-[var(--bg)]">Ready to move</span>}
+            {p.type && <span className="rounded-full border border-[color-mix(in_srgb,var(--ink)_16%,transparent)] bg-[color-mix(in_srgb,var(--bg)_60%,transparent)] px-3 py-1 font-poppins text-[12px] text-[var(--ink)] backdrop-blur-md">{p.type === 'Villas' ? 'Villa' : 'Apartment'}</span>}
           </span>
           <span className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 px-5 pb-4">
-            <span className={cx(tw.eyebrow, 'flex items-center gap-1.5')}><MapPin size={13} aria-hidden /> {area ? area.name : p.location}</span>
+            <span className="flex items-center gap-1.5 font-poppins text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--copper)]"><MapPin size={14} aria-hidden /> {area ? area.name : p.location}</span>
             <span className="font-poppins text-[20px] font-medium leading-snug text-[var(--ink)]">{p.title}</span>
           </span>
         </span>
@@ -279,7 +279,7 @@ function ChoiceGroup({ label, options, value, onPick }) {
             type="button"
             aria-pressed={value === v}
             onClick={() => onPick(value === v ? '' : v)}
-            className={cx('inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-4 font-poppins text-[13px] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--copper)] cursor-pointer',
+            className={cx('inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 font-poppins text-[13px] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--copper)] cursor-pointer',
               value === v ? 'border-[var(--copper)] bg-[color-mix(in_srgb,var(--copper)_16%,transparent)] text-[var(--ink)]' : 'border-[var(--line)] bg-transparent text-[var(--ink)] hover:border-[color-mix(in_srgb,var(--copper)_60%,var(--line))]')}
           >
             {l}{n != null && <span className="text-[var(--copper)]">{n}</span>}
@@ -300,6 +300,31 @@ export default function ProjectsIndex() {
   const [onlySaved, setOnlySaved] = useState(false)
   const [shown, setShown] = useState(PAGE)
   const heroRef = useRef(null)
+  const videoRef = useRef(null)
+  /* Phones, Save-Data and reduced motion get the still poster; the video is for wider screens only. */
+  const [showVideo] = useState(() => typeof window !== 'undefined' && !stillMotion()
+    && window.matchMedia?.('(min-width: 768px)').matches && !navigator.connection?.saveData)
+  const [paused, setPaused] = useState(false)
+  const pausedRef = useRef(false)
+  const toggleVideo = () => {
+    const v = videoRef.current
+    if (!v) return
+    const next = !pausedRef.current
+    pausedRef.current = next
+    setPaused(next)
+    if (next) v.pause(); else v.play().catch(() => {})
+  }
+  /* Pause while the hero is off screen; resume on return unless the visitor paused it. */
+  useEffect(() => {
+    const v = videoRef.current
+    if (!showVideo || !v || !('IntersectionObserver' in window)) return undefined
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) v.pause()
+      else if (!pausedRef.current) v.play().catch(() => {})
+    }, { threshold: 0.05 })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [showVideo])
   const wa = whatsappHref('Hi, I am looking at your projects in Hyderabad and would like a shortlist.')
 
   const stats = useMemo(() => ({
@@ -411,7 +436,7 @@ export default function ProjectsIndex() {
     <label className={cx('flex min-h-[48px] items-center gap-3 rounded-full border border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_55%,transparent)] px-4 text-[var(--faded)] backdrop-blur-md transition-colors focus-within:border-[var(--copper)]', extra)}>
       <Search size={18} aria-hidden className="shrink-0" />
       <span className="sr-only">Search projects</span>
-      <input type="search" placeholder={placeholder} value={f.filters.q} onChange={(e) => f.setFilter('q', e.target.value)} className="w-full min-w-0 border-0 bg-transparent font-poppins text-[14px] text-[var(--ink)] outline-none placeholder:text-[var(--faded)]" />
+      <input type="search" placeholder={placeholder} value={f.filters.q} onChange={(e) => f.setFilter('q', e.target.value)} className="min-h-[44px] w-full min-w-0 self-stretch border-0 bg-transparent font-poppins text-[14px] text-[var(--ink)] outline-none placeholder:text-[var(--faded)]" />
     </label>
   )
 
@@ -424,10 +449,9 @@ export default function ProjectsIndex() {
         {/* Hero: image as canvas, text in the lower left, search and the villa or apartment choice built in */}
         <section ref={heroRef} className="relative isolate overflow-hidden">
           <div aria-hidden className="absolute inset-0 -z-10">
-            {stillMotion() ? (
-              <img src={HH_HERO_POSTER} alt="" decoding="async" className="absolute inset-0 h-full w-full max-w-none object-cover" />
-            ) : (
+            {showVideo ? (
               <video
+                ref={videoRef}
                 className="absolute inset-0 h-full w-full max-w-none object-cover"
                 src={HH_HERO_VIDEO}
                 poster={HH_HERO_POSTER}
@@ -437,44 +461,55 @@ export default function ProjectsIndex() {
                 playsInline
                 preload="metadata"
               />
+            ) : (
+              <img src={HH_HERO_POSTER} alt="" decoding="async" className="absolute inset-0 h-full w-full max-w-none object-cover" />
             )}
             <span className="absolute inset-0 bg-[linear-gradient(90deg,var(--bg)_0%,color-mix(in_srgb,var(--bg)_88%,transparent)_38%,color-mix(in_srgb,var(--bg)_30%,transparent)_75%,color-mix(in_srgb,var(--bg)_45%,transparent)_100%)]" />
             <span className="absolute inset-0 bg-[linear-gradient(0deg,var(--bg)_0%,transparent_40%)]" />
             <span className="absolute inset-0 bg-[color-mix(in_srgb,var(--bg)_62%,transparent)] md:hidden" />
           </div>
 
-          <div className={cx(tw.wrap, 'flex flex-col pb-12 pt-6')}>
+          {showVideo && (
+            <button
+              type="button"
+              onClick={toggleVideo}
+              aria-label={paused ? 'Play background video' : 'Pause background video'}
+              className={cx(tw.round, 'absolute right-5 top-3 z-10 bg-[color-mix(in_srgb,var(--bg)_55%,transparent)] backdrop-blur-md sm:right-8 lg:right-10')}
+            >
+              {paused ? <Play size={16} aria-hidden /> : <Pause size={16} aria-hidden />}
+            </button>
+          )}
+
+          <div className={cx(tw.wrap, 'flex flex-col pb-8 pt-3 md:pb-12')}>
             <nav aria-label="Breadcrumb" data-hero-in className="flex flex-wrap items-center gap-2 font-poppins text-[13px] text-[var(--faded)]">
-              <Link to="/" className="text-[var(--faded)] no-underline hover:text-[var(--copper)]">Home</Link><span aria-hidden>›</span>
-              <Link to="/buy" className="text-[var(--faded)] no-underline hover:text-[var(--copper)]">Buy</Link><span aria-hidden>›</span>
+              <Link to="/" className="inline-flex min-h-[44px] items-center text-[var(--faded)] no-underline hover:text-[var(--copper)]">Home</Link><span aria-hidden>›</span>
+              <Link to="/buy" className="inline-flex min-h-[44px] items-center text-[var(--faded)] no-underline hover:text-[var(--copper)]">Buy</Link><span aria-hidden>›</span>
               <span aria-current="page" className="text-[var(--ink)]">All projects</span>
             </nav>
 
-            <div className="max-w-[780px] pt-12">
+            <div className="max-w-[780px] pt-4 md:pt-9">
               <p data-hero-in className={cx(tw.eyebrow, 'flex items-center gap-4')}>
                 <span aria-hidden className="h-px w-12 bg-[var(--copper)]" /> The RW Realty collection · Hyderabad
               </p>
-              <h1 data-hero-in className="mt-6 font-jost text-[clamp(38px,5.2vw,72px)] font-light leading-[1.04] tracking-[-0.025em] text-[var(--ink)]">
+              <h1 data-hero-in className="mt-4 font-jost text-[clamp(32px,5.2vw,72px)] font-light leading-[1.06] tracking-[-0.025em] text-[var(--ink)] md:mt-6">
                 <span className="sr-only">{ROUTE_H1[ROUTE]}. </span>
                 <span aria-hidden>Find a home that reflects your <span className="font-normal text-[var(--copper)]">aspirations.</span></span>
               </h1>
-              <p data-hero-in className="mt-6 max-w-[54ch] font-poppins text-[clamp(15px,1.25vw,17px)] leading-[1.7] text-[var(--faded)]">
+              <p data-hero-in className="mt-6 hidden max-w-[54ch] font-poppins text-[clamp(15px,1.25vw,17px)] leading-[1.7] text-[var(--faded)] md:block">
                 Every luxury villa community and residential tower we represent in Hyderabad, with floor plans, RERA details and photos. Filter by home, area and status just below.
               </p>
-
-
             </div>
 
-            <div className="mt-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-                <dl data-hero-in className="m-0 grid grid-cols-2 gap-y-6 sm:flex sm:gap-0">
+            <div className="mt-8 flex flex-col gap-8 md:mt-12 lg:flex-row lg:items-end lg:justify-between">
+              <dl data-hero-in className="m-0 grid grid-cols-4 gap-2 sm:flex sm:gap-0">
                 {[[stats.total, 'Projects'], [stats.villas, 'Villas'], [stats.apartments, 'Apartments'], [Object.keys(AREAS).length, 'Area guides']].map(([v, l], k) => (
                   <div key={l} className={cx('flex flex-col-reverse gap-2 sm:px-8', k === 0 && 'sm:pl-0', k > 0 && 'sm:border-l sm:border-[color-mix(in_srgb,var(--copper)_40%,var(--line))]')}>
-                    <dt className="whitespace-nowrap font-poppins text-[11px] uppercase tracking-[0.14em] text-[var(--faded)]">{l}</dt>
-                    <dd data-count={loading ? undefined : v} className="m-0 font-jost text-[clamp(30px,3.2vw,42px)] font-light leading-none text-[var(--copper)] tabular-nums">{loading ? '·' : v}</dd>
+                    <dt className="font-poppins text-[12px] leading-tight text-[var(--faded)] sm:whitespace-nowrap sm:uppercase sm:tracking-[0.14em]">{l}</dt>
+                    <dd data-count={loading ? undefined : v} className="m-0 font-jost text-[26px] font-light leading-none text-[var(--copper)] tabular-nums sm:text-[clamp(30px,3.2vw,42px)]">{loading ? '·' : v}</dd>
                   </div>
                 ))}
               </dl>
-              <div data-hero-in className="w-full lg:w-auto"><Featured items={featured} /></div>
+              <div data-hero-in className="hidden w-full md:block lg:w-auto"><Featured items={featured} /></div>
             </div>
           </div>
         </section>
@@ -482,7 +517,7 @@ export default function ProjectsIndex() {
         {/* The collection */}
         <section id="projects" aria-label="All projects" className="scroll-mt-[var(--rw-header-h,76px)]">
           <div className="sticky top-[var(--rw-header-h,76px)] z-30 border-y border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_82%,transparent)] backdrop-blur-xl">
-            <div className={cx(tw.wrap, 'flex items-center gap-3 py-3')}>
+            <div className={cx(tw.wrap, 'flex items-center gap-3 py-1.5 md:py-3')}>
               {segment('hidden md:inline-flex')}
               <span aria-hidden className="mx-1 hidden h-7 w-px bg-[var(--line)] md:block" />
               <div className="hidden md:block">
@@ -498,8 +533,7 @@ export default function ProjectsIndex() {
               <button type="button" onClick={() => setSheet(true)} className={cx(tw.ctl, 'md:hidden', chips.length > 0 ? tw.ctlOn : tw.ctlOff)}>
                 <SlidersHorizontal size={16} aria-hidden /> Filters{chips.length > 0 && <span className="text-[var(--copper)]">{chips.length}</span>}
               </button>
-              {searchBox('Search', 'min-w-0 flex-1 md:hidden')}
-              <div className="md:ml-0">
+              <div className="ml-auto md:ml-0">
                 <Pop id="sort" align="right" width="w-[240px]" label="Sort" value={sort ? SORTS.find((x) => x[0] === sort)?.[1] : ''} active={!!sort} open={open} setOpen={setOpen}>
                   <div className="grid gap-1" role="listbox" aria-label="Sort projects">
                     {SORTS.map(([v, l]) => (

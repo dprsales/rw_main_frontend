@@ -191,6 +191,11 @@ export const ROUTE_SEO = {
     description:
       'Every luxury villa community and apartment project we represent in Hyderabad, live. Filter by area, BHK and status, then open floor plans, RERA details and photos.',
   },
+  '/reviews': {
+    title: 'Reviews: What Hyderabad Real Estate Leaders Say | Rajiv Williams',
+    description:
+      'Recommendations for Rajiv Williams from developers we have worked with, including Zuari, Sattva, DSR and Candeur, and from sales leaders and professionals he has coached.',
+  },
   '/buy/nri-property-investment-hyderabad': {
     title: 'NRI Property Investment in Hyderabad | Rajiv Williams',
     description:
@@ -552,6 +557,7 @@ export const ROUTE_H1 = {
   '/areas/manikonda-puppalguda/apartments': 'Luxury apartments in Puppalaguda and Manikonda, Hyderabad',
   '/buy': 'Buy luxury property in Hyderabad',
   '/projects': 'Every luxury project we represent in Hyderabad',
+  '/reviews': 'Reviews of Rajiv Williams from Hyderabad real estate leaders',
   '/buy/nri-property-investment-hyderabad': 'NRI property investment in Hyderabad',
   '/buy/luxury-villas-hyderabad': 'Luxury villas in Hyderabad',
   '/buy/luxury-apartments-hyderabad': 'Luxury apartments in Hyderabad',

@@ -50,6 +50,7 @@ import BuyTypePage, { BUY_PAGES } from './pages/BuyTypePage'
 import BuyHub from './pages/BuyHub'
 import NriPage from './pages/NriPage'
 import ProjectsIndex from './pages/ProjectsIndex'
+import ReviewsPage from './pages/ReviewsPage'
 import { AREAS } from './data/areas'
 
 const ListPropertyPage = lazy(() => import('./listings/pages/ListPropertyPage'))
@@ -180,7 +181,7 @@ export default function App() {
           <Route path="/insights/hyderabad-luxury-market-report" element={<Navigate to="/insights" replace />} />
           <Route path="/notes" element={<SitemapHub />} />
           <Route path="/about/team" element={<SitemapHub />} />
-          <Route path="/reviews" element={<SitemapHub />} />
+          <Route path="/reviews" element={<ReviewsPage />} />
 
           <Route path="/coaching" element={<Navigate to="/developers/sales-training" replace />} />
           {/* Programme landings (Three Ways In). /luxarysales is the old misspelt share URL, kept as a redirect. */}
