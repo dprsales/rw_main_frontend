@@ -199,7 +199,7 @@ export const ROUTE_SEO = {
   '/reviews': {
     title: 'Reviews: What Hyderabad Real Estate Leaders Say | Rajiv Williams',
     description:
-      'Recommendations for Rajiv Williams from developers we have worked with, including Zuari, Sattva, DSR and Candeur, and from sales leaders and professionals he has coached.',
+      'Authentic recommendations from real estate leaders, sales professionals and industry colleagues who have worked with Rajiv Williams.',
   },
   '/buy/nri-property-investment-hyderabad': {
     title: 'NRI Property Investment in Hyderabad | Rajiv Williams',

@@ -72,7 +72,7 @@
 .rw-pi main .rv-more:hover { text-decoration-color: var(--rv-gold); }
 
 .rw-pi main .rv-person { display: flex; align-items: center; gap: 14px; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(242, 239, 233, 0.07); }
-.rw-pi main .rv-pname { display: block; font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 500; font-size: 15px; line-height: 1.4; color: var(--ink); }
+.rw-pi main .rv-pname { display: block; font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 500; font-size: 15px; line-height: 1.4; color: var(--rv-gold); }
 .rw-pi main .rv-desig,
 .rw-pi main .rv-org { display: block; font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 400; font-size: 13px; line-height: 1.45; color: var(--faded); }
 .rw-pi main .rv-desig { margin-top: 2px; }
