@@ -189,6 +189,7 @@ export default function App() {
           {/* Programme landings (Three Ways In). /luxarysales is the old misspelt share URL, kept as a redirect. */}
           <Route path="/luxurysales" element={<CoachingProgram />} />
           <Route path="/luxarysales" element={<Navigate to="/luxurysales" replace />} />
+          <Route path="/note" element={<Navigate to="/notes" replace />} />
           <Route path="/highticketsales" element={<CoachingProgram />} />
           <Route path="/one-to-one" element={<CoachingProgram />} />
           {/* KRISAH returns here after the assessment — the route maps to a score scenario. */}

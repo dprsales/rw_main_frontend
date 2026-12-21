@@ -63,6 +63,7 @@
   # Channel partners page is /channelpartner. Keep old /partner links alive.
   RewriteRule ^partner/terms/?$ /channelpartner/terms [R=301,L]
   RewriteRule ^partner/?$ /channelpartner [R=301,L]
+  RewriteRule ^note/?$ /notes [R=301,L]
 
   # Serve real files and directories as-is (assets, fonts, images, robots, etc.)
   RewriteCond %{REQUEST_FILENAME} -f [OR]
