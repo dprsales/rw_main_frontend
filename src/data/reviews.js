@@ -7,6 +7,7 @@
  * RW staff are left out on purpose.
  */
 import { PORTFOLIO_TESTIMONIALS } from './content'
+import { LINKEDIN_TEXT } from './linkedin-text'
 
 export const LINKEDIN_PROFILE = 'https://www.linkedin.com/in/rajivwilliams/'
 
@@ -53,6 +54,7 @@ export const WORKED_WITH = [
     key: 'Rajiv is a highly accomplished leadership development coach and mentor with a passion for supporting individuals and industries.',
     date: 'Jun 2023',
     role: 'CEO',
+    // Confirmed by Bhojraj: CEO of Landmark Group India. LinkedIn's export lists Sree Durga Estates, COO. Keep this.
     company: 'Landmark Group India',
     text: 'Rajiv is a highly accomplished leadership development coach and mentor with a passion for supporting individuals and industries. He is ready to take any suggestions, a very straight guy, and first he is a good listener.',
   },
@@ -154,15 +156,16 @@ export const INDUSTRY = [
 /** Brochure quotes already on About: role and company split out, plus the same tags, key line and date. */
 const ABOUT_META = {
   'SUMANTH REDDY': { role: 'Chairman', company: 'NAR India', for: ['developers'], date: 'Jun 2023', key: 'Rajiv is exceptional in what he does and consistently goes above and beyond to deliver outstanding results and ensure the success of the projects.' },
-  'AMARJEET JAT': { role: 'AGM Sales & Hospitality', company: 'Moonglade', for: ['coaching'], date: 'Mar 2026', key: "His 'Luxury Sales Mastery' framework is a game-changer." },
-  'SANDEEP KYLAS': { role: 'VP, Fintech & Payments · Ex-Amazon', company: 'Zenoti', for: ['buying'], date: 'May 2024', key: "I couldn't have asked for a better advisor." },
-  'ARUN KUMAR ADGAPURAM': { role: 'Head of Direct Sales', company: 'Zuari Infra', for: ['developers'], client: true },
-  'CHAKRAVARDHAN REDDY KESARI': { for: ['buying'], date: 'Jun 2025', key: "Rajiv's expertise in the luxury real estate market is unparalleled." },
-  'SHRUTI SHARMA': { for: ['coaching'], date: 'May 2025', key: 'He taught us how to connect with each client uniquely, tailoring our approach based on their background, needs and mindset.' },
+  'AMARJEET JAT': { role: 'Assistant General Manager Sales', company: 'Urbanrise', for: ['coaching'], date: 'Mar 2026', key: "His 'Luxury Sales Mastery' framework is a game-changer." },
+  'SANDEEP KYLAS': { role: 'Vice President, Fintech and Payments', company: 'Zenoti', for: ['buying'], date: 'May 2024', key: "I couldn't have asked for a better advisor." },
+  // Confirmed by Bhojraj: Head of Direct Sales, Zuari Infraworld. Not in the LinkedIn export (that file has a different Arun Kumar), so keep it.
+  'ARUN KUMAR ADGAPURAM': { role: 'Head of Direct Sales', company: 'Zuari Infraworld', for: ['developers'], client: true },
+  'CHAKRAVARDHAN REDDY KESARI': { company: 'UnitedHealth Group', for: ['buying'], date: 'Jun 2025', key: "Rajiv's expertise in the luxury real estate market is unparalleled." },
+  'SHRUTI SHARMA': { role: 'Advocate', company: 'High Court of Delhi', for: ['coaching'], date: 'May 2025', key: 'He taught us how to connect with each client uniquely, tailoring our approach based on their background, needs and mindset.' },
   'MALLAREDDY PUTLURI': { role: 'Sr. Sales Manager', company: 'Raghava', for: ['coaching'], date: 'Apr 2025', key: 'Having a mentor like him makes you perfect in tasks, learning and focus.' },
   'ARUN K GATTU': { role: 'VP, Sales & Marketing', company: 'Sumadhura Infracon', for: ['buying'], date: 'Mar 2025', key: 'He simplifies things and always delivers with speed and clarity.' },
-  'PRASAD KLNV': { for: ['developers'], date: 'Mar 2025', key: 'A professional with a deep understanding of the business and a continuous learner.' },
-  'SUMANA SOUJANYA UNDETI': { role: 'Assistant Manager, Sales', company: 'Vamsiram', for: ['coaching'], date: 'Nov 2024', client: true, key: 'His insights in high-ticket real estate sales are invaluable, and his guidance helped me tackle complex challenges with confidence.' },
+  'PRASAD KLNV': { role: 'Founder', company: 'Prasad Strategic Counsel', for: ['developers'], date: 'Mar 2025', key: 'A professional with a deep understanding of the business and a continuous learner.' },
+  'SUMANA SOUJANYA UNDETI': { role: 'Senior Sales Representative', company: 'Vamsiram Builders', for: ['coaching'], date: 'Nov 2024', client: true, key: 'His insights in high-ticket real estate sales are invaluable, and his guidance helped me tackle complex challenges with confidence.' },
   'MOHAMMED SHIRAZ': { for: ['coaching'], key: 'By far the best mentor I have come across.' },
 }
 const fromAbout = PORTFOLIO_TESTIMONIALS.map((t) => {
@@ -170,8 +173,11 @@ const fromAbout = PORTFOLIO_TESTIMONIALS.map((t) => {
   return { name: t.name, role: m.role || t.role, company: m.company, text: t.text, for: m.for || [], key: m.key, date: m.date, client: !!m.client }
 })
 
+/** Use LinkedIn's own words where we have them (see linkedin-text.js). */
+const exact = (r) => (LINKEDIN_TEXT[r.name] ? { ...r, text: LINKEDIN_TEXT[r.name] } : r)
+
 /** The hero quote. */
-export const FEATURED = INDUSTRY[0]
+export const FEATURED = exact(INDUSTRY[0])
 
 /** Everyone else, developers we worked with first. `source` is LinkedIn when we have its date. */
 export const REVIEWS = [
@@ -179,17 +185,7 @@ export const REVIEWS = [
   ...fromAbout.filter((r) => r.client),
   ...INDUSTRY.slice(1),
   ...fromAbout.filter((r) => !r.client),
-]
-
-export const CLIENT_COUNT = REVIEWS.filter((r) => r.client).length
-
-/** "Show reviews for" tabs, each with the next step that fits it. */
-export const REVIEW_TABS = [
-  { id: '', label: 'All', title: 'Every review', next: null },
-  { id: 'developers', label: 'Developers', title: 'For developers: sales mandate and consulting', next: { text: 'Want this for your project?', cta: 'Talk about a sales mandate', to: '/realty', alt: { label: 'Sales consulting', to: '/consulting' } } },
-  { id: 'coaching', label: 'Sales coaching', title: 'From the professionals Rajiv Williams has coached', next: { text: 'Want this for you or your team?', cta: 'See Sales Coaching', to: '/coaching', alt: { label: 'One-to-one coaching', to: '/one-to-one' } } },
-  { id: 'buying', label: 'Buying advice', title: 'From buyers and investors he has advised', next: { text: 'Looking for a home in Hyderabad?', cta: 'Browse all projects', to: '/projects', alt: { label: 'Buying from abroad', to: '/buy/nri-property-investment-hyderabad' } } },
-]
+].map(exact)
 
 /** The rest of the quote after its key line, so nothing is shown twice. */
 export function splitReview(r) {

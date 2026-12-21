@@ -1,0 +1,99 @@
+/* Reviews page (/reviews). Selectors start with .rw-pi main so they beat the site's base border reset.
+
+   TYPE SCALE (one source for the whole page)
+   title   Jost 300   36 to 56   line 1.15   tracking -0.01em
+   h2      Jost 300   24 to 32   line 1.25   tracking -0.01em
+   name    Jost 300   20 to 24   line 1.30   tracking -0.01em   (gold when open and in the list)
+   quote   Jost 300   18 to 20   line 1.55   tracking 0
+   lede    Poppins    15 to 17   line 1.60   tracking 0
+   desig   Poppins 600  16 white     line 1.40   (designation)
+   org     Poppins 400  15 grey      line 1.50   (organization)
+   meta    Poppins    13         line 1.50   tracking 0
+   SPACING  multiples of 8px only. ALIGNMENT  one left edge; person on the left third, text on the right two thirds. */
+.rw-pi main .rv-title { font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
+.rw-pi main .rv-h2 { font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
+.rw-pi main .rv-lede { font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.6; letter-spacing: 0; color: var(--faded); margin: 0; max-width: 58ch; }
+.rw-pi main .rv-quote { font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.55; letter-spacing: 0; color: var(--ink); margin: 0; max-width: 60ch; }
+.rw-pi main .rv-name { font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 500; font-size: 15px; line-height: 1.4; color: var(--ink); }
+.rw-pi main .rv-meta { font-family: var(--font-poppins, 'Poppins', sans-serif); font-size: 13px; line-height: 1.5; letter-spacing: 0; color: var(--faded); }
+.rw-pi main .rv-role { color: var(--ink); font-size: 15px; font-weight: 500; }
+.rw-pi main .rv-meta-co { color: var(--faded); font-weight: 400; }
+
+.rw-pi main { --rv-gold: #CBA85D; --rv-muted: #AAA69F; }
+
+/* Recommendation rows. md and up: the person (name, designation, organization) is one stack in the left third, the quote starts level
+   with the name in the right two thirds. Phone: one column, person first, then the quote. */
+.rw-pi main .rv-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line); transition: border-color .5s ease; scroll-margin-top: 96px; }
+.rw-pi main .rv-acc { border-bottom: 1px solid var(--line); }
+.rw-pi main .rv-row[data-on="true"] { border-color: var(--rv-gold); }
+.rw-pi main .rv-h { display: flex; margin: 0; grid-column: 1; grid-row: 1; }
+.rw-pi main .rv-head {
+  flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 40px; align-items: start; column-gap: 0; width: 100%;
+  min-height: 44px; padding: 24px 0; border: 0; background: transparent; cursor: pointer; text-align: left;
+}
+.rw-pi main .rv-main { min-width: 0; }
+.rw-pi main .rv-co {
+  display: block; font-size: clamp(20px, 2vw, 24px); line-height: 1.3; letter-spacing: -0.01em; color: var(--rv-muted);
+  transition: color .35s ease;
+}
+.rw-pi main .rv-who { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--faded); }
+.rw-pi main .rv-stack { display: none; }
+.rw-pi main .rv-row[data-on="true"] .rv-co { color: var(--rv-gold); }
+.rw-pi main .rv-row[data-on="true"] .rv-who { display: none; }
+.rw-pi main .rv-row[data-on="true"] .rv-stack { display: block; }
+
+/* Designation and organization: the same two lines in the open row and in the list. */
+.rw-pi main .rv-desig { display: block; margin-top: 16px; font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 600; font-size: 16px; line-height: 1.4; color: var(--ink); }
+.rw-pi main .rv-org { display: block; margin-top: 8px; font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 400; font-size: 15px; line-height: 1.5; color: var(--faded); }
+.rw-pi main .rv-pname { display: block; font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: clamp(20px, 2vw, 24px); line-height: 1.3; letter-spacing: -0.01em; color: var(--rv-gold); }
+
+.rw-pi main .rv-plus {
+  grid-column: 2; display: inline-flex; align-items: center; justify-content: center; justify-self: end; width: 40px; height: 40px; margin-top: 0; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--rv-gold);
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1), background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+.rw-pi main .rv-row[data-on="true"] .rv-plus { transform: rotate(45deg); background: var(--rv-gold); color: var(--bg); border-color: var(--rv-gold); }
+
+/* Pointer: the name turns gold as you point at the row (it opens a moment later). */
+@media (hover: hover) {
+  .rw-pi main .rv-head:hover .rv-co { color: var(--rv-gold); }
+  .rw-pi main .rv-head:hover .rv-plus { border-color: var(--rv-gold); }
+}
+
+/* Opening: the row grows to its content. Closed rows stay in the page but are hidden from view and from the keyboard. */
+.rw-pi main .rv-body { grid-column: 1; grid-row: 2; display: grid; grid-template-rows: 0fr; visibility: hidden; pointer-events: none; transition: grid-template-rows .7s cubic-bezier(.16, 1, .3, 1), visibility 0s .7s; }
+.rw-pi main .rv-body-in { min-height: 0; overflow: hidden; opacity: 0; transition: opacity .3s ease; }
+.rw-pi main .rv-body-in > * { pointer-events: auto; }
+.rw-pi main .rv-row[data-on="true"] .rv-body { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .7s cubic-bezier(.16, 1, .3, 1), visibility 0s; }
+.rw-pi main .rv-row[data-on="true"] .rv-body-in { opacity: 1; transition: opacity .6s ease .2s; }
+
+@media (min-width: 768px) {
+  .rw-pi main .rv-row { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 56px; }
+  .rw-pi main .rv-h { grid-column: 1 / -1; }
+  .rw-pi main .rv-row[data-on="true"] .rv-main { max-width: calc((100% - 16px) / 3); }
+  .rw-pi main .rv-body { grid-column: 2; grid-row: 1; }
+  .rw-pi main .rv-body-in > figure { padding-top: 24px; padding-right: 96px; }
+}
+
+/* Open quote list: the rule above a quote brightens when you point at it. Gold is kept for the open company row. */
+.rw-pi main .rv-item { border-top: 1px solid var(--line); transition: border-color .3s ease; }
+.rw-pi main .rv-item:hover,
+.rw-pi main .rv-item:focus-within { border-color: var(--faded); }
+
+/* LinkedIn row: the arrow circle fills and nudges. */
+.rw-pi main .rv-link { border-width: 1px 0; }
+.rw-pi main .rv-link .rv-arrow { transition: background-color .3s ease, color .3s ease, transform .35s cubic-bezier(.16, 1, .3, 1); }
+.rw-pi main .rv-link:hover .rv-arrow { transform: translate(3px, -3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-pi main .rv-row, .rw-pi main .rv-co, .rw-pi main .rv-plus, .rw-pi main .rv-body, .rw-pi main .rv-body-in,
+  .rw-pi main .rv-row[data-on="true"] .rv-body, .rw-pi main .rv-row[data-on="true"] .rv-body-in, .rw-pi main .rv-item, .rw-pi main .rv-link .rv-arrow { transition: none; }
+  .rw-pi main .rv-link:hover .rv-arrow { transform: none; }
+}
+
+.rw-pi main .rv-row-title { font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: clamp(20px, 2vw, 24px); line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
+.rw-pi main .rv-list { border-bottom: 1px solid var(--line); }
+
+/* Source line under a recommendation: quiet, underlined only when pointed at. */
+.rw-pi main .rv-src { color: var(--rv-gold); font-size: 14px; font-weight: 500; gap: 6px; text-decoration: none; transition: color .25s ease; }
+.rw-pi main .rv-src:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
