@@ -96,6 +96,8 @@ export const PROJECT_SLUGS = {
   'Hallmark Vesta': 'hallmark-vesta',
   'Radhey Raaga': 'radhey-raaga',
   'Radhey Skye': 'radhey-skye',
+  'Mayfair Sunrise': 'mayfair-sunrise',
+  'Myra': 'myra',
 }
 
 /** Resolve a CDN path (or absolute URL) from the API to a loadable image URL. */
