@@ -52,6 +52,7 @@ import NriPage from './pages/NriPage'
 import ProjectsIndex from './pages/ProjectsIndex'
 import ReviewsPage from './pages/ReviewsPage'
 import DevelopersPage from './pages/DevelopersPage'
+import CaseStudiesPage from './pages/CaseStudiesPage'
 import NotesPage from './pages/NotesPage'
 import { AREAS } from './data/areas'
 
@@ -178,7 +179,7 @@ export default function App() {
           <Route path="/developers/sales-consulting" element={<Consulting />} />
           <Route path="/developers/sales-training" element={<Coaching />} />
           <Route path="/developers/investment-advisory" element={<Navigate to="/projects" replace />} />
-          <Route path="/developers/case-studies" element={<SitemapHub />} />
+          <Route path="/developers/case-studies" element={<CaseStudiesPage />} />
           <Route path="/insights" element={<SitemapHub />} />
           <Route path="/insights/hyderabad-luxury-market-report" element={<Navigate to="/insights" replace />} />
           <Route path="/notes" element={<NotesPage />} />

@@ -1,0 +1,111 @@
+/* Case studies (/developers/case-studies). Loaded after developers-page.css, which supplies the
+   wrap, breadcrumb, lede and booking close. One panel per story: result and drawing on top,
+   the story in three columns below. */
+
+.dev-main { --cs-gold: #CCAA61; --cs-card: #15130F; --cs-edge: rgba(204, 170, 97, 0.18); --cs-body: color-mix(in srgb, var(--ink) 80%, var(--bg)); }
+
+/* Hero: heading, and the three starting points in the developer's words */
+.cs-hero { display: grid; gap: 36px; margin-top: 28px; }
+@media (min-width: 960px) {
+  .cs-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: end; margin-top: 40px; }
+}
+.rw-area main .cs-h1 {
+  margin: 0; max-width: 12em;
+  font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300;
+  font-size: clamp(36px, 4.6vw, 60px); line-height: 1.08; letter-spacing: -0.02em;
+  color: var(--ink); text-wrap: balance;
+}
+.rw-area main .cs-jump p { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: var(--faded); }
+.cs-jump ul { margin: 0; padding: 0; list-style: none; }
+.rw-area main .cs-jump a {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 56px; border-top: 1px solid var(--line);
+  font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: 20px; line-height: 1.35;
+  color: var(--ink); text-decoration: none; transition: color .25s ease, border-color .25s ease;
+}
+.rw-area main .cs-jump a span { color: var(--cs-gold); transition: transform .25s ease; }
+.rw-area main .cs-jump a:hover { color: var(--cs-gold); border-color: var(--cs-edge); }
+.rw-area main .cs-jump a:hover span { transform: translateY(3px); }
+.rw-area main .cs-jump a:focus-visible,
+.rw-area main .cs-service:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+
+/* Story panel */
+.cs-list { margin: clamp(12px, 2.5vw, 36px) 0 clamp(48px, 6vw, 80px); }
+/* The gap sits inside the jump target, so a panel never lands flush under the fixed header. */
+.cs-slot { padding-top: 28px; }
+.cs-case { overflow: hidden; border: 1px solid var(--cs-edge); border-radius: 12px; background: var(--cs-card); }
+.cs-top { display: grid; }
+.cs-head { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 24px 20px; }
+.rw-area main .cs-title {
+  margin: 0;
+  font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 500;
+  font-size: 16px; line-height: 1.5; color: var(--ink);
+}
+.rw-area main .cs-result {
+  margin: 14px 0 20px;
+  font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300;
+  font-size: clamp(30px, 3.1vw, 42px); line-height: 1.14; letter-spacing: -0.01em;
+  color: var(--cs-gold); text-wrap: balance;
+}
+/* Jost has no rupee sign, and the fallback is too heavy next to it. */
+.rw-area main .cs-rupee { font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 300; font-size: .9em; }
+.rw-area main .cs-service {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: auto;
+  font-size: 14px; color: var(--ink); text-decoration: none;
+}
+.rw-area main .cs-service span { color: var(--cs-gold); transition: transform .25s ease; }
+.rw-area main .cs-service:hover { color: var(--cs-gold); }
+.rw-area main .cs-service:hover span { transform: translateX(4px); }
+
+/* Drawings */
+.cs-fig { display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 28px 24px; background: #0F0D0B; border-top: 1px solid var(--cs-edge); }
+.rw-area main .cs-fig figcaption { margin-top: 18px; font-size: 13px; line-height: 1.55; color: var(--faded); }
+.cs-axis { display: grid; margin-top: 10px; font-size: 12px; line-height: 1.4; color: var(--faded); }
+
+.cs-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(5px, .8vw, 10px); }
+.cs-setup { grid-column: span 3; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; border: 1px dashed rgba(204, 170, 97, .35); border-radius: 4px; font-size: 13px; color: var(--faded); }
+.cs-month { display: grid; gap: clamp(4px, .5vw, 6px); }
+.cs-month i { display: block; aspect-ratio: 1.5; border-radius: 2px; background: var(--cs-gold); }
+.cs-month i.is-range { background: none; border: 1px solid rgba(204, 170, 97, .75); }
+.cs-axis-months { grid-template-columns: repeat(12, minmax(0, 1fr)); white-space: nowrap; }
+.cs-axis-months span:nth-child(1) { grid-column: 1 / span 3; }
+.cs-axis-months span:nth-child(2) { grid-column: 4 / span 4; }
+.cs-axis-months span:nth-child(3) { grid-column: 9 / span 4; text-align: right; }
+
+.cs-parts { display: grid; grid-template-columns: auto minmax(36px, 1fr) auto; align-items: stretch; }
+.rw-area main .cs-parts ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.rw-area main .cs-parts li { display: flex; align-items: center; min-height: 52px; padding-right: 14px; font-size: 15px; line-height: 1.35; color: var(--ink); }
+.cs-parts svg { width: 100%; height: 0; min-height: 100%; overflow: visible; }
+.cs-parts path { fill: none; stroke: var(--cs-gold); stroke-width: 1.25; opacity: .75; }
+.cs-launch { align-self: center; display: grid; place-items: center; width: clamp(76px, 8vw, 104px); aspect-ratio: 1; border-radius: 999px; background: var(--cs-gold); color: #14110B; font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 500; font-size: 15px; }
+
+.cs-span { width: 66.4%; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid rgba(204, 170, 97, .6); text-align: center; font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: 22px; line-height: 1.2; color: var(--cs-gold); }
+.cs-bars { display: grid; grid-template-columns: repeat(36, minmax(0, 1fr)); gap: clamp(2px, .35vw, 5px); height: clamp(84px, 9vw, 120px); }
+.cs-bars i { border-radius: 2px; background: var(--cs-gold); }
+.cs-bars i.is-next { background: none; border: 1px solid rgba(204, 170, 97, .35); }
+.cs-axis-years { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* The story in three columns */
+.cs-story { display: grid; gap: 24px; padding: 28px 24px 32px; border-top: 1px solid var(--cs-edge); }
+.rw-area main .cs-story h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 500;
+  font-size: 15px; line-height: 1.5; color: var(--ink);
+}
+.rw-area main .cs-story p,
+.rw-area main .cs-story li { margin: 0; font-size: 15px; font-weight: 300; line-height: 1.65; color: var(--cs-body); }
+.rw-area main .cs-story ul { margin: 0; padding: 0 0 0 17px; list-style: disc; }
+.rw-area main .cs-story li + li { margin-top: 8px; }
+.rw-area main .cs-story li::marker { color: var(--cs-gold); }
+
+@media (min-width: 960px) {
+  .cs-top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .cs-head { padding: 40px 40px 32px; }
+  .cs-fig { padding: 40px; border-top: 0; border-left: 1px solid var(--cs-edge); }
+  .cs-story { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr); gap: 48px; padding: 36px 40px 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-area main .cs-service span, .rw-area main .cs-jump a, .rw-area main .cs-jump a span { transition: none; }
+  .rw-area main .cs-service:hover span, .rw-area main .cs-jump a:hover span { transform: none; }
+}

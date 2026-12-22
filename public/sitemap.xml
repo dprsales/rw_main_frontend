@@ -27,6 +27,7 @@
   <url><loc>https://www.rajivwilliams.com/reviews</loc><priority>0.6</priority></url>
   <url><loc>https://www.rajivwilliams.com/notes</loc><priority>0.6</priority></url>
   <url><loc>https://www.rajivwilliams.com/developers</loc><priority>0.8</priority></url>
+  <url><loc>https://www.rajivwilliams.com/developers/case-studies</loc><priority>0.7</priority></url>
   <!-- Legacy URL; app redirects to /about -->
   <url><loc>https://www.rajivwilliams.com/realty/portfolio</loc><priority>0.4</priority></url>
   <url><loc>https://www.rajivwilliams.com/sell</loc><priority>0.8</priority></url>

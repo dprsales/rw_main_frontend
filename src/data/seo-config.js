@@ -196,6 +196,11 @@ export const ROUTE_SEO = {
     description:
       'Hyderabad developers work with Team Rajiv Williams to sell whole projects, launch with a strong brand, lift site-visit closures, coach sales teams and bring in channel partners.',
   },
+  '/developers/case-studies': {
+    title: 'Real Estate Sales Case Studies, Hyderabad | Rajiv Williams',
+    description:
+      'Three Hyderabad developers, three starting points: a first residential project in Narsingi, a new entrant in Kollur and a landowner turned developer in Miyapur.',
+  },
   '/notes': {
     title: "Rajiv's Notes on Luxury Sales and Sales Teams | Rajiv Williams",
     description:
@@ -570,6 +575,7 @@ export const ROUTE_H1 = {
   '/reviews': 'Reviews of Rajiv Williams from Hyderabad real estate leaders',
   '/notes': "Rajiv's Notes on luxury buyers, site visits and sales teams",
   '/developers': 'Real estate sales services for Hyderabad developers',
+  '/developers/case-studies': 'Sales case studies from Hyderabad projects',
   '/buy/nri-property-investment-hyderabad': 'NRI property investment in Hyderabad',
   '/buy/luxury-villas-hyderabad': 'Luxury villas in Hyderabad',
   '/buy/luxury-apartments-hyderabad': 'Luxury apartments in Hyderabad',

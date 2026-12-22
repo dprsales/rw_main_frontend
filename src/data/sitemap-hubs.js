@@ -55,14 +55,6 @@ export const HUBS = {
     lede: 'Dedicated team page is next. Meet us on About for now.',
     links: [{ to: '/about', label: 'About Rajiv Williams' }],
   },
-  '/developers/case-studies': {
-    title: 'Case studies',
-    lede: 'Anonymised absorption stories will land here once approved.',
-    links: [
-      { to: '/developers', label: 'Developer hub' },
-      { to: '/developers/sales-mandate', label: 'Sales mandate' },
-    ],
-  },
   '/buy/luxury-villas-hyderabad': { title: 'Luxury villas in Hyderabad', parent: '/buy' },
   '/buy/luxury-apartments-hyderabad': { title: 'Luxury apartments in Hyderabad', parent: '/buy' },
   '/buy/plots-hyderabad': { title: 'Plots and farm land', parent: '/buy' },
