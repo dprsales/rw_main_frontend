@@ -1,15 +1,18 @@
 /**
- * Case studies (/developers/case-studies): five unnamed client stories.
+ * Case studies (/developers/case-studies): unnamed client stories.
  *
- * Every fact comes from Rajiv Williams' voice notes and messages of 21 and 23 Dec 2026. Copy, transcripts and the
- * points still to confirm are in documents/website/case-studies-content.md. Do not add a number
+ * Every fact comes from Rajiv Williams' voice notes and messages of 21 and 23 Dec 2026. Copy and
+ * transcripts are in documents/website/case-studies-content.md. Do not add a number
  * or a client detail that is not there: some details could identify a client.
  *
- * Each story is one panel: the result beside a small drawing of it, then the story in three
- * columns. The drawings only show what he said. No growth curve, no totals.
+ * Kept quiet on purpose: a closed row shows only the place and the result, and opens to the full
+ * story. More stories will come (10, 20, 30), so the page grows with CASES: each story lights one
+ * window in the skyline, and after FIRST rows the rest wait behind a button.
  *
  * Breadcrumb, wrap, lede and booking close reuse developers-page.css.
  */
+import { useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Link } from 'react-router-dom'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
@@ -25,94 +28,86 @@ import './case-studies-page.css'
 
 const ROUTE = '/developers/case-studies'
 
-/** Narsingi: the 100 flats, more than 60 of them sold. One square is one flat. */
-function FlatsSold() {
-  return (
-    <figure className="cs-fig">
-      <div className="cs-flats" role="img" aria-label="One hundred flats to sell. More than sixty of them sold.">
-        {Array.from({ length: 100 }, (_, i) => <i key={i} className={i < 60 ? undefined : 'is-open'} />)}
-      </div>
-      <figcaption>One square is one flat. 100 to sell, more than 60 sold.</figcaption>
-    </figure>
-  )
+/** Rows shown before "Show all". */
+const FIRST = 8
+
+/** The skyline, on a 1600 x 420 board: x, width, height, roof (flat, step, crown, mast). */
+const TOWERS = [
+  [0, 118, 70, 'flat'], [128, 86, 106, 'step'], [226, 150, 56, 'flat'], [390, 78, 118, 'flat'], [482, 134, 82, 'step'],
+  [632, 74, 138, 'flat'], [746, 110, 196, 'step'], [872, 92, 300, 'crown'], [982, 136, 186, 'flat'], [1132, 96, 362, 'mast'],
+  [1244, 120, 246, 'step'], [1380, 86, 322, 'crown'], [1482, 118, 168, 'flat'],
+]
+const FAR = 'M0 420V330H70V300H150V346H262V288H336V352H470V310H556V262H610V330H700V240H742V180H790V272H866V150H934V228H1000V120H1066V250H1120V196H1236V96H1300V214H1364V140H1476V232H1540V204H1600V420Z'
+
+/** Where each story's window lights up, in story order. Room for 30. */
+const WINDOWS = [
+  [806, 282], [894, 194], [1186, 154], [1284, 262], [1408, 216], [1426, 252], [1426, 292], [1320, 248], [1426, 132], [1088, 388],
+  [1320, 328], [1058, 388], [1148, 332], [1028, 268], [1178, 212], [436, 336], [1426, 332], [1528, 286], [1528, 326], [998, 308],
+  [918, 354], [762, 378], [1178, 252], [76, 384], [1396, 132], [888, 354], [144, 388], [918, 234], [1148, 92], [1178, 372],
+]
+
+function towerPath([x, w, h, roof]) {
+  const top = 420 - h
+  const r = x + w
+  if (roof === 'step') return `M${x} 420V${top + 22}H${x + w * 0.34}V${top}H${r}V420Z`
+  if (roof === 'crown') return `M${x} 420V${top + 14}H${x + 10}V${top}H${r - 10}V${top + 14}H${r}V420Z`
+  if (roof === 'mast') return `M${x} 420V${top + 34}H${x + 16}V${top + 14}H${x + w / 2 - 1}V${top - 34}H${x + w / 2 + 1}V${top + 14}H${r - 16}V${top + 34}H${r}V420Z`
+  return `M${x} 420V${top}H${r}V420Z`
 }
 
-/** Kollur: four parts set up together, leading to the sales. */
-function PartsToLaunch() {
-  const parts = [
-    ['Sales team', '5 people'],
-    ['Channel partners', '100+ trained'],
-    ['Agencies and vendors'],
-    ['CRM and systems'],
-  ]
+/** One lit window per story. Its tower brightens while the story is pointed at or open. The rows
+    below do the same job for keyboard and screen reader, so the drawing stays hidden from both. */
+function Skyline({ active, onHover, onPick }) {
+  const windows = WINDOWS.slice(0, CASES.length)
+  const isOn = (i) => active.includes(CASES[i].id)
   return (
-    <figure className="cs-fig">
-      <div className="cs-parts" role="img" aria-label="A sales team of five, more than 100 trained channel partners, agencies and vendors, and the CRM and systems, leading to more than 40 sales.">
-        <ul>{parts.map(([name, count]) => <li key={name}>{name}{count && <small>{count}</small>}</li>)}</ul>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-          {[12.5, 37.5, 62.5, 87.5].map((y) => (
-            <path key={y} d={`M0 ${y} C 55 ${y}, 45 50, 100 50`} vectorEffect="non-scaling-stroke" />
-          ))}
-        </svg>
-        <span className="cs-launch"><b>40+</b>sales</span>
-      </div>
-      <figcaption>Four parts, set up and tested to work as one.</figcaption>
-    </figure>
-  )
-}
-
-/** Miyapur: months of work so far. Bars are equal on purpose: we have the total, not a monthly trend. */
-function TwoYears() {
-  return (
-    <figure className="cs-fig">
-      <div className="cs-years" role="img" aria-label="Twenty four months of work together so far, with the third year next.">
-        <div className="cs-span">First 24 months</div>
-        <div className="cs-bars">
-          {Array.from({ length: 36 }, (_, i) => <i key={i} className={i < 24 ? undefined : 'is-next'} />)}
-        </div>
-      </div>
-      <div className="cs-axis cs-axis-years" aria-hidden>
-        <span>Year 1</span><span>Year 2</span><span>Year 3</span>
-      </div>
-      <figcaption>One bar is one month of working together. The third year is next.</figcaption>
-    </figure>
-  )
-}
-
-/** Luxury training: a stair of 12 sessions up to the project kick-off. */
-function Sessions() {
-  const steps = Array.from({ length: 12 }, () => 'v-6 h10').join(' ')
-  return (
-    <figure className="cs-fig">
-      <div className="cs-stairs" role="img" aria-label="More than twelve training sessions over three months, leading up to the project kick-off.">
-        <svg viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden>
-          <path className="is-fill" d={`M0 97 ${steps} V100 H0 Z`} />
-          <path d={`M0 97 ${steps}`} vectorEffect="non-scaling-stroke" />
-        </svg>
-        <span className="cs-launch">Kick-off</span>
-      </div>
-      <figcaption>One step is one session. More than 12 over three months.</figcaption>
-    </figure>
-  )
-}
-
-/** Narsingi and Manchirevula training: the people in the room. One circle is one person. */
-function PeopleTrained() {
-  return (
-    <figure className="cs-fig">
-      <div className="cs-people" role="img" aria-label="More than forty people trained.">
-        {Array.from({ length: 40 }, (_, i) => <i key={i} />)}
-      </div>
-      <figcaption>One circle is one person. More than 40 trained.</figcaption>
-    </figure>
+    <svg className="cs-skyline" viewBox="0 0 1600 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="cs-dusk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0.35" stopColor="#CCAA61" stopOpacity="0" />
+          <stop offset="1" stopColor="#CCAA61" stopOpacity="0.13" />
+        </linearGradient>
+        <linearGradient id="cs-face" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="420">
+          <stop offset="0" stopColor="#322A1C" />
+          <stop offset="1" stopColor="#14110C" />
+        </linearGradient>
+        <pattern id="cs-fins" width="9" height="420" patternUnits="userSpaceOnUse">
+          <rect width="1" height="420" fill="#F3E3BD" fillOpacity="0.05" />
+        </pattern>
+      </defs>
+      <rect width="1600" height="420" fill="url(#cs-dusk)" />
+      <path d={FAR} fill="#16130E" />
+      {TOWERS.map((t) => {
+        const d = towerPath(t)
+        const on = windows.some(([x], i) => isOn(i) && x > t[0] && x < t[0] + t[1])
+        return (
+          <g key={t[0]} className={on ? 'cs-tower is-on' : 'cs-tower'}>
+            <path d={d} fill="url(#cs-face)" />
+            <path d={d} fill="url(#cs-fins)" />
+            <path d={d} className="cs-tower-line" />
+          </g>
+        )
+      })}
+      {windows.map(([x, y], i) => (
+        <g
+          key={CASES[i].id}
+          className={isOn(i) ? 'cs-window is-on' : 'cs-window'}
+          onMouseEnter={() => onHover(CASES[i].id)}
+          onMouseLeave={() => onHover(null)}
+          onClick={() => onPick(i)}
+        >
+          <title>{`Case study ${i + 1}: ${CASES[i].title}`}</title>
+          <rect x={x - 16} y={y - 13} width="46" height="46" fill="transparent" />
+          <rect className="cs-light" x={x} y={y} width="14" height="20" style={{ animationDelay: `${0.4 + Math.min(i, 9) * 0.22}s` }} />
+        </g>
+      ))}
+    </svg>
   )
 }
 
 const CASES = [
   {
     id: 'narsingi',
-    says: 'This is our first housing project.',
-    Figure: FlatsSold,
     title: 'A first residential project in Narsingi',
     result: '60+ of 100 flats sold, at 5 to 7 every month',
     service: { label: 'Sales Mandate', to: '/developers/sales-mandate' },
@@ -129,8 +124,6 @@ const CASES = [
   },
   {
     id: 'kollur',
-    says: 'We are new to Hyderabad.',
-    Figure: PartsToLaunch,
     title: 'A company new to Hyderabad, in Kollur',
     result: '40+ sales, with a new team and 100+ trained channel partners',
     service: { label: 'Sales Consulting', to: '/developers/sales-consulting' },
@@ -148,8 +141,6 @@ const CASES = [
   },
   {
     id: 'miyapur',
-    says: 'Buyers do not know our name yet.',
-    Figure: TwoYears,
     title: 'A landowner turned developer, in Miyapur and Chandanagar',
     result: <><span className="cs-rupee">₹</span>350 crore in revenue in 24 months</>,
     service: { label: 'Branding and Marketing', to: '/brandconsulting' },
@@ -164,10 +155,8 @@ const CASES = [
   },
   {
     id: 'ultra-luxury',
-    says: 'Our team is new to ultra-luxury buyers.',
-    Figure: Sessions,
     title: 'An ultra-luxury project in West Hyderabad',
-    result: 'A sales team trained for ultra-luxury buyers in three months',
+    result: <>A sales team trained for <span className="cs-keep">ultra-luxury</span> buyers in three months</>,
     service: { label: 'Luxury Sales Mastery', to: '/luxurysales' },
     start:
       'A leading Hyderabad developer was starting an ultra-luxury project. The sales team had to learn how to pitch and speak to a very different kind of buyer.',
@@ -182,8 +171,6 @@ const CASES = [
   },
   {
     id: 'losing-leads',
-    says: 'We are losing leads and do not know why.',
-    Figure: PeopleTrained,
     title: 'Two companies selling in Narsingi and Manchirevula',
     result: '40+ people trained, and a steady sales process in six months',
     service: { label: 'Sales Coaching', to: '/developers/sales-training' },
@@ -203,25 +190,19 @@ const CASES = [
   },
 ]
 
-function Case({ c, n }) {
-  const { Figure } = c
+function Case({ c, n, onHover, onOpen }) {
   return (
-    <article className="cs-case" aria-labelledby={`cs-${c.id}`}>
-      <div className="cs-top">
-        <header className="cs-head">
-          <h2 id={`cs-${c.id}`} className="cs-title">
-            <span className="cs-num">Case study {n}</span>
-            <span className="cs-sr">: </span>
-            {c.title}
-          </h2>
+    <details id={c.id} className="cs-case" onToggle={(e) => onOpen(c.id, e.currentTarget.open)}>
+      <summary onMouseEnter={() => onHover(c.id)} onMouseLeave={() => onHover(null)}>
+        <h2 className="cs-title">
+          <span className="cs-num">Case study {n}<span className="cs-sr">: </span></span>
+          {c.title}
+        </h2>
+        <div>
           <p className="cs-result">{c.result}</p>
-          <Link to={c.service.to} className="cs-service">
-            {c.service.label}
-            <span aria-hidden>→</span>
-          </Link>
-        </header>
-        <Figure />
-      </div>
+          <span className="cs-more"><i aria-hidden="true" /><span>Read the story</span><span>Close</span></span>
+        </div>
+      </summary>
 
       <div className="cs-story">
         <section>
@@ -237,13 +218,25 @@ function Case({ c, n }) {
         <section>
           <h3>What happened</h3>
           <p>{c.outcome}</p>
+          <Link to={c.service.to} className="cs-service">{c.service.label}</Link>
         </section>
       </div>
-    </article>
+    </details>
   )
 }
 
 export default function CaseStudiesPage() {
+  const [all, setAll] = useState(false)
+  const shown = all ? CASES : CASES.slice(0, FIRST)
+  const [hover, setHover] = useState(null)
+  const [open, setOpen] = useState([])
+  const markOpen = (id, isOpen) => setOpen((ids) => (isOpen ? [...ids.filter((x) => x !== id), id] : ids.filter((x) => x !== id)))
+  const pick = (i) => {
+    if (i >= FIRST) flushSync(() => setAll(true))
+    const row = document.getElementById(CASES[i].id)
+    row.open = true
+    row.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
   const wa = whatsappHref('Hi Team RW, I read your case studies and would like to talk about my project.')
 
   return (
@@ -252,8 +245,8 @@ export default function CaseStudiesPage() {
       <Header />
 
       <main className="dev-main">
-        <section className="dev-hero" aria-labelledby="cs-page-title">
-          <div className="dev-wrap">
+        <section className="dev-hero cs-hero" aria-labelledby="cs-page-title">
+          <div className="dev-wrap cs-intro">
             <nav aria-label="Breadcrumb" className="dev-crumb">
               <Link to="/">Home</Link>
               <span aria-hidden>›</span>
@@ -262,32 +255,22 @@ export default function CaseStudiesPage() {
               <span aria-current="page">Case studies</span>
             </nav>
 
-            <div className="cs-hero">
-              <div>
-                <h1 id="cs-page-title" className="cs-h1">{ROUTE_H1[ROUTE]}</h1>
-                <p className="dev-lede">
-                  These are some of our success stories. There are too many to mention them all here. We keep client names private.
-                </p>
-              </div>
-              <nav className="cs-jump" aria-labelledby="cs-jump-title">
-                <p id="cs-jump-title">Which one sounds like you?</p>
-                <ul>
-                  {CASES.map((c, i) => (
-                    <li key={c.id}>
-                      <a href={`#${c.id}`}>
-                        <b>{i + 1}</b>
-                        {c.says}
-                        <span aria-hidden>↓</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </div>
+            <h1 id="cs-page-title" className="cs-h1">{ROUTE_H1[ROUTE]}</h1>
+            <p className="dev-lede cs-lede">
+              These are some of our success stories. There are too many to mention them all here. We keep client names private.
+            </p>
+          </div>
+          <Skyline active={hover ? [...open, hover] : open} onHover={setHover} onPick={pick} />
+        </section>
 
-            <div className="cs-list">
-              {CASES.map((c, i) => <div key={c.id} id={c.id} className="cs-slot"><Case c={c} n={i + 1} /></div>)}
-            </div>
+        <section className="dev-wrap" aria-label="Case studies">
+          <div className="cs-list">
+            {shown.map((c, i) => <Case key={c.id} c={c} n={i + 1} onHover={setHover} onOpen={markOpen} />)}
+            {shown.length < CASES.length && (
+              <button type="button" className="cs-all" onClick={() => setAll(true)}>
+                Show all {CASES.length} case studies
+              </button>
+            )}
           </div>
         </section>
 
