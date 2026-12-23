@@ -99,6 +99,7 @@ export const PROJECT_SLUGS = {
   'Mayfair Sunrise': 'mayfair-sunrise',
   'Myra': 'myra',
   'My Home Apas': 'my-home-apas',
+  'My Home Nishada': 'my-home-nishada',
 }
 
 /** Resolve a CDN path (or absolute URL) from the API to a loadable image URL. */
