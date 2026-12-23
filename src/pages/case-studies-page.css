@@ -19,7 +19,7 @@
 .cs-jump ul { margin: 0; padding: 0; list-style: none; }
 .rw-area main .cs-jump a {
   display: flex; align-items: center; gap: 16px;
-  min-height: 56px; border-top: 1px solid var(--line);
+  min-height: 56px; padding: 10px 0; box-sizing: border-box; border-top: 1px solid var(--line);
   font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: 20px; line-height: 1.35;
   color: var(--ink); text-decoration: none; transition: color .25s ease, border-color .25s ease;
 }

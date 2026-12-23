@@ -246,7 +246,7 @@ export default function CaseStudiesPage() {
               <div>
                 <h1 id="cs-page-title" className="cs-h1">{ROUTE_H1[ROUTE]}</h1>
                 <p className="dev-lede">
-                  Four developers, four different starting points. We keep client names private.
+                  These are some of our success stories. There are too many to mention them all here. We keep client names private.
                 </p>
               </div>
               <nav className="cs-jump" aria-labelledby="cs-jump-title">
