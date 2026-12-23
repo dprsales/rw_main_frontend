@@ -476,6 +476,11 @@ export default function Header() {
             <MenuIcon open />
           </button>
 
+          {/* Phones: language and text size live here so the header keeps room for the logo. */}
+          <div className="rw-wheel-prefs">
+            <FontSizeControl buttonsOnly />
+          </div>
+
           <div className="rw-wheel-stage">
             <OptionWheel
               key={wheelSection || 'sections'}

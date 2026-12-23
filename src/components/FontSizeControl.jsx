@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import { mono } from '../theme'
 
 /**
@@ -78,16 +78,28 @@ function readLevel() {
   }
 }
 
+// One level shared by the header control and the copy inside the phone menu.
+let currentLevel = readLevel()
+const listeners = new Set()
+const subscribe = (fn) => { listeners.add(fn); return () => listeners.delete(fn) }
+const getLevel = () => currentLevel
+function setLevel(next) {
+  currentLevel = next
+  listeners.forEach((fn) => fn())
+}
+
 const OPTIONS = [
   { size: 12, label: 'Small text size (default)' },
   { size: 15, label: 'Medium text size' },
   { size: 18, label: 'Large text size' },
 ]
 
-export default function FontSizeControl() {
-  const [level, setLevel] = useState(readLevel)
+/** `buttonsOnly`: the phone-menu copy. The header one stays mounted and applies the size. */
+export default function FontSizeControl({ buttonsOnly = false }) {
+  const level = useSyncExternalStore(subscribe, getLevel, () => 0)
 
   useEffect(() => {
+    if (buttonsOnly) return undefined
     try { localStorage.setItem(STORAGE_KEY, String(level)) } catch { /* storage blocked */ }
     document.documentElement.style.setProperty('--rw-fs', String(SCALE[level]))
 
@@ -122,7 +134,7 @@ export default function FontSizeControl() {
       observer.disconnect()
       window.removeEventListener('resize', handleResize)
     }
-  }, [level])
+  }, [level, buttonsOnly])
 
   return (
     <div className="rw-fs-control" role="group" aria-label="Text size">

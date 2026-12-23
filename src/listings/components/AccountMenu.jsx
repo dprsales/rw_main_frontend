@@ -1,3 +1,4 @@
+import { Phone } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useLang } from '../../i18n/LangProvider'
@@ -53,8 +54,9 @@ export default function AccountMenu() {
 
   if (!ready) {
     return (
-      <span className="rw-cta rw-header-login" style={{ opacity: 0.35, pointerEvents: 'none' }} aria-hidden>
-        {t('cta.bookStrategy')}
+      <span className="rw-cta rw-header-login rw-header-login--icon" style={{ opacity: 0.35, pointerEvents: 'none' }} aria-hidden>
+        <Phone className="rw-login-icon" strokeWidth={2.2} aria-hidden />
+        <span className="rw-login-text">{t('cta.bookStrategy')}</span>
       </span>
     )
   }
@@ -63,10 +65,11 @@ export default function AccountMenu() {
     return (
       <button
         type="button"
-        className="rw-cta rw-header-login"
+        className="rw-cta rw-header-login rw-header-login--icon"
         onClick={goBookStrategy}
       >
-        {t('cta.bookStrategy')}
+        <Phone className="rw-login-icon" strokeWidth={2.2} aria-hidden />
+        <span className="rw-login-text">{t('cta.bookStrategy')}</span>
       </button>
     )
   }

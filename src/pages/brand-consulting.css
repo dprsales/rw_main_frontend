@@ -645,7 +645,7 @@
 .rw-bc-matrix-asset,
 .rw-bc-matrix-choice {
   font-family: 'Poppins', system-ui, sans-serif;
-  font-size: 10px;
+  font-size: max(10px, var(--rw-min-type, 0px));
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1037,7 +1037,7 @@
   }
 
   .rw-bc-eyebrow {
-    font-size: 10px;
+    font-size: max(10px, var(--rw-min-type, 0px));
     letter-spacing: 0.12em;
   }
 

@@ -115,7 +115,7 @@
   }
 
   .rw-vp-eyebrow {
-    font-size: 10px;
+    font-size: max(10px, var(--rw-min-type, 0px));
     letter-spacing: 0.12em;
   }
 

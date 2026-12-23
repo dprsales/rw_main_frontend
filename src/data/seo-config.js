@@ -556,7 +556,7 @@ export const ROUTE_H1 = {
   '/one-to-one': 'One-to-One Mentoring',
   '/about': 'The practitioner behind the standard.',
   '/contact': 'Write to us. We read every note.',
-  '/careers': 'Anyone can sell a flat. We are hiring people who can hold a room.',
+  '/careers': 'We are hiring some of the best people in real estate.',
   '/careers/apply': 'Apply Now.',
   '/areas/kokapet/villas': 'Luxury villas in Kokapet, Hyderabad',
   '/areas/kokapet/apartments': 'Luxury apartments in Kokapet, Hyderabad',
