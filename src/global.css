@@ -1835,6 +1835,11 @@ a.rw-panel-link:hover .rw-panel-chevron { color: var(--copper); transform: trans
   .rw-dnav { gap: clamp(12px, 1.2vw, 18px); }
   .rw-dnav-link { font-size: 12px; letter-spacing: .1em; }
 }
+/* Wider screens: keep the row inside the page width, so the button ends where the page does. */
+@media (min-width: 1361px) {
+  html:not([lang="te"]) .rw-dnav { gap: clamp(14px, 1.4vw, 22px); }
+  html:not([lang="te"]) .rw-dnav-link { letter-spacing: .12em; }
+}
 /* Brand never shrinks under the menu. Up to 1240px the row has no room for the
    name as well, so the logo stands alone there (it already does on phones). */
 .rw-header-brand { flex-shrink: 0; }
