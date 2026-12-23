@@ -199,7 +199,7 @@ export const ROUTE_SEO = {
   '/developers/case-studies': {
     title: 'Real Estate Sales Case Studies, Hyderabad | Rajiv Williams',
     description:
-      'Our work with four Hyderabad developers: a first project in Narsingi, a new entrant in Kollur, a new name in Miyapur and a sales team in West Hyderabad.',
+      'Success stories from Hyderabad projects: 60+ flats sold in Narsingi, 40+ sales in Kollur, ₹350 crore in Miyapur, and teams trained for luxury buyers.',
   },
   '/notes': {
     title: "Rajiv's Notes on Luxury Sales and Sales Teams | Rajiv Williams",

@@ -1,7 +1,7 @@
 /**
- * Case studies (/developers/case-studies): four unnamed client stories.
+ * Case studies (/developers/case-studies): five unnamed client stories.
  *
- * Every fact comes from Rajiv Williams' voice notes of 21 and 23 Dec 2026. Copy, transcripts and the
+ * Every fact comes from Rajiv Williams' voice notes and messages of 21 and 23 Dec 2026. Copy, transcripts and the
  * points still to confirm are in documents/website/case-studies-content.md. Do not add a number
  * or a client detail that is not there: some details could identify a client.
  *
@@ -25,41 +25,38 @@ import './case-studies-page.css'
 
 const ROUTE = '/developers/case-studies'
 
-/** Narsingi: a year in months. Three to set up, then 5 to 7 flats a month. One square is one flat. */
-function FlatsByMonth() {
+/** Narsingi: the 100 flats, more than 60 of them sold. One square is one flat. */
+function FlatsSold() {
   return (
     <figure className="cs-fig">
-      <div className="cs-months" role="img" aria-label="Three months of setup, then five to seven flats sold every month for the rest of the year.">
-        <div className="cs-setup"><span>Setup</span></div>
-        {Array.from({ length: 9 }, (_, m) => (
-          <div className="cs-month" key={m}>
-            {Array.from({ length: 7 }, (_, i) => <i key={i} className={i < 2 ? 'is-range' : undefined} />)}
-          </div>
-        ))}
+      <div className="cs-flats" role="img" aria-label="One hundred flats to sell. More than sixty of them sold.">
+        {Array.from({ length: 100 }, (_, i) => <i key={i} className={i < 60 ? undefined : 'is-open'} />)}
       </div>
-      <div className="cs-axis cs-axis-months" aria-hidden>
-        <span>Month 1</span><span>Month 4</span><span>Month 12</span>
-      </div>
-      <figcaption>One square is one flat. Five to seven sold every month once setup was done.</figcaption>
+      <figcaption>One square is one flat. 100 to sell, more than 60 sold.</figcaption>
     </figure>
   )
 }
 
-/** Kollur: four parts set up separately, meeting at one launch. */
+/** Kollur: four parts set up together, leading to the sales. */
 function PartsToLaunch() {
-  const parts = ['Sales team', 'Channel partners', 'Agencies and vendors', 'Systems']
+  const parts = [
+    ['Sales team', '5 people'],
+    ['Channel partners', '100+ trained'],
+    ['Agencies and vendors'],
+    ['CRM and systems'],
+  ]
   return (
     <figure className="cs-fig">
-      <div className="cs-parts" role="img" aria-label="Sales team, channel partners, agencies and vendors, and systems, all ready for one launch.">
-        <ul>{parts.map((x) => <li key={x}>{x}</li>)}</ul>
+      <div className="cs-parts" role="img" aria-label="A sales team of five, more than 100 trained channel partners, agencies and vendors, and the CRM and systems, leading to more than 40 sales.">
+        <ul>{parts.map(([name, count]) => <li key={name}>{name}{count && <small>{count}</small>}</li>)}</ul>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
           {[12.5, 37.5, 62.5, 87.5].map((y) => (
             <path key={y} d={`M0 ${y} C 55 ${y}, 45 50, 100 50`} vectorEffect="non-scaling-stroke" />
           ))}
         </svg>
-        <span className="cs-launch">Launch</span>
+        <span className="cs-launch"><b>40+</b>sales</span>
       </div>
-      <figcaption>Four parts, tested to work as one before launch.</figcaption>
+      <figcaption>Four parts, set up and tested to work as one.</figcaption>
     </figure>
   )
 }
@@ -82,30 +79,31 @@ function TwoYears() {
   )
 }
 
-/** West Hyderabad: which way each thing moved in six months. He gave no figures, so every slope is the same. */
-function SixMonths() {
-  const up = 'M0 30 L100 8'
-  const rows = [
-    ['Site visits', 'up', up],
-    ['Walk-ins', 'up', up],
-    ['Conversions', 'up', up],
-    ['Staff leaving', 'down', 'M0 8 L100 30'],
-    ['Cash flow', 'steady', 'M0 19 C6 4 12 4 18 19 S30 32 36 19 S47 10 54 19 L100 19'],
-  ]
+/** Luxury training: a stair of 12 sessions up to the project kick-off. */
+function Sessions() {
+  const steps = Array.from({ length: 12 }, () => 'v-6 h10').join(' ')
   return (
     <figure className="cs-fig">
-      <ul className="cs-moves">
-        {rows.map(([label, way, d]) => (
-          <li key={label}>
-            <span>{label}</span>
-            <svg viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden>
-              <path d={d} vectorEffect="non-scaling-stroke" />
-            </svg>
-            <span className="cs-way">{way}</span>
-          </li>
-        ))}
-      </ul>
-      <figcaption>Which way each one moved over the six months. Not drawn to scale.</figcaption>
+      <div className="cs-stairs" role="img" aria-label="More than twelve training sessions over three months, leading up to the project kick-off.">
+        <svg viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden>
+          <path className="is-fill" d={`M0 97 ${steps} V100 H0 Z`} />
+          <path d={`M0 97 ${steps}`} vectorEffect="non-scaling-stroke" />
+        </svg>
+        <span className="cs-launch">Kick-off</span>
+      </div>
+      <figcaption>One step is one session. More than 12 over three months.</figcaption>
+    </figure>
+  )
+}
+
+/** Narsingi and Manchirevula training: the people in the room. One circle is one person. */
+function PeopleTrained() {
+  return (
+    <figure className="cs-fig">
+      <div className="cs-people" role="img" aria-label="More than forty people trained.">
+        {Array.from({ length: 40 }, (_, i) => <i key={i} />)}
+      </div>
+      <figcaption>One circle is one person. More than 40 trained.</figcaption>
     </figure>
   )
 }
@@ -114,9 +112,9 @@ const CASES = [
   {
     id: 'narsingi',
     says: 'This is our first housing project.',
-    Figure: FlatsByMonth,
+    Figure: FlatsSold,
     title: 'A first residential project in Narsingi',
-    result: '5 to 7 flats sold every month, after a three-month setup',
+    result: '60+ of 100 flats sold, at 5 to 7 every month',
     service: { label: 'Sales Mandate', to: '/developers/sales-mandate' },
     start:
       'A large company from outside housing had 100 flats to sell in its first residential project, in 2024. They did not want a big brand launch. They wanted the bare minimum, done properly.',
@@ -127,25 +125,26 @@ const CASES = [
       'Kept the website simple, and listed every partner who worked on the project.',
     ],
     outcome:
-      'Setup took about three months. After that we sold five to seven flats every month. The year had its ups and downs, but that number never fell.',
+      'Setup took about three months. After that we sold five to seven flats every month, and more than 60 in total. The year had its ups and downs, but the monthly number never fell.',
   },
   {
     id: 'kollur',
     says: 'We are new to Hyderabad.',
     Figure: PartsToLaunch,
     title: 'A company new to Hyderabad, in Kollur',
-    result: 'A sales team and partner network, set up for launch',
+    result: '40+ sales, with a new team and 100+ trained channel partners',
     service: { label: 'Sales Consulting', to: '/developers/sales-consulting' },
     start:
       'The company joined with a regional developer to build a large gated community. They were new to the city and needed a team, a channel partner network and local influence before launch.',
     did: [
-      'Hired the right people and coached them.',
-      'Set up the channel partner network.',
+      'Hired a team of five, helped with senior leadership hiring, and coached them.',
+      'Set up the channel partner network and trained 100+ partners.',
       'Brought in the right agencies and vendors.',
-      'Built the sales systems and automations, and tested them before they went live.',
+      'Set up the full CRM, sales systems and automations, and tested them before they went live.',
+      'Worked alongside the company for six months.',
     ],
     outcome:
-      'The project had a working sales setup behind it. We still help with senior leadership hiring, and they call us when something needs fixing.',
+      'The project made more than 40 sales. Site visits, walk-ins and conversions went up, fewer people left the team, and cash flow became steady. They still call us when something needs fixing.',
   },
   {
     id: 'miyapur',
@@ -164,22 +163,43 @@ const CASES = [
     outcome: 'The work has brought in ₹350 crore over the last 24 months, and the partnership is going into its third year.',
   },
   {
-    id: 'west-hyderabad',
-    says: 'We need leaders and a stronger sales team.',
-    Figure: SixMonths,
-    title: 'A six-month engagement in West Hyderabad',
-    result: 'More walk-ins and conversions, and fewer people leaving the team',
-    service: { label: 'Sales Coaching', to: '/developers/sales-training' },
+    id: 'ultra-luxury',
+    says: 'Our team is new to ultra-luxury buyers.',
+    Figure: Sessions,
+    title: 'An ultra-luxury project in West Hyderabad',
+    result: 'A sales team trained for ultra-luxury buyers in three months',
+    service: { label: 'Luxury Sales Mastery', to: '/luxurysales' },
     start:
-      'A developer in West Hyderabad needed senior leaders, a working CRM and a sales team that was trained to use it.',
+      'A leading Hyderabad developer was starting an ultra-luxury project. The sales team had to learn how to pitch and speak to a very different kind of buyer.',
     did: [
-      'Hired the senior leadership and put the right people in place.',
-      'Set up the full CRM for the company.',
-      'Trained and coached the team, and advised the company.',
-      'Worked alongside them for six months.',
+      'Taught the team how these buyers think and behave.',
+      'Worked on tone: how to pitch, and how to speak with them.',
+      'Showed them how to ask for payments in emails and messages, which is often the hard part.',
+      'Ran more than 12 sessions over three months.',
     ],
     outcome:
-      'Over the six months, site visits, walk-ins and conversions all went up. Fewer people left the team, and cash flow became steady.',
+      'The training helped the project kick off. Many of the team came back to thank us, and said it helped them close deals from there on.',
+  },
+  {
+    id: 'losing-leads',
+    says: 'We are losing leads and do not know why.',
+    Figure: PeopleTrained,
+    title: 'Two companies selling in Narsingi and Manchirevula',
+    result: '40+ people trained, and a steady sales process in six months',
+    service: { label: 'Sales Coaching', to: '/developers/sales-training' },
+    start:
+      'Hyderabad had many launches at the time, and this market was crowded. The teams knew the projects nearby were not as good as theirs, but could not see how they were losing leads.',
+    did: [
+      'Found where the gaps were.',
+      'Trained the teams to sell flats in a highly competitive market.',
+      'Coached, advised and supported them for six months.',
+    ],
+    outcome: (
+      <>
+        Their sales became steady and streamlined. Some of the people we trained have written about it on
+        our <Link to="/reviews" className="cs-inline">reviews page</Link>.
+      </>
+    ),
   },
 ]
 

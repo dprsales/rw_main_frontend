@@ -65,34 +65,33 @@
 .rw-area main .cs-fig figcaption { margin-top: 18px; font-size: 13px; line-height: 1.55; color: var(--faded); }
 .cs-axis { display: grid; margin-top: 10px; font-size: 12px; line-height: 1.4; color: var(--faded); }
 
-.cs-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(5px, .8vw, 10px); }
-.cs-setup { grid-column: span 3; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; border: 1px dashed rgba(204, 170, 97, .35); border-radius: 4px; font-size: 13px; color: var(--faded); }
-.cs-month { display: grid; gap: clamp(4px, .5vw, 6px); }
-.cs-month i { display: block; aspect-ratio: 1.5; border-radius: 2px; background: var(--cs-gold); }
-.cs-month i.is-range { background: none; border: 1px solid rgba(204, 170, 97, .75); }
-.cs-axis-months { grid-template-columns: repeat(12, minmax(0, 1fr)); white-space: nowrap; }
-.cs-axis-months span:nth-child(1) { grid-column: 1 / span 3; }
-.cs-axis-months span:nth-child(2) { grid-column: 4 / span 4; }
-.cs-axis-months span:nth-child(3) { grid-column: 9 / span 4; text-align: right; }
+.cs-flats { display: grid; grid-template-rows: repeat(5, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(3px, .5vw, 7px); }
+.cs-flats i { display: block; aspect-ratio: 1; border-radius: 2px; background: var(--cs-gold); }
+.cs-flats i.is-open { background: none; border: 1px solid rgba(204, 170, 97, .5); }
+
+.cs-stairs { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.cs-stairs svg { width: 100%; height: 184px; overflow: visible; }
+.cs-stairs path { fill: none; stroke: var(--cs-gold); stroke-width: 1.5; }
+.cs-stairs path.is-fill { fill: rgba(204, 170, 97, .1); stroke: none; }
+.cs-stairs .cs-launch { align-self: start; width: 92px; }
+
+.cs-people { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 16px); max-width: 520px; }
+.cs-people i { display: block; aspect-ratio: 1; border-radius: 999px; background: var(--cs-gold); }
 
 .cs-parts { display: grid; grid-template-columns: auto minmax(36px, 1fr) auto; align-items: stretch; }
 .rw-area main .cs-parts ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
-.rw-area main .cs-parts li { display: flex; align-items: center; min-height: 52px; padding-right: 14px; font-size: 15px; line-height: 1.35; color: var(--ink); }
+.rw-area main .cs-parts li { display: flex; flex-direction: column; justify-content: center; min-height: 56px; padding-right: 14px; font-size: 15px; line-height: 1.35; color: var(--ink); }
 .cs-parts svg { width: 100%; height: 0; min-height: 100%; overflow: visible; }
 .cs-parts path { fill: none; stroke: var(--cs-gold); stroke-width: 1.25; opacity: .75; }
-.cs-launch { align-self: center; display: grid; place-items: center; width: clamp(76px, 8vw, 104px); aspect-ratio: 1; border-radius: 999px; background: var(--cs-gold); color: #14110B; font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 500; font-size: 15px; }
+.rw-area main .cs-parts li small { display: block; font-size: 13px; color: var(--cs-gold); }
+.cs-launch { align-self: center; display: grid; place-content: center; justify-items: center; width: clamp(76px, 8vw, 104px); aspect-ratio: 1; border-radius: 999px; background: var(--cs-gold); color: #14110B; font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 500; font-size: 15px; line-height: 1.3; }
+.cs-launch b { font-weight: 500; font-size: 22px; line-height: 1.15; }
 
 .cs-span { width: 66.4%; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid rgba(204, 170, 97, .6); text-align: center; font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300; font-size: 22px; line-height: 1.2; color: var(--cs-gold); }
 .cs-bars { display: grid; grid-template-columns: repeat(36, minmax(0, 1fr)); gap: clamp(2px, .35vw, 5px); height: clamp(84px, 9vw, 120px); }
 .cs-bars i { border-radius: 2px; background: var(--cs-gold); }
 .cs-bars i.is-next { background: none; border: 1px solid rgba(204, 170, 97, .35); }
 .cs-axis-years { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-.rw-area main .cs-moves { margin: 0; padding: 0; list-style: none; }
-.rw-area main .cs-moves li { display: grid; grid-template-columns: 8.2em minmax(0, 1fr) 3.4em; align-items: center; gap: clamp(12px, 2vw, 28px); min-height: 52px; font-size: 15px; line-height: 1.35; color: var(--ink); }
-.cs-moves svg { display: block; width: 100%; height: 38px; overflow: visible; }
-.cs-moves path { fill: none; stroke: var(--cs-gold); stroke-width: 2; stroke-linecap: round; }
-.rw-area main .cs-way { color: var(--cs-gold); }
 
 /* The story in three columns */
 .cs-story { display: grid; gap: 24px; padding: 28px 24px 32px; border-top: 1px solid var(--cs-edge); }
@@ -105,6 +104,8 @@
 .rw-area main .cs-story li { margin: 0; font-size: 15px; font-weight: 300; line-height: 1.65; color: var(--cs-body); }
 .rw-area main .cs-story ul { margin: 0; padding: 0 0 0 17px; list-style: disc; }
 .rw-area main .cs-story li + li { margin-top: 8px; }
+.rw-area main .cs-inline { color: var(--cs-gold); text-decoration: underline; text-underline-offset: 3px; }
+.rw-area main .cs-inline:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
 .rw-area main .cs-story li::marker { color: var(--cs-gold); }
 
 @media (min-width: 960px) {
