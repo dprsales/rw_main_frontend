@@ -1,0 +1,124 @@
+/*
+ * Phone and tablet comfort layer. Loaded last, same file on main and test.
+ * 1) smallest readable label size  2) form text that does not trigger iPhone zoom
+ * 3) finger-sized hit areas        4) a phone header that never crushes the logo
+ */
+
+/* Phones and tablets: no label below 11px. Read by fs() and the small sizes in CSS. */
+@media (max-width: 1099px) {
+  :root { --rw-min-type: 11px; }
+  .text-\[9px\], .text-\[10px\] { font-size: 11px !important; }
+  .rw-hero-meta { font-size: 11px; }
+  .rw-coaching-hero-title-kw { font-size: max(.36em, 11px); }
+
+  /* iPhone zooms the whole page when a focused field is under 16px. */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea { font-size: calc(16px * var(--rw-fs, 1)) !important; }
+  html .sy-root .field-input, html .sy-root input.text-sm { font-size: calc(16px * var(--rw-fs, 1)) !important; }
+
+  /* Swipe rows: show the whole label, never "Social Media & Bra...". */
+  .rw-chips .rw-chip { max-width: none; }
+
+  .rw-area-crumbs a, .sy-root nav[aria-label='Breadcrumb'] a { display: inline-block; padding: 9px 4px; margin: -9px -4px; }
+  a[href='/careers'].rw-apply-back, .sy-root a[href='#listings'] { display: inline-block; padding-block: 9px; }
+}
+
+/* Invisible padding: the finger target grows, the layout does not move. */
+@media (max-width: 1099px), (pointer: coarse) {
+  .rw-hire-copy, .rw-hire-go, .rw-service-faq-link, .rw-phase-toggle, .rw-area-linkbtn,
+  .rw-areas-soon-link, .rw-faqs-more, .rw-hero-slider-dot, .rw-film-dot, .rw-na,
+  .rw-contact-value, .rw-chip-caption-link, .rw-hh-form-back, .rw-hh-close-direct { position: relative; }
+  .rw-hire-copy::after, .rw-hire-go::after, .rw-service-faq-link::after, .rw-phase-toggle::after,
+  .rw-area-linkbtn::after, .rw-areas-soon-link::after, .rw-faqs-more::after, .rw-na::after,
+  .rw-contact-value::after, .rw-chip-caption-link::after, .rw-hh-form-back::after,
+  .rw-hh-close-direct::after { content: ''; position: absolute; inset: -11px 0; }
+  .rw-hero-slider-dot::after, .rw-film-dot::after { content: ''; position: absolute; inset: -18px -5px; }
+}
+
+/* Header button on phones: a slim pill with its words. The --icon version (long label) becomes a round icon. */
+.rw-login-icon { display: none; }
+@media (max-width: 767px) {
+  .rw-header .rw-header-tools .rw-header-login.rw-cta { padding: 0 16px !important; font-size: 11px; letter-spacing: .06em; }
+  .rw-header .rw-header-tools .rw-header-login--icon.rw-cta { width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0 !important; }
+  .rw-login-icon { display: block; flex: none; width: 19px; height: 19px; }
+  .rw-login-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* Language and text size: in the header from 768px, inside the menu below that. */
+.rw-wheel-prefs { display: none; }
+
+@media (max-width: 1099px) {
+  .rw-header .rw-menu-btn { width: 44px !important; height: 44px !important; flex: none; }
+  .rw-header .rw-header-login.rw-cta { height: 44px; min-height: 44px; }
+  .rw-header .rw-fs-control, .rw-wheel-prefs .rw-fs-control { align-items: center; gap: 0; }
+  .rw-header .rw-fs-btn, .rw-wheel-prefs .rw-fs-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 34px; height: 44px; padding: 0;
+  }
+  .rw-header .rw-lang-btn, .rw-wheel-prefs .rw-lang-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 40px; height: 44px; font-size: 13px;
+  }
+}
+@media (max-width: 767px) {
+  .rw-header .rw-fs-control, .rw-header .rw-lang-switch { display: none; }
+  .rw-header .rw-header-brand { flex-shrink: 0; }
+  .rw-wheel-prefs {
+    position: absolute; z-index: 2; top: 10px; left: 18px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .rw-wheel-menu .rw-wheel-close { top: 10px; right: 14px; width: 44px; height: 44px; }
+}
+
+/*
+ * Spacing. One side margin per screen size, the same left and right, on every page.
+ */
+@media (max-width: 1200px) {
+  .rw-area-wrap, .dev-wrap { padding-left: 32px; padding-right: 32px; }
+  .sy-root .mx-auto.px-5.sm\:px-10, .sy-root .mx-auto.px-4.sm\:px-8 { padding-left: 32px !important; padding-right: 32px !important; }
+  /* This section already has the page margin outside it, so the inner one doubled it. */
+  #curriculum.rw-pad > div { padding-left: 0 !important; padding-right: 0 !important; }
+}
+@media (max-width: 900px) {
+  .rw-area-wrap, .dev-wrap { padding-left: 24px; padding-right: 24px; }
+  .sy-root .mx-auto.px-5.sm\:px-10, .sy-root .mx-auto.px-4.sm\:px-8 { padding-left: 24px !important; padding-right: 24px !important; }
+  /* Label and heading stack here: they need a heading gap, not the column gap. */
+  .rw-why-section .rw-split { gap: 18px !important; }
+}
+@media (max-width: 760px) {
+  /* The right side used to hold 72px back for the WhatsApp button. */
+  .rw-hero .rw-hero-copy { padding-left: 24px; padding-right: 24px; }
+  .rw-hero .rw-hero-actions { width: 100%; }
+  .rw-hero .rw-hero-meta { align-items: flex-start !important; gap: 12px !important; }
+}
+@media (max-width: 560px) {
+  .rw-pad { padding-left: 20px !important; padding-right: 20px !important; }
+  .rw-area-wrap, .dev-wrap, .rw-hero .rw-hero-copy { padding-left: 20px; padding-right: 20px; }
+  .sy-root .mx-auto.px-5.sm\:px-10, .sy-root .mx-auto.px-4.sm\:px-8 { padding-left: 20px !important; padding-right: 20px !important; }
+  .rw-hero .rw-hero-eyebrow { font-size: calc(12px * var(--rw-fs, 1)) !important; letter-spacing: .08em !important; }
+  .rw-assess-stats { display: grid !important; grid-template-columns: 1fr 1fr; gap: 24px 20px !important; }
+  .rw-page-intro .rw-cta--live { padding-left: 12px !important; padding-right: 12px !important; letter-spacing: .04em !important; }
+  .sy-root #list-form .bg-panel.px-4.py-5 { padding-left: 10px !important; padding-right: 8px !important; }
+  .rw-assess-stats > div > div:first-child { font-size: calc(21px * var(--rw-fs, 1)) !important; }
+}
+
+/* Upright tablets: keep the hero words clear of the face, and three cards in one row. */
+@media (min-width: 761px) and (max-width: 1099px) and (orientation: portrait) {
+  section.rw-hero.rw-hero { min-height: 640px; }
+  .rw-hero .rw-hero-copy { min-height: 640px; }
+  .rw-hero .rw-hero-img--lead img, .rw-hero img.rw-hero-img--lead { object-position: 56% 32%; }
+  .rw-hero .rw-hero-panel > p:not(.rw-hero-eyebrow) { max-width: 24em !important; }
+  .rw-hero .rw-hero-meta { max-width: 440px; }
+  .rw-hero .rw-hero-meta-sep { display: none; }
+}
+@media (min-width: 701px) and (max-width: 1099px) {
+  .rw-ways.rw-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; }
+}
+
+/* The headline is drawn with a small built-in inset; pull it back onto the text edge. */
+@media (max-width: 1099px) { .rw-hero .rw-hero-stroke-line { margin-left: -4px; } }
+
+/* The "SCROLL" cue printed over the RERA line once the project facts stack. */
+@media (max-width: 1099px) { .rw-projx-cue { display: none !important; } }
+@media (max-width: 400px) { .sy-root .bg-panel.px-4.py-5 > :first-child { font-size: 18px !important; } }

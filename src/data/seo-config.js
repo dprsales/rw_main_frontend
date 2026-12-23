@@ -345,7 +345,7 @@ export const ROUTE_H1 = {
   '/happeninghyderabad/form': 'Feature brief',
   '/realty': 'We take ownership of the sale.',
   '/listings': 'Upload your property for free.',
-  '/careers': 'Anyone can sell a flat. We are hiring people who can hold a room.',
+  '/careers': 'We are hiring some of the best people in real estate.',
   '/careers/apply': 'Apply Now.',
   '/vendorpartner': 'Vendors, freelancers & consultants. Register with us now.',
   '/channelpartner': 'Sell luxury inventory with the people who move it.',

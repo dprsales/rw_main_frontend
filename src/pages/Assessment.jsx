@@ -78,7 +78,7 @@ export default function Assessment() {
           </>}
           extra={
             <Reveal delay={120} style={{ marginTop: 48, borderTop: '1px solid var(--line)', paddingTop: 26 }}>
-              <div style={{ display: 'flex', gap: 56, flexWrap: 'wrap' }}>
+              <div className="rw-assess-stats" style={{ display: 'flex', gap: 56, flexWrap: 'wrap' }}>
                 <div>
                   <div style={{ fontFamily: serif, fontSize: fs('clamp(28px,3.4vw,34px)'), color: 'var(--ink)' }}>{t('assess.stat.0')}</div>
                   <div style={{ ...statLabel, marginTop: 8 }}>{t('assess.stat.0b')}</div>
