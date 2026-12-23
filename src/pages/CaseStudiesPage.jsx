@@ -1,7 +1,7 @@
 /**
- * Case studies (/developers/case-studies): three unnamed client stories.
+ * Case studies (/developers/case-studies): four unnamed client stories.
  *
- * Every fact comes from Rajiv Williams' voice notes of 21 Dec 2026. Copy, transcripts and the
+ * Every fact comes from Rajiv Williams' voice notes of 21 and 23 Dec 2026. Copy, transcripts and the
  * points still to confirm are in documents/website/case-studies-content.md. Do not add a number
  * or a client detail that is not there: some details could identify a client.
  *
@@ -82,6 +82,34 @@ function TwoYears() {
   )
 }
 
+/** West Hyderabad: which way each thing moved in six months. He gave no figures, so every slope is the same. */
+function SixMonths() {
+  const up = 'M0 30 L100 8'
+  const rows = [
+    ['Site visits', 'up', up],
+    ['Walk-ins', 'up', up],
+    ['Conversions', 'up', up],
+    ['Staff leaving', 'down', 'M0 8 L100 30'],
+    ['Cash flow', 'steady', 'M0 19 C6 4 12 4 18 19 S30 32 36 19 S47 10 54 19 L100 19'],
+  ]
+  return (
+    <figure className="cs-fig">
+      <ul className="cs-moves">
+        {rows.map(([label, way, d]) => (
+          <li key={label}>
+            <span>{label}</span>
+            <svg viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden>
+              <path d={d} vectorEffect="non-scaling-stroke" />
+            </svg>
+            <span className="cs-way">{way}</span>
+          </li>
+        ))}
+      </ul>
+      <figcaption>Which way each one moved over the six months. Not drawn to scale.</figcaption>
+    </figure>
+  )
+}
+
 const CASES = [
   {
     id: 'narsingi',
@@ -135,15 +163,37 @@ const CASES = [
     ],
     outcome: 'The work has brought in ₹350 crore over the last 24 months, and the partnership is going into its third year.',
   },
+  {
+    id: 'west-hyderabad',
+    says: 'We need leaders and a stronger sales team.',
+    Figure: SixMonths,
+    title: 'A six-month engagement in West Hyderabad',
+    result: 'More walk-ins and conversions, and fewer people leaving the team',
+    service: { label: 'Sales Coaching', to: '/developers/sales-training' },
+    start:
+      'A developer in West Hyderabad needed senior leaders, a working CRM and a sales team that was trained to use it.',
+    did: [
+      'Hired the senior leadership and put the right people in place.',
+      'Set up the full CRM for the company.',
+      'Trained and coached the team, and advised the company.',
+      'Worked alongside them for six months.',
+    ],
+    outcome:
+      'Over the six months, site visits, walk-ins and conversions all went up. Fewer people left the team, and cash flow became steady.',
+  },
 ]
 
-function Case({ c }) {
+function Case({ c, n }) {
   const { Figure } = c
   return (
     <article className="cs-case" aria-labelledby={`cs-${c.id}`}>
       <div className="cs-top">
         <header className="cs-head">
-          <h2 id={`cs-${c.id}`} className="cs-title">{c.title}</h2>
+          <h2 id={`cs-${c.id}`} className="cs-title">
+            <span className="cs-num">Case study {n}</span>
+            <span className="cs-sr">: </span>
+            {c.title}
+          </h2>
           <p className="cs-result">{c.result}</p>
           <Link to={c.service.to} className="cs-service">
             {c.service.label}
@@ -196,15 +246,19 @@ export default function CaseStudiesPage() {
               <div>
                 <h1 id="cs-page-title" className="cs-h1">{ROUTE_H1[ROUTE]}</h1>
                 <p className="dev-lede">
-                  Three developers, three different starting points. We keep client names private.
+                  Four developers, four different starting points. We keep client names private.
                 </p>
               </div>
               <nav className="cs-jump" aria-labelledby="cs-jump-title">
                 <p id="cs-jump-title">Which one sounds like you?</p>
                 <ul>
-                  {CASES.map((c) => (
+                  {CASES.map((c, i) => (
                     <li key={c.id}>
-                      <a href={`#${c.id}`}>{c.says}<span aria-hidden>↓</span></a>
+                      <a href={`#${c.id}`}>
+                        <b>{i + 1}</b>
+                        {c.says}
+                        <span aria-hidden>↓</span>
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -212,7 +266,7 @@ export default function CaseStudiesPage() {
             </div>
 
             <div className="cs-list">
-              {CASES.map((c) => <div key={c.id} id={c.id} className="cs-slot"><Case c={c} /></div>)}
+              {CASES.map((c, i) => <div key={c.id} id={c.id} className="cs-slot"><Case c={c} n={i + 1} /></div>)}
             </div>
           </div>
         </section>
