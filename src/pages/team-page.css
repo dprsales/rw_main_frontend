@@ -1,0 +1,91 @@
+/* Team (/about/team). Loaded after developers-page.css, which supplies the wrap, breadcrumb, lede
+   and booking close. One idea: each person stands in front of a fluted wall, lit from above,
+   with the RW mark drawn on the wall behind them. */
+
+.dev-main { --tm-gold: #CCAA61; --tm-body: color-mix(in srgb, var(--ink) 80%, var(--bg)); }
+
+.rw-area main .tm-h1 {
+  margin: 24px 0 0; max-width: 11em;
+  font-family: var(--font-jost, 'Jost', sans-serif); font-weight: 300;
+  font-size: clamp(36px, 4.6vw, 64px); line-height: 1.08; letter-spacing: -0.02em;
+  color: var(--ink); text-wrap: balance;
+}
+
+/* The wall */
+.tm-wall {
+  position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 1 / 1;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .34) 0 1px, rgba(255, 236, 196, .045) 1px 3px, transparent 3px 17px, rgba(0, 0, 0, .2) 22px),
+    linear-gradient(#241D12, #14110B);
+}
+.tm-light {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse 62% 70% at 50% 8%, rgba(236, 201, 128, .62), rgba(204, 170, 97, .2) 52%, transparent 78%),
+    radial-gradient(ellipse 80% 36% at 50% 100%, rgba(204, 170, 97, .22), transparent 72%);
+  animation: tm-light 1.4s ease-out both; transition: opacity .6s ease; opacity: .84;
+}
+.tm-mark { position: absolute; top: 8%; left: 50%; width: 90%; transform: translateX(-50%); overflow: visible; }
+.tm-mark path { fill: rgba(228, 190, 112, .2); stroke: #EBCB88; stroke-opacity: .7; stroke-width: 1.25; vector-effect: non-scaling-stroke; transition: stroke-opacity .6s ease, fill .6s ease; }
+.tm-wall img {
+  position: absolute; left: 50%; bottom: 0; height: 88%; width: auto; max-width: none;
+  transform: translateX(-50%); transform-origin: 50% 100%; transition: transform .9s cubic-bezier(.2, .7, .2, 1);
+  filter: drop-shadow(0 0 26px rgba(0, 0, 0, .45));
+}
+.tm-wall img.is-warm { filter: saturate(.76) drop-shadow(0 0 26px rgba(0, 0, 0, .45)); }
+.tm-wall::after { content: ''; position: absolute; inset: auto 0 0; height: 26%; background: linear-gradient(transparent, rgba(12, 11, 9, .82)); }
+@keyframes tm-light { from { opacity: 0; } }
+@media (hover: hover) {
+  .tm-card:hover .tm-light { opacity: 1; }
+  .tm-card:hover .tm-mark path { stroke-opacity: 1; fill: rgba(236, 203, 132, .34); }
+  .tm-card:hover .tm-wall img { transform: translateX(-50%) scale(1.025); }
+}
+
+/* The words */
+.tm-copy { padding-top: 26px; }
+.rw-area main .tm-name {
+  margin: 0; font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 400;
+  font-size: clamp(25px, 2.2vw, 31px); line-height: 1.2; letter-spacing: -0.015em; color: var(--ink);
+}
+.rw-area main .tm-role { margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: var(--tm-gold); }
+.rw-area main .tm-bio { margin: 18px 0 0; max-width: 58ch; font-size: 16px; font-weight: 300; line-height: 1.7; color: var(--tm-body); text-wrap: pretty; }
+.tm-links { display: flex; flex-wrap: wrap; gap: 4px 32px; margin: 12px 0 0; }
+.rw-area main .tm-link {
+  display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: var(--ink);
+  text-decoration: underline; text-decoration-color: var(--tm-gold); text-decoration-thickness: 1px; text-underline-offset: 8px;
+  transition: color .25s ease;
+}
+.rw-area main .tm-link:hover { color: var(--tm-gold); }
+.rw-area main .tm-link:focus-visible { outline: 2px solid var(--tm-gold); outline-offset: 4px; }
+.rw-area main .tm-inline { color: var(--ink); text-decoration: underline; text-decoration-color: var(--tm-gold); text-underline-offset: 4px; white-space: nowrap; }
+.tm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The heading and Rajiv Williams share the first screen: portrait on one side, words on the other */
+.tm-lead { margin-top: 28px; }
+.tm-pair { display: grid; gap: 56px; margin: 56px 0 64px; }
+@media (min-width: 700px) {
+  .tm-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: clamp(32px, 5vw, 72px); margin-top: 16px; }
+  .tm-lead { display: contents; }
+  .tm-lead .tm-wall { grid-area: 1 / 1 / 3 / 2; aspect-ratio: auto; min-height: 400px; }
+  .rw-area main .tm-h1 { grid-area: 1 / 2; margin: 0; }
+  .tm-lead .tm-copy { grid-area: 2 / 2; align-self: end; padding: 32px 0 0; }
+  .tm-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 4.6vw, 64px); margin-top: 72px; }
+}
+@media (min-width: 700px) and (max-width: 1099px) { .tm-pair .tm-wall { aspect-ratio: 5 / 4; } .tm-pair .tm-mark { width: 76%; } }
+@media (min-width: 1100px) {
+  .tm-lead .tm-wall { min-height: 500px; }
+  .rw-area main .tm-lead .tm-name { font-size: 36px; }
+  .rw-area main .tm-lead .tm-bio { max-width: 64ch; }
+  /* Directors: small portrait with the words beside it */
+  .tm-pair { margin: 88px 0 96px; }
+  .tm-pair .tm-card { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 30px; }
+  .tm-pair .tm-wall { aspect-ratio: auto; height: 312px; }
+  .tm-pair .tm-copy { padding: 0; }
+  .rw-area main .tm-pair .tm-name { font-size: 25px; }
+  .rw-area main .tm-pair .tm-bio { margin-top: 14px; font-size: 15px; line-height: 1.65; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tm-light { animation: none; }
+  .tm-light, .tm-mark path, .tm-wall img { transition: none; }
+  .tm-card:hover .tm-wall img { transform: translateX(-50%); }
+}

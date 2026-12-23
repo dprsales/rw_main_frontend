@@ -50,11 +50,6 @@ export const HUBS = {
       { to: '/areas', label: 'Areas hub' },
     ],
   },
-  '/about/team': {
-    title: 'Team RW',
-    lede: 'Dedicated team page is next. Meet us on About for now.',
-    links: [{ to: '/about', label: 'About Rajiv Williams' }],
-  },
   '/buy/luxury-villas-hyderabad': { title: 'Luxury villas in Hyderabad', parent: '/buy' },
   '/buy/luxury-apartments-hyderabad': { title: 'Luxury apartments in Hyderabad', parent: '/buy' },
   '/buy/plots-hyderabad': { title: 'Plots and farm land', parent: '/buy' },

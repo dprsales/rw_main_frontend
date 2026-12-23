@@ -206,6 +206,11 @@ export const ROUTE_SEO = {
     description:
       'Short notes by Rajiv Williams on how luxury buyers decide, site visit follow-up, leading sales teams and selling for Hyderabad developers.',
   },
+  '/about/team': {
+    title: 'Our Team in Hyderabad Real Estate | Rajiv Williams',
+    description:
+      'Meet Team RW in Hyderabad: Rajiv Williams, CEO & MD, Priyanka Panda, Director of Sales, and Sridevi Vinjimur, Director of Operations.',
+  },
   '/reviews': {
     title: 'Reviews: What Hyderabad Real Estate Leaders Say | Rajiv Williams',
     description:
@@ -572,6 +577,7 @@ export const ROUTE_H1 = {
   '/areas/manikonda-puppalguda/apartments': 'Luxury apartments in Puppalaguda and Manikonda, Hyderabad',
   '/buy': 'Buy luxury property in Hyderabad',
   '/projects': 'Every luxury project we represent in Hyderabad',
+  '/about/team': 'The people behind Team RW',
   '/reviews': 'Reviews of Rajiv Williams from Hyderabad real estate leaders',
   '/notes': "Rajiv's Notes on luxury buyers, site visits and sales teams",
   '/developers': 'Real estate sales services for Hyderabad developers',
