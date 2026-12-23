@@ -47,6 +47,8 @@
   align-items: flex-start;
   gap: 0;
 }
+/* Wide screens: same left edge as the header logo. */
+@media (min-width: 1201px) { .rw-vp-hero-copy { padding-left: 40px; padding-right: 40px; } }
 
 .rw-vp-eyebrow {
   margin: 0;
