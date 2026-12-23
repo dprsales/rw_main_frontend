@@ -26,6 +26,7 @@
 .cs-case:first-child { border-top: 0; }
 .cs-case::details-content { height: 0; overflow: clip; opacity: 0; transition: height .5s cubic-bezier(.2, .7, .2, 1), opacity .4s ease, content-visibility .5s allow-discrete; }
 .cs-case[open]::details-content { height: auto; opacity: 1; }
+.cs-case[data-swap]:not([open])::details-content { transition: none; }
 .cs-case summary { display: grid; gap: 14px; padding: 36px 0 28px; list-style: none; cursor: pointer; }
 .cs-case summary::-webkit-details-marker { display: none; }
 .rw-area main .cs-title {

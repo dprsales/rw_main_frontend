@@ -190,10 +190,27 @@ const CASES = [
   },
 ]
 
+/** One story open at a time. The other one shuts at once, and the page shifts by the same amount,
+    so the row that was clicked stays under the pointer. */
+function closeOthers(row) {
+  const top = row.getBoundingClientRect().top
+  document.querySelectorAll('.cs-case[open]').forEach((other) => {
+    if (other === row) return
+    other.dataset.swap = ''
+    other.open = false
+  })
+  window.scrollBy({ top: row.getBoundingClientRect().top - top, behavior: 'instant' })
+  delete row.dataset.swap
+}
+
 function Case({ c, n, onHover, onOpen }) {
   return (
     <details id={c.id} className="cs-case" onToggle={(e) => onOpen(c.id, e.currentTarget.open)}>
-      <summary onMouseEnter={() => onHover(c.id)} onMouseLeave={() => onHover(null)}>
+      <summary
+        onClick={(e) => closeOthers(e.currentTarget.parentElement)}
+        onMouseEnter={() => onHover(c.id)}
+        onMouseLeave={() => onHover(null)}
+      >
         <h2 className="cs-title">
           <span className="cs-num">Case study {n}<span className="cs-sr">: </span></span>
           {c.title}
@@ -229,11 +246,12 @@ export default function CaseStudiesPage() {
   const [all, setAll] = useState(false)
   const shown = all ? CASES : CASES.slice(0, FIRST)
   const [hover, setHover] = useState(null)
-  const [open, setOpen] = useState([])
-  const markOpen = (id, isOpen) => setOpen((ids) => (isOpen ? [...ids.filter((x) => x !== id), id] : ids.filter((x) => x !== id)))
+  const [open, setOpen] = useState(null)
+  const markOpen = (id, isOpen) => setOpen((now) => (isOpen ? id : now === id ? null : now))
   const pick = (i) => {
     if (i >= FIRST) flushSync(() => setAll(true))
     const row = document.getElementById(CASES[i].id)
+    closeOthers(row)
     row.open = true
     row.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }
@@ -260,7 +278,7 @@ export default function CaseStudiesPage() {
               These are some of our success stories. There are too many to mention them all here. We keep client names private.
             </p>
           </div>
-          <Skyline active={hover ? [...open, hover] : open} onHover={setHover} onPick={pick} />
+          <Skyline active={[open, hover]} onHover={setHover} onPick={pick} />
         </section>
 
         <section className="dev-wrap" aria-label="Case studies">
