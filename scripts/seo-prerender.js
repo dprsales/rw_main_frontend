@@ -356,6 +356,16 @@ export default function seoPrerender() {
     buildEnd(error) {
       buildFailed = Boolean(error)
     },
+    /* Load the main stylesheet after the loading mark, not in the head. The head styles in index.html
+       can then paint the dark screen and the mark at once, without waiting for the full stylesheet. */
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        const link = html.match(/[ \t]*<link rel="stylesheet"[^>]*href="\/assets\/index-[^>]*>\r?\n?/)
+        if (!link || !html.includes('<div id="root">')) return html
+        return html.replace(link[0], '').replace('<div id="root">', () => `${link[0].trim()}\n<div id="root">`)
+      },
+    },
     async closeBundle() {
       /* A failed build has no index.html; stay quiet so Vite shows the real error. */
       if (buildFailed) return
