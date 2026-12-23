@@ -82,6 +82,13 @@ function MetaPageView() {
 
 /** Every route change lands at the top before the page is painted - unless the link
  *  names a section (e.g. /coaching#assessment), which lands on that section. */
+/* Takes the loading mark in index.html away once the first page is on screen. It sits inside
+   Suspense, so it waits for the page's own code too. */
+function BootDone() {
+  useLayoutEffect(() => { document.documentElement.classList.remove('rw-booting') }, [])
+  return null
+}
+
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useLayoutEffect(() => {
@@ -127,6 +134,7 @@ export default function App() {
           <HiringModal />
           <WhatsAppFloat />
           <Suspense fallback={<div style={{ minHeight: '100vh', background: 'var(--bg)' }} />}>
+          <BootDone />
           <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/coaching" element={<Coaching />} />
