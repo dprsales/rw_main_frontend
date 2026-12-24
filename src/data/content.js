@@ -1123,5 +1123,7 @@ export const PROJECTS = [
   { name: 'Myra', area: 'Kollur', status: 'Mandate' },
   { name: 'My Home Apas', area: 'Kokapet', status: 'Mandate' },
   { name: 'My Home Nishada', area: 'Neopolis, Kokapet', status: 'Mandate' },
+  { name: 'Rajapushpa Aurelia', area: 'Tellapur', status: 'Mandate' },
+  { name: 'Rajapushpa Pristinia', area: 'Kokapet', status: 'Mandate' },
   { name: 'Vajra West City', area: 'Osman Nagar, Tellapur', status: 'Mandate' },
 ]

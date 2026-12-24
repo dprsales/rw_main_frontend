@@ -100,6 +100,8 @@ export const PROJECT_SLUGS = {
   'Myra': 'myra',
   'My Home Apas': 'my-home-apas',
   'My Home Nishada': 'my-home-nishada',
+  'Rajapushpa Aurelia': 'rajapushpa-aurelia',
+  'Rajapushpa Pristinia': 'rajapushpa-pristinia',
 }
 
 /** Resolve a CDN path (or absolute URL) from the API to a loadable image URL. */
