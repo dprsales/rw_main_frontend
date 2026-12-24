@@ -26,6 +26,8 @@
  */
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { createHash } from 'node:crypto'
+import sharp from 'sharp'
 import {
   SITE,
   ROUTE_SEO,
@@ -113,6 +115,12 @@ function headTags(page) {
       `<meta property="og:image:secure_url" content="${esc(page.image)}">`,
       `<meta name="twitter:image" content="${esc(page.image)}">`,
     )
+    if (page.imageWidth) {
+      tags.push(
+        `<meta property="og:image:width" content="${page.imageWidth}">`,
+        `<meta property="og:image:height" content="${page.imageHeight}">`,
+      )
+    }
     if (page.imageAlt) tags.push(`<meta property="og:image:alt" content="${esc(page.imageAlt)}">`)
   }
   return tags.join('\n')
@@ -190,7 +198,32 @@ async function fetchJson(url, timeoutMs = 15000) {
   }
 }
 
-async function projectPages() {
+/**
+ * A small 1200x630 JPEG of each project's hero for link previews. WhatsApp shows the site logo
+ * instead when the picture is large, and the hero cutouts run to a few MB. The query string
+ * changes with the source file, so a replaced hero is fetched again. If anything fails the
+ * page keeps the original picture.
+ */
+async function shareImage(source, slug, outDir) {
+  try {
+    const res = await fetch(source, { signal: AbortSignal.timeout(30000) })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    const picture = await sharp(Buffer.from(await res.arrayBuffer()))
+      .resize(1200, 630, { fit: 'contain', position: 'bottom', background: '#0b0a09' })
+      .flatten({ background: '#0b0a09' })
+      .jpeg({ quality: 80, mozjpeg: true })
+      .toBuffer()
+    await fs.mkdir(path.join(outDir, 'share'), { recursive: true })
+    await fs.writeFile(path.join(outDir, 'share', `${slug}.jpg`), picture)
+    const version = createHash('sha1').update(source).digest('hex').slice(0, 8)
+    return { image: `${SITE.url}/share/${slug}.jpg?v=${version}`, imageWidth: 1200, imageHeight: 630 }
+  } catch (err) {
+    console.warn(`[seo-prerender] no share picture for ${slug} (${err.message}).`)
+    return { image: source }
+  }
+}
+
+async function projectPages(outDir) {
   let list
   try {
     const json = await fetchJson(`${API_BASE}/projects?page=1&limit=500`)
@@ -225,7 +258,7 @@ async function projectPages() {
         description: clip(description),
         noindex: false,
         canonical: `${SITE.url}/projects/${item.slug}`,
-        image: image ? absUrl(image, CDN_BASE) : null,
+        ...(image ? await shareImage(absUrl(image, CDN_BASE), item.slug, outDir) : { image: null }),
         imageAlt: name,
         h1: area ? `${name}, ${area}` : name,
       })
@@ -378,7 +411,7 @@ export default function seoPrerender() {
 
       /* Home stays at index.html; give it the shared home tags and H1 too. */
       const roleUrls = await careerUrls(root)
-      const [projects, articles, careers] = await Promise.all([projectPages(), articlePages(), careerPages(root, roleUrls)])
+      const [projects, articles, careers] = await Promise.all([projectPages(outDir), articlePages(), careerPages(root, roleUrls)])
       const all = [...routePages(), ...projects, ...articles, ...careers]
       let written = 0
       for (const page of all) {

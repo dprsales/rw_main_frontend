@@ -526,7 +526,7 @@ export function projectSeo(project) {
   const name = project?.title || project?.name || 'Project'
   const area = project?.area || project?.location || 'Hyderabad'
   return {
-    title: `${name}, ${area} | Rajiv Williams`,
+    title: `${name}, ${area} | RW Realty`,
     description: `${name} in ${area}, Hyderabad. Floor plans, amenities and connectivity, represented by Rajiv Williams and RW Realty.`,
   }
 }
@@ -539,8 +539,8 @@ export const DEFAULT_SEO = ROUTE_SEO['/']
  */
 export function fitTitle(title) {
   const t = String(title || '')
-  const tail = ' | Rajiv Williams'
-  return t.length > 62 && t.endsWith(tail) ? t.slice(0, -tail.length) : t
+  const tail = [' | Rajiv Williams', ' | RW Realty'].find((end) => t.endsWith(end))
+  return t.length > 62 && tail ? t.slice(0, -tail.length) : t
 }
 
 /**
