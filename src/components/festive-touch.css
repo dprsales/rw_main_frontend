@@ -20,7 +20,7 @@
   font-family: 'Poppins', system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: .04em;
-  color: var(--copper, #c39b53);
+  color: var(--ink, #F2EFE9);
   white-space: nowrap;
 }
 
