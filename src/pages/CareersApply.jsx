@@ -965,6 +965,8 @@ export default function CareersApply() {
     if (presetRole) setValues((prev) => ({ ...prev, role: presetRole }))
   }, [presetRole])
 
+  const selectedJobId = (openRoles.find((r) => r.title === values.role)?.id)
+    || (values.role && values.role === presetRole ? presetJobId : '')
   const workMode = roleWorkMode(values.role, openRoles)
   const salesRole = isSalesCareerRole(values.role, openRoles)
   const characterQuestions = useMemo(() => characterQuestionsForRole(salesRole), [salesRole])
@@ -1312,7 +1314,10 @@ export default function CareersApply() {
       ...rest,
       ...experiencePayload(values),
       interest: CAREERS_INTEREST,
-      ...(presetJobId && { jobId: presetJobId }),
+      // The job ID must belong to the role picked in the form, not the page the
+      // candidate landed on: changing the role on /careers/<slug> used to keep
+      // the old page's ID, and the backend filed the application under it.
+      ...(selectedJobId && { jobId: selectedJobId }),
       resume,
       website: honeypot.current?.value || '',
       hexacoAnswers: JSON.stringify(hex),
