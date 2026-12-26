@@ -1113,5 +1113,6 @@ export const PROJECTS = [
   { name: 'Rajapushpa Aurelia', area: 'Tellapur', status: 'Mandate' },
   { name: 'Rajapushpa Pristinia', area: 'Kokapet', status: 'Mandate' },
   { name: 'Aparna Sarovar Zicon', area: 'Nallagandla', status: 'Mandate' },
+  { name: 'Aparna Sarovar Towers', area: 'Nallagandla', status: 'Mandate' },
   { name: 'Vajra West City', area: 'Osman Nagar, Tellapur', status: 'Mandate' },
 ]

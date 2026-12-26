@@ -103,6 +103,7 @@ export const PROJECT_SLUGS = {
   'Rajapushpa Aurelia': 'rajapushpa-aurelia',
   'Rajapushpa Pristinia': 'rajapushpa-pristinia',
   'Aparna Sarovar Zicon': 'aparna-sarovar-zicon',
+  'Aparna Sarovar Towers': 'aparna-sarovar-towers',
 }
 
 /** Resolve a CDN path (or absolute URL) from the API to a loadable image URL. */
