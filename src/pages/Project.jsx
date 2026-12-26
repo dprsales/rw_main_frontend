@@ -621,7 +621,7 @@ function ProjectBody({ data, name }) {
         )}
         <div className="rw-pad" style={{ position: 'relative', zIndex: 1, maxWidth: 900, margin: '0 auto', padding: 'var(--rw-sy-lg) 40px', textAlign: 'center' }}>
           <Reveal as="h2" style={{ fontFamily: serif, fontWeight: 400, fontSize: fs('clamp(34px,5vw,68px)'), lineHeight: 1.04, letterSpacing: '-.02em', color: '#F2EFE9', maxWidth: '15em', margin: '0 auto' }}>
-Let’s connect and discover if {name} feels like home.
+Want to know more about {name}? Let’s talk.
 </Reveal>
           <Reveal delay={140} style={{ marginTop: 44 }}>
             <BookButton
