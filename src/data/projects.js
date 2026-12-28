@@ -105,6 +105,8 @@ export const PROJECT_SLUGS = {
   'Aparna Sarovar Zicon': 'aparna-sarovar-zicon',
   'Aparna Sarovar Towers': 'aparna-sarovar-towers',
   'Rolling Meadows': 'rolling-meadows',
+  'My Home 99': 'my-home-99',
+  'Sattva Lakeridge': 'sattva-lakeridge',
 }
 
 /** Resolve a CDN path (or absolute URL) from the API to a loadable image URL. */

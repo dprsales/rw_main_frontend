@@ -1136,5 +1136,7 @@ export const PROJECTS = [
   { name: 'Aparna Sarovar Zicon', area: 'Nallagandla', status: 'Mandate' },
   { name: 'Aparna Sarovar Towers', area: 'Nallagandla', status: 'Mandate' },
   { name: 'Rolling Meadows', area: 'Tukkuguda', status: 'Mandate' },
+  { name: 'My Home 99', area: 'Neopolis, Kokapet', status: 'Mandate' },
+  { name: 'Sattva Lakeridge', area: 'Neopolis, Kokapet', status: 'Mandate' },
   { name: 'Vajra West City', area: 'Osman Nagar, Tellapur', status: 'Mandate' },
 ]
