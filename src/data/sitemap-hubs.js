@@ -29,7 +29,7 @@ export const HUBS = {
       { to: '/areas/kollur', label: 'Kollur' },
       { to: '/areas/jubilee-hills', label: 'Jubilee Hills' },
       { to: '/areas/gandipet-mokila', label: 'Gandipet & Mokila' },
-      { to: '/areas/manikonda-puppalguda', label: 'Manikonda & Puppalguda' },
+      { to: '/areas/manikonda-puppalguda', label: 'Manikonda & Puppalaguda' },
       { to: '/areas/shamshabad', label: 'Shamshabad' },
       { to: '/areas/tukkuguda', label: 'Tukkuguda' },
     ],
@@ -63,7 +63,7 @@ export const HUBS = {
   '/areas/kollur': { title: 'Kollur', parent: '/areas' },
   '/areas/jubilee-hills': { title: 'Jubilee Hills', parent: '/areas' },
   '/areas/gandipet-mokila': { title: 'Gandipet & Mokila', parent: '/areas' },
-  '/areas/manikonda-puppalguda': { title: 'Manikonda & Puppalguda', parent: '/areas' },
+  '/areas/manikonda-puppalguda': { title: 'Manikonda & Puppalaguda', parent: '/areas' },
   '/areas/shamshabad': { title: 'Shamshabad', parent: '/areas' },
   '/areas/tukkuguda': { title: 'Tukkuguda', parent: '/areas' },
 }

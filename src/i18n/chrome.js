@@ -39,7 +39,7 @@ export const chrome = {
     'nav.areaJubilee': 'Jubilee Hills',
     'nav.areaGandipet': 'Gandipet & Mokila',
     'nav.areaBanjara': 'Banjara Hills',
-    'nav.areaManikonda': 'Manikonda & Puppalguda',
+    'nav.areaManikonda': 'Manikonda & Puppalaguda',
     'nav.areaShamshabad': 'Shamshabad',
     'nav.areaMucherla': 'Mucherla / Fourth City',
     'nav.sellHub': 'Sell your property',

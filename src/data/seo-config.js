@@ -127,6 +127,7 @@ export const ROUTE_SEO = {
     title: 'Luxury Villas in Kokapet, Hyderabad | Rajiv Williams',
     description:
       'Every luxury villa project we represent in Kokapet, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+    noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
   },
   '/areas/kokapet/apartments': {
     title: 'Luxury Apartments in Kokapet, Hyderabad | Rajiv Williams',
@@ -153,6 +154,7 @@ export const ROUTE_SEO = {
     title: 'Luxury Apartments in Gandipet and Mokila, Hyderabad | Rajiv Williams',
     description:
       'Every luxury apartment project we represent in Gandipet and Mokila, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+    noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
   },
   '/areas/kollur/villas': {
     title: 'Luxury Villas in Kollur, Hyderabad | Rajiv Williams',
@@ -270,6 +272,7 @@ export const ROUTE_SEO = {
     title: 'Luxury Villas in Narsingi, Hyderabad | Rajiv Williams',
     description:
       'Every luxury villa project we represent in Narsingi and Manchirevula, Hyderabad, with BHK, size and possession. Filter by status and amenities, then get a shortlist and site visit.',
+    noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
   },
   '/areas/jubilee-hills': {
     title: 'Luxury Apartments in Jubilee Hills and Shaikpet, Hyderabad | Rajiv Williams',
@@ -280,6 +283,7 @@ export const ROUTE_SEO = {
     title: 'Luxury Apartments in Jubilee Hills and Shaikpet | Rajiv Williams',
     description:
       'Every luxury apartment project we represent in Jubilee Hills and Shaikpet, Hyderabad, with BHK, size and possession. Filter by bedrooms and status, then book a site visit.',
+    noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
   },
   '/areas/gachibowli': {
     title: 'Luxury Apartments in Gachibowli and Raidurg, Hyderabad | Rajiv Williams',
@@ -290,6 +294,7 @@ export const ROUTE_SEO = {
     title: 'Luxury Apartments in Raidurg and Gachibowli | Rajiv Williams',
     description:
       'Every luxury apartment project we represent in Raidurg and Gachibowli, Hyderabad, with BHK, size and possession. Filter by bedrooms and status, then book a site visit.',
+    noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
   },
   '/areas/shamshabad': {
     title: 'Luxury Homes in Shamshabad, Hyderabad | Rajiv Williams',
@@ -300,6 +305,7 @@ export const ROUTE_SEO = {
     title: 'Luxury Villas in Shamshabad, Hyderabad | Rajiv Williams',
     description:
       'Every luxury villa project we represent around Shamshabad and Mamidipally, Hyderabad, with BHK, size and possession. Filter by status and amenities, then book a site visit.',
+    noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
   },
   '/areas/tukkuguda': {
     title: 'Luxury Villas in Tukkuguda, Hyderabad | Rajiv Williams',
@@ -315,6 +321,7 @@ export const ROUTE_SEO = {
     title: 'Apartments near Shamshabad, Hyderabad | Rajiv Williams',
     description:
       'Luxury apartment homes we represent near Shamshabad, at Gaganpahad on the Bengaluru highway, with BHK, size and possession. Get a shortlist and book a site visit.',
+    noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
   },
   '/areas/narsingi/apartments': {
     title: 'Luxury Apartments in Narsingi, Hyderabad | Rajiv Williams',
