@@ -32,7 +32,7 @@ export const AREAS = {
     h1: 'Luxury apartments and villas in Kokapet, Hyderabad',
     kicker: 'Luxury apartments in Kokapet · villas in Kokapet',
     intro: [
-      'Kokapet is where Hyderabad’s Financial District comes home. Set between the ORR, Gandipet lake and the city’s busiest office corridor, it has become the address of choice for senior professionals, NRIs and families moving up from Gachibowli.',
+      'Kokapet is located in the western part of Hyderabad, close to the Outer Ring Road, Gandipet lake and the Financial District. Many senior professionals and NRI families are buying flats here, and some of them are shifting from Gachibowli.',
     ],
     introCount: (n) => (n
       ? `RW Realty works with ${n} projects here, from sky villas looking over Osman Sagar to high-rise residences in Neopolis. Tell us what you’re looking for and we’ll walk you through the ones that fit.`

@@ -10,6 +10,7 @@ import Header from '../components/Header'
 import Seo from '../components/Seo'
 import { BookButton } from '../components/BookingModal'
 import CtaButton from '../components/CtaButton'
+import PageGuide from '../components/PageGuide'
 import { AREAS, AREA_NEARBY } from '../data/areas'
 import { ROUTE_H1, SITE } from '../data/seo-config'
 import { AMENITY_GROUPS, fetchDetails, fetchProjectIndex, formatBhk, formatSqft, projectsInArea } from '../data/area-projects'
@@ -391,6 +392,8 @@ export default function AreaPage({ area }) {
             </div>
           </div>
         </section>
+
+        <PageGuide route={area.route} source={area.slug} />
 
         <Section id="projects" kicker={area.projects.kicker} title={area.projects.title} className="rw-area-projects">
           <p className="rw-area-lede">{area.projects.lede}</p>

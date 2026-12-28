@@ -1,0 +1,43 @@
+/* Writer's guide section (PageGuide.jsx). Site tokens, Poppins, no new palette. */
+.rw-guide { padding: clamp(40px, 5.5vw, 80px) 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+.rw-guide-wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+.rw-guide h2,
+.rw-guide h3,
+.rw-guide p,
+.rw-guide th,
+.rw-guide td,
+.rw-guide a { font-family: 'Poppins', system-ui, -apple-system, sans-serif; }
+
+.rw-guide-title { margin: 0 0 clamp(20px, 2.6vw, 32px); font-size: clamp(26px, 3vw, 38px); font-weight: 300; line-height: 1.15; letter-spacing: -.015em; color: var(--ink); }
+
+/* One row per question: question on the left, answer on the right */
+.rw-guide-list { border-top: 1px solid var(--line); }
+.rw-guide-item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(16px, 4vw, 64px); padding: clamp(22px, 2.6vw, 32px) 0; border-bottom: 1px solid var(--line); }
+.rw-guide-q { margin: 0; max-width: 22em; font-size: clamp(17px, 1.6vw, 20px); font-weight: 400; line-height: 1.4; color: var(--ink); }
+.rw-guide-a { max-width: 42em; }
+.rw-guide-a p { margin: 0 0 14px; font-size: clamp(15px, 1.4vw, 17px); font-weight: 300; line-height: 1.7; color: var(--faded); }
+.rw-guide-a > :last-child { margin-bottom: 0; }
+.rw-guide-a .rw-guide-example { display: inline-block; margin: 0 0 14px; padding: 4px 12px; border: 1px solid color-mix(in srgb, var(--copper) 55%, var(--line)); border-radius: 999px; font-size: 12px; font-weight: 400; line-height: 1.5; color: var(--copper); }
+
+/* Example tables */
+.rw-guide-tablewrap { overflow-x: auto; margin: 2px 0 18px; }
+.rw-guide-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.rw-guide-table th,
+.rw-guide-table td { padding: 11px 16px 11px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.rw-guide-table thead th { font-size: 13px; font-weight: 500; color: var(--copper); border-bottom-color: color-mix(in srgb, var(--copper) 45%, var(--line)); }
+.rw-guide-table tbody th { font-weight: 400; color: var(--ink); }
+.rw-guide-table td { font-weight: 300; color: var(--faded); white-space: nowrap; }
+
+/* Button, related page and sources */
+.rw-guide-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: clamp(24px, 3vw, 36px); }
+.rw-guide-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 500; color: var(--copper); text-decoration: none; }
+.rw-guide-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rw-guide-link:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+.rw-guide-sources { margin: 16px 0 0; font-size: 13px; font-weight: 300; color: var(--faded); }
+
+@media (max-width: 760px) {
+  .rw-guide-item { grid-template-columns: 1fr; gap: 12px; }
+  .rw-guide-table td { white-space: normal; }
+  /* The doc's button labels are long; give a two-line label room inside the gold button */
+  .rw-guide-foot .specular-button { height: auto; min-height: 48px; padding: 14px 22px; line-height: 1.5; text-align: center; }
+}

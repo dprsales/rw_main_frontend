@@ -244,9 +244,9 @@ export const ROUTE_SEO = {
       'Area guides for luxury villas and apartments in Hyderabad: Kokapet, Financial District, Narsingi, Tellapur, Kollur, Gandipet, Mokila and Puppalaguda.',
   },
   '/areas/kokapet': {
-    title: 'Luxury Apartments and Villas in Kokapet, Hyderabad | Rajiv Williams',
+    title: 'Kokapet vs Narsingi – Is the Price Gap Worth It?',
     description:
-      'Luxury apartments and villas in Kokapet and Neopolis, Hyderabad. Browse every project we represent, compare areas, and get a shortlist with floor plans and site visits.',
+      'Flats in Kokapet can cost ₹40 lakh more than Narsingi. Buyers can check the carpet area, rent and Neopolis location before paying the higher price.',
   },
   '/areas/financial-district-neopolis': {
     title: 'Luxury Apartments in Financial District and Neopolis, Hyderabad | Rajiv Williams',
