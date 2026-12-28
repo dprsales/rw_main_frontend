@@ -126,6 +126,7 @@ const CURATED_SALES_HEADS = [
   'Pre Sales Executive',
   'Digital Marketing Executive',
   'Social Media Manager',
+  'Social Media Executive',
   'Social Media Intern',
   'CRM Executive',
   'GM - CRM',
