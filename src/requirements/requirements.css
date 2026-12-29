@@ -79,11 +79,12 @@
 .rw-rq-reply h2 + p { margin-top: 5px; font-size: 14px; line-height: 1.55; color: var(--faded); }
 .rw-rq-reply form { display: grid; gap: 16px; }
 .rw-rq-reply form h2 + p { margin-top: -10px; }
-.rw-rq-who { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 9px; background: var(--bg); }
-.rw-rq-who button { height: 42px; border: 0; border-radius: 6px; background: none; color: var(--faded); font: inherit; font-size: 15px; cursor: pointer; }
-.rw-rq-who button[aria-pressed='true'] { background: rgba(195, 155, 83, .2); color: var(--ink); font-weight: 500; }
-/* Bedrooms: same control as Owner / Broker, five across. */
-.rw-rq-bhk { grid-template-columns: repeat(5, 1fr); }
+/* Owner / Broker and Bedrooms: every choice is its own outlined box, so it reads as a button before it is picked. */
+.rw-rq-who { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rw-rq-bhk { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.rw-rq-who button { min-width: 0; height: 46px; padding: 0; border: 1px solid rgba(242, 239, 233, .2); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; transition: background .15s, border-color .15s; }
+.rw-rq-who button:hover { border-color: rgba(195, 155, 83, .6); }
+.rw-rq-who button[aria-pressed='true'] { border-color: var(--copper); background: rgba(195, 155, 83, .2); font-weight: 500; }
 .rw-rq-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; }
 .rw-rq-field { display: grid; gap: 7px; min-width: 0; }
 .rw-rq-field span { font-size: 14px; }
