@@ -27,7 +27,6 @@ const SEEKER_WANTS = [
   { v: 'rent', label: 'Rent' },
   { v: 'lease', label: 'Long lease' },
   { v: 'develop', label: 'Land to build on' },
-  { v: 'invest', label: 'Buy to invest' },
   { v: 'other', label: 'Something else' },
 ]
 const OWNER_WANTS = [
