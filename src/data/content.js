@@ -1151,5 +1151,7 @@ export const PROJECTS = [
   { name: 'Rolling Meadows', area: 'Tukkuguda', status: 'Mandate' },
   { name: 'My Home 99', area: 'Neopolis, Kokapet', status: 'Mandate' },
   { name: 'Sattva Lakeridge', area: 'Neopolis, Kokapet', status: 'Mandate' },
+  { name: 'GHR Callisto', area: 'Kollur', status: 'Mandate' },
+  { name: 'Poulomi Palazzo', area: 'Kokapet', status: 'Mandate' },
   { name: 'Vajra West City', area: 'Osman Nagar, Tellapur', status: 'Mandate' },
 ]
