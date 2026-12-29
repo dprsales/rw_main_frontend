@@ -103,12 +103,24 @@ export default function HiringModal() {
 
   if (!row || !open) return null
 
+  const seeAllRoles = () => {
+    close()
+    // After the page can scroll again (the popup locks it while open).
+    window.setTimeout(() => document.getElementById('roles')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)
+  }
+
   const shell = document.getElementById('rw-app-shell') || document.body
 
   return createPortal(
     <div className="rw-hire-modal" role="dialog" aria-modal="true" aria-label="Urgent hiring">
       <button type="button" className="rw-hire-modal-back" aria-label="Close" onClick={close} />
-      <div className="rw-hire-modal-card">
+      {/* Stop the slides while someone is about to tap, so the role cannot change under their finger. */}
+      <div
+        className="rw-hire-modal-card"
+        onPointerEnter={() => setPaused(true)}
+        onPointerDown={() => setPaused(true)}
+        onFocus={() => setPaused(true)}
+      >
         <button type="button" className="rw-hire-modal-x" onClick={close} aria-label="Close">×</button>
         <Link className="rw-hire-modal-poster" to={href} onClick={close}>
           {row.imageUrl ? (
@@ -137,8 +149,8 @@ export default function HiringModal() {
           </div>
         )}
         <div className="rw-hire-modal-actions">
-          <CtaButton to={href} className="rw-cta" onClick={close}>Apply now</CtaButton>
-          <CtaButton type="button" variant="secondary" onClick={close}>Continue to site</CtaButton>
+          <CtaButton to={href} className="rw-cta" onClick={close}>Apply for {row.title}</CtaButton>
+          <CtaButton type="button" variant="secondary" onClick={seeAllRoles}>See all open roles</CtaButton>
         </div>
       </div>
     </div>,
