@@ -232,9 +232,10 @@ export const getJobs = (opts) => request('/jobs', { timeoutMs: READ_TIMEOUT_MS, 
 export const getJobById = (id, opts) =>
   request(`/jobs/${encodeURIComponent(id)}`, { timeoutMs: READ_TIMEOUT_MS, ...opts })
 
-// Takes a FormData so the résumé file can ride along as multipart.
+// Takes a FormData so the résumé file can ride along as multipart. A résumé on slow
+// mobile data needs longer than the default, or the page gives up on a send that worked.
 export const createApplication = (formData) =>
-  request('/applications', { method: 'POST', body: formData })
+  request('/applications', { method: 'POST', body: formData, timeoutMs: 90_000 })
 
 // Sale Leads — pre-consultation assessment
 export const submitSaleLead = (data) =>
