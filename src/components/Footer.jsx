@@ -176,6 +176,7 @@ const BUYER_LINKS = [
   { labelKey: 'nav.projectsHub', to: '/projects', icon: 'projects' },
   { labelKey: 'nav.areas', to: '/areas', icon: 'place' },
   { labelKey: 'nav.propertyEnquiry', to: '/enquire', icon: 'market' },
+  { labelKey: 'nav.requirements', to: '/requirements', icon: 'place' },
 ]
 
 const OWNER_LINKS = [

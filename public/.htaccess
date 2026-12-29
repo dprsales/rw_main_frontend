@@ -30,6 +30,9 @@
   # route-specific Open Graph HTML for Happening Hyderabad only.
   RewriteCond %{HTTP_USER_AGENT} (facebookexternalhit|WhatsApp|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot) [NC]
   RewriteRule ^happeninghyderabad/?$ /happeninghyderabad-crawler.html [L]
+  # One property requirement: the API writes its preview (title, area, size).
+  RewriteCond %{HTTP_USER_AGENT} (facebookexternalhit|WhatsApp|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot) [NC]
+  RewriteRule ^requirements/(w-[0-9]+)/?$ https://api.rajivwilliams.com/requirements/$1/preview [R=302,L,NC]
 
   # Each route's own SEO copy (title, description, canonical, H1), written at
   # build time by scripts/seo-prerender.js as <route>.html. Serve it first, so

@@ -132,6 +132,7 @@ export default function BuyHub() {
           </div>
           <div className="rw-area-links">
             <Link to="/projects" className="rw-area-linkbtn">All projects <span aria-hidden>→</span></Link>
+            <Link to="/enquire?want=buy" className="rw-area-linkbtn">Did not find it? Post your requirement <span aria-hidden>→</span></Link>
           </div>
         </Section>
 

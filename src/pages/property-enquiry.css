@@ -7,3 +7,17 @@
 }
 .rw-pe-strip p { margin: 0; color: var(--ink); font-size: 16px; }
 .rw-pe-strip span { color: var(--faded); font-size: 14px; }
+.rw-pe-strip-actions { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+
+/* The field that opens after choosing Other, and the size row. */
+.rw-bc input.rw-pe-other { margin-top: 12px; max-width: 480px; }
+.rw-pe-size { display: grid; grid-template-columns: 130px 130px auto; gap: 10px 12px; align-items: center; justify-content: start; }
+@media (max-width: 560px) {
+  .rw-pe-size { grid-template-columns: 1fr 1fr; justify-content: stretch; }
+  .rw-pe-size .rw-bc-chips { grid-column: 1 / -1; }
+}
+.rw-pe-strip-link { color: var(--copper); font-size: 15px; text-underline-offset: 5px; padding: 10px 0; }
+/* Clear space between one question and the next. */
+.rw-pe .rw-bc-form.is-stepper .rw-form-panel.rw-bc-grid { row-gap: 26px; }
+.rw-bc.rw-pe .rw-bc-alert { margin-top: 18px; }
+.rw-bc.rw-pe .rw-form-field::placeholder { font-size: 15px; }

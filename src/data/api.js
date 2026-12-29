@@ -36,7 +36,7 @@ export function setAuthTokenGetter(fn) {
 // Without a timeout an unreachable host hangs the spinner for a minute+. Read paths use less.
 const DEFAULT_TIMEOUT_MS = 20_000
 
-async function request(path, opts = {}) {
+export async function request(path, opts = {}) {
   const {
     method = 'GET',
     body,
