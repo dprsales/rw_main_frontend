@@ -249,24 +249,24 @@ export const ROUTE_SEO = {
       'Flats in Kokapet can cost ₹40 lakh more than Narsingi. Buyers can check the carpet area, rent and Neopolis location before paying the higher price.',
   },
   '/areas/financial-district-neopolis': {
-    title: 'Luxury Apartments in Financial District and Neopolis, Hyderabad | Rajiv Williams',
+    title: 'Financial District vs Neopolis – Hyderabad Homes',
     description:
-      'Luxury apartment towers in the Financial District, Nanakramguda and Neopolis, Hyderabad. Browse every project we represent, compare the two, and get a shortlist with floor plans and site visits.',
+      'Compare homes near the Financial District and Neopolis. Calculate the time saved by living closer to work for two or five office days.',
   },
   '/areas/manikonda-puppalguda': {
-    title: 'Luxury Apartments in Puppalaguda and Manikonda, Hyderabad | Rajiv Williams',
+    title: 'Manikonda or Puppalaguda for an apartment?',
     description:
-      'Luxury apartment towers in Puppalaguda and Manikonda, next to the Financial District, Hyderabad. Browse every project we represent and get a shortlist with floor plans and site visits.',
+      'Identify duplicate listings across Manikonda and Puppalaguda, compare their actual inclusions and avoid visiting the same flat three times.',
   },
   '/areas/kollur': {
-    title: 'Luxury Villas and Apartments in Kollur, Hyderabad | Rajiv Williams',
+    title: 'Kollur homes and nearby Osman Nagar projects',
     description:
-      'Gated villa communities and apartment townships in Kollur, on the western ORR in Hyderabad. Browse every project we represent and get a shortlist with floor plans and site visits.',
+      'Check whether a project marketed near Kollur is in Osman Nagar and compare quoted rates using homes with similar handover dates and extras.',
   },
   '/areas/narsingi': {
-    title: 'Luxury Apartments and Villas in Narsingi, Hyderabad | Rajiv Williams',
+    title: 'Homes in Narsingi and Manchirevula',
     description:
-      'Luxury apartments and villas in Narsingi and Manchirevula, near the Financial District and the ORR. Browse every project we represent and get a shortlist with site visits.',
+      'Compare Narsingi and Manchirevula homes using the actual school bus route, pickup times and your apartment’s residential gate.',
   },
   '/areas/narsingi/villas': {
     title: 'Luxury Villas in Narsingi, Hyderabad | Rajiv Williams',
@@ -275,9 +275,9 @@ export const ROUTE_SEO = {
     noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
   },
   '/areas/jubilee-hills': {
-    title: 'Luxury Apartments in Jubilee Hills and Shaikpet, Hyderabad | Rajiv Williams',
+    title: 'Jubilee Hills vs Shaikpet – Apartment Costs',
     description:
-      'Luxury 3, 4 and 5 BHK apartment towers in Jubilee Hills and Shaikpet, next to Banjara Hills. Browse every project we represent and get a shortlist with site visits.',
+      'Compare a furnished Jubilee Hills apartment with a bare Shaikpet flat. Estimate what you will spend on replacing interiors and moving in.',
   },
   '/areas/jubilee-hills/apartments': {
     title: 'Luxury Apartments in Jubilee Hills and Shaikpet | Rajiv Williams',
@@ -286,9 +286,9 @@ export const ROUTE_SEO = {
     noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
   },
   '/areas/gachibowli': {
-    title: 'Luxury Apartments in Gachibowli and Raidurg, Hyderabad | Rajiv Williams',
+    title: 'Gachibowli or Raidurg for a home near work?',
     description:
-      'Luxury 4, 5 and 6 BHK apartment towers in Raidurg, next to Gachibowli and HITEC City. Browse every project we represent and get a shortlist with site visits.',
+      'Compare Gachibowli and Raidurg homes for a household without a car. Calculate when feeder rides could erase the savings on rent.',
   },
   '/areas/gachibowli/apartments': {
     title: 'Luxury Apartments in Raidurg and Gachibowli | Rajiv Williams',
@@ -297,9 +297,9 @@ export const ROUTE_SEO = {
     noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
   },
   '/areas/shamshabad': {
-    title: 'Luxury Homes in Shamshabad, Hyderabad | Rajiv Williams',
+    title: 'Where to live near Hyderabad airport in Shamshabad',
     description:
-      'Villas and apartments near Hyderabad airport in Shamshabad, Mamidipally and Gaganpahad. Browse every project we represent and get a shortlist with site visits.',
+      'Buying near Hyderabad airport? Compare staff pickups and cab costs from Shamshabad for early departures, rotating shifts and late arrivals.',
   },
   '/areas/shamshabad/villas': {
     title: 'Luxury Villas in Shamshabad, Hyderabad | Rajiv Williams',
@@ -308,9 +308,9 @@ export const ROUTE_SEO = {
     noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
   },
   '/areas/tukkuguda': {
-    title: 'Luxury Villas in Tukkuguda, Hyderabad | Rajiv Williams',
+    title: 'Tukkuguda or Shamshabad for a home in south Hyderabad?',
     description:
-      'Gated villa communities in Tukkuguda and Thummaloor on the Srisailam Highway, about 10 km from Hyderabad airport. Browse every project we represent and book site visits.',
+      'Check the ORR distance from Tukkuguda to Shamshabad and compare two daily journeys for a family working near the airport and Raviryal.',
   },
   '/areas/tukkuguda/villas': {
     title: 'Villas in Tukkuguda, Hyderabad | Rajiv Williams',
@@ -329,14 +329,14 @@ export const ROUTE_SEO = {
       'Every luxury apartment project we represent in Narsingi and Manchirevula, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then book a site visit.',
   },
   '/areas/tellapur': {
-    title: 'Luxury Apartments in Tellapur, Hyderabad | Rajiv Williams',
+    title: 'Moving to Tellapur before the next school term',
     description:
-      'Gated apartment communities in Tellapur, Gopanpally and Osman Nagar, near Gachibowli. Browse every project we represent, compare Tellapur and Kollur, and get a shortlist with floor plans and site visits.',
+      'Work backwards from the school term to choose a Tellapur home. Allow time for handover, interiors and moving from your rental.',
   },
   '/areas/gandipet-mokila': {
-    title: 'Luxury Villas in Gandipet and Mokila, Hyderabad | Rajiv Williams',
+    title: 'Gandipet or Mokila for a family home?',
     description:
-      'Gated villa communities in Gandipet and Mokila, west Hyderabad. Browse every project we represent, compare Gandipet and Mokila, and get a shortlist with floor plans and site visits.',
+      'Weigh a larger Mokila plot against a Gandipet home. See how a second vehicle or regular hired transport can change the five-year comparison.',
   },
   '/careers/apply': {
     title: 'Apply to Team RW | Real Estate Sales Jobs, Hyderabad',

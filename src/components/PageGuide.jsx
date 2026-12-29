@@ -59,7 +59,7 @@ export default function PageGuide({ route, source }) {
             {guide.button}
           </BookButton>
           {guide.related && (
-            <Link to={guide.related} className="rw-guide-link">{linkLabel(guide.related)} <span aria-hidden>→</span></Link>
+            <Link to={guide.related} className="rw-guide-link">{linkLabel(guide.related)}{'\u00a0'}<span aria-hidden>→</span></Link>
           )}
         </div>
         {guide.sources && <p className="rw-guide-sources">Sources: {guide.sources}</p>}

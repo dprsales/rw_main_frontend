@@ -30,7 +30,7 @@
 
 /* Button, related page and sources */
 .rw-guide-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: clamp(24px, 3vw, 36px); }
-.rw-guide-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 500; color: var(--copper); text-decoration: none; }
+.rw-guide-link { display: inline-block; padding: 12px 0; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--copper); text-decoration: none; }
 .rw-guide-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .rw-guide-link:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
 .rw-guide-sources { margin: 16px 0 0; font-size: 13px; font-weight: 300; color: var(--faded); }
