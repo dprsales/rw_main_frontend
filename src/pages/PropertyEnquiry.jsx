@@ -25,13 +25,13 @@ import './property-enquiry.css'
 const SEEKER_WANTS = [
   { v: 'buy', label: 'Buy' },
   { v: 'rent', label: 'Rent' },
-  { v: 'lease', label: 'Long lease' },
-  { v: 'develop', label: 'Land to build on' },
+  { v: 'lease', label: 'Lease (shop, office, land)' },
+  { v: 'develop', label: 'Land for development' },
   { v: 'other', label: 'Something else' },
 ]
 const OWNER_WANTS = [
-  { v: 'sell', label: 'Sell it' },
-  { v: 'rent_out', label: 'Rent it out' },
+  { v: 'sell', label: 'To sell' },
+  { v: 'rent_out', label: 'To rent out' },
 ]
 const WANTS = [...SEEKER_WANTS, ...OWNER_WANTS]
 const TYPES = [
@@ -213,7 +213,7 @@ export default function PropertyEnquiry() {
     // The next steps may ask something else now, so they go through them again.
     setReached(0)
     setF((s) => {
-      // Land is filled in for them on Land to build on, so it does not carry over to another choice.
+      // Land is filled in for them on Land for development, so it does not carry over to another choice.
       const filledForThem = s.want === 'develop' && s.propertyType === 'land'
       const fits = !filledForThem && typesFor(v).some((t) => t.v === s.propertyType)
       const nowOwner = v === 'sell' || v === 'rent_out'
