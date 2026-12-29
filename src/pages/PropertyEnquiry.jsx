@@ -25,14 +25,14 @@ import './property-enquiry.css'
 const SEEKER_WANTS = [
   { v: 'buy', label: 'Buy' },
   { v: 'rent', label: 'Rent' },
-  { v: 'lease', label: 'Lease' },
-  { v: 'develop', label: 'Land to develop' },
-  { v: 'invest', label: 'Investment' },
+  { v: 'lease', label: 'Long lease' },
+  { v: 'develop', label: 'Land to build on' },
+  { v: 'invest', label: 'Buy to invest' },
   { v: 'other', label: 'Something else' },
 ]
 const OWNER_WANTS = [
-  { v: 'sell', label: 'I want to sell' },
-  { v: 'rent_out', label: 'I want to rent it out' },
+  { v: 'sell', label: 'Sell it' },
+  { v: 'rent_out', label: 'Rent it out' },
 ]
 const WANTS = [...SEEKER_WANTS, ...OWNER_WANTS]
 const TYPES = [
@@ -208,7 +208,7 @@ export default function PropertyEnquiry() {
 
   const check = (s) => {
     if (s === 0) {
-      if (!f.want) return 'Choose what you are looking for.'
+      if (!f.want) return 'Choose one option.'
       if (f.want === 'other' && !f.wantOther.trim()) return 'Type what you are looking for.'
     }
     if (s === 1) {
@@ -387,9 +387,12 @@ export default function PropertyEnquiry() {
 
                   {step === 0 && (
                     <fieldset className="rw-bc-block rw-bc-step-panel">
-                      <legend className="rw-bc-block-title">What you want</legend>
+                      <legend className="rw-pe-ask">
+                        What do you want to do? <span className="rw-form-req">*</span>
+                        <span className="rw-pe-ask-hint">Choose one.</span>
+                      </legend>
                       <div className="rw-form-panel rw-form-panel--compact rw-bc-grid">
-                        <Question id="want" title="What are you looking for?">
+                        <Question id="want" title="I need a property" required={false}>
                           <Chips id="pe-want" options={SEEKER_WANTS} value={f.want} onChange={chooseWant} />
                           {f.want === 'other' && (
                             <OtherField
@@ -401,7 +404,7 @@ export default function PropertyEnquiry() {
                             />
                           )}
                         </Question>
-                        <Question id="owner" title="Have a property instead?" required={false}>
+                        <Question id="owner" title="I have a property" required={false}>
                           <Chips id="pe-owner" options={OWNER_WANTS} value={f.want} onChange={chooseWant} />
                         </Question>
                       </div>
@@ -574,10 +577,12 @@ export default function PropertyEnquiry() {
                   </label>
 
                   <div className="rw-bc-foot">
-                    <div className="rw-bc-foot-inner">
-                      <button type="button" className="rw-bc-nav-btn" onClick={back} disabled={step === 0 || sending}>
-                        Back
-                      </button>
+                    <div className={`rw-bc-foot-inner${step === 0 ? ' is-first' : ''}`}>
+                      {step > 0 && (
+                        <button type="button" className="rw-bc-nav-btn" onClick={back} disabled={sending}>
+                          Back
+                        </button>
+                      )}
                       {step < 2 ? (
                         <button key="continue" type="button" className="rw-cta" style={ctaCopper} onClick={next} disabled={sending}>
                           Continue

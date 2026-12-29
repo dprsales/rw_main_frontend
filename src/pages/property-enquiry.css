@@ -21,3 +21,14 @@
 .rw-pe .rw-bc-form.is-stepper .rw-form-panel.rw-bc-grid { row-gap: 26px; }
 .rw-bc.rw-pe .rw-bc-alert { margin-top: 18px; }
 .rw-bc.rw-pe .rw-form-field::placeholder { font-size: 15px; }
+/* Step 1: one question, two rows of answers. */
+.rw-bc.rw-pe .rw-pe-ask { float: left; width: 100%; padding: 0; margin: 0 0 24px; color: var(--ink); font-family: 'Poppins', system-ui, sans-serif; font-size: 19px; font-weight: 500; line-height: 1.4; }
+.rw-bc.rw-pe .rw-pe-ask + .rw-form-panel { clear: both; }
+.rw-pe-ask-hint { display: block; margin-top: 3px; color: var(--faded); font-size: 14px; font-weight: 400; }
+/* No Back on step 1. Continue keeps its place on a laptop and fills the row on a phone. */
+.rw-pe .rw-bc-foot-inner.is-first .rw-cta { grid-column: 2; }
+@media (max-width: 640px) {
+  .rw-pe .rw-bc-form.is-stepper .rw-bc-step-panel { margin-top: 14px; }
+  .rw-pe .rw-bc-foot-inner.is-first { grid-template-columns: 1fr; }
+  .rw-pe .rw-bc-foot-inner.is-first .rw-cta { grid-column: 1; }
+}
