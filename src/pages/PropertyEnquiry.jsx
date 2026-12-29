@@ -43,6 +43,13 @@ const TYPES = [
   { v: 'commercial', label: 'Commercial' },
   { v: 'other', label: 'Other' },
 ]
+/** Only the property types that make sense for what they picked in step 1. */
+const LAND_TYPES = ['plot', 'land']
+const typesFor = (want) => {
+  if (want === 'develop') return ['land', 'plot', 'other'].map((v) => TYPES.find((t) => t.v === v))
+  if (want === 'rent') return TYPES.filter((t) => !LAND_TYPES.includes(t.v))
+  return TYPES
+}
 const PLOT_SIZES = [
   { v: 'under_200', label: 'Under 200 sq yd' },
   { v: '200_500', label: '200 to 500' },
@@ -189,7 +196,7 @@ export default function PropertyEnquiry() {
   const set = (k) => (v) => { setF((s) => ({ ...s, [k]: v })); setError('') }
   const owner = f.want === 'sell' || f.want === 'rent_out'
   const monthly = f.want === 'rent' || f.want === 'lease'
-  const isPlot = f.propertyType === 'plot' || f.propertyType === 'land'
+  const isPlot = LAND_TYPES.includes(f.propertyType)
   const homeType = ['apartment', 'villa', 'independent_house'].includes(f.propertyType)
 
   const otherArea = f.areas.includes(OTHER_AREA)
@@ -202,7 +209,22 @@ export default function PropertyEnquiry() {
 
   const chooseWant = (v) => {
     setError('')
-    setF((s) => ({ ...s, want: v, budget: '', ...(v === 'develop' && !s.propertyType ? { propertyType: 'land' } : {}) }))
+    if (v === f.want) return
+    // The next steps may ask something else now, so they go through them again.
+    setReached(0)
+    setF((s) => {
+      // Land is filled in for them on Land to build on, so it does not carry over to another choice.
+      const filledForThem = s.want === 'develop' && s.propertyType === 'land'
+      const fits = !filledForThem && typesFor(v).some((t) => t.v === s.propertyType)
+      const nowOwner = v === 'sell' || v === 'rent_out'
+      return {
+        ...s,
+        want: v,
+        budget: '',
+        propertyType: fits ? s.propertyType : v === 'develop' ? 'land' : '',
+        areas: nowOwner ? s.areas.slice(-1) : s.areas,
+      }
+    })
   }
 
   const check = (s) => {
@@ -276,7 +298,7 @@ export default function PropertyEnquiry() {
             ...(homeType && f.bhk ? { bhk: f.bhk } : {}),
             ...(f.expectedPrice.trim() ? { expectedPrice: f.expectedPrice.trim().slice(0, 60) } : {}),
             timeline: f.timeline,
-            ...(f.readiness ? { readiness: f.readiness } : {}),
+            ...(!isPlot && f.readiness ? { readiness: f.readiness } : {}),
             ...(channel ? { channel } : {}),
             consent: true,
           },
@@ -415,7 +437,7 @@ export default function PropertyEnquiry() {
                       <legend className="rw-bc-block-title">The property</legend>
                       <div className="rw-form-panel rw-form-panel--compact rw-bc-grid">
                         <Question id="type" title="Property type">
-                          <Chips id="pe-type" options={TYPES} value={f.propertyType} onChange={set('propertyType')} />
+                          <Chips id="pe-type" options={typesFor(f.want)} value={f.propertyType} onChange={set('propertyType')} />
                           {f.propertyType === 'other' && (
                             <OtherField
                               label="Type the kind of property"
@@ -504,7 +526,7 @@ export default function PropertyEnquiry() {
                           </Question>
                         )}
 
-                        {owner && (
+                        {owner && f.propertyType && !isPlot && (
                           <Question id="ready" title="Is the property ready?" optional>
                             <Chips id="pe-ready" options={READINESS} value={f.readiness} onChange={set('readiness')} />
                           </Question>
