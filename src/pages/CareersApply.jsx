@@ -284,7 +284,7 @@ function focusControl(field) {
 
 const INITIAL = {
   name: '', email: '', phone: '',
-  role: '', expType: '', expYears: '', expMonths: '', relYears: '', relMonths: '', linkedinUrl: '', portfolioUrl: '',
+  role: '', roleConfirmed: '', expType: '', expYears: '', expMonths: '', relYears: '', relMonths: '', linkedinUrl: '', portfolioUrl: '',
   currentCtc: '', expectedCtc: '', currentLocation: '', noticePeriod: '', relocation: '', workMode: '',
   applicationSource: '', referredBy: '', applicationSourceOther: '',
   qImpact: '', qDuties: '', qMotivation: '', qIntegrity: '', qSetback: '', qLoyalty: '', qFlexibility: '', qIndependence: '',
@@ -504,8 +504,19 @@ function catLabel(t, tab) {
   return next === key ? tab : next
 }
 
-function RoleSearchField({ id, roles, value, invalid, onSelect, onClear }) {
+/** True once the candidate has picked this role themselves, or said yes to the one the link brought. */
+const isRoleConfirmed = (values) => Boolean(values?.role) && values.roleConfirmed === values.role
+
+/** Put the chosen role in the address bar, so a refresh or a copied link opens the same role.
+ *  replaceState, not navigate(): the form must not remount or jump to the top. */
+function syncRoleUrl(title) {
+  if (typeof window === 'undefined' || !title) return
+  try { window.history.replaceState(window.history.state, '', careerRolePath(title)) } catch { /* blocked: the draft still holds the role */ }
+}
+
+function RoleSearchField({ id, roles, value, confirmed, invalid, onSelect, onConfirm, onClear }) {
   const { t } = useLang()
+  const openOnMount = useRef(false)
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
@@ -608,6 +619,38 @@ function RoleSearchField({ id, roles, value, invalid, onSelect, onClear }) {
         pick(flat[active].title)
       }
     }
+  }
+
+  const asking = Boolean(value) && !confirmed
+  useEffect(() => {
+    if (asking || !openOnMount.current) return
+    openOnMount.current = false
+    input.current?.focus()
+    setQuery('')
+    setActive(0)
+    setOpen(true)
+  }, [asking])
+
+  /* The role came from a link, a poster or an old draft, not from the candidate. Ask before using it,
+     so nobody is filed under a role they never chose. */
+  if (asking) {
+    return (
+      <div className="rw-form-field-wrap rw-role-ask" role="group" aria-labelledby={`${id}-ask`}>
+        <span id={`${id}-ask`} className="rw-form-q-title">{t('apply.role')} <span className="rw-form-req"> *</span></span>
+        <input
+          className={`rw-form-field${invalid ? ' is-invalid' : ''}`}
+          style={{ marginTop: 10 }}
+          value={value}
+          readOnly
+          tabIndex={-1}
+          aria-labelledby={`${id}-ask`}
+        />
+        <div className="rw-role-ask-actions">
+          <button id={id} type="button" className="rw-role-ask-yes" onClick={onConfirm}>{t('apply.role.yes')}</button>
+          <button type="button" className="rw-role-ask-no" onClick={() => { openOnMount.current = true; onClear() }}>{t('apply.role.no')}</button>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -908,7 +951,9 @@ export default function CareersApply() {
   const [values, setValues] = useState(() => ({
     ...INITIAL,
     ...(draft ? draft.values : {}),
-    role: presetRole || draft?.values?.role || '',
+    // A role link the curated list does not know yet starts empty until the live list names it.
+    role: presetRole
+      || (roleSlug && careerRoleSlug(draft?.values?.role) !== roleSlug ? '' : draft?.values?.role || ''),
     aiTools: Array.isArray(draft?.values?.aiTools) ? draft.values.aiTools : [],
   }))
   const [hex, setHex] = useState(() => draft?.hex || {})
@@ -918,8 +963,11 @@ export default function CareersApply() {
   const [error, setError] = useState('')
   const [invalidField, setInvalidField] = useState('')
   const [firstName, setFirstName] = useState('')
-  const [step, setStep] = useState(() => safeStep(draft?.step))
-  const [reached, setReached] = useState(() => safeStep(Math.max(draft?.reached || 0, draft?.step || 0)))
+  // A saved form whose role is not confirmed reopens on step 1, where the role is asked. Answers are kept.
+  const [step, setStep] = useState(() => (isRoleConfirmed(values) ? safeStep(draft?.step) : 0))
+  const [reached, setReached] = useState(() => (
+    isRoleConfirmed(values) ? safeStep(Math.max(draft?.reached || 0, draft?.step || 0)) : 0
+  ))
   const [dir, setDir] = useState('fwd') // slide direction for the step transition
   const [restored, setRestored] = useState(() => Boolean(draft))
   // Bumped only by "start over", so the scroll effect below can also re-anchor
@@ -962,7 +1010,9 @@ export default function CareersApply() {
   }, [roleSlug])
 
   useEffect(() => {
-    if (presetRole) setValues((prev) => ({ ...prev, role: presetRole }))
+    if (!presetRole) return
+    // Never replace a role the candidate has already chosen (the live list can name the link's role late).
+    setValues((prev) => (isRoleConfirmed(prev) ? prev : { ...prev, role: presetRole }))
   }, [presetRole])
 
   const selectedJobId = (openRoles.find((r) => r.title === values.role)?.id)
@@ -1171,13 +1221,14 @@ export default function CareersApply() {
         return { field: 'disclaimerRead', message: t('apply.err.discRead') }
       }
       const req = [
-        ['name', t('apply.name')], ['phone', t('apply.phone')], ['email', t('apply.email')],
-        ['role', t('apply.role')], ['linkedinUrl', t('apply.linkedin')],
+        ['role', t('apply.role')], ['name', t('apply.name')], ['phone', t('apply.phone')],
+        ['email', t('apply.email')], ['linkedinUrl', t('apply.linkedin')],
         ['portfolioUrl', t('apply.portfolio')],
       ]
       for (const [f, l] of req) {
         const miss = need(f, l)
         if (miss) return miss
+        if (f === 'role' && !isRoleConfirmed(values)) return { field: 'role', message: t('apply.err.roleConfirm') }
       }
       if (!isValidPhone(values.phone)) return { field: 'phone', message: t('apply.err.phone') }
       if (!values.expType) return { field: 'expType', message: t('apply.err.expType') }
@@ -1309,7 +1360,7 @@ export default function CareersApply() {
 
     // Only the raw answers go up; the backend runs the HEXACO algorithm and
     // owns the trait scores, so a tampered client can't fake a personality result.
-    const { expType, expYears, expMonths, relYears, relMonths, ...rest } = values
+    const { expType, expYears, expMonths, relYears, relMonths, roleConfirmed: _confirmed, ...rest } = values
     const payload = {
       ...rest,
       ...experiencePayload(values),
@@ -1345,6 +1396,13 @@ export default function CareersApply() {
   }
 
   const applyPath = slugRole ? careerRolePath(slugRole.title) : '/careers/apply'
+  // Title and text above the form follow the role in the form, not the page the candidate landed on.
+  const shownRole = values.role ? openRoles.find((r) => r.title === values.role) || CAREER_ROLES.find((r) => r.title === values.role) : null
+  const roleConfirmed = isRoleConfirmed(values)
+  const changeRole = () => {
+    goTo(0, true)
+    window.setTimeout(() => focusControl('role'), 400)
+  }
 
   if (legacySlug) return <Navigate to={`/careers/${legacySlug}`} replace />
   if (roleSlug && slugChecked && !slugRole) return <Navigate to="/careers/apply" replace />
@@ -1409,8 +1467,11 @@ export default function CareersApply() {
       <section style={{ ...sectionRule, background: 'var(--chip)', borderBottom: '1px solid var(--line)' }}>
         <div className="rw-pad" style={{ maxWidth: 880, margin: '0 auto', padding: 'clamp(40px,6vw,70px) 40px' }}>
           <Link to="/careers" className="rw-apply-back" style={{ ...eyebrow, fontSize: fs('12px'), color: 'var(--faded)', textDecoration: 'none' }}>{t('apply.back')}</Link>
-          {slugRole?.description ? (
-            <p style={{ ...note, marginTop: 18, maxWidth: '40em' }}>{slugRole.description}</p>
+          {shownRole?.description ? (
+            <div className="rw-role-intro">
+              <h2>{shownRole.title}</h2>
+              <p style={{ ...note, maxWidth: '40em' }}>{shownRole.description}</p>
+            </div>
           ) : null}
 
           {status === 'done' ? (
@@ -1458,6 +1519,13 @@ export default function CareersApply() {
                 <Stepper steps={steps} current={step} reached={reached} onJump={jumpTo} />
               </div>
 
+              {step > 0 && roleConfirmed && (
+                <div className="rw-role-line">
+                  <span>{t('apply.role.for')} <strong>{values.role}</strong></span>
+                  <button type="button" className="rw-role-ask-no" onClick={changeRole}>{t('apply.role.change')}</button>
+                </div>
+              )}
+
               {/* Saved-as-you-go, said out loud. A candidate who knows their answers
                   are safe will type freely; one who suspects they might not will
                   hoard them. The same row is the way back to a blank form. */}
@@ -1474,20 +1542,29 @@ export default function CareersApply() {
 
               {step === 0 && (
                 <Section key="about" panel={dir} eyebrow={t('apply.about')}>
-                  <TextField label={t('apply.name')} id="name" values={values} set={set} setValues={setValues} required invalid={invalidField === 'name'} placeholder="Your name" />
-                  <TextField label={t('apply.phone')} id="phone" values={values} set={set} setValues={setValues} required invalid={invalidField === 'phone'} type="tel" placeholder="10-digit mobile" />
-                  <TextField label={t('apply.email')} id="email" values={values} set={set} setValues={setValues} required invalid={invalidField === 'email'} type="email" placeholder="you@email.com" />
                   <RoleSearchField
                     id="role"
                     roles={openRoles}
                     value={values.role}
                     invalid={invalidField === 'role'}
+                    confirmed={roleConfirmed}
                     onSelect={(title) => {
-                      setValues((prev) => ({ ...prev, role: title }))
+                      setValues((prev) => ({ ...prev, role: title, roleConfirmed: title }))
+                      syncRoleUrl(title)
                       if (invalidField === 'role') { setInvalidField(''); setError('') }
                     }}
-                    onClear={() => setValues((prev) => ({ ...prev, role: '' }))}
+                    onConfirm={() => {
+                      setValues((prev) => ({ ...prev, roleConfirmed: prev.role }))
+                      if (invalidField === 'role') { setInvalidField(''); setError('') }
+                    }}
+                    onClear={() => {
+                      setValues((prev) => ({ ...prev, role: '', roleConfirmed: '' }))
+                      if (invalidField === 'role') { setInvalidField(''); setError('') }
+                    }}
                   />
+                  <TextField label={t('apply.name')} id="name" values={values} set={set} setValues={setValues} required invalid={invalidField === 'name'} placeholder="Your name" />
+                  <TextField label={t('apply.phone')} id="phone" values={values} set={set} setValues={setValues} required invalid={invalidField === 'phone'} type="tel" placeholder="10-digit mobile" />
+                  <TextField label={t('apply.email')} id="email" values={values} set={set} setValues={setValues} required invalid={invalidField === 'email'} type="email" placeholder="you@email.com" />
                   <TextField label={t('apply.linkedin')} id="linkedinUrl" values={values} set={set} setValues={setValues} required allowMissing invalid={invalidField === 'linkedinUrl'} type="url" placeholder="https://linkedin.com/in/your-name" />
                   <TextField label={t('apply.portfolio')} id="portfolioUrl" values={values} set={set} setValues={setValues} required allowMissing invalid={invalidField === 'portfolioUrl'} type="url" placeholder="https://yourportfolio.com" />
                   <p className="rw-form-tip">
