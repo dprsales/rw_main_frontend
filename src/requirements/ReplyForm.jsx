@@ -7,15 +7,23 @@ import { ctaCopper } from '../styles'
 import { postReply } from './api'
 
 const WHO = [['owner', 'Owner'], ['broker', 'Broker']]
+const BHKS = ['1', '2', '3', '4', '5+']
+const HOMES = ['apartment', 'villa', 'independent_house']
+/** Size example that fits what was asked for. */
+const SIZE_EXAMPLE = {
+  apartment: '1,200 sq ft', villa: '3,000 sq ft', independent_house: '2,000 sq ft', commercial: '2,000 sq ft',
+  plot: '350 sq yd', land: '2 acres',
+}
 
 /** "I have this property". Goes to our team only, never to the website or to the person who asked. */
 export default function ReplyForm({ item }) {
-  const [f, setF] = useState({ who: 'owner', area: '', size: '', price: '', note: '', name: '', phone: '', consent: false, fee: false, website: '' })
+  const [f, setF] = useState({ who: 'owner', area: '', bhk: item.bhk || '', size: '', price: '', note: '', name: '', phone: '', consent: false, fee: false, website: '' })
   const [error, setError] = useState('')
   const [sending, setSending] = useState(false)
   const [done, setDone] = useState(false)
   const box = useRef(null)
   const monthly = item.want === 'rent' || item.want === 'lease'
+  const home = HOMES.includes(item.propertyType)
   const owner = f.who === 'owner'
   const set = (k) => (e) => {
     const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value
@@ -34,7 +42,7 @@ export default function ReplyForm({ item }) {
     setSending(true)
     try {
       await postReply(item.ref, {
-        who: f.who, area: f.area.trim(), size: f.size.trim(), price: f.price.trim(), note: f.note.trim(),
+        who: f.who, area: f.area.trim(), ...(home && f.bhk ? { bhk: f.bhk } : {}), size: f.size.trim(), price: f.price.trim(), note: f.note.trim(),
         name: f.name.trim(), phoneNumber: toPhoneDigits(f.phone), consent: true,
         ...(owner ? { feeAgreed: true } : {}), website: f.website,
       })
@@ -71,9 +79,19 @@ export default function ReplyForm({ item }) {
             ))}
           </div>
           {field('area', 'Where is it?', { placeholder: 'Area or landmark', maxLength: 80 })}
+          {home && (
+            <div className="rw-rq-field" role="group" aria-labelledby="rq-bhk">
+              <span id="rq-bhk">Bedrooms (BHK)</span>
+              <div className="rw-rq-who rw-rq-bhk">
+                {BHKS.map((b) => (
+                  <button key={b} type="button" aria-label={`${b} BHK`} aria-pressed={f.bhk === b} onClick={() => setF((s) => ({ ...s, bhk: s.bhk === b ? '' : b }))}>{b}</button>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="rw-rq-two">
-            {field('size', 'Size', { placeholder: '350 sq yd' })}
-            {field('price', monthly ? 'Rent a month' : 'Price', { placeholder: monthly ? '₹45,000' : '₹3 Cr' })}
+            {field('size', 'Size', { placeholder: SIZE_EXAMPLE[item.propertyType] || '' })}
+            {field('price', monthly ? 'Rent a month' : 'Price', { placeholder: monthly ? 'Your rent' : 'Your price' })}
           </div>
           <div className="rw-rq-two">
             {field('name', 'Your name', { autoComplete: 'name', maxLength: 120 })}

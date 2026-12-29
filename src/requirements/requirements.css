@@ -82,6 +82,8 @@
 .rw-rq-who { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 9px; background: var(--bg); }
 .rw-rq-who button { height: 42px; border: 0; border-radius: 6px; background: none; color: var(--faded); font: inherit; font-size: 15px; cursor: pointer; }
 .rw-rq-who button[aria-pressed='true'] { background: rgba(195, 155, 83, .2); color: var(--ink); font-weight: 500; }
+/* Bedrooms: same control as Owner / Broker, five across. */
+.rw-rq-bhk { grid-template-columns: repeat(5, 1fr); }
 .rw-rq-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; }
 .rw-rq-field { display: grid; gap: 7px; min-width: 0; }
 .rw-rq-field span { font-size: 14px; }
