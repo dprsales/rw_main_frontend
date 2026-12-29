@@ -15,6 +15,7 @@ import { getMyListing, getMyListings, submitProperty, updateProperty } from '../
 import { formatPrice, imgUrl, listingStrength, listingTitle } from '../format'
 import { LISTING_CONSENTS } from '../commission'
 import ListingsPage from './ListingsPage'
+import WantedStrip from '../../requirements/WantedStrip'
 
 const DRAFT_KEY = 'rw_listing_draft'
 const INITIAL = { listingType: 'Sale', city: '', email: '', areaUnit: 'sq.ft', areaType: 'Carpet Area' }
@@ -234,6 +235,7 @@ export default function ListPropertyPage() {
             </div>
           </div>
         </section>
+        <WantedStrip />
         <ListingsPage embedded />
         </>
       )}

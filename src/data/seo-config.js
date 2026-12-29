@@ -178,6 +178,13 @@ export const ROUTE_SEO = {
     description:
       'Tell Rajiv Williams what property you want to buy, sell or rent in Hyderabad. Plots, apartments, villas and commercial. No signup, our team calls you back.',
   },
+  /* Not in Google until enough requirements are live. Then remove noindex and add it to the sitemap. */
+  '/requirements': {
+    title: 'Property Requirements in Hyderabad | Rajiv Williams',
+    description:
+      'See what plots, land, homes and commercial space people are looking for in Hyderabad. Have one? Tell our team. Need one? Post your requirement.',
+    noindex: true,
+  },
   '/contact': {
     title: 'Contact Rajiv Williams, Hyderabad',
     description:

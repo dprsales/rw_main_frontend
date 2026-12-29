@@ -8,34 +8,41 @@ import BriefStepper from '../components/BriefStepper'
 import { FOOTER_LINKS, WHATSAPP_CHAT, mono, serif, text } from '../theme'
 import { ctaCopper, fs } from '../styles'
 import { submitLead, getErrorMessage } from '../data/api'
+import { postRequirement } from '../requirements/api'
+import { AREAS, OTHER_AREA } from '../requirements/options'
 import { isValidPhone, toPhoneDigits } from '../data/booking'
 import '../form/form.css'
 import './brand-consulting.css'
+import './property-enquiry.css'
 
 /**
- * One Property Enquiry form (/enquire) for buy, sell, rent out and rent.
- * No signup. Saves as a company lead (source property_enquiry); the API marks
- * Hot / Warm / Cold and flags developer-size requests for a senior person.
+ * One Property Enquiry form (/enquire). No signup.
+ * People looking for a property: saved as a requirement (a company lead, plus a card on /requirements
+ * once our team approves it and only if they allow it). Owners: saved as a company lead.
  * Share links can carry ?src=instagram (or facebook, linkedin, whatsapp) so the team sees where it came from.
  */
 
-const WANTS = [
-  { v: 'buy', label: 'Buy', note: 'A plot, home or commercial space' },
-  { v: 'sell', label: 'Sell', note: 'Your plot, flat, villa or house' },
-  { v: 'rent_out', label: 'Rent out my property', note: 'Find a tenant' },
-  { v: 'rent', label: 'Looking to rent', note: 'A home or office' },
+const SEEKER_WANTS = [
+  { v: 'buy', label: 'Buy' },
+  { v: 'rent', label: 'Rent' },
+  { v: 'lease', label: 'Lease' },
+  { v: 'develop', label: 'Land to develop' },
+  { v: 'invest', label: 'Investment' },
+  { v: 'other', label: 'Something else' },
 ]
+const OWNER_WANTS = [
+  { v: 'sell', label: 'I want to sell' },
+  { v: 'rent_out', label: 'I want to rent it out' },
+]
+const WANTS = [...SEEKER_WANTS, ...OWNER_WANTS]
 const TYPES = [
   { v: 'plot', label: 'Plot' },
+  { v: 'land', label: 'Land' },
   { v: 'apartment', label: 'Apartment' },
   { v: 'villa', label: 'Villa' },
   { v: 'independent_house', label: 'Independent house' },
   { v: 'commercial', label: 'Commercial' },
-]
-const AREAS = [
-  'Kokapet', 'Financial District & Neopolis', 'Narsingi', 'Gandipet & Mokila', 'Shankarpally',
-  'Moinabad', 'Kollur', 'Tellapur', 'Manikonda & Puppalaguda', 'Gachibowli & Raidurg',
-  'Kondapur & Madhapur', 'Jubilee Hills & Banjara Hills', 'Shamshabad', 'Tukkuguda', 'Kompally',
+  { v: 'other', label: 'Other' },
 ]
 const PLOT_SIZES = [
   { v: 'under_200', label: 'Under 200 sq yd' },
@@ -68,10 +75,16 @@ const TIMELINES = [
   { v: '3_6_months', label: '3 to 6 months' },
   { v: 'exploring', label: 'Just exploring' },
 ]
-const PURPOSES = [
-  { v: 'self_use', label: 'Self use' },
-  { v: 'investment', label: 'Investment' },
-  { v: 'develop', label: 'Build or develop (apartments, villas)' },
+const PURPOSES = ['Self use', 'Investment', 'Build or develop', 'Other']
+const UNITS = [
+  { v: 'sq_yd', label: 'sq yd' },
+  { v: 'sq_ft', label: 'sq ft' },
+  { v: 'acres', label: 'acres' },
+]
+const WHO = [
+  { v: 'direct', label: 'Direct buyer' },
+  { v: 'broker', label: 'Broker' },
+  { v: 'company', label: 'Company' },
 ]
 const READINESS = [
   { v: 'ready', label: 'Ready' },
@@ -125,6 +138,23 @@ function Question({ id, title, required = true, optional = false, children }) {
   )
 }
 
+/** Opens under the options when someone picks Other, with the cursor already in it. */
+function OtherField({ label, value, onChange, maxLength = 80, placeholder }) {
+  const ref = useRef(null)
+  useEffect(() => { if (!ref.current.value) ref.current.focus({ preventScroll: true }) }, [])
+  return (
+    <input
+      ref={ref}
+      className="rw-form-field rw-pe-other"
+      aria-label={label}
+      placeholder={placeholder || label}
+      value={value}
+      maxLength={maxLength}
+      onChange={(e) => onChange(e.target.value)}
+    />
+  )
+}
+
 export default function PropertyEnquiry() {
   const [params] = useSearchParams()
   const channel = useMemo(() => {
@@ -139,9 +169,10 @@ export default function PropertyEnquiry() {
   const scrollToForm = () =>
     panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   const [f, setF] = useState({
-    want: preWant, propertyType: '', areas: [], otherArea: '', plotSize: '', bhk: '',
-    budget: '', expectedPrice: '', timeline: '', purpose: '', readiness: '',
-    name: '', phone: '', email: '', note: '', consent: false, website: '',
+    want: preWant, wantOther: '', propertyType: preWant === 'develop' ? 'land' : '', typeOther: '',
+    areas: [], otherArea: '', plotSize: '', bhk: '', sizeFrom: '', sizeTo: '', sizeUnit: 'sq_yd',
+    budget: '', expectedPrice: '', timeline: '', purpose: '', purposeOther: '', readiness: '',
+    name: '', phone: '', email: '', who: '', note: '', consent: false, showPublic: false, website: '',
   })
   const [error, setError] = useState('')
   // Bumped on every failed Continue / Send so the page jumps to the error even when the text is the same.
@@ -158,18 +189,35 @@ export default function PropertyEnquiry() {
 
   const set = (k) => (v) => { setF((s) => ({ ...s, [k]: v })); setError('') }
   const owner = f.want === 'sell' || f.want === 'rent_out'
-  const renting = f.want === 'rent' || f.want === 'rent_out'
-  const isPlot = f.propertyType === 'plot'
+  const monthly = f.want === 'rent' || f.want === 'lease'
+  const isPlot = f.propertyType === 'plot' || f.propertyType === 'land'
   const homeType = ['apartment', 'villa', 'independent_house'].includes(f.propertyType)
 
-  const areasOut = [...f.areas, ...(f.otherArea.trim() ? [f.otherArea.trim()] : [])]
+  const otherArea = f.areas.includes(OTHER_AREA)
+  const areasOut = [
+    ...f.areas.filter((a) => a !== OTHER_AREA),
+    ...(otherArea ? f.otherArea.split(',').map((a) => a.trim()).filter(Boolean) : []),
+  ].slice(0, 12)
+  const sizeNum = (v) => Number(String(v).replace(/,/g, ''))
+  const badSize = (v) => String(v).trim() !== '' && !(sizeNum(v) > 0)
+
+  const chooseWant = (v) => {
+    setError('')
+    setF((s) => ({ ...s, want: v, budget: '', ...(v === 'develop' && !s.propertyType ? { propertyType: 'land' } : {}) }))
+  }
 
   const check = (s) => {
-    if (s === 0 && !f.want) return 'Choose what you want to do.'
+    if (s === 0) {
+      if (!f.want) return 'Choose what you are looking for.'
+      if (f.want === 'other' && !f.wantOther.trim()) return 'Type what you are looking for.'
+    }
     if (s === 1) {
       if (!f.propertyType) return 'Choose the property type.'
+      if (f.propertyType === 'other' && !f.typeOther.trim()) return 'Type the kind of property.'
+      if (otherArea && !f.otherArea.trim()) return 'Type the name of the other area.'
       if (!areasOut.length) return owner ? 'Choose where your property is.' : 'Choose at least one area.'
       if (owner && isPlot && !f.plotSize) return 'Choose the plot size.'
+      if (!owner && !homeType && (badSize(f.sizeFrom) || badSize(f.sizeTo))) return 'Write the size in numbers, for example 300.'
       if (!owner && !f.budget) return 'Choose a budget.'
       if (!f.timeline) return 'Choose a timeline.'
     }
@@ -177,6 +225,7 @@ export default function PropertyEnquiry() {
       if (!f.name.trim()) return 'Please add your name.'
       if (!isValidPhone(f.phone)) return 'Please add a 10 digit WhatsApp number.'
       if (f.email.trim() && !/^\S+@\S+\.\S+$/.test(f.email.trim())) return 'Please check the email address.'
+      if (!owner && !f.who) return 'Choose who you are.'
       if (!f.consent) return 'Please tick the box so our team can contact you.'
     }
     return ''
@@ -202,32 +251,63 @@ export default function PropertyEnquiry() {
     setSending(true)
     setError('')
     try {
-      await submitLead({
-        type: 'contact',
-        source: 'property_enquiry',
-        intent: 'enquiry',
-        pageSource: 'Property Enquiry',
+      const person = {
         name: f.name.trim(),
         phoneNumber: toPhoneDigits(f.phone),
         ...(f.email.trim() ? { email: f.email.trim() } : {}),
-        ...(f.note.trim() ? { message: f.note.trim() } : {}),
         website: f.website,
-        propertyEnquiry: {
+      }
+      const typeOther = f.propertyType === 'other' ? { typeOther: f.typeOther.trim() } : {}
+      const purpose = f.purpose === 'Other' ? f.purposeOther.trim() : f.purpose
+      let ref = ''
+      if (owner) {
+        await submitLead({
+          ...person,
+          type: 'contact',
+          source: 'property_enquiry',
+          intent: 'enquiry',
+          pageSource: 'Property Enquiry',
+          ...(f.note.trim() ? { message: f.note.trim() } : {}),
+          propertyEnquiry: {
+            want: f.want,
+            propertyType: f.propertyType,
+            ...typeOther,
+            areas: areasOut,
+            ...(isPlot && f.plotSize ? { plotSize: f.plotSize } : {}),
+            ...(homeType && f.bhk ? { bhk: f.bhk } : {}),
+            ...(f.expectedPrice.trim() ? { expectedPrice: f.expectedPrice.trim().slice(0, 60) } : {}),
+            timeline: f.timeline,
+            ...(f.readiness ? { readiness: f.readiness } : {}),
+            ...(channel ? { channel } : {}),
+            consent: true,
+          },
+        })
+      } else {
+        const from = homeType ? 0 : sizeNum(f.sizeFrom)
+        const to = homeType ? 0 : sizeNum(f.sizeTo)
+        const res = await postRequirement({
+          ...person,
           want: f.want,
+          ...(f.want === 'other' ? { wantOther: f.wantOther.trim() } : {}),
           propertyType: f.propertyType,
-          areas: areasOut.slice(0, 12),
-          ...(isPlot && f.plotSize ? { plotSize: f.plotSize } : {}),
+          ...typeOther,
+          areas: areasOut,
+          ...(from ? { sizeFrom: from } : {}),
+          ...(to ? { sizeTo: to } : {}),
+          ...(from || to ? { sizeUnit: f.sizeUnit } : {}),
           ...(homeType && f.bhk ? { bhk: f.bhk } : {}),
-          ...(!owner && f.budget ? { budget: f.budget } : {}),
-          ...(owner && f.expectedPrice.trim() ? { expectedPrice: f.expectedPrice.trim().slice(0, 60) } : {}),
+          budget: f.budget,
           timeline: f.timeline,
-          ...(!renting && !owner && f.purpose ? { purpose: f.purpose } : {}),
-          ...(owner && f.readiness ? { readiness: f.readiness } : {}),
+          ...(f.want === 'buy' && purpose ? { purpose } : {}),
+          ...(f.note.trim() ? { words: f.note.trim() } : {}),
+          who: f.who,
+          showPublic: f.showPublic,
           ...(channel ? { channel } : {}),
           consent: true,
-        },
-      })
-      setDone({ name: f.name.trim().split(/\s+/)[0] })
+        })
+        ref = res?.ref || ''
+      }
+      setDone({ name: f.name.trim().split(/\s+/)[0], ref, showPublic: !owner && f.showPublic })
       scrollToForm()
     } catch (err) {
       fail(getErrorMessage ? getErrorMessage(err) : 'Something went wrong. Please try again.')
@@ -241,7 +321,7 @@ export default function PropertyEnquiry() {
       <Seo route="/enquire" />
       <Header />
 
-      <main className="rw-bc">
+      <main className="rw-bc rw-pe">
         <section className="rw-bc-hero" aria-labelledby="pe-hero-title">
           <div className="rw-bc-hero-copy rw-pad">
             <p className="rw-bc-eyebrow" style={{ fontFamily: mono }}>Property enquiry</p>
@@ -250,7 +330,7 @@ export default function PropertyEnquiry() {
               <span className="rw-bc-title-italic">in Hyderabad</span>
             </h1>
             <p className="rw-bc-lede" style={{ fontFamily: text }}>
-              Plots, apartments, villas and commercial space. Tell us what you are looking for in about a minute.
+              Plots, land, homes and commercial space. Tell us what you need in about a minute.
               No signup. Our property team calls you back.
             </p>
           </div>
@@ -262,11 +342,17 @@ export default function PropertyEnquiry() {
               <Reveal className="rw-bc-panel rw-bc-done">
                 <p className="rw-bc-eyebrow" style={{ fontFamily: mono }}>Thank you</p>
                 <h2 className="rw-bc-panel-title" style={{ fontFamily: serif }}>
-                  Enquiry received, {done.name}
+                  {done.ref ? 'Requirement received' : 'Enquiry received'}, {done.name}
                 </h2>
                 <p className="rw-bc-note" style={{ fontFamily: text }}>
                   Our property team will call you within one working day. To add anything, message us on WhatsApp.
                 </p>
+                {done.ref ? (
+                  <p className="rw-bc-note" style={{ fontFamily: text, marginTop: 10 }}>
+                    Your number is <strong style={{ color: 'var(--ink)' }}>{done.ref}</strong>.
+                    {done.showPublic ? ' Our team checks it on the call. Then it can go on the website, without your name or number.' : ' We keep it private and look for you.'}
+                  </p>
+                ) : null}
                 <a className="rw-cta" style={{ ...ctaCopper, marginTop: 22 }} href={WHATSAPP_CHAT} target="_blank" rel="noopener noreferrer">
                   Chat on WhatsApp
                 </a>
@@ -303,13 +389,20 @@ export default function PropertyEnquiry() {
                     <fieldset className="rw-bc-block rw-bc-step-panel">
                       <legend className="rw-bc-block-title">What you want</legend>
                       <div className="rw-form-panel rw-form-panel--compact rw-bc-grid">
-                        <Question id="want" title="What do you want to do?">
-                          <Chips
-                            id="pe-want"
-                            options={WANTS}
-                            value={f.want}
-                            onChange={(v) => { setError(''); setF((s) => ({ ...s, want: v, budget: '' })) }}
-                          />
+                        <Question id="want" title="What are you looking for?">
+                          <Chips id="pe-want" options={SEEKER_WANTS} value={f.want} onChange={chooseWant} />
+                          {f.want === 'other' && (
+                            <OtherField
+                              label="Type what you are looking for"
+                              placeholder="For example: land for a joint venture"
+                              maxLength={160}
+                              value={f.wantOther}
+                              onChange={set('wantOther')}
+                            />
+                          )}
+                        </Question>
+                        <Question id="owner" title="Have a property instead?" required={false}>
+                          <Chips id="pe-owner" options={OWNER_WANTS} value={f.want} onChange={chooseWant} />
                         </Question>
                       </div>
                     </fieldset>
@@ -321,29 +414,48 @@ export default function PropertyEnquiry() {
                       <div className="rw-form-panel rw-form-panel--compact rw-bc-grid">
                         <Question id="type" title="Property type">
                           <Chips id="pe-type" options={TYPES} value={f.propertyType} onChange={set('propertyType')} />
+                          {f.propertyType === 'other' && (
+                            <OtherField
+                              label="Type the kind of property"
+                              placeholder="For example: farmhouse, warehouse"
+                              value={f.typeOther}
+                              onChange={set('typeOther')}
+                            />
+                          )}
                         </Question>
 
                         <Question id="areas" title={owner ? 'Where is your property?' : 'Which areas? Choose one or more'}>
                           <Chips
                             id="pe-areas"
                             multi
-                            options={AREAS}
+                            options={[...AREAS, OTHER_AREA]}
                             value={f.areas}
                             onChange={(v) => set('areas')(owner ? v.slice(-1) : v)}
                           />
-                          <input
-                            className="rw-form-field rw-bc-other-field"
-                            aria-label="Another area"
-                            placeholder={owner ? 'Or type the area' : 'Another area, or "Open to suggestions"'}
-                            value={f.otherArea}
-                            maxLength={60}
-                            onChange={(e) => set('otherArea')(e.target.value)}
-                          />
+                          {otherArea && (
+                            <OtherField
+                              label="Type the area"
+                              placeholder={owner ? 'Type the area' : 'Type the area. Put a comma between two areas'}
+                              maxLength={owner ? 60 : 160}
+                              value={f.otherArea}
+                              onChange={set('otherArea')}
+                            />
+                          )}
                         </Question>
 
-                        {isPlot && (
-                          <Question id="plot" title="Plot size" optional={!owner}>
+                        {owner && isPlot && (
+                          <Question id="plot" title={f.propertyType === 'land' ? 'Land size' : 'Plot size'}>
                             <Chips id="pe-plot" options={PLOT_SIZES} value={f.plotSize} onChange={set('plotSize')} />
+                          </Question>
+                        )}
+
+                        {!owner && f.propertyType && !homeType && (
+                          <Question id="size" title="Size" optional>
+                            <div className="rw-pe-size">
+                              <input className="rw-form-field" inputMode="decimal" aria-label="Size from" placeholder="From" maxLength={10} value={f.sizeFrom} onChange={(e) => set('sizeFrom')(e.target.value)} />
+                              <input className="rw-form-field" inputMode="decimal" aria-label="Size to" placeholder="To" maxLength={10} value={f.sizeTo} onChange={(e) => set('sizeTo')(e.target.value)} />
+                              <Chips id="pe-unit" options={UNITS} value={f.sizeUnit} onChange={set('sizeUnit')} />
+                            </div>
                           </Question>
                         )}
 
@@ -369,14 +481,14 @@ export default function PropertyEnquiry() {
                             />
                           </label>
                         ) : (
-                          <Question id="budget" title={f.want === 'rent' ? 'Monthly rent budget' : 'Budget'}>
-                            <Chips id="pe-budget" options={f.want === 'rent' ? RENT_BUDGETS : BUY_BUDGETS} value={f.budget} onChange={set('budget')} />
+                          <Question id="budget" title={monthly ? 'Monthly rent budget' : 'Budget'}>
+                            <Chips id="pe-budget" options={monthly ? RENT_BUDGETS : BUY_BUDGETS} value={f.budget} onChange={set('budget')} />
                           </Question>
                         )}
 
                         <Question
                           id="timeline"
-                          title={owner ? `When do you want to ${f.want === 'sell' ? 'sell' : 'rent it out'}?` : 'When do you plan to move ahead?'}
+                          title={owner ? `When do you want to ${f.want === 'sell' ? 'sell' : 'rent it out'}?` : 'When do you need it?'}
                         >
                           <Chips id="pe-timeline" options={TIMELINES} value={f.timeline} onChange={set('timeline')} />
                         </Question>
@@ -384,6 +496,9 @@ export default function PropertyEnquiry() {
                         {f.want === 'buy' && (
                           <Question id="purpose" title="Purpose" optional>
                             <Chips id="pe-purpose" options={PURPOSES} value={f.purpose} onChange={set('purpose')} />
+                            {f.purpose === 'Other' && (
+                              <OtherField label="Type the purpose" value={f.purposeOther} onChange={set('purposeOther')} />
+                            )}
                           </Question>
                         )}
 
@@ -412,8 +527,13 @@ export default function PropertyEnquiry() {
                           <span className="rw-form-q-title">Email <span className="rw-bc-hint"> (optional)</span></span>
                           <input id="pe-email" className="rw-form-field" type="email" autoComplete="email" value={f.email} onChange={(e) => set('email')(e.target.value)} />
                         </label>
+                        {!owner && (
+                          <Question id="who" title="You are">
+                            <Chips id="pe-who" options={WHO} value={f.who} onChange={set('who')} />
+                          </Question>
+                        )}
                         <label className="rw-form-field-wrap rw-form-field-wrap--wide" htmlFor="pe-note">
-                          <span className="rw-form-q-title">Anything else? <span className="rw-bc-hint"> (optional)</span></span>
+                          <span className="rw-form-q-title">{owner ? 'Anything else?' : 'In your own words'} <span className="rw-bc-hint"> (optional)</span></span>
                           <textarea
                             id="pe-note"
                             className="rw-form-field rw-bc-message"
@@ -437,6 +557,14 @@ export default function PropertyEnquiry() {
                           {' '}and agree that you may contact me about this enquiry by call, WhatsApp or email.
                         </span>
                       </label>
+                      {!owner && (
+                        <label className="rw-bc-consent" htmlFor="pe-public" style={{ marginTop: 14, maxWidth: 'none' }}>
+                          <input id="pe-public" type="checkbox" checked={f.showPublic} onChange={(e) => set('showPublic')(e.target.checked)} />
+                          <span style={{ fontFamily: text, fontSize: fs('13px') }}>
+                            Show my requirement on the website, without my name or number, so owners can reply through your team. (Optional)
+                          </span>
+                        </label>
+                      )}
                     </fieldset>
                   )}
 
@@ -456,7 +584,7 @@ export default function PropertyEnquiry() {
                         </button>
                       ) : (
                         <button key="send" type="submit" className="rw-cta rw-bc-submit" style={ctaCopper} disabled={sending}>
-                          {sending ? 'Sending...' : 'Send enquiry'}
+                          {sending ? 'Sending...' : owner ? 'Send enquiry' : 'Send requirement'}
                         </button>
                       )}
                     </div>

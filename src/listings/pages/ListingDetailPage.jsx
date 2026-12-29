@@ -320,6 +320,11 @@ export default function ListingDetailPage() {
               <p className="mt-3 rounded-lg border border-line px-4 py-3 text-xs leading-relaxed text-faded">
                 <span className="text-ink">✓ Verified by RW Realty</span> · Listed by <span className="text-ink">{project.ownerName}</span>. Always visit the site and verify documents before paying.
               </p>
+              <p className="mt-4 text-sm leading-relaxed text-faded">
+                Need something else? <Link to="/enquire?src=listing" className="text-gold-300 hover:underline">Post your requirement</Link>
+                <br />
+                Have a property? <Link to="/requirements" className="text-gold-300 hover:underline">See what people are looking for</Link>
+              </p>
             </div>
           </aside>
         </div>

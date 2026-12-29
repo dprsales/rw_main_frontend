@@ -592,7 +592,10 @@ He helps developers and their sales teams<br />
             <p>Looking to buy, sell or rent in Hyderabad?</p>
             <span>Tell us in 1 minute. No signup, our team calls you back.</span>
           </div>
-          <Link to="/enquire" className="rw-cta" style={ctaCopper}>Enquire</Link>
+          <div className="rw-pe-strip-actions">
+            <Link to="/requirements" className="rw-pe-strip-link">See what people want</Link>
+            <Link to="/enquire" className="rw-cta" style={ctaCopper}>Enquire</Link>
+          </div>
         </div>
       </section>
 

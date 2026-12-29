@@ -38,6 +38,8 @@ import Faqs from './pages/Faqs'
 import ContentLibrary from './pages/ContentLibrary'
 import Gallery from './pages/Gallery'
 import PropertyEnquiry from './pages/PropertyEnquiry'
+const RequirementsPage = lazy(() => import('./requirements/RequirementsPage'))
+const RequirementRoute = lazy(() => import('./requirements/RequirementPage'))
 import BrandConsulting from './pages/BrandConsulting'
 import BrandConsultingChecklist from './pages/BrandConsultingChecklist'
 import SocialMedia from './pages/SocialMedia'
@@ -170,6 +172,8 @@ export default function App() {
           <Route path="/content-library" element={<ContentLibrary />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/enquire" element={<PropertyEnquiry />} />
+          <Route path="/requirements" element={<RequirementsPage />} />
+          <Route path="/requirements/:slug" element={<RequirementRoute />} />
           <Route path="/faqs" element={<Faqs />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
