@@ -178,7 +178,7 @@ export default function PropertyEnquiry() {
     want: preWant, wantOther: '', propertyType: preWant === 'develop' ? 'land' : '', typeOther: '',
     areas: [], otherArea: '', plotSize: '', bhk: '', sizeFrom: '', sizeTo: '', sizeUnit: 'sq_yd',
     budget: '', expectedPrice: '', timeline: '', purpose: '', purposeOther: '', readiness: '',
-    name: '', phone: '', email: '', who: '', note: '', consent: false, showPublic: false, website: '',
+    name: '', phone: '', email: '', who: '', alsoDeal: false, note: '', consent: false, showPublic: false, website: '',
   })
   const [error, setError] = useState('')
   // Bumped on every failed Continue / Send so the page jumps to the error even when the text is the same.
@@ -221,6 +221,7 @@ export default function PropertyEnquiry() {
         ...s,
         want: v,
         budget: '',
+        alsoDeal: false,
         propertyType: fits ? s.propertyType : v === 'develop' ? 'land' : '',
         areas: nowOwner ? s.areas.slice(-1) : s.areas,
       }
@@ -298,6 +299,7 @@ export default function PropertyEnquiry() {
             ...(homeType && f.bhk ? { bhk: f.bhk } : {}),
             ...(f.expectedPrice.trim() ? { expectedPrice: f.expectedPrice.trim().slice(0, 60) } : {}),
             timeline: f.timeline,
+            ...(f.want === 'sell' && f.alsoDeal ? { alsoDeal: true } : {}),
             ...(!isPlot && f.readiness ? { readiness: f.readiness } : {}),
             ...(channel ? { channel } : {}),
             consent: true,
@@ -320,6 +322,7 @@ export default function PropertyEnquiry() {
           budget: f.budget,
           timeline: f.timeline,
           ...(f.want === 'buy' && purpose ? { purpose } : {}),
+          ...(f.want === 'buy' && f.alsoDeal ? { alsoDeal: true } : {}),
           ...(f.note.trim() ? { words: f.note.trim() } : {}),
           who: f.who,
           showPublic: f.showPublic,
@@ -454,12 +457,16 @@ export default function PropertyEnquiry() {
                             multi
                             options={[...AREAS, OTHER_AREA]}
                             value={f.areas}
-                            onChange={(v) => set('areas')(owner ? v.slice(-1) : v)}
+                            // Other area means "mine is not listed", so it is never on together with a listed area.
+                            // Chips adds the newest choice last.
+                            onChange={(v) => set('areas')(
+                              owner || v[v.length - 1] === OTHER_AREA ? v.slice(-1) : v.filter((a) => a !== OTHER_AREA),
+                            )}
                           />
                           {otherArea && (
                             <OtherField
                               label="Type the area"
-                              placeholder={owner ? 'Type the area' : 'Type the area. Put a comma between two areas'}
+                              placeholder={owner ? 'Type the area' : 'Example: Patancheru, Medchal'}
                               maxLength={owner ? 60 : 160}
                               value={f.otherArea}
                               onChange={set('otherArea')}
@@ -555,6 +562,15 @@ export default function PropertyEnquiry() {
                           <Question id="who" title="You are">
                             <Chips id="pe-who" options={WHO} value={f.who} onChange={set('who')} />
                           </Question>
+                        )}
+                        {(f.want === 'buy' || f.want === 'sell') && (
+                          <label className="rw-pe-also" htmlFor="pe-also">
+                            <input id="pe-also" type="checkbox" checked={f.alsoDeal} onChange={(e) => set('alsoDeal')(e.target.checked)} />
+                            <span>
+                              {f.want === 'buy' ? 'I also have a property to sell' : 'I am also looking to buy'}
+                              <span className="rw-bc-hint"> (optional)</span>
+                            </span>
+                          </label>
                         )}
                         <label className="rw-form-field-wrap rw-form-field-wrap--wide" htmlFor="pe-note">
                           <span className="rw-form-q-title">{owner ? 'Anything else?' : 'In your own words'} <span className="rw-bc-hint"> (optional)</span></span>

@@ -32,3 +32,6 @@
   .rw-pe .rw-bc-foot-inner.is-first { grid-template-columns: 1fr; }
   .rw-pe .rw-bc-foot-inner.is-first .rw-cta { grid-column: 1; }
 }
+/* Step 3: one optional tick for people who are both buying and selling. */
+.rw-pe-also { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); font-size: 14px; line-height: 1.45; cursor: pointer; }
+.rw-pe-also input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--copper); cursor: pointer; }
