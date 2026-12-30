@@ -4,9 +4,10 @@
  *
  * Time is given from outside (`state`, driven by GSAP), so any moment can be shown again.
  */
-import { Box, Camera, Geometry, Mesh, Plane, Program, Renderer, RenderTarget, Texture, Transform, Triangle } from 'ogl'
+import { Box, Camera, Geometry, Mesh, Plane, Renderer, RenderTarget, Texture, Transform, Triangle } from 'ogl'
 import { BEAT, CELL_W, COLS, HERO, ROWS, createShow, seeded } from './show'
 import { drawBridge, drawCity, drawRooms, drawShore, drawSign } from './drawings'
+import { Drawing, prepare, takeReady } from './programs'
 import {
   CROWN_FRAG, FINISH_FRAG, GLOW_DOWN_FRAG, GLOW_PICK_FRAG, GLOW_UP_FRAG, LAYER_FRAG, LOBBY_FRAG,
   SCREEN_VERT, SIGN_FRAG, SKY_FRAG, SOLID_VERT, SPARK_FRAG, SPARK_VERT, TOWER_FRAG,
@@ -52,10 +53,10 @@ function layoutFor(width, height) {
 const COMFORT_MS = 13
 
 export async function createTowerScene(host, { markUrl, oldYear, newYear, pixels: budget = 3e6, onLost }) {
-  const sign = await drawSign(markUrl)
-
-  const renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: false, depth: false, webgl: 2, powerPreference: 'high-performance', dpr: 1 })
+  const early = takeReady()
+  const renderer = new Renderer({ canvas: early?.canvas, alpha: true, premultipliedAlpha: true, antialias: false, depth: false, webgl: 2, powerPreference: 'high-performance', dpr: 1 })
   const { gl } = renderer
+  if (gl.isContextLost()) throw new Error('The graphics chip is gone')
   // The screen itself needs no depth buffer, but our own drawing target does, and must be cleared.
   renderer.depth = true
   gl.getExtension('EXT_color_buffer_half_float')
@@ -65,9 +66,22 @@ export async function createTowerScene(host, { markUrl, oldYear, newYear, pixels
   const lost = (event) => { event.preventDefault(); onLost?.() }
   view.addEventListener('webglcontextlost', lost)
 
-  const picture = (image, more = {}) => new Texture(gl, {
-    image, premultiplyAlpha: true, minFilter: gl.LINEAR_MIPMAP_LINEAR, magFilter: gl.LINEAR, anisotropy: 4, ...more,
-  })
+  // the graphics chip prepares its programs while the pictures are being drawn and sent
+  const ready = early?.done || prepare(gl)
+  const roomPx = gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 8192 && window.innerWidth > 800 ? 640 : 512
+  const picture = (image) => {
+    const texture = new Texture(gl, {
+      image, premultiplyAlpha: true, minFilter: gl.LINEAR_MIPMAP_LINEAR, magFilter: gl.LINEAR, anisotropy: 4,
+    })
+    texture.update() // sent now, while there is time, and not with the first picture
+    return texture
+  }
+  const mark = drawSign(markUrl)
+  const art = {
+    rooms: picture(drawRooms(roomPx)), skyline: picture(drawCity(true)), town: picture(drawCity(false)),
+    bridge: picture(drawBridge()), shore: picture(drawShore()), sign: picture(await mark),
+  }
+  await ready
 
   const state = { time: 0, back: 0, dive: 0, sign: 0, city: 0, fade: 1, flood: 0 }
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
@@ -100,17 +114,17 @@ export async function createTowerScene(host, { markUrl, oldYear, newYear, pixels
   }
 
   /* sky and city */
-  const sky = add(new Plane(gl, { width: 1100, height: 460 }), new Program(gl, {
+  const sky = add(new Plane(gl, { width: 1100, height: 460 }), new Drawing(gl, {
     vertex: SOLID_VERT, fragment: SKY_FRAG, depthTest: false, depthWrite: false,
     uniforms: { uTime: clock, uGlowAt: { value: glowAt }, uFlashTint: { value: flashTint }, uOn: cityOn, uEyeY: eyeLine },
   }))
   sky.position.set(0, 0, -260)
   sky.renderOrder = 0
 
-  const layer = (image, w, h, z, { gain, haze, x = 0, order, y = 0 }) => {
-    const program = new Program(gl, {
+  const layer = (texture, w, h, z, { gain, haze, x = 0, order, y = 0 }) => {
+    const program = new Drawing(gl, {
       vertex: SOLID_VERT, fragment: LAYER_FRAG, transparent: true, depthWrite: false,
-      uniforms: { uTex: { value: picture(image) }, uGain: { value: gain }, uHaze: { value: haze }, uOn: cityOn, uBurst: { value: burstSum } },
+      uniforms: { uTex: { value: texture }, uGain: { value: gain }, uHaze: { value: haze }, uOn: cityOn, uBurst: { value: burstSum } },
     })
     program.setBlendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
     const mesh = add(new Plane(gl, { width: w, height: h }), program)
@@ -118,15 +132,13 @@ export async function createTowerScene(host, { markUrl, oldYear, newYear, pixels
     mesh.renderOrder = order
     return mesh
   }
-  layer(drawCity(true), 430, 80.6, -190, { gain: 1.5, haze: [0.032, 0.017, 0.008], order: 1 })
-  const town = layer(drawCity(false), 330, 41.25, -110, { gain: 1.7, haze: [0.016, 0.009, 0.005], order: 3 })
-  const bridge = layer(drawBridge(), 176, 18.3, -46, { gain: 2, haze: [0.008, 0.005, 0.002], order: 4, y: -0.6 })
+  layer(art.skyline, 430, 80.6, -190, { gain: 1.5, haze: [0.032, 0.017, 0.008], order: 1 })
+  const town = layer(art.town, 330, 41.25, -110, { gain: 1.7, haze: [0.016, 0.009, 0.005], order: 3 })
+  const bridge = layer(art.bridge, 176, 18.3, -46, { gain: 2, haze: [0.008, 0.005, 0.002], order: 4, y: -0.6 })
 
   /* tower */
   const tower = new Transform()
   tower.setParent(scene)
-  const roomPx = gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 8192 && window.innerWidth > 800 ? 640 : 512
-  const roomMap = picture(drawRooms(roomPx))
   const eye = [0, 0, 0]
   const block = (w, h, d, fragment, uniforms, y, order, slope = 0) => {
     const geometry = new Box(gl, { width: w, height: h, depth: d })
@@ -137,13 +149,13 @@ export async function createTowerScene(host, { markUrl, oldYear, newYear, pixels
       data[i + 2] -= d / 2
     }
     geometry.attributes.position.needsUpdate = true
-    const mesh = add(geometry, new Program(gl, { vertex: SOLID_VERT, fragment, uniforms: { uSize: { value: [w, h, slope || d] }, ...uniforms } }), tower)
+    const mesh = add(geometry, new Drawing(gl, { vertex: SOLID_VERT, fragment, uniforms: { uSize: { value: [w, h, slope || d] }, ...uniforms } }), tower)
     mesh.position.y = y
     mesh.renderOrder = order
     return mesh
   }
   block(WIDTH, ROWS, DEPTH, TOWER_FRAG, {
-    uEye: { value: eye }, uLights: { value: lightMap }, uRooms: { value: roomMap }, uRoomPx: { value: roomPx }, uTime: clock,
+    uEye: { value: eye }, uLights: { value: lightMap }, uRooms: { value: art.rooms }, uRoomPx: { value: roomPx }, uTime: clock,
     uFlash: { value: flash }, uFlashTint: { value: flashTint }, uPortal: { value: portal },
   }, 0, 6)
   const crown = block(WIDTH - 1.25, CROWN, DEPTH - 1.25, CROWN_FRAG, { uOn: signOn, uSignAt: { value: [0, 2.35, 9] } }, ROWS, 6, SLOPE)
@@ -151,16 +163,16 @@ export async function createTowerScene(host, { markUrl, oldYear, newYear, pixels
   const lobby = block(WIDTH + 7.5, 2.1, DEPTH + 2, LOBBY_FRAG, { uOn: cityOn }, 0, 7)
   lobby.position.z = 1.1
 
-  const signProgram = new Program(gl, {
+  const signProgram = new Drawing(gl, {
     vertex: SOLID_VERT, fragment: SIGN_FRAG, transparent: true, depthWrite: false,
-    uniforms: { uTex: { value: picture(sign) }, uOn: signOn },
+    uniforms: { uTex: { value: art.sign }, uOn: signOn },
   })
   signProgram.setBlendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
   const board = add(new Plane(gl, { width: 4.9, height: 3.73 }), signProgram, tower)
   board.position.set(0, ROWS + 2.35, -0.35)
   board.renderOrder = 8
 
-  layer(drawShore(), 128, 7, 5.5, { gain: 1.9, haze: [0.006, 0.0035, 0.0015], order: 9, y: -0.15 })
+  layer(art.shore, 128, 7, 5.5, { gain: 1.9, haze: [0.006, 0.0035, 0.0015], order: 9, y: -0.15 })
 
   /* fireworks */
   const sparks = makeSparks(gl)
@@ -168,7 +180,7 @@ export async function createTowerScene(host, { markUrl, oldYear, newYear, pixels
   const tint = Array.from({ length: SLOTS }, () => [0, 0, 0, 1])
   const kind = Array.from({ length: SLOTS }, () => [0, 0, 0, 1])
   const pixels = { value: [1, 1] }
-  const sparkProgram = new Program(gl, {
+  const sparkProgram = new Drawing(gl, {
     vertex: SPARK_VERT, fragment: SPARK_FRAG, transparent: true, depthWrite: false,
     uniforms: { uAt: { value: at }, uTint: { value: tint }, uKind: { value: kind }, uRes: pixels, uTime: clock },
   })
@@ -185,7 +197,7 @@ export async function createTowerScene(host, { markUrl, oldYear, newYear, pixels
   })
   const pass = (fragment, uniforms) => new Mesh(gl, {
     geometry: triangle, frustumCulled: false,
-    program: new Program(gl, { vertex: SCREEN_VERT, fragment, uniforms, depthTest: false, depthWrite: false }),
+    program: new Drawing(gl, { vertex: SCREEN_VERT, fragment, uniforms, depthTest: false, depthWrite: false }),
   })
   const pick = pass(GLOW_PICK_FRAG, { tMap: { value: null }, uStep: { value: [0, 0] } })
   const down = pass(GLOW_DOWN_FRAG, { tMap: { value: null }, uStep: { value: [0, 0] } })
@@ -440,7 +452,7 @@ export async function createTowerScene(host, { markUrl, oldYear, newYear, pixels
     await moments()
     // the page is still loading around us, so only the quickest of a few tries is honest
     let frame = Infinity
-    for (let i = 0; i < 3 && frame > COMFORT_MS; i += 1) {
+    for (let i = 0; i < 2 && frame > COMFORT_MS; i += 1) {
       const from = performance.now()
       await moments()
       frame = Math.min(frame, (performance.now() - from) / 3)
