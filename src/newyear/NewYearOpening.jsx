@@ -2,16 +2,18 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import markUrl from '../assets/site/rw-mark-gold.svg'
 import { useLang } from '../i18n/LangProvider'
-import { markNewYearSeen, newYearPlays } from './season'
+import { getReady, takeReady } from './scene/programs'
+import { filmCanvas, markNewYearSeen, newYearPlays } from './season'
 import { WORDS } from './words'
 import './new-year.css'
 
 /** If the scene has not arrived by then, the visitor goes straight to the website. */
 const LOAD_LIMIT_MS = 7000
 
-// Fetched at once, not after the page behind it has been built.
+// Both begin at once, not after the page behind has been built.
 const arriving = newYearPlays() ? import('./opening') : null
 arriving?.catch(() => { /* handled where it is used */ })
+getReady(filmCanvas())
 
 /**
  * New Year 2027: the last five seconds of 2026 on a Hyderabad tower whose windows write
@@ -47,6 +49,8 @@ function Opening({ onEnd }) {
       if (gone) return
       gone = true
       window.clearTimeout(limit)
+      // a film that never began gives the graphics chip back
+      takeReady()?.canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext()
       el.classList.add('is-leaving')
       window.setTimeout(() => end.current(), 420)
     }

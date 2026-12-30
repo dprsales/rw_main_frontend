@@ -6,14 +6,23 @@
  */
 const FROM = new Date(2026, 11, 30)
 const UNTIL = new Date(2027, 0, 11)
-const KEY = 'rw-newyear-2027'
+const KEY = 'rw-newyear-2027-seen'
+
+let canvas = null
+
+/** The canvas of the film, if it plays. */
+export const filmCanvas = () => canvas
 
 /** Needs a real graphics chip: drawn by the processor alone, the film would be a slideshow. */
 function canRun() {
   try {
-    const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })
+    const view = document.createElement('canvas')
+    const gl = view.getContext('webgl2', {
+      alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true,
+    })
     const ok = !!gl && !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))
-    gl?.getExtension('WEBGL_lose_context')?.loseContext()
+    if (ok) canvas = view
+    else gl?.getExtension('WEBGL_lose_context')?.loseContext()
     return ok
   } catch {
     return false

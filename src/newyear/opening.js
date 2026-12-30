@@ -11,6 +11,7 @@ const LINGER = 7.5
 const GREETED = BEAT.midnight + 1.5
 
 export async function play({ el, markUrl, isGone, onLeave, onEnd }) {
+  if (isGone()) return null
   const q = gsap.utils.selector(el)
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const small = Math.min(window.innerWidth, window.innerHeight) < 600
