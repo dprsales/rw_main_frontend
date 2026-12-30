@@ -124,15 +124,14 @@ export const ROUTE_SEO = {
       'Forms a Hyderabad channel partner or broker fills across the deal: lead intake, builder relations, inventory, closing, and compliance.',
   },
   '/areas/kokapet/villas': {
-    title: 'Luxury Villas in Kokapet, Hyderabad | Rajiv Williams',
+    title: 'Kokapet Villas vs Sky Villas – What Is Included?',
     description:
-      'Every luxury villa project we represent in Kokapet, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
-    noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
+      'Compare ground-level villas and sky villas in Kokapet. Check private entrances, terrace rights and access to a garden.',
   },
   '/areas/kokapet/apartments': {
-    title: 'Luxury Apartments in Kokapet, Hyderabad | Rajiv Williams',
+    title: 'Kokapet Apartments – Floor Prices and Views',
     description:
-      'Every luxury apartment project we represent in Kokapet, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+      'Calculate the floor premium on a Kokapet apartment and find out how to compare a promised view with a lower flat in the same tower.',
   },
   '/areas/financial-district-neopolis/villas': {
     title: 'Luxury Villas in Financial District and Neopolis, Hyderabad | Rajiv Williams',
@@ -141,30 +140,29 @@ export const ROUTE_SEO = {
     noindex: true,
   },
   '/areas/financial-district-neopolis/apartments': {
-    title: 'Luxury Apartments in Financial District and Neopolis, Hyderabad | Rajiv Williams',
+    title: '4 BHK Flats in Financial District and Neopolis',
     description:
-      'Every luxury apartment project we represent in Financial District and Neopolis, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+      'Assess four-bedroom flats in the Financial District and Neopolis using the full floor plan, lift capacity and privacy at the front door.',
   },
   '/areas/gandipet-mokila/villas': {
-    title: 'Luxury Villas in Gandipet and Mokila, Hyderabad | Rajiv Williams',
+    title: 'Gandipet and Mokila villas with private gardens',
     description:
-      'Every luxury villa project we represent in Gandipet and Mokila, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+      'Compare private gardens in Gandipet and Mokila villas. See how a driveway, service areas and the shape of the plot change usable space.',
   },
   '/areas/gandipet-mokila/apartments': {
-    title: 'Luxury Apartments in Gandipet and Mokila, Hyderabad | Rajiv Williams',
+    title: 'Gandipet & Mokila Apartments With Balconies',
     description:
-      'Every luxury apartment project we represent in Gandipet and Mokila, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
-    noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
+      'Compare balcony layouts in Gandipet and Mokila apartments and find out how much usable outdoor space you get beyond the carpet area.',
   },
   '/areas/kollur/villas': {
-    title: 'Luxury Villas in Kollur, Hyderabad | Rajiv Williams',
+    title: 'Corner villas in Kollur',
     description:
-      'Every luxury villa project we represent in Kollur, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+      'Calculate what a corner plot in Kollur costs per additional square yard and compare outdoor privacy with a villa inside the row.',
   },
   '/areas/kollur/apartments': {
-    title: 'Luxury Apartments in Kollur, Hyderabad | Rajiv Williams',
+    title: 'Three-bedroom apartments near Kollur',
     description:
-      'Every luxury apartment project we represent in Kollur, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+      'Compare the smallest and largest advertised 3 BHK sizes at CyberZed near Kollur and work out how extra area affects monthly costs.',
   },
   '/areas/tellapur/villas': {
     title: 'Luxury Villas in Tellapur, Hyderabad | Rajiv Williams',
@@ -173,9 +171,9 @@ export const ROUTE_SEO = {
     noindex: true,
   },
   '/areas/tellapur/apartments': {
-    title: 'Luxury Apartments in Tellapur, Hyderabad | Rajiv Williams',
+    title: 'Tellapur Apartments – Comparing Phases',
     description:
-      'Every luxury apartment project we represent in Tellapur, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+      'Compare two Tellapur apartment phases using rent saved, clubhouse access and the date you can actually occupy each flat.',
   },
   '/areas/manikonda-puppalguda/villas': {
     title: 'Luxury Villas in Puppalaguda and Manikonda, Hyderabad | Rajiv Williams',
@@ -184,9 +182,9 @@ export const ROUTE_SEO = {
     noindex: true,
   },
   '/areas/manikonda-puppalguda/apartments': {
-    title: 'Luxury Apartments in Puppalaguda and Manikonda, Hyderabad | Rajiv Williams',
+    title: 'Large apartments in Puppalaguda and Manikonda',
     description:
-      'Every luxury apartment project we represent in Puppalaguda and Manikonda, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then get a shortlist and site visit.',
+      'Decide whether a Manikonda or Puppalaguda apartment needs another bedroom or a better kitchen, utility area and workspace.',
   },
   '/projects': {
     title: 'All Luxury Projects in Hyderabad: Villas and Apartments | Rajiv Williams',
@@ -269,10 +267,9 @@ export const ROUTE_SEO = {
       'Compare Narsingi and Manchirevula homes using the actual school bus route, pickup times and your apartment’s residential gate.',
   },
   '/areas/narsingi/villas': {
-    title: 'Luxury Villas in Narsingi, Hyderabad | Rajiv Williams',
+    title: '5 BHK Villas in Narsingi and Manchirevula',
     description:
-      'Every luxury villa project we represent in Narsingi and Manchirevula, Hyderabad, with BHK, size and possession. Filter by status and amenities, then get a shortlist and site visit.',
-    noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
+      'Choose a villa in Narsingi or Manchirevula for a joint family. See when five bedrooms still leave too little space downstairs.',
   },
   '/areas/jubilee-hills': {
     title: 'Jubilee Hills vs Shaikpet – Apartment Costs',
@@ -280,10 +277,9 @@ export const ROUTE_SEO = {
       'Compare a furnished Jubilee Hills apartment with a bare Shaikpet flat. Estimate what you will spend on replacing interiors and moving in.',
   },
   '/areas/jubilee-hills/apartments': {
-    title: 'Luxury Apartments in Jubilee Hills and Shaikpet | Rajiv Williams',
+    title: 'Jubilee Hills and Shaikpet Flats – Slopes and Views',
     description:
-      'Every luxury apartment project we represent in Jubilee Hills and Shaikpet, Hyderabad, with BHK, size and possession. Filter by bedrooms and status, then book a site visit.',
-    noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
+      'Buying a flat on a slope in Jubilee Hills or Shaikpet? Learn how street levels affect privacy, access and the view from the bedroom.',
   },
   '/areas/gachibowli': {
     title: 'Gachibowli or Raidurg for a home near work?',
@@ -291,10 +287,9 @@ export const ROUTE_SEO = {
       'Compare Gachibowli and Raidurg homes for a household without a car. Calculate when feeder rides could erase the savings on rent.',
   },
   '/areas/gachibowli/apartments': {
-    title: 'Luxury Apartments in Raidurg and Gachibowli | Rajiv Williams',
+    title: 'Large apartments in Raidurg and Gachibowli',
     description:
-      'Every luxury apartment project we represent in Raidurg and Gachibowli, Hyderabad, with BHK, size and possession. Filter by bedrooms and status, then book a site visit.',
-    noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
+      'Estimate the monthly cost of a larger apartment in Gachibowli or Raidurg and compare the rooms, parking and circulation you gain.',
   },
   '/areas/shamshabad': {
     title: 'Where to live near Hyderabad airport in Shamshabad',
@@ -302,10 +297,9 @@ export const ROUTE_SEO = {
       'Buying near Hyderabad airport? Compare staff pickups and cab costs from Shamshabad for early departures, rotating shifts and late arrivals.',
   },
   '/areas/shamshabad/villas': {
-    title: 'Luxury Villas in Shamshabad, Hyderabad | Rajiv Williams',
+    title: 'Villas near Shamshabad and Mamidipally',
     description:
-      'Every luxury villa project we represent around Shamshabad and Mamidipally, Hyderabad, with BHK, size and possession. Filter by status and amenities, then book a site visit.',
-    noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
+      'Compare villa maintenance in Shamshabad and Mamidipally for frequent travellers. Check who looks after your home between trips.',
   },
   '/areas/tukkuguda': {
     title: 'Tukkuguda or Shamshabad for a home in south Hyderabad?',
@@ -313,20 +307,19 @@ export const ROUTE_SEO = {
       'Check the ORR distance from Tukkuguda to Shamshabad and compare two daily journeys for a family working near the airport and Raviryal.',
   },
   '/areas/tukkuguda/villas': {
-    title: 'Villas in Tukkuguda, Hyderabad | Rajiv Williams',
+    title: 'Four-bedroom villas in Tukkuguda',
     description:
-      'Every villa project we represent in Tukkuguda, Hyderabad, with BHK, size and possession. Filter by status and amenities, then book a site visit.',
+      'Compare 4 BHK villas in Tukkuguda by how much space each floor adds and how well the home works for parents and overnight guests.',
   },
   '/areas/shamshabad/apartments': {
-    title: 'Apartments near Shamshabad, Hyderabad | Rajiv Williams',
+    title: 'Gaganpahad Apartments Near Shamshabad Airport',
     description:
-      'Luxury apartment homes we represent near Shamshabad, at Gaganpahad on the Bengaluru highway, with BHK, size and possession. Get a shortlist and book a site visit.',
-    noindex: true, // 3 or fewer projects (28 Dec 2026); index again once the list grows
+      'Explore Gaganpahad apartments near Shamshabad airport. Compare bedroom orientation and assess noise for a shift worker’s sleep schedule.',
   },
   '/areas/narsingi/apartments': {
-    title: 'Luxury Apartments in Narsingi, Hyderabad | Rajiv Williams',
+    title: '2 BHK vs 3 BHK Apartments in Narsingi',
     description:
-      'Every luxury apartment project we represent in Narsingi and Manchirevula, Hyderabad, with BHK, size and possession. Filter by bedrooms, status and amenities, then book a site visit.',
+      'Compare a 2 BHK and a 3 BHK in Narsingi by the cost of an extra room and how often guests or family members would use it.',
   },
   '/areas/tellapur': {
     title: 'Moving to Tellapur before the next school term',

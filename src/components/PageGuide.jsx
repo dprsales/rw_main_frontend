@@ -34,7 +34,7 @@ function GuideTable({ table }) {
   )
 }
 
-export default function PageGuide({ route, source }) {
+export default function PageGuide({ route }) {
   const guide = PAGE_GUIDES[route]
   if (!guide) return null
   return (
@@ -55,7 +55,7 @@ export default function PageGuide({ route, source }) {
           ))}
         </div>
         <div className="rw-guide-foot">
-          <BookButton specular interest={guide.button} source={source ? `${source}-guide` : 'page-guide'}>
+          <BookButton specular interest={guide.button}>
             {guide.button}
           </BookButton>
           {guide.related && (

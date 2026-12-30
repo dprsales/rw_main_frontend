@@ -75,13 +75,13 @@
  * Spacing. One side margin per screen size, the same left and right, on every page.
  */
 @media (max-width: 1200px) {
-  .rw-area-wrap, .dev-wrap { padding-left: 32px; padding-right: 32px; }
+  .rw-area-wrap, .dev-wrap, .rw-guide-wrap { padding-left: 32px; padding-right: 32px; }
   .sy-root .mx-auto.px-5.sm\:px-10, .sy-root .mx-auto.px-4.sm\:px-8 { padding-left: 32px !important; padding-right: 32px !important; }
   /* This section already has the page margin outside it, so the inner one doubled it. */
   #curriculum.rw-pad > div { padding-left: 0 !important; padding-right: 0 !important; }
 }
 @media (max-width: 900px) {
-  .rw-area-wrap, .dev-wrap { padding-left: 24px; padding-right: 24px; }
+  .rw-area-wrap, .dev-wrap, .rw-guide-wrap { padding-left: 24px; padding-right: 24px; }
   .sy-root .mx-auto.px-5.sm\:px-10, .sy-root .mx-auto.px-4.sm\:px-8 { padding-left: 24px !important; padding-right: 24px !important; }
   /* Label and heading stack here: they need a heading gap, not the column gap. */
   .rw-why-section .rw-split { gap: 18px !important; }
@@ -94,7 +94,7 @@
 }
 @media (max-width: 560px) {
   .rw-pad { padding-left: 20px !important; padding-right: 20px !important; }
-  .rw-area-wrap, .dev-wrap, .rw-hero .rw-hero-copy { padding-left: 20px; padding-right: 20px; }
+  .rw-area-wrap, .dev-wrap, .rw-guide-wrap, .rw-hero .rw-hero-copy { padding-left: 20px; padding-right: 20px; }
   .sy-root .mx-auto.px-5.sm\:px-10, .sy-root .mx-auto.px-4.sm\:px-8 { padding-left: 20px !important; padding-right: 20px !important; }
   .rw-hero .rw-hero-eyebrow { font-size: calc(12px * var(--rw-fs, 1)) !important; letter-spacing: .08em !important; }
   .rw-assess-stats { display: grid !important; grid-template-columns: 1fr 1fr; gap: 24px 20px !important; }

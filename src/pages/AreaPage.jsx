@@ -393,7 +393,7 @@ export default function AreaPage({ area }) {
           </div>
         </section>
 
-        <PageGuide route={area.route} source={area.slug} />
+        <PageGuide route={area.route} />
 
         <Section id="projects" kicker={area.projects.kicker} title={area.projects.title} className="rw-area-projects">
           <p className="rw-area-lede">{area.projects.lede}</p>
@@ -574,6 +574,8 @@ export function AreaTypePage({ area, kind }) {
             </div>
           </div>
         </section>
+
+        <PageGuide route={route} />
 
         <Section id="projects" title={`All ${k.word} in ${area.name}`} className="rw-area-projects">
           <ProjectFilters area={area} f={f} />
