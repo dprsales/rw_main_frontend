@@ -6,7 +6,6 @@ import CrawlableNav from './CrawlableNav'
 import HiringBanner from './HiringBanner'
 import OptionWheel from './OptionWheel'
 import Wordmark from './Wordmark'
-import { FESTIVE_GREETING, HeaderSnow, SantaCap, useFestive } from './FestiveTouch'
 import FontSizeControl from './FontSizeControl'
 import LangSwitch from './LangSwitch'
 import AccountMenu from '../listings/components/AccountMenu'
@@ -590,7 +589,6 @@ function MenuIcon({ open }) {
  *  Listing Log in / account sits where Book a call used to. */
 export default function Header() {
   const { t } = useLang()
-  const festive = useFestive()
   const scrollToId = useSmoothScroll()
   const [open, setOpen] = useState(false)
   const headerRef = useRef(null)
@@ -673,7 +671,6 @@ export default function Header() {
     // Sticky + solid fill live in global.css (.rw-header). Keep this element in normal
     // flow so heroes start below it; do not add header-height padding on page heroes.
     <header ref={headerRef} className="rw-header">
-      {festive && <HeaderSnow />}
       <HiringBanner />
       <div
         className="rw-pad"
@@ -683,10 +680,9 @@ export default function Header() {
         }}
       >
         <Link to="/" className="rw-header-brand" aria-label="RW Realty home">
-          {festive ? <span className="rw-festive-logo"><Wordmark /><SantaCap /></span> : <Wordmark />}
+          <Wordmark />
           <span className="rw-brand-name">
             {t('brand.legalName')}
-            {festive && <span className="rw-festive-greeting">{FESTIVE_GREETING}</span>}
           </span>
         </Link>
 

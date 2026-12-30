@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 // Vector mark (from the brand guidelines' colour-variation artwork) so it stays crisp at any size.
 import goldMark from '../assets/site/rw-mark-gold.svg'
 import { mono } from '../theme'
+import { newYearPlays } from '../newyear/season'
 
 // Entrance only: Home, first arrival in this tab. Inner pages and later visits skip it.
 const SEEN_KEY = 'rw-loader-seen'
@@ -40,6 +41,8 @@ function markSeen() {
 function shouldPlay() {
   if (typeof window === 'undefined') return false
   if (window.location.pathname !== '/') return false
+  // The New Year opening takes the loader's place while it is on.
+  if (newYearPlays()) { markSeen(); return false }
   return !readSeen()
 }
 

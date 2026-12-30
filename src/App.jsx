@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { BookingProvider } from './components/BookingModal'
 import ScrollProgress from './components/ScrollProgress'
 import SiteLoader from './components/SiteLoader'
+import NewYearOpening from './newyear/NewYearOpening'
 import HiringModal from './components/HiringModal'
 import WhatsAppFloat from './components/WhatsAppFloat'
 import { ThemeProvider } from './components/ThemeProvider'
@@ -128,6 +129,7 @@ export default function App() {
     <ThemeProvider>
       <LangProvider>
         <SiteLoader />
+        <NewYearOpening />
         <BookingProvider>
           <ListingAuthProvider>
           <ScrollToTop />
