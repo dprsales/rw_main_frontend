@@ -1,8 +1,10 @@
 /**
- * Case studies (/developers/case-studies): unnamed client stories.
+ * Case studies (/developers/case-studies): client stories, kept unnamed. Story 6 names Vamsiram
+ * at the team's request (30 Dec 2026); check the client has agreed before it reaches www.
  *
- * Every fact comes from Rajiv Williams' voice notes and messages of 21 and 23 Dec 2026. Copy and
- * transcripts are in documents/website/case-studies-content.md. Do not add a number
+ * Every fact comes from Rajiv Williams' voice notes and messages of 21 and 23 Dec 2026, and story 6
+ * from the team's message of 30 Dec 2026. Copy and transcripts are in
+ * documents/website/case-studies-content.md. Do not add a number
  * or a client detail that is not there: some details could identify a client.
  *
  * Kept quiet on purpose: a closed row shows only the place and the result, and opens to the full
@@ -188,6 +190,20 @@ const CASES = [
       </>
     ),
   },
+  {
+    id: 'shaikpet',
+    title: 'Niche by Vamsiram Homes, in Shaikpet',
+    result: <><span className="cs-rupee">₹</span>25 crore in sales in a year, from <span className="cs-rupee">₹</span>50 lakh</>,
+    service: { label: 'Branding and Marketing', to: '/brandconsulting' },
+    start:
+      'Vamsiram is selling Niche, its project in Shaikpet. They gave us ₹50 lakh in all, our fee and the marketing budget together.',
+    did: [
+      'Ran the marketing for Niche on that budget. We still run it.',
+      'Brought in buyers for flats of about ₹4 crore, and passed the leads to Vamsiram to close.',
+    ],
+    outcome:
+      'In one year, 6 to 7 of those leads bought flats of about ₹4 crore each. That is about ₹25 crore in sales from ₹50 lakh spent.',
+  },
 ]
 
 /** One story open at a time. The other one shuts at once, and the page shifts by the same amount,
@@ -275,7 +291,7 @@ export default function CaseStudiesPage() {
 
             <h1 id="cs-page-title" className="cs-h1">{ROUTE_H1[ROUTE]}</h1>
             <p className="dev-lede cs-lede">
-              These are some of our success stories. There are too many to mention them all here. We keep client names private.
+              These are some of our success stories. There are too many to mention them all here. We keep client names private, unless a client agrees to be named.
             </p>
           </div>
           <Skyline active={[open, hover]} onHover={setHover} onPick={pick} />
