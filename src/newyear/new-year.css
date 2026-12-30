@@ -1,0 +1,192 @@
+/* New Year 2027 opening. Remove this folder after the season. */
+.rw-newyear {
+  position: fixed;
+  z-index: 2147483647; /* same layer as the site loader it replaces */
+  inset: 0;
+  overflow: hidden;
+  background: #070607;
+  color: #F6EAD0;
+  outline: none;
+  overscroll-behavior: contain;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.rw-newyear.is-open { background: transparent; }
+.rw-newyear.is-leaving { opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+
+.rw-ny-stage { position: absolute; inset: 0; touch-action: none; }
+/* The mark keeps the place until the film is ready; the first window lights up behind it. */
+.rw-ny-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../assets/site/rw-mark-gold.svg') center / 92px auto no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s ease;
+}
+.rw-newyear.is-waiting .rw-ny-stage::before { opacity: 1; }
+.rw-ny-stage canvas { display: block; width: 100% !important; height: 100% !important; }
+/* Keeps the words readable; it arrives with them. */
+.rw-ny-shade {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  background: linear-gradient(90deg, rgba(7, 6, 7, .62), rgba(7, 6, 7, .5) 28%, rgba(7, 6, 7, 0) 60%);
+  pointer-events: none;
+}
+
+/* Nothing but the buttons takes the pointer: windows behind the words still light up. */
+.rw-ny-ui { position: absolute; inset: 0; pointer-events: none; }
+.rw-ny-ui button { pointer-events: auto; }
+.rw-ny-ui::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 120px;
+  background: linear-gradient(rgba(7, 6, 7, .72), rgba(7, 6, 7, .4) 45%, rgba(7, 6, 7, 0));
+}
+
+.rw-ny-clock {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(var(--ny-side), env(safe-area-inset-left));
+  margin: 0;
+  visibility: hidden;
+  font: 400 20px/44px 'Jost', system-ui, sans-serif;
+  letter-spacing: .02em;
+}
+.rw-ny-clock span { display: inline-block; min-width: 1.16em; }
+.rw-ny-clock small { font-size: 16px; }
+
+.rw-ny-skip {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: calc(max(var(--ny-side), env(safe-area-inset-right)) - 16px);
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: 400 18px/44px 'Jost', system-ui, sans-serif;
+  cursor: pointer;
+}
+.rw-ny-skip:hover { color: #E8C97A; }
+
+.rw-newyear { --ny-side: clamp(24px, 6.4vw, 124px); }
+.rw-ny-words {
+  position: absolute;
+  top: 37.5%;
+  left: max(var(--ny-side), env(safe-area-inset-left));
+  display: grid;
+  align-items: center;
+  width: min(50vw, 800px);
+  transform: translateY(-50%);
+}
+.rw-ny-words > * { grid-area: 1 / 1; }
+.rw-ny-greeting, .rw-ny-thanks { visibility: hidden; }
+
+.rw-ny-thanks {
+  max-width: 13em;
+  margin: 0;
+  font: 400 clamp(32px, 3.5vw, 56px)/1.12 'Cormorant Garamond', 'Times New Roman', serif;
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+
+.rw-ny-title {
+  margin: 0;
+  color: #FBF3E0;
+  font: 400 clamp(56px, min(8.3vw, 15.6vh), 156px)/.9 'Cormorant Garamond', 'Times New Roman', serif;
+  letter-spacing: -.022em;
+}
+/* each line rises from behind its own edge; the padding keeps tails and tops from being cut */
+.rw-ny-title > span { display: block; overflow: hidden; margin: -.1em 0 -.12em -.06em; padding: .1em .06em .22em; }
+.rw-ny-title > span > span { display: block; white-space: nowrap; }
+
+.rw-ny-line {
+  margin: clamp(6px, 1.1vw, 18px) 0 0;
+  color: rgba(246, 234, 208, .88);
+  font: 400 clamp(17px, 1.42vw, 27px)/1.5 'Jost', system-ui, sans-serif;
+  text-wrap: balance;
+}
+.rw-ny-line > span { display: block; }
+
+.rw-ny-go { display: flex; align-items: center; gap: 22px; margin-top: clamp(18px, 2vw, 32px); }
+/* The button is also the timer: it fills once, then the website opens. */
+.rw-ny-enter {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(52px, 3.2vw, 62px);
+  padding: 0 2em;
+  border: 0;
+  border-radius: 999px;
+  background: #B98D47;
+  color: #120D07;
+  font: 500 clamp(15px, .95vw, 18px)/1 'Poppins', system-ui, sans-serif;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rw-ny-enter i { position: absolute; inset: 0; background: #E9CB88; transform: scaleX(0); transform-origin: 0 50%; }
+.rw-ny-enter span { position: relative; }
+.rw-ny-enter:hover { background: #C89C54; }
+.rw-newyear button:focus { outline: none; }
+.rw-newyear.has-keys button:focus-visible { outline: 2px solid #F6E7C0; outline-offset: 4px; }
+
+.rw-ny-hint { color: rgba(246, 234, 208, .8); font: 400 clamp(17px, 1.08vw, 21px)/1.3 'Jost', system-ui, sans-serif; }
+.rw-ny-mouse { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .rw-ny-mouse { display: inline; }
+  .rw-ny-touch { display: none; }
+}
+
+/* Upright screens: the tower stands above, the words sit on the lake. */
+@media (max-aspect-ratio: 85/100) {
+  .rw-newyear { --ny-side: 24px; }
+  .rw-ny-shade {
+    inset: 63% 0 0;
+    background: linear-gradient(rgba(7, 6, 7, 0), rgba(7, 6, 7, .66) 36%, rgba(7, 6, 7, .86));
+  }
+  .rw-ny-words {
+    top: auto;
+    right: 24px;
+    bottom: calc(max(22px, env(safe-area-inset-bottom)) + 4px);
+    align-items: end;
+    width: auto;
+    transform: none;
+  }
+  .rw-ny-clock small { font-size: 15px; }
+  .rw-ny-thanks { max-width: none; font-size: clamp(27px, 7.8vw, 48px); padding-bottom: 6px; }
+  .rw-ny-title { font-size: clamp(38px, 13.5vw, 112px); white-space: nowrap; }
+  .rw-ny-title > span { display: inline-block; vertical-align: top; }
+  .rw-ny-title > span + span { margin-left: .1em; }
+  .rw-ny-line { margin-top: 5px; font-size: clamp(16px, 4.4vw, 22px); line-height: 1.42; }
+  .rw-ny-go { gap: 18px; margin-top: 18px; }
+  .rw-ny-enter { padding: 0 25px; }
+  .rw-ny-hint { font-size: 17px; white-space: nowrap; }
+}
+
+/* Short, wide screens: a phone held sideways. */
+@media (min-aspect-ratio: 85/100) and (max-height: 460px) {
+  .rw-ny-words { top: 53%; }
+  .rw-ny-line { font-size: 16px; line-height: 1.4; }
+  .rw-ny-go { margin-top: 14px; }
+  .rw-ny-enter { min-height: 44px; }
+}
+
+html[lang="te"] .rw-ny-thanks, html[lang="te"] .rw-ny-title, html[lang="te"] .rw-ny-line,
+html[lang="te"] .rw-ny-enter, html[lang="te"] .rw-ny-hint, html[lang="te"] .rw-ny-skip {
+  font-family: 'Nirmala UI', 'Noto Sans Telugu', 'Gautami', system-ui, sans-serif;
+  letter-spacing: 0;
+}
+html[lang="te"] .rw-ny-title { font-size: clamp(32px, min(4.6vw, 9vh), 84px); line-height: 1.3; font-weight: 500; }
+html[lang="te"] .rw-ny-thanks { font-size: clamp(22px, 2.3vw, 38px); line-height: 1.4; }
+html[lang="te"] .rw-ny-line { font-size: clamp(15px, 1.2vw, 19px); line-height: 1.6; }
+@media (max-aspect-ratio: 85/100) {
+  html[lang="te"] .rw-ny-title { font-size: clamp(26px, 7.4vw, 56px); }
+  html[lang="te"] .rw-ny-title > span { display: block; margin-left: -.06em; }
+  html[lang="te"] .rw-ny-go { flex-wrap: wrap; gap: 10px 18px; }
+}
