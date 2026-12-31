@@ -15,6 +15,7 @@ import CtaButton from '../components/CtaButton'
 import Reveal from '../components/Reveal'
 import AchieveGrid from '../components/AchieveGrid'
 import Bullet from '../components/Bullet'
+import BuyerMind from '../components/BuyerMind'
 import ServiceLandingForm from '../components/ServiceLandingForm'
 import PullQuote from '../components/PullQuote'
 import SectionHead, { CenteredHead } from '../components/SectionHead'
@@ -348,6 +349,8 @@ export default function Coaching() {
           <SyllabusCloud categories={curriculum} hint={t('coach.syllabus.hint')} />
         </div>
       </section>
+
+      <BuyerMind />
 
       <section
         id="assessment"
