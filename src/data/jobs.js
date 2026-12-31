@@ -108,6 +108,8 @@ export async function fetchRoles() {
 const CURATED_SALES_HEADS = [
   'Brand Manager',
   'HR Executive',
+  'Executive Assistant (EA)',
+  'Jr. Operations Executive',
   'Assistant Sales Manager',
   'Channel Partner Closing Sales Manager',
   'Asst. Channel Sales Manager - Commercial',
