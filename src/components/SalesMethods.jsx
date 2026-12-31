@@ -12,25 +12,23 @@ const EVERY = 5
 const FIRST = 3
 const place = ([wide, phone]) => ({ '--at': wide, '--at-phone': phone })
 
-/** Enquiries flow towards a booking. Tap the step where they get stuck and the method that opens it appears. */
+/** People walk towards a booking. Tap the step where they get stuck: the method that helps shows at once, then the way opens. */
 export default function SalesMethods() {
   const { lang } = useLang()
   const words = SALES_METHODS[lang] ?? SALES_METHODS.en
   const every = words.items[EVERY]
   const [picked, setPicked] = useState(FIRST)
-  const [open, setOpen] = useState(false)
   const canvas = useRef(null)
   const gates = useRef([])
   const flow = useRef(null)
 
   useEffect(() => {
-    flow.current = startFlow(canvas.current, gates.current, { first: FIRST, onOpen: () => setOpen(true) })
+    flow.current = startFlow(canvas.current, gates.current, FIRST)
     return () => flow.current.stop()
   }, [])
 
   const choose = (i) => {
     setPicked(i)
-    setOpen(false)
     flow.current.pick(i)
   }
 
@@ -74,7 +72,7 @@ export default function SalesMethods() {
 
         <div className="rw-methods-answer" aria-live="polite">
           {words.items.map((item, i) => (
-            <article key={item.method} className={open && i === picked ? 'is-on' : undefined}>
+            <article key={item.method} className={i === picked ? 'is-on' : undefined}>
               <div>
                 <h3 className="rw-scene-name">{item.method}</h3>
                 <p className="rw-methods-credit">{item.credit}</p>

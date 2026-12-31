@@ -6,13 +6,13 @@
  */
 const OPEN = .72
 const SHUT = .23
-const HOLD_MS = 2600
-const HURRY_MS = 5800
+const HOLD_MS = 2000
+const HURRY_MS = 5200
 const EVERY = 5
 
 /* People are drawn once on a sheet, one row per person and one column per walking pose, and
    stamped from there. The light falls from the right, where the building is. */
-const CELL = { w: 16, h: 24, sharp: 3 }
+const CELL = { w: 16, h: 24 }
 const POSES = 8
 const STANDING = POSES
 const MAN = 0
@@ -68,20 +68,23 @@ function drawPerson(k, who, [light, middle, dark], swing) {
   head(); k.fill()
 }
 
-function drawSheet() {
-  const sheet = document.createElement('canvas')
-  sheet.width = CELL.w * CELL.sharp * (POSES + 1)
-  sheet.height = CELL.h * CELL.sharp * 3 * TINTS.length
-  const k = sheet.getContext('2d')
+/* Drawn at twice the size it shows on this screen: sharp, and cheap to stamp. */
+function drawSheet(scale) {
+  const w = Math.round(CELL.w * scale)
+  const h = Math.round(CELL.h * scale)
+  const image = document.createElement('canvas')
+  image.width = w * (POSES + 1)
+  image.height = h * 3 * TINTS.length
+  const k = image.getContext('2d')
   TINTS.forEach((tint, t) => {
     for (const who of [MAN, WOMAN, CHILD]) {
       for (let pose = 0; pose <= POSES; pose += 1) {
-        k.setTransform(CELL.sharp, 0, 0, CELL.sharp, (pose + .5) * CELL.w * CELL.sharp, (t * 3 + who + .5) * CELL.h * CELL.sharp)
+        k.setTransform(scale, 0, 0, scale, (pose + .5) * w, (t * 3 + who + .5) * h)
         drawPerson(k, who, tint, pose === STANDING ? 0 : Math.sin((pose / POSES) * Math.PI * 2))
       }
     }
   })
-  return sheet
+  return { image, scale, w, h }
 }
 
 const newPerson = () => ({
@@ -92,11 +95,10 @@ const newPerson = () => ({
   tint: Math.floor(Math.random() * TINTS.length),
 })
 
-export function startFlow(canvas, labels, { first, onOpen }) {
+export function startFlow(canvas, labels, first) {
   const g = canvas.getContext('2d')
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const phone = window.matchMedia('(max-width: 820px)')
-  const sheet = drawSheet()
   const gates = labels.map(() => ({ width: OPEN, to: OPEN, shut: false, wait: 0, x: 0 }))
   let W = 0
   let H = 0
@@ -107,6 +109,9 @@ export function startFlow(canvas, labels, { first, onOpen }) {
   let size = 1
   let lanes = []
   let tower = null
+  let sheet = null
+  let paints = null
+  let corridor = null
   let hurry = 1
   let picked = first
   let timers = []
@@ -124,21 +129,52 @@ export function startFlow(canvas, labels, { first, onOpen }) {
     canvas.width = Math.round(W * dpr)
     canvas.height = Math.round(H * dpr)
     g.setTransform(dpr, 0, 0, dpr, 0, 0)
-    g.imageSmoothingQuality = 'high'
     small = phone.matches
     size = small ? .72 : 1
+    if (sheet?.scale !== size * dpr * 2) sheet = drawSheet(size * dpr * 2)
     half0 = small ? 34 : 54
     mid = H - half0 - 14
     const width = small ? 58 : 142
     const cols = small ? 4 : 7
     const rows = small ? 12 : 14
-    const lit = tower?.lit.length === cols * rows ? tower.lit : new Float32Array(cols * rows)
-    tower = { x: W - width, width, cols, rows, lit }
-    end = tower.x
+    const top = 6
+    const tall = mid + half0 + 6 - top
+    const pad = small ? 6 : 13
+    const cw = (width - pad * 2) / cols
+    const ch = (tall - pad * 1.6) / rows
+    end = W - width
+    const windows = Array.from({ length: cols * rows }, (_, i) => (
+      [end + pad + (i % cols) * cw + cw * .16, top + pad + Math.floor(i / cols) * ch + ch * .18, cw * .68, ch * .62]
+    ))
+    const dark = new Path2D()
+    windows.forEach((pane) => dark.rect(...pane))
+    const lit = tower?.lit.length === windows.length
+      ? tower.lit
+      : Float32Array.from(windows, () => (Math.random() < .5 ? Math.random() : 0))
+    tower = { x: end, width, top, tall, windows, dark, lit }
+
     gates.forEach((gate, i) => { gate.x = labels[i].offsetLeft })
     const n = small ? 4 : 6
     if (lanes.length !== n) {
-      lanes = Array.from({ length: n }, (_, i) => ({ at: (i / (n - 1)) * 2 - 1, next: Math.random(), people: [] }))
+      const apart = small ? 32 : 55
+      lanes = Array.from({ length: n }, (_, i) => {
+        const lane = { at: (i / (n - 1)) * 2 - 1, next: Math.random(), people: [] }
+        for (let x = end - Math.random() * apart; x > 0; x -= apart * (.6 + Math.random() * .8)) lane.people.push({ ...newPerson(), x })
+        return lane
+      })
+    }
+
+    const across = (from, to, stops) => {
+      const paint = g.createLinearGradient(from, 0, to, 0)
+      stops.forEach(([at, colour]) => paint.addColorStop(at, colour))
+      return paint
+    }
+    corridor = null
+    paints = {
+      // The floor is lit by the building at its end.
+      floor: across(0, end, [[0, 'rgba(195,155,83,0)'], [.25, 'rgba(195,155,83,.07)'], [.8, 'rgba(195,155,83,.12)'], [1, 'rgba(255,205,130,.42)']]),
+      line: across(0, end, [[0, 'rgba(195,155,83,0)'], [.12, 'rgba(195,155,83,.6)'], [1, 'rgba(232,201,122,.8)']]),
+      wall: across(end, W, [[0, '#2B2118'], [1, '#17120E']]),
     }
   }
 
@@ -147,6 +183,22 @@ export function startFlow(canvas, labels, { first, onOpen }) {
     return Math.min(least, 1 - (1 - gate.width) * Math.exp(-1.5 * d * d))
   }, 1)
   const queue = (gate, at) => gate.x - (small ? 10 : 18) - Math.abs(at) * (small ? 8 : 22)
+
+  /* The outline and its width at every 4px. Worked out again only while a gate moves. */
+  function shapeCorridor() {
+    const widths = Array.from({ length: Math.ceil(end / 4) + 4 }, (_, i) => half(i * 4))
+    const last = Math.floor(end / 4)
+    const floor = new Path2D()
+    const walls = new Path2D()
+    for (let i = 0; i <= last; i += 1) { floor.lineTo(i * 4, mid - widths[i]); walls.lineTo(i * 4, mid - widths[i]) }
+    floor.lineTo(end, mid - half0)
+    floor.lineTo(end, mid + half0)
+    for (let i = last; i >= 0; i -= 1) floor.lineTo(i * 4, mid + widths[i])
+    floor.closePath()
+    walls.moveTo(0, mid + widths[0])
+    for (let i = 1; i <= last; i += 1) walls.lineTo(i * 4, mid + widths[i])
+    corridor = { widths, floor, walls }
+  }
 
   function move(dt) {
     const speed = (small ? 27 : 46) * hurry
@@ -196,33 +248,17 @@ export function startFlow(canvas, labels, { first, onOpen }) {
   }
 
   function stamp(who, tint, pose, x, y) {
-    const w = CELL.w * CELL.sharp
-    const h = CELL.h * CELL.sharp
-    g.drawImage(sheet, pose * w, (tint * 3 + who) * h, w, h, x - (CELL.w * size) / 2, y - (CELL.h * size) / 2, CELL.w * size, CELL.h * size)
+    const { image, w, h } = sheet
+    g.drawImage(image, pose * w, (tint * 3 + who) * h, w, h, x - (CELL.w * size) / 2, y - (CELL.h * size) / 2, CELL.w * size, CELL.h * size)
   }
 
   function paintCorridor() {
-    const edge = (side) => { for (let x = 0; x <= end; x += 4) g.lineTo(x, mid + side * half(x)) }
-    g.beginPath()
-    edge(-1)
-    g.lineTo(end, mid + half0)
-    for (let x = end; x >= 0; x -= 4) g.lineTo(x, mid + half(x))
-    g.closePath()
-    // The floor is lit by the building at its end.
-    const floor = g.createLinearGradient(0, 0, end, 0)
-    floor.addColorStop(0, 'rgba(195,155,83,0)')
-    floor.addColorStop(.25, 'rgba(195,155,83,.07)')
-    floor.addColorStop(.8, 'rgba(195,155,83,.12)')
-    floor.addColorStop(1, 'rgba(255,205,130,.42)')
-    g.fillStyle = floor
-    g.fill()
-    const line = g.createLinearGradient(0, 0, end, 0)
-    line.addColorStop(0, 'rgba(195,155,83,0)')
-    line.addColorStop(.12, 'rgba(195,155,83,.6)')
-    line.addColorStop(1, 'rgba(232,201,122,.8)')
-    g.strokeStyle = line
+    if (!corridor || gates.some((gate) => Math.abs(gate.to - gate.width) > .002)) shapeCorridor()
+    g.fillStyle = paints.floor
+    g.fill(corridor.floor)
+    g.strokeStyle = paints.line
     g.lineWidth = 1.3
-    for (const side of [-1, 1]) { g.beginPath(); edge(side); g.stroke() }
+    g.stroke(corridor.walls)
 
     // On wide screens the picked gate runs up to its quote.
     gates.forEach((gate, i) => {
@@ -241,14 +277,8 @@ export function startFlow(canvas, labels, { first, onOpen }) {
   }
 
   function paintTower() {
-    const { x, width, cols, rows, lit } = tower
-    const top = 6
-    const tall = mid + half0 + 6 - top
-    const pad = small ? 6 : 13
-    const wall = g.createLinearGradient(x, 0, x + width, 0)
-    wall.addColorStop(0, '#2B2118')
-    wall.addColorStop(1, '#17120E')
-    g.fillStyle = wall
+    const { x, width, top, tall, windows, dark, lit } = tower
+    g.fillStyle = paints.wall
     g.fillRect(x, top, width, tall)
     g.strokeStyle = 'rgba(232,201,122,.55)'
     g.lineWidth = 1.2
@@ -256,12 +286,15 @@ export function startFlow(canvas, labels, { first, onOpen }) {
     // The way in glows where the corridor meets the wall.
     g.fillStyle = 'rgba(255,220,155,.95)'
     g.fillRect(x - 1, mid - half0 + 1, small ? 2 : 3, half0 * 2 - 2)
-    const cw = (width - pad * 2) / cols
-    const ch = (tall - pad * 1.6) / rows
-    lit.forEach((v, i) => {
-      g.fillStyle = `rgba(${Math.round(120 + 135 * v)},${Math.round(92 + 110 * v)},${Math.round(60 + 72 * v)},${.16 + .84 * v})`
-      g.fillRect(x + pad + (i % cols) * cw + cw * .16, top + pad + Math.floor(i / cols) * ch + ch * .18, cw * .68, ch * .62)
+    g.fillStyle = 'rgba(120,92,60,.16)'
+    g.fill(dark)
+    g.fillStyle = '#FFCA84'
+    windows.forEach((pane, i) => {
+      if (lit[i] < .02) return
+      g.globalAlpha = lit[i]
+      g.fillRect(...pane)
     })
+    g.globalAlpha = 1
     g.strokeStyle = 'rgba(242,239,233,.16)'
     g.lineWidth = 1
     g.beginPath()
@@ -277,7 +310,7 @@ export function startFlow(canvas, labels, { first, onOpen }) {
     const body = 11 * size
     for (const lane of lanes) {
       for (const p of lane.people) {
-        const free = Math.max(0, half(p.x) - body)
+        const free = Math.max(0, corridor.widths[Math.max(0, Math.round(p.x / 4))] - body)
         const x = p.x + p.dx * size
         const y = mid + lane.at * free + (p.dy * free) / half0
         const pose = p.pace < .2 ? STANDING : Math.floor(p.walked) % POSES
@@ -293,7 +326,6 @@ export function startFlow(canvas, labels, { first, onOpen }) {
   function release() {
     gates.forEach((gate) => { gate.to = gate.shut ? 1 : OPEN; gate.shut = false })
     hurry = 2.2
-    onOpen()
   }
 
   function pick(i) {
@@ -308,6 +340,7 @@ export function startFlow(canvas, labels, { first, onOpen }) {
     })
     if (calm) {
       release()
+      if (!tower) return
       for (let k = 0; k < 60; k += 1) move(.03)
       paint()
       return
@@ -316,18 +349,16 @@ export function startFlow(canvas, labels, { first, onOpen }) {
   }
 
   function loop(now) {
-    move(Math.min(.05, (now - before) / 1000 || 0))
-    before = now
-    paint()
+    // On very fast screens every second frame is enough.
+    if (now - before > 10) {
+      move(Math.min(.05, (now - before) / 1000))
+      before = now
+      paint()
+    }
     frame = visible ? requestAnimationFrame(loop) : 0
   }
 
-  measure()
-  if (W) for (let k = 0; k < 560; k += 1) move(.06)
-  paint()
-
   const sizes = new ResizeObserver(() => { measure(); paint() })
-  sizes.observe(canvas)
   // Runs only while it is on screen. The first pick waits until enough of it can be seen.
   const sight = new IntersectionObserver((entries) => {
     const now = entries[entries.length - 1]
@@ -335,7 +366,14 @@ export function startFlow(canvas, labels, { first, onOpen }) {
     if (!begun && now.intersectionRatio >= .3) pick(first)
     if (visible && !calm && !frame) { before = performance.now(); frame = requestAnimationFrame(loop) }
   }, { threshold: [0, .3] })
-  sight.observe(canvas)
+  // Nothing is prepared when the page opens, only once the reader comes near.
+  const near = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return
+    near.disconnect()
+    sizes.observe(canvas)
+    sight.observe(canvas)
+  }, { rootMargin: '600px 0px' })
+  near.observe(canvas)
 
   return {
     pick,
@@ -343,6 +381,7 @@ export function startFlow(canvas, labels, { first, onOpen }) {
       visible = false
       cancelAnimationFrame(frame)
       timers.forEach(clearTimeout)
+      near.disconnect()
       sizes.disconnect()
       sight.disconnect()
     },
