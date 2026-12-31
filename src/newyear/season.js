@@ -1,11 +1,11 @@
 /**
  * New Year 2027 opening: when it plays, and for whom.
  *
- * Home page only, once a day for each visitor, and it switches itself off after 10 January.
+ * Home page only, once a day for each visitor, and it switches itself off after 5 January.
  * Preview any time with ?newyear=1, turn off with ?newyear=0.
  */
 const FROM = new Date(2026, 11, 30)
-const UNTIL = new Date(2027, 0, 11)
+const UNTIL = new Date(2027, 0, 6)
 const KEY = 'rw-newyear-2027-seen'
 
 let canvas = null
