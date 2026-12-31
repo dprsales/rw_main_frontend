@@ -109,6 +109,7 @@ export const PROJECT_SLUGS = {
   'Sattva Lakeridge': 'sattva-lakeridge',
   'GHR Callisto': 'ghr-callisto',
   'Poulomi Palazzo': 'poulomi-palazzo',
+  'Kolla Luxor Exclusive': 'kolla-luxor-exclusive',
 }
 
 /** Resolve a CDN path (or absolute URL) from the API to a loadable image URL. */
