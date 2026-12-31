@@ -109,6 +109,7 @@ export const PROJECT_SLUGS = {
   'Sattva Lakeridge': 'sattva-lakeridge',
   'GHR Callisto': 'ghr-callisto',
   'Poulomi Palazzo': 'poulomi-palazzo',
+  'Aparna NewLands': 'aparna-newlands',
   'Kolla Luxor Exclusive': 'kolla-luxor-exclusive',
 }
 
