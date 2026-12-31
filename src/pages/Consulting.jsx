@@ -10,6 +10,7 @@ import { BookButton } from '../components/BookingModal'
 import CtaButton from '../components/CtaButton'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
+import SalesMethods from '../components/SalesMethods'
 import ServiceLandingForm from '../components/ServiceLandingForm'
 import PullQuote from '../components/PullQuote'
 import { useLang } from '../i18n/LangProvider'
@@ -196,6 +197,8 @@ export default function Consulting() {
           />
         </div>
       </section>
+
+      <SalesMethods />
 
       <ServiceLandingForm trackKey="consulting" />
 
