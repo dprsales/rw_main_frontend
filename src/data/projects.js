@@ -114,6 +114,8 @@ export const PROJECT_SLUGS = {
   'Kolla Luxor Exclusive': 'kolla-luxor-exclusive',
   'AR Homes Rise': 'ar-homes-rise',
   'Vertex Kingston Park': 'vertex-kingston-park',
+  'IRA Miracle': 'ira-miracle',
+  'IRA Aspiration': 'ira-aspiration',
 }
 
 /** Resolve a CDN path (or absolute URL) from the API to a loadable image URL. */
