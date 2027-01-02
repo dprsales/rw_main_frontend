@@ -12,7 +12,6 @@ export const FAQ_SECTIONS = [
       { q: 'Do I get a certificate?', a: 'No. The result is a higher ticket size, a stronger client base, and more credibility in the market.' },
       { q: 'What is the free assessment?', a: 'A live AI interview on KRISAH, for people looking at coaching. Twenty questions, about twenty-five minutes, answered out loud. Inside KRISAH you get a report based on your answers.' },
       { q: 'What happens after I apply?', a: 'The application is the filter. If the fit is right, you hear back within two working days.' },
-      { q: 'What does coaching cost?', a: 'Each module is ₹6,250. Coaching is four modules over four hours, with a 30-minute break. Four modules is the minimum, ₹25,000.' },
     ],
   },
   {

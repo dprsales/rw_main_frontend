@@ -151,8 +151,6 @@ export default {
   "faq.coaching.3.a": "A live AI interview on KRISAH. Twenty questions, about twenty-five minutes, answered out loud and scored across six areas. You keep the report and see which modules fit.",
   "faq.coaching.4.q": "What happens after I apply?",
   "faq.coaching.4.a": "The application is the filter. If the fit is right, you hear back within two working days.",
-  "faq.coaching.5.q": "What does coaching cost?",
-  "faq.coaching.5.a": "Each module is ₹6,250. Four modules is the minimum, ₹25,000. Larger selections update live on the purchase page.",
   "faq.consulting.nav": "Sales Consulting",
   "faq.consulting.title": "Sales Consulting",
   "faq.consulting.more": "Explore Sales Consulting",
