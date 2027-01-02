@@ -76,7 +76,7 @@ export const ROUTE_SEO = {
   '/happeninghyderabad/form': {
     title: 'Feature brief | Happening Hyderabad',
     description:
-      'Share your Happening Hyderabad feature brief. Eight short steps, then the team replies by email.',
+      'Share your Happening Hyderabad feature brief. Three short steps, then the team replies by email.',
     ogImage: '/happeninghyderabad/og.jpg',
     ogImageWidth: 1200,
     ogImageHeight: 630,
