@@ -316,6 +316,61 @@ export const ROUTE_SEO = {
     description:
       'Explore Gaganpahad apartments near Shamshabad airport. Compare bedroom orientation and assess noise for a shift worker’s sleep schedule.',
   },
+  '/areas/kondapur': {
+    title: 'Choosing a flat in Kondapur',
+    description:
+      'Compare Kondapur flats near Kothaguda and the Botanical Garden by the entrances, walking routes and conveniences you will actually use.',
+  },
+  '/areas/nallagandla': {
+    title: 'Nallagandla or Tellapur for a family near Lingampally',
+    description:
+      'Decide between a Nallagandla apartment and a Tellapur villa for parents who prefer one level, with examples of both home types.',
+  },
+  '/areas/kukatpally': {
+    title: 'Buying a resale flat in Kukatpally or KPHB',
+    description:
+      'Estimate the cost of a Kukatpally resale flat after repairs and association dues. Check access to KPHB Colony and Kukatpally Metro.',
+  },
+  '/areas/moosapet': {
+    title: 'Moosapet Flats – Metro Commute to Raidurg',
+    description:
+      'Plan the Moosapet to Raidurg Metro journey via Ameerpet. Compare the rent and walking time for flats on either side of the road.',
+  },
+  '/areas/miyapur': {
+    title: 'Miyapur or Nizampet for a three-bedroom flat',
+    description:
+      'Is a study in Nizampet worth a longer ride to Miyapur Metro? Weigh the extra space against your actual number of office days.',
+  },
+  '/areas/bachupally': {
+    title: 'Choosing a home in Bachupally around school timings',
+    description:
+      'Compare Bachupally homes by school transport timings and see how the order of stops can give your child more time at home.',
+  },
+  '/areas/bowrampet': {
+    title: 'Independent houses and plots in Bowrampet',
+    description:
+      'Compare two 200-square-yard plots in Bowrampet and see how road frontage changes the space available for parking, stairs and a garden.',
+  },
+  '/areas/patancheru': {
+    title: 'Patancheru Homes for Shift Workers',
+    description:
+      'Choose a Patancheru home around plant shifts and staff transport. Check daytime noise and the ORR distance to Kokapet.',
+  },
+  '/areas/banjara-hills': {
+    title: 'Buying an apartment in Banjara Hills',
+    description:
+      'Buying in a small Banjara Hills building? Compare repair reserves and owner contributions before relying on the monthly maintenance bill.',
+  },
+  '/areas/somajiguda': {
+    title: 'Somajiguda Flats for Parents – Access Guide',
+    description:
+      'Find a Somajiguda apartment for older parents with step-free access, convenient errands and a practical route to Irrum Manzil Metro.',
+  },
+  '/areas/mucherla-fourth-city': {
+    title: 'Mucherla Land and Bharat Future City Boundaries',
+    description:
+      'Check a Mucherla plot against the Bharat Future City plans. Learn what a survey number, an access road and a location map can establish.',
+  },
   '/areas/narsingi/apartments': {
     title: '2 BHK vs 3 BHK Apartments in Narsingi',
     description:
@@ -611,6 +666,18 @@ export const ROUTE_H1 = {
   '/areas/shamshabad/apartments': 'Apartments near Shamshabad, Hyderabad',
   '/areas/tellapur': 'Luxury apartments in Tellapur, Hyderabad',
   '/areas/gandipet-mokila': 'Luxury villas in Gandipet and Mokila, Hyderabad',
+  '/areas/kondapur': 'Homes in Kondapur, Hyderabad',
+  '/areas/nallagandla': 'Homes in Nallagandla, Hyderabad',
+  '/areas/kukatpally': 'Homes in Kukatpally, Hyderabad',
+  '/areas/moosapet': 'Homes in Moosapet, Hyderabad',
+  '/areas/miyapur': 'Homes in Miyapur & Nizampet, Hyderabad',
+  '/areas/bachupally': 'Homes in Bachupally, Hyderabad',
+  '/areas/bowrampet': 'Homes in Bowrampet, Hyderabad',
+  '/areas/patancheru': 'Homes in Patancheru, Hyderabad',
+  '/areas/banjara-hills': 'Homes in Banjara Hills, Hyderabad',
+  '/areas/somajiguda': 'Homes in Somajiguda, Hyderabad',
+  '/areas/mucherla-fourth-city': 'Homes in Mucherla / Fourth City, Hyderabad',
+  '/buy/plots-hyderabad': 'Plots and farm land',
   '/assessment': 'How ready are you for the interview?',
   '/articles': 'Readings from a live market.',
   '/content-library': 'Sales carousels to learn from.',

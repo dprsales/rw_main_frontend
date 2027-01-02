@@ -927,4 +927,393 @@ export const PAGE_GUIDES = {
     button: 'Compare the two ground-floor layouts',
     related: '/areas/tukkuguda',
   },
+  '/areas/kondapur': {
+    heading: 'Choosing a flat in Kondapur',
+    blocks: [
+      {
+        q: 'Should I live near Kothaguda or the Botanical Garden in Kondapur?',
+        items: [
+          { p: 'The Kothaguda side is suitable for those who go to HITEC City on most of the days. The Botanical Garden side is suitable for people who work from home and go for regular walks. In both the cases, the buyer should check whether the place can be easily reached from the building.' },
+        ],
+      },
+      {
+        q: 'Is a flat facing the Botanical Garden worth more?',
+        example: true,
+        items: [
+          { p: 'A flat which is facing the Botanical Garden is worth more only if the entrance is nearby. Some flats have a view of the garden but the public gate is far from the building. Buyers should walk from the lobby to the gate at their usual time and also check the timings of the garden.' },
+          { p: 'For example, the rent of the nearer flat is higher by ₹4,000 per month. If the family goes to the garden 20 times in a month, each visit costs ₹200. For those going only on Sundays, the cost comes to nearly ₹1,000 per visit.' },
+        ],
+      },
+      {
+        q: 'Is a flat above a busy commercial street too noisy?',
+        items: [
+          { p: 'The flat should be visited at dinner time, as the living room may be quiet in the afternoon. Buyers should see where the delivery riders are waiting and which windows are facing the exhaust of the restaurants.' },
+        ],
+      },
+      {
+        q: 'How do I narrow down a flat search in Kondapur?',
+        items: [
+          { p: 'Buyers can tell us the entrance or junction which they use regularly. Our team can look for flats on the same side of the road and also one quieter option in the next lane.' },
+        ],
+      },
+    ],
+    button: 'Share my Kondapur landmark',
+    related: '/areas/gachibowli',
+  },
+  '/areas/nallagandla': {
+    heading: 'Nallagandla or Tellapur for a family near Lingampally',
+    blocks: [
+      {
+        q: 'Is a four-bedroom apartment or a villa better if my parents live with us?',
+        items: [
+          { p: 'The parents should be able to use most of the house without any help. A large apartment on a single level in Nallagandla may be more suitable for them than a bigger villa in Tellapur which has the family lounge on the first floor.' },
+        ],
+      },
+      {
+        q: 'How do I compare an apartment plan with a villa plan?',
+        items: [
+          { p: 'Aparna has listed three- and four-bedroom apartments at Sarovar Towers in Nallagandla, and Green Dale by Rajapushpa in Tellapur has four- and five-bedroom villas. These two are mentioned only as examples of an apartment and a villa, and the availability has to be checked separately.' },
+          { p: 'On both the plans, the family should mark the way from the bedroom of the parents to the dining table, television, balcony or garden and the main door. On the villa plan, the same should be done without using the staircase. This shows the rooms which the parents cannot use.' },
+        ],
+      },
+      {
+        q: 'How far is each home from Lingampally station?',
+        items: [
+          { p: 'The time should be checked from the side of the station which the parents normally use. The round trip from each building should be counted along with the time taken for collecting the luggage, as the map shows only the one-way trip.' },
+        ],
+      },
+      {
+        q: 'Is an apartment or a villa more private for parents?',
+        items: [
+          { p: 'It depends on the position of the bedroom door. A ground floor bedroom next to the main door of a villa may have less privacy than a bedroom at the end of a small passage in a flat.' },
+        ],
+      },
+    ],
+    button: 'Compare accessible floor plans',
+    related: '/areas/tellapur',
+    sources: 'Sarovar Towers • Green Dale',
+  },
+  '/areas/kukatpally': {
+    heading: 'Buying a resale flat in Kukatpally or KPHB',
+    blocks: [
+      {
+        q: 'How do I know if a resale flat is really cheaper than a new one?',
+        items: [
+          { p: 'The buyer should ask for the repair plans of the building before negotiating the price. An old kitchen can be seen in the first visit, but the amount which the owner has to pay for the lift, external painting or water pipes may not be told by the seller.' },
+        ],
+      },
+      {
+        q: 'What does a resale flat cost after repairs?',
+        example: true,
+        items: [
+          { p: 'For example, a resale flat is quoted at ₹9 lakh less than a similar finished flat. The kitchen and bathrooms need ₹7 lakh and the wiring needs ₹2 lakh. The association is also planning to collect ₹2 lakh from each flat for common repairs.' },
+          { p: 'If the buyer has to pay all the three amounts, the resale flat costs ₹2 lakh more. If the seller has already paid the association, both the flats cost the same. The buyer should take the receipts and a written confirmation about the pending dues.' },
+        ],
+      },
+      {
+        q: 'Is KPHB Colony or Kukatpally Metro closer?',
+        items: [
+          { p: 'KPHB Colony and Kukatpally are two different stations on the Red Line. The postal address does not show which station is closer. The buyer should take the map location of the building entrance from the owner and check the walking distance to both the stations.' },
+        ],
+      },
+      {
+        q: 'Can I start renovating as soon as I get the keys?',
+        items: [
+          { p: 'The work can be started only as per the rules of the association. The timings for contractors and the rules for removing debris should be checked. If the renovation takes one more month, the family may have to pay the rent for that month also.' },
+        ],
+      },
+    ],
+    button: 'Review a Kukatpally resale quote',
+    related: '/areas/moosapet',
+    sources: 'Metro stations',
+  },
+  '/areas/moosapet': {
+    heading: 'Moosapet to Raidurg by Metro',
+    blocks: [
+      {
+        q: 'Can I live in Moosapet and commute to Raidurg without a car?',
+        items: [
+          { p: 'Yes. Passengers from Moosapet can take the Red Line towards LB Nagar, get down at Ameerpet and take the Blue Line towards Raidurg. Before selecting a flat, the change of train and the walk to the house should be tried at the usual office timings.' },
+        ],
+      },
+      {
+        q: 'Is it worth paying more to be on the station side of the road?',
+        example: true,
+        items: [
+          { p: 'The buyer should calculate the cost of each hour which is saved. For example, two flats are advertised as five minutes from Moosapet Metro. The first one is next to the station entrance. For the second one, the road has to be crossed and it takes eight minutes more each way.' },
+          { p: 'For 22 office days in a month, this comes to nearly six hours. If the rent of the first flat is higher by ₹2,500, the tenant is paying around ₹426 for every hour which is saved. A family that needs a bigger living room may still prefer the flat on the other side.' },
+        ],
+      },
+      {
+        q: 'Is a higher floor quieter?',
+        items: [
+          { p: 'The floor number alone does not show whether a flat is quiet. Buyers should visit two bedrooms which are facing different directions in the same block and listen to the noise with the windows open and then closed.' },
+        ],
+      },
+      {
+        q: 'What if I take an office cab one way?',
+        items: [
+          { p: 'Only the trips which are made by train should be counted. If the employee comes back in the office cab every day, the time saved by staying near the station becomes half.' },
+        ],
+      },
+    ],
+    button: 'Compare homes by station entrance',
+    related: '/areas/kukatpally',
+    sources: 'Moosapet station • Metro routes',
+  },
+  '/areas/miyapur': {
+    heading: 'Miyapur or Nizampet for a three-bedroom flat',
+    blocks: [
+      {
+        q: 'Is it better to live near Miyapur Metro or have a study in Nizampet?',
+        items: [
+          { p: 'A study in Nizampet is more useful for those who work from home four days a week and go to the office only once. For people who travel daily, a flat near Miyapur Metro is more convenient.' },
+        ],
+      },
+      {
+        q: 'How much extra travel does the third bedroom cost?',
+        example: true,
+        items: [
+          { p: 'For example, the flat with the additional room is 12 minutes farther from the station each way. This comes to 24 minutes a week for one office day and two hours for five office days. A person who attends calls at night when the child is sleeping may use the room every day.' },
+          { p: 'The width of the room should be checked before using it as a study. A guest bed and a table may fit in the drawing, but there may be no space to pull the chair back.' },
+        ],
+      },
+      {
+        q: 'Is there a direct Metro from Miyapur to HITEC City?',
+        items: [
+          { p: 'No. Miyapur is on the Red Line and HITEC City is on the Blue Line, so passengers have to change at Ameerpet. This time should be added while comparing the Metro with a company bus from Nizampet.' },
+        ],
+      },
+      {
+        q: 'What would rule a home out?',
+        items: [
+          { p: 'A house can be rejected if one driver has to do two pickups at the same time every day. In such cases, the family should check the cost of another ride before taking a decision.' },
+        ],
+      },
+    ],
+    button: 'Tell us how often you commute',
+    related: '/areas/bachupally',
+    sources: 'Metro routes',
+  },
+  '/areas/bachupally': {
+    heading: 'Choosing a home in Bachupally around school timings',
+    blocks: [
+      {
+        q: 'Can living closer to school mean a longer bus ride?',
+        items: [
+          { p: 'Yes. The child who gets into the bus first has to travel till all the other children are picked up. A child staying in a flat which is far from the school but near the last stop may have a shorter ride. Parents should ask the school for the morning and afternoon timings.' },
+        ],
+      },
+      {
+        q: 'How do I compare school bus timings for two homes?',
+        example: true,
+        items: [
+          { p: 'For example, the bus comes to Home A at 6.50 am and returns at 4.15 pm. It comes to Home B at 7.20 am and returns at 3.55 pm. The child staying in Home B gets 50 minutes more at home every day.' },
+          {
+            table: {
+              head: ['School transport', 'Home A', 'Home B'],
+              rows: [
+                ['Pickup', '6.50 am', '7.20 am'],
+                ['Return', '4.15 pm', '3.55 pm'],
+                ['Time away', '9 hr 25 min', '8 hr 35 min'],
+              ],
+            },
+          },
+          { p: 'This is more than four hours in a week of five school days. If the second child has different timings, it should be calculated separately. The stops of the activity buses may also be different.' },
+        ],
+      },
+      {
+        q: 'Should I look at Nizampet as well?',
+        items: [
+          { p: 'Nizampet can also be checked if the school bus goes there. The district directory shows both the places under Bachupally mandal, but the bus has its own route. Parents should give the building entrance to the transport coordinator and ask if a seat is available from that stop for the class of the child.' },
+        ],
+      },
+      {
+        q: 'What about early dispersal days?',
+        items: [
+          { p: 'The family should decide who will leave the office early, where the child will wait and how much time the trip will take. A safe pickup point at a walking distance may be more useful than one more bedroom.' },
+        ],
+      },
+    ],
+    button: 'Find homes around a confirmed school stop',
+    related: '/areas/bowrampet',
+    sources: 'District village directory',
+  },
+  '/areas/bowrampet': {
+    heading: 'Independent houses and plots in Bowrampet',
+    blocks: [
+      {
+        q: 'Why can two 200 sq yd plots give you very different homes?',
+        items: [
+          { p: 'Two plots of the same area can have a different width on the road side. The width decides the place for the staircase, whether two cars can be parked side by side and how much daylight comes into the rooms at the back.' },
+        ],
+      },
+      {
+        q: 'Is a 30 ft or 40 ft frontage better?',
+        example: true,
+        items: [
+          { p: 'It depends on the type of house which the family wants. For example, a plot of 30 × 60 ft and a plot of 40 × 45 ft are both 1,800 sq ft. The first plot is suitable for a long side passage with a separate entrance at the back. The second plot has more width for a front bedroom next to the parking.' },
+          { p: 'The setbacks, water tank and gate should be added to the drawing before taking a decision, as the layout may not work after this. The buyer should ask for a rough buildable area before paying more for the frontage.' },
+        ],
+      },
+      {
+        q: 'Is Bowrampet part of Dundigal?',
+        items: [
+          { p: 'Bowrampet and Dundigal are two separate villages in Dundigal Gandimaisamma mandal, so the documents may have both the names. The village name and survey subdivision should match with the plot which was shown to the buyer.' },
+        ],
+      },
+      {
+        q: 'What should I check on a Bowrampet plot after rain?',
+        items: [
+          { p: 'The level of the road and the level of the plot should be compared after the rain, and the engineer should be asked where the water will go. A low-lying plot looks good in summer but the drainage work can be costly.' },
+        ],
+      },
+    ],
+    button: 'Compare the dimensions of two plots',
+    related: '/areas/bachupally',
+    sources: 'District village directory',
+  },
+  '/areas/patancheru': {
+    heading: 'Where to live in Patancheru when your shifts change',
+    blocks: [
+      {
+        q: 'Should I live near the plant or near the ORR in Patancheru?',
+        items: [
+          { p: 'The plant side is suitable for employees who have a local shift and a reliable company bus. If another member of the family travels regularly towards Kokapet, a house near the ORR should be considered.' },
+        ],
+      },
+      {
+        q: 'What should night shift workers check before buying a flat?',
+        items: [
+          { p: 'Night shift employees should visit the flat in the morning, as this is the time when they will be sleeping. A flat which is quiet at 8 pm may be noisy at 8 am because of the school vans, water pumps and service lift.' },
+          { p: 'A bedroom facing the courtyard may have more noise than a side bedroom if the school pickup is done there. The buyer should also ask a colleague how the employees go home when the overtime is over after the last staff bus.' },
+        ],
+      },
+      {
+        q: 'How far is Kokapet from Patancheru?',
+        items: [
+          { p: 'The ORR table of HMDA shows a distance of 20.50 km between the two interchanges, which is 41 km for a return trip. The road from the house to the ORR and from the ORR to the office has to be added to this.' },
+        ],
+      },
+      {
+        q: 'What if my shift rotates?',
+        items: [
+          { p: 'Employees with rotating shifts should collect the pickup list for all the shifts. If the company bus comes to the building only in the day time, a taxi may be required for several nights in a month.' },
+        ],
+      },
+    ],
+    button: 'Shortlist homes by shift and office route',
+    related: '/areas/kollur',
+    sources: 'HMDA • ORR distances',
+  },
+  '/areas/banjara-hills': {
+    heading: 'Buying an apartment in Banjara Hills',
+    blocks: [
+      {
+        q: 'Are small apartment buildings in Banjara Hills expensive to maintain?',
+        items: [
+          { p: 'They can be costly when a major repair comes up, as the amount is shared by a small number of owners. This is not seen in the monthly maintenance bill. Those who prefer a small building for privacy should ask how the owners pay for such repairs.' },
+        ],
+      },
+      {
+        q: 'How much would each owner pay for a new lift?',
+        example: true,
+        items: [
+          { p: 'For example, a new lift costs ₹12 lakh. In a building with ten flats each owner has to pay ₹1.2 lakh, and in a building with forty flats each owner has to pay ₹30,000. The amount which the association has already saved should also be checked.' },
+          {
+            table: {
+              head: ['Equal contributions', '10 homes', '40 homes'],
+              rows: [
+                ['Lift cost', '₹12 lakh', '₹12 lakh'],
+                ['Reserve available', '₹10 lakh', '₹0'],
+                ['Share per home', '₹20,000', '₹30,000'],
+              ],
+            },
+          },
+          { p: 'If the association of the ten flats has kept ₹10 lakh for the lift, each owner has to pay only ₹20,000. This is less than the amount in the larger building which has no savings.' },
+        ],
+      },
+      {
+        q: 'What documents show how a building is maintained?',
+        items: [
+          { p: 'The buyer should ask for the latest accounts of the association, the minutes of the meeting in which major works were approved and the details of any pending amount on the flat. The method of dividing the cost among the owners should also be confirmed.' },
+        ],
+      },
+      {
+        q: 'How do I compare addresses within Banjara Hills?',
+        items: [
+          { p: 'The road number and the nearest junction should be taken first. Families who have clients or relatives coming regularly should ask a guest to come separately for the second visit and see where the car can turn and wait.' },
+        ],
+      },
+    ],
+    button: 'Review a small-building resale',
+    related: '/areas/jubilee-hills',
+  },
+  '/areas/somajiguda': {
+    heading: 'Buying a Somajiguda flat for your parents',
+    blocks: [
+      {
+        q: 'Will my parents need less help if they live near family in Somajiguda?',
+        items: [
+          { p: 'The parents will need less help only if they can go out on their own. Before taking a larger flat in Somajiguda, the family should check how easily they can reach the doctor, medical shop and friends from each building.' },
+        ],
+      },
+      {
+        q: 'Does a building with a lift have step-free access?',
+        items: [
+          { p: 'Not in all the buildings. For example, one building has a lift which starts from the first landing and there are six steps from the porch to that landing. Another flat has a slightly smaller living room, but there are no steps from the car to the main door.' },
+          { p: 'If one of the parents is using a walker, the first flat should be avoided unless there is another way which can be used without help. The security staff may not be available every time the parents want to go out.' },
+        ],
+      },
+      {
+        q: 'Which Metro station serves Somajiguda?',
+        items: [
+          { p: 'Irrum Manzil Metro station is located on Punjagutta Road in Somajiguda. For flats on Raj Bhavan Road, the station exit and the road crossing should be checked before taking it as walking distance.' },
+        ],
+      },
+      {
+        q: 'What should my parents try during the visit?',
+        items: [
+          { p: 'The parents should select the route, use the entrance, operate the lift and buy one item which they need regularly. The family should note the place where they need help for the first time.' },
+        ],
+      },
+    ],
+    button: 'Find a step-free Somajiguda home',
+    related: '/areas/banjara-hills',
+    sources: 'Irrum Manzil',
+  },
+  '/areas/mucherla-fourth-city': {
+    heading: 'Land near Mucherla and Bharat Future City',
+    blocks: [
+      {
+        q: 'Is a plot in Mucherla inside Bharat Future City?',
+        items: [
+          { p: 'Not all the plots in Mucherla can be taken as part of Bharat Future City. The Socio Economic Outlook 2026 of Telangana mentions Mucherla as the location of the city, but the boundary and land use have to be checked separately for each plot.' },
+        ],
+      },
+      {
+        q: 'Is it worth paying more for a plot near a proposed road?',
+        example: true,
+        items: [
+          { p: 'For example, one plot is quoted at ₹30,000 per sq yard and another at ₹25,000 per sq yard. For 300 sq yards, the first plot costs ₹15 lakh more. The seller says that the price is higher because a proposed road will come next to it.' },
+          { p: 'The buyer should ask for the official plan with the date and get the survey subdivision marked on it. The road may be delayed or the alignment may be changed. If the buyer will not pay ₹15 lakh more in that case, the amount is being paid only for the proposal.' },
+        ],
+      },
+      {
+        q: 'What should I verify before visiting a plot in Mucherla?',
+        items: [
+          { p: 'The seller should give the village name, survey number, subdivision, approach road and the official document which supports the location. An independent surveyor and a local lawyer should check the land and the records.' },
+        ],
+      },
+      {
+        q: 'Is a map pin enough to confirm the location?',
+        items: [
+          { p: 'No. The map location is useful only for going to the site. It does not prove the title, building permission, development boundary or access rights of the plot.' },
+        ],
+      },
+    ],
+    button: 'Review a Mucherla location claim',
+    related: '/buy/plots-hyderabad',
+    sources: 'Telangana Outlook • HMDA plans',
+  },
 }
