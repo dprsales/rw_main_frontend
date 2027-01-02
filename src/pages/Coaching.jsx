@@ -271,10 +271,6 @@ export default function Coaching() {
               <span className="rw-coach-offer-value" style={{ fontFamily: text }}>{t('coach.offer.duration.value')}</span>
             </div>
             <div className="rw-coach-offer-row">
-              <span className="rw-coach-offer-label" style={{ fontFamily: mono }}>{t('coach.offer.price.label')}</span>
-              <span className="rw-coach-offer-value" style={{ fontFamily: text }}>{t('coach.offer.price.value')}</span>
-            </div>
-            <div className="rw-coach-offer-row">
               <span className="rw-coach-offer-label" style={{ fontFamily: mono }}>{t('coach.offer.included.label')}</span>
               <span className="rw-coach-offer-value" style={{ fontFamily: text }}>{t('coach.offer.included.value')}</span>
             </div>

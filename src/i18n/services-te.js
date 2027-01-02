@@ -28,8 +28,6 @@ export default {
  "coach.offer.format.value": "మీ పైప్‌లైన్‌పై లైవ్ మాడ్యూళ్లు",
  "coach.offer.duration.label": "వ్యవధి",
  "coach.offer.duration.value": "మాడ్యూల్‌కు 90–120 నిమిషాలు",
- "coach.offer.price.label": "ధర",
- "coach.offer.price.value": "మాడ్యూల్‌కు ₹6,250 · కనీసం ₹25,000 (4 మాడ్యూళ్లు)",
  "coach.offer.included.label": "ఉన్నవి",
  "coach.offer.included.value": "KRISAH రిపోర్ట్ · స్కోర్‌కు మాడ్యూల్ ప్లాన్ · సర్టిఫికేట్ కాదు, ఫలితాలు",
  "coach.assess.eyebrow": "అసెస్‌మెంట్",

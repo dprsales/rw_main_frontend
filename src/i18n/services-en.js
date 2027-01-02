@@ -28,8 +28,6 @@ export default {
   "coach.offer.format.value": "Live modules on your pipeline",
   "coach.offer.duration.label": "Duration",
   "coach.offer.duration.value": "90–120 minutes per module",
-  "coach.offer.price.label": "Price",
-  "coach.offer.price.value": "₹6,250 per module · ₹25,000 minimum (4 modules)",
   "coach.offer.included.label": "Included",
   "coach.offer.included.value": "KRISAH report · module plan matched to your score · outcomes, not a certificate",
   "coach.assess.eyebrow": "THE ASSESSMENT",
