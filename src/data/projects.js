@@ -112,6 +112,8 @@ export const PROJECT_SLUGS = {
   'Rajapushpa Imperia': 'rajapushpa-imperia',
   'Aparna NewLands': 'aparna-newlands',
   'Kolla Luxor Exclusive': 'kolla-luxor-exclusive',
+  'AR Homes Rise': 'ar-homes-rise',
+  'Vertex Kingston Park': 'vertex-kingston-park',
 }
 
 /** Resolve a CDN path (or absolute URL) from the API to a loadable image URL. */

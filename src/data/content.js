@@ -1176,5 +1176,7 @@ export const PROJECTS = [
   { name: 'Rajapushpa Imperia', area: 'Tellapur', status: 'Mandate' },
   { name: 'Aparna NewLands', area: 'Tellapur', status: 'Mandate' },
   { name: 'Kolla Luxor Exclusive', area: 'Miyapur & Nizampet', status: 'Mandate' },
+  { name: 'AR Homes Rise', area: 'Kollur', status: 'Mandate' },
+  { name: 'Vertex Kingston Park', area: 'Nallagandla', status: 'Mandate' },
   { name: 'Vajra West City', area: 'Osman Nagar, Tellapur', status: 'Mandate' },
 ]
