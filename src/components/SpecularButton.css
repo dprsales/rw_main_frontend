@@ -46,6 +46,8 @@
 
 @media (hover: none) {
   .specular-button:hover { transform: none; filter: none; }
+  /* No canvas on touch screens, so the border carries the full strength of the rim. */
+  .specular-button { border-color: rgba(195, 155, 83, 0.45); }
 }
 
 .specular-button:focus-visible {

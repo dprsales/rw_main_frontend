@@ -593,13 +593,16 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const headerRef = useRef(null)
 
-  /* Publish the header's height as --rw-header-h so the hero can fill exactly the
-     visible screen below it (100svh alone made the hero one header too tall). */
+  /* Keep --rw-header-h equal to the header's height so the hero can fill exactly the
+     visible screen below it (100svh alone made the hero one header too tall). global.css has
+     the usual height for each width: writing it again would restyle the whole page. */
   useEffect(() => {
     const el = headerRef.current
     if (!el || typeof ResizeObserver === 'undefined') return
     const ro = new ResizeObserver(() => {
-      document.documentElement.style.setProperty('--rw-header-h', `${el.offsetHeight}px`)
+      const root = document.documentElement
+      const height = `${el.offsetHeight}px`
+      if (getComputedStyle(root).getPropertyValue('--rw-header-h').trim() !== height) root.style.setProperty('--rw-header-h', height)
     })
     ro.observe(el)
     return () => ro.disconnect()

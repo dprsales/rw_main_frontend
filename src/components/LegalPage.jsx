@@ -7,7 +7,7 @@ import Footer from './Footer'
 import Header from './Header'
 import PageIntro from './PageIntro'
 import Seo from './Seo'
-import mark from '../assets/site/rw-logo-ccr.png'
+import mark from '../assets/site/rw-logo-ccr.webp'
 import { FOOTER_LINKS, text } from '../theme'
 import { fs, container, sectionRule } from '../styles'
 

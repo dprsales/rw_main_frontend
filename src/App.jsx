@@ -1,5 +1,5 @@
-import React, { Suspense, lazy, useEffect, useLayoutEffect, useRef } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import React, { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import { Navigate, Route, Routes, createRoutesFromElements, useLocation, useNavigationType } from 'react-router-dom'
 import { BookingProvider } from './components/BookingModal'
 import ScrollProgress from './components/ScrollProgress'
 import SiteLoader from './components/SiteLoader'
@@ -11,47 +11,49 @@ import { LangProvider } from './i18n/LangProvider'
 import { ListingAuthProvider } from './listings/AuthContext'
 import { headerOffset } from './hooks/useSmoothScroll'
 import { useSiteVisitTracker } from './hooks/useSiteVisitTracker'
-import Article from './pages/Article'
-import Articles from './pages/Articles'
-import Assessment from './pages/Assessment'
-import AssessmentResult from './pages/AssessmentResult'
-import Careers from './pages/Careers'
-import CareersApply from './pages/CareersApply'
-import Coaching from './pages/Coaching'
-import CoachingProgram from './pages/CoachingProgram'
-import CoachingResult from './pages/CoachingResult'
-import CoachingPurchase from './pages/CoachingPurchase'
-import Consulting from './pages/Consulting'
-import Contact from './pages/Contact'
-import Form from './pages/Form'
-import Home from './pages/Home'
-import Portfolio from './pages/Portfolio'
-import ProjectHyderabad from './pages/ProjectHyderabad'
-import Project from './pages/Project'
-import Realty from './pages/Realty'
-import Start from './pages/Start'
-import Partner from './pages/Partner'
-import PartnerTerms from './pages/PartnerTerms'
-import VendorPartner from './pages/VendorPartner'
-import PrivacyPolicy from './pages/PrivacyPolicy'
-import Terms from './pages/Terms'
-import Faqs from './pages/Faqs'
-import ContentLibrary from './pages/ContentLibrary'
-import Gallery from './pages/Gallery'
-import PropertyEnquiry from './pages/PropertyEnquiry'
-const RequirementsPage = lazy(() => import('./requirements/RequirementsPage'))
-const RequirementRoute = lazy(() => import('./requirements/RequirementPage'))
-import BrandConsulting from './pages/BrandConsulting'
-import BrandConsultingChecklist from './pages/BrandConsultingChecklist'
-import SocialMedia from './pages/SocialMedia'
-import HappeningHyderabad from './pages/HappeningHyderabad'
-import HappeningHyderabadForm from './pages/HappeningHyderabadForm'
+import { page, usePageLocation } from './page'
+import { drawTopFirst } from './topFirst'
 
-const ListPropertyPage = lazy(() => import('./listings/pages/ListPropertyPage'))
-const DashboardPage = lazy(() => import('./listings/pages/DashboardPage'))
-const LoginPage = lazy(() => import('./listings/pages/LoginPage'))
-const ResetPasswordPage = lazy(() => import('./listings/pages/ResetPasswordPage'))
-const ListingDetailPage = lazy(() => import('./listings/pages/ListingDetailPage'))
+const Article = page(() => import('./pages/Article'))
+const Articles = page(() => import('./pages/Articles'))
+const Assessment = page(() => import('./pages/Assessment'))
+const AssessmentResult = page(() => import('./pages/AssessmentResult'))
+const Careers = page(() => import('./pages/Careers'))
+const CareersApply = page(() => import('./pages/CareersApply'))
+const Coaching = page(() => import('./pages/Coaching'))
+const CoachingProgram = page(() => import('./pages/CoachingProgram'))
+const CoachingResult = page(() => import('./pages/CoachingResult'))
+const CoachingPurchase = page(() => import('./pages/CoachingPurchase'))
+const Consulting = page(() => import('./pages/Consulting'))
+const Contact = page(() => import('./pages/Contact'))
+const Form = page(() => import('./pages/Form'))
+const Home = page(() => import('./pages/Home'))
+const Portfolio = page(() => import('./pages/Portfolio'))
+const ProjectHyderabad = page(() => import('./pages/ProjectHyderabad'))
+const Project = page(() => import('./pages/Project'))
+const Realty = page(() => import('./pages/Realty'))
+const Start = page(() => import('./pages/Start'))
+const Partner = page(() => import('./pages/Partner'))
+const PartnerTerms = page(() => import('./pages/PartnerTerms'))
+const VendorPartner = page(() => import('./pages/VendorPartner'))
+const PrivacyPolicy = page(() => import('./pages/PrivacyPolicy'))
+const Terms = page(() => import('./pages/Terms'))
+const Faqs = page(() => import('./pages/Faqs'))
+const ContentLibrary = page(() => import('./pages/ContentLibrary'))
+const Gallery = page(() => import('./pages/Gallery'))
+const PropertyEnquiry = page(() => import('./pages/PropertyEnquiry'))
+const RequirementsPage = page(() => import('./requirements/RequirementsPage'))
+const RequirementRoute = page(() => import('./requirements/RequirementPage'))
+const BrandConsulting = page(() => import('./pages/BrandConsulting'))
+const BrandConsultingChecklist = page(() => import('./pages/BrandConsultingChecklist'))
+const SocialMedia = page(() => import('./pages/SocialMedia'))
+const HappeningHyderabad = page(() => import('./pages/HappeningHyderabad'))
+const HappeningHyderabadForm = page(() => import('./pages/HappeningHyderabadForm'))
+const ListPropertyPage = page(() => import('./listings/pages/ListPropertyPage'))
+const DashboardPage = page(() => import('./listings/pages/DashboardPage'))
+const LoginPage = page(() => import('./listings/pages/LoginPage'))
+const ResetPasswordPage = page(() => import('./listings/pages/ResetPasswordPage'))
+const ListingDetailPage = page(() => import('./listings/pages/ListingDetailPage'))
 
 function ListingsRedirect() {
   const { search } = useLocation()
@@ -66,9 +68,11 @@ function LegacyListPropertyRedirect() {
 }
 
 // Stop the browser (Safari especially) restoring the old scroll position on reload,
-// which would land a refreshed homepage on the finder instead of the hero.
+// which would land a refreshed homepage on the finder instead of the hero. Once the page
+// is open it is on again, so "back" returns to where the visitor was.
 if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
   window.history.scrollRestoration = 'manual'
+  window.addEventListener('load', () => { setTimeout(() => { window.history.scrollRestoration = 'auto' }) })
 }
 
 /** The pixel in index.html already sends the landing PageView. This covers the
@@ -85,17 +89,15 @@ function MetaPageView() {
 
 /** Every route change lands at the top before the page is painted - unless the link
  *  names a section (e.g. /coaching#assessment), which lands on that section. */
-/* Takes the loading mark in index.html away once the first page is on screen. It sits inside
-   Suspense, so it waits for the page's own code too. */
-function BootDone() {
-  useLayoutEffect(() => { document.documentElement.classList.remove('rw-booting') }, [])
-  return null
-}
-
-function ScrollToTop() {
-  const { pathname, hash } = useLocation()
+function ScrollToTop({ location: { pathname, hash } }) {
+  const how = useNavigationType()
+  const firstPage = useRef(true)
   useLayoutEffect(() => {
-    if (!hash) { window.scrollTo(0, 0); return }
+    // After "back" the browser returns to where the visitor was, which needs the whole page at once.
+    const goingBack = how === 'POP' && !firstPage.current
+    firstPage.current = false
+    if (!hash && !goingBack) return drawTopFirst()
+    if (!hash) { window.scrollTo(0, 0); return undefined }
     const id = decodeURIComponent(hash.slice(1))
     const targetY = (el) => Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerOffset())
     let frame
@@ -122,6 +124,18 @@ function ScrollToTop() {
   return null
 }
 
+/** <Routes>, but the next page is shown only when its own code is there (see page.jsx). */
+function Pages({ children }) {
+  const routes = useMemo(() => createRoutesFromElements(children), [])
+  const location = usePageLocation(routes)
+  return useMemo(() => location && (
+    <>
+      <ScrollToTop location={location} />
+      <Routes location={location}>{children}</Routes>
+    </>
+  ), [location])
+}
+
 export default function App() {
   useSiteVisitTracker()
 
@@ -132,14 +146,12 @@ export default function App() {
         <NewYearOpening />
         <BookingProvider>
           <ListingAuthProvider>
-          <ScrollToTop />
           <MetaPageView />
           <ScrollProgress />
           <HiringModal />
           <WhatsAppFloat />
           <Suspense fallback={<div style={{ minHeight: '100vh', background: 'var(--bg)' }} />}>
-          <BootDone />
-          <Routes>
+          <Pages>
           <Route path="/" element={<Home />} />
           <Route path="/coaching" element={<Coaching />} />
           {/* Programme landings (Three Ways In). /luxarysales is the old misspelt share URL, kept as a redirect. */}
@@ -234,7 +246,7 @@ export default function App() {
           <Route path="/blogs" element={<Navigate to="/articles" replace />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          </Pages>
           </Suspense>
           </ListingAuthProvider>
         </BookingProvider>

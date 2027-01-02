@@ -4764,7 +4764,7 @@ html[lang="te"] .rw-contact-row {
       rgba(11,10,9,.88) 42%,
       rgba(11,10,9,.55) 68%,
       rgba(11,10,9,.22) 100%),
-    url('./assets/site/hero-slider-coaching.jpeg') 58% 42% / cover no-repeat;
+    url('./assets/site/hero-slider-coaching.webp') 58% 42% / cover no-repeat;
   pointer-events: none;
 }
 /* Fades the photo into the page background so it does not end on a hard edge. */
@@ -4973,7 +4973,7 @@ html[lang="te"] .rw-contact-row {
   .rw-coaching-hero::before {
     background:
       linear-gradient(rgba(11,10,9,.90), rgba(11,10,9,.82)),
-      url('./assets/site/hero-slider-coaching.jpeg') 58% 42% / cover no-repeat;
+      url('./assets/site/hero-slider-coaching.webp') 58% 42% / cover no-repeat;
   }
   .rw-coaching-hero-break { display: block; flex-basis: 100%; height: 0; }
   .rw-coaching-hero-break + .rw-coaching-hero-dot { display: none; }
@@ -5491,6 +5491,12 @@ html[lang="te"] .rw-contact-row {
 @media (max-width: 1099px) { .rw-header .rw-wordmark { max-height: 64px; } }
 @media (max-width: 700px) { .rw-wordmark, .rw-header .rw-wordmark { max-height: 56px; } }
 @media (max-width: 420px) { .rw-wordmark, .rw-header .rw-wordmark { max-height: 46px; } }
+
+/* The header's height at the same steps. Header.jsx corrects it when the header is different. */
+:root { --rw-header-h: 103px; }
+@media (max-width: 1099px) { :root { --rw-header-h: 87px; } }
+@media (max-width: 700px) { :root { --rw-header-h: 77px; } }
+@media (max-width: 420px) { :root { --rw-header-h: 67px; } }
 
 /* Visible legal name for Meta WhatsApp / FBM display-name checks (must match WABA name). */
 .rw-header-brand {
@@ -6441,40 +6447,40 @@ body.rw-faqs-page [class*="fb_"] {
   transition: transform .18s cubic-bezier(.34, 1.56, .64, 1), box-shadow .22s ease, filter .22s ease;
 }
 
-/* Animated gold rim — a conic gradient masked down to a 1px ring that orbits
-   the button, echoing the specular border of the glass CTAs. Browsers without
-   @property fall back to a static metallic rim (declared before the animated
-   one) so the edge never disappears. */
-@property --rw-cta-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-.rw-cta::before {
-  content: "";
+/* Gold rim: a metallic gradient masked down to a 1px ring, echoing the specular border of the glass
+   CTAs. src/shine.js lays .rw-cta-light on top, the same ring with the light turning in it. The turning
+   is a plain rotation, so the graphics chip does it and the processor stays free. */
+.rw-cta::before,
+.rw-cta-light {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: conic-gradient(from 0deg,
-    rgba(195,155,83,.95), #F6E7C0 12%, rgba(195,155,83,.95) 30%,
-    #F6E7C0 48%, rgba(195,155,83,.95) 68%, #F6E7C0 86%, rgba(195,155,83,.95) 100%);
-  background: conic-gradient(from var(--rw-cta-angle),
-    rgba(195,155,83,.95), #F6E7C0 12%, rgba(195,155,83,.95) 30%,
-    #F6E7C0 48%, rgba(195,155,83,.95) 68%, #F6E7C0 86%, rgba(195,155,83,.95) 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
-  animation: rw-cta-rim 4.5s linear infinite;
   pointer-events: none;
   z-index: 1;
 }
-
-@keyframes rw-cta-rim {
-  to { --rw-cta-angle: 360deg; }
+.rw-cta::before {
+  content: "";
+  background: conic-gradient(from 0deg,
+    rgba(195,155,83,.95), #F6E7C0 12%, rgba(195,155,83,.95) 30%,
+    #F6E7C0 48%, rgba(195,155,83,.95) 68%, #F6E7C0 86%, rgba(195,155,83,.95) 100%);
 }
+.rw-cta-light { overflow: hidden; }
+.rw-cta-light img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 142%;
+  max-width: none;
+  height: auto;
+  margin: -71% 0 0 -71%;
+  animation: rw-cta-light 4.5s linear infinite;
+}
+@keyframes rw-cta-light { to { transform: rotate(360deg); } }
 
 /* Hover: the button stays still. A light sweep runs left to right across the gold and a
    soft gold glow comes up, so it reads as active without moving under the cursor.
@@ -6547,7 +6553,7 @@ body.rw-faqs-page [class*="fb_"] {
   .rw-cta:hover { transform: none; filter: none; box-shadow: none; }
   .rw-cta--live { animation: none; }
   .rw-cta--live::after { animation: none; }
-  .rw-cta::before { animation: none; }
+  .rw-cta-light { display: none; }
   .rw-cta:not(.rw-cta--live)::after { transition: none; }
   .rw-cta-arrow { animation: none; }
 }

@@ -98,12 +98,18 @@ const useAnimationLoop = (trackRef, targetVelocity, seqWidth, seqHeight, isHover
       rafRef.current = requestAnimationFrame(animate)
     }
 
-    rafRef.current = requestAnimationFrame(animate)
-    return () => {
+    const stop = () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
       rafRef.current = null
       lastTimestampRef.current = null
     }
+    // The strip moves only while it is on the screen.
+    const onScreen = new IntersectionObserver((entries) => {
+      stop()
+      if (entries.at(-1).isIntersecting) rafRef.current = requestAnimationFrame(animate)
+    })
+    onScreen.observe(track.parentElement)
+    return () => { onScreen.disconnect(); stop() }
   }, [targetVelocity, seqWidth, seqHeight, isHovered, hoverSpeed, isVertical, trackRef])
 }
 

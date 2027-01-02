@@ -1,12 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { onceInView } from '../hooks/useInView'
 
 import './FoldText.css'
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger)
-}
 
 const HINGE_CONFIG = {
   top: { origin: '50% 0%', rotateX: -92, rotateY: 0 },
@@ -141,7 +137,7 @@ const FoldText = ({
       return timelineRef.current
     }
 
-    let scrollTrigger
+    let stopWaiting
     let hoverHandler
 
     if (trigger === 'hover') {
@@ -150,12 +146,7 @@ const FoldText = ({
       root.addEventListener('mouseenter', hoverHandler)
     } else if (trigger === 'scroll') {
       gsap.set(pieces, fromVars)
-      scrollTrigger = ScrollTrigger.create({
-        trigger: root,
-        start: 'top 82%',
-        once: true,
-        onEnter: () => play(false),
-      })
+      stopWaiting = onceInView(root, () => play(false))
     } else if (trigger === 'loop') {
       play(true)
     } else {
@@ -164,7 +155,7 @@ const FoldText = ({
 
     return () => {
       if (hoverHandler) root.removeEventListener('mouseenter', hoverHandler)
-      scrollTrigger?.kill()
+      stopWaiting?.()
       killTimeline()
     }
   }, [

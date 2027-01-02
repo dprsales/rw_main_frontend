@@ -31,7 +31,7 @@ import {
 } from '../i18n/coachCheckout'
 import { FOOTER_LINKS, mono, serif } from '../theme'
 import { fs, container, ctaInline, eyebrow, note, pageHeading, sectionHeading, sectionRule } from '../styles'
-import goldWatermark from '../assets/site/rw-logo-ccr.png'
+import goldWatermark from '../assets/site/rw-logo-ccr.webp'
 
 const chipStyle = {
   fontFamily: mono,
