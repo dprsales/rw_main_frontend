@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Lottie } from 'lottie-react'
-import successData from '../utils/Success.json'
+import AnimatedDrawing from './AnimatedDrawing'
+
+const loadThumbsUp = () => import('../utils/Success.json')
 
 /**
  * Thumbs-up receipt for the careers apply confirmation.
@@ -17,10 +18,9 @@ import successData from '../utils/Success.json'
  * replay handlers return early, so the mark still reads as finished without
  * anything moving.
  *
- * Playback pauses while the tab is hidden. A permanently looping animation
- * otherwise keeps ticking in every background tab the candidate has open.
+ * Playback pauses while the drawing is off the screen (LottiePlayer.jsx).
  *
- * The explicit width/height on <Lottie> are load-bearing: the animation fills
+ * The explicit width/height on the drawing are load-bearing: the animation fills
  * whatever box it is given and shows nothing in a box of no height, so sizing
  * only the wrapper around it leaves the player collapsed and invisible.
  *
@@ -45,18 +45,6 @@ export default function SuccessAnimation({ size = 132, className = '' }) {
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
-  useEffect(() => {
-    if (reduced) return undefined
-    const onVisibility = () => {
-      const instance = lottieRef.current
-      if (!instance) return
-      if (document.hidden) instance.pause()
-      else instance.play()
-    }
-    document.addEventListener('visibilitychange', onVisibility)
-    return () => document.removeEventListener('visibilitychange', onVisibility)
-  }, [reduced])
-
   // stop() rewinds to the first playable frame, so stop-then-play is the replay.
   // This handle has no goToAndPlay — v3 exposes seek()/play() instead.
   const replay = useCallback(() => {
@@ -74,23 +62,21 @@ export default function SuccessAnimation({ size = 132, className = '' }) {
       onClick={replay}
     >
       {reduced ? (
-        <Lottie
+        <AnimatedDrawing
           lottieRef={lottieRef}
-          src={successData}
+          load={loadThumbsUp}
           loop={false}
           autoplay={false}
           segment={[100, 100]}
           style={{ width: size, height: size }}
-          aria-hidden
         />
       ) : (
-        <Lottie
+        <AnimatedDrawing
           lottieRef={lottieRef}
-          src={successData}
+          load={loadThumbsUp}
           loop
           autoplay
           style={{ width: size, height: size }}
-          aria-hidden
         />
       )}
     </div>

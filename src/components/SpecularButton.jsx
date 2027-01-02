@@ -10,6 +10,7 @@ const PAD = 20
 // budget: the first buttons get the real FX, the rest render the CSS-only gold-rim
 // fallback — visually the same family, and no context ever gets evicted mid-view.
 const MAX_CONTEXTS = 8
+const STILL = 0.002
 let liveContexts = 0
 
 const VERT = `#version 300 es
@@ -102,6 +103,7 @@ const SpecularButton = forwardRef(({
   const btnRef = useRef(null)
   const fxRef = useRef(null)
   const propsRef = useRef({})
+  const wakeRef = useRef(null)
 
   propsRef.current = { radius, lineColor, baseColor, intensity, shineSize, shineFade, thickness, speed, followMouse, proximity, autoAnimate }
 
@@ -112,6 +114,8 @@ const SpecularButton = forwardRef(({
     // Budget exhausted (or WebGL unavailable) — the CSS fallback keeps the button
     // fully styled, so we just skip the shader.
     if (liveContexts >= MAX_CONTEXTS) return
+    // On a touch screen there is no pointer for the shine to follow, so the CSS rim is enough.
+    if (!propsRef.current.autoAnimate && window.matchMedia('(hover: none)').matches) return
 
     const dpr = window.devicePixelRatio || 1
     let renderer
@@ -127,6 +131,7 @@ const SpecularButton = forwardRef(({
     // Canvas draws the gold rim; hide the CSS border so the two do not stack as a double outline.
     btn.classList.add('is-fx')
     let raf = 0
+    let wake = () => {}
     let ro = null
     let cleanup = null
     try {
@@ -167,6 +172,7 @@ const SpecularButton = forwardRef(({
         renderer.setSize(w + PAD * 2, h + PAD * 2)
         program.uniforms.uCenter.value = [(PAD + w / 2) * dpr, (PAD + h / 2) * dpr]
         program.uniforms.uHalfSize.value = [(w / 2) * dpr, (h / 2) * dpr]
+        wake()
       }
       // Measure the *layout* box, never getBoundingClientRect(): an ancestor mid-entrance
       // (Reveal scales to .986) would shrink that rect and the rim would land inside the
@@ -202,6 +208,7 @@ const SpecularButton = forwardRef(({
         }
         const t = Math.max(0, 1 - dist / Math.max(propsRef.current.proximity, 1))
         proximityT = t * t * (3 - 2 * t)
+        if (proximityT > 0 || bright > STILL) wake()
       }
       window.addEventListener('pointermove', onPointerMove)
 
@@ -214,7 +221,7 @@ const SpecularButton = forwardRef(({
       const baseC = new Color()
 
       const update = (now) => {
-        raf = requestAnimationFrame(update)
+        raf = 0
         const dt = Math.min((now - last) / 1000, 0.05)
         last = now
         const p = propsRef.current
@@ -240,11 +247,21 @@ const SpecularButton = forwardRef(({
         program.uniforms.uShineFade.value = (p.shineFade * Math.PI) / 180
         program.uniforms.uThickness.value = p.thickness * dpr
         renderer.render({ scene: mesh })
+        // Drawing stops once the light has settled. The pointer, a new size or new props start it again.
+        const settled = Math.abs(brightTarget - bright) < STILL && (brightTarget === 0 || Math.abs(diff) < STILL)
+        if (p.autoAnimate || !settled) raf = requestAnimationFrame(update)
       }
-      raf = requestAnimationFrame(update)
+      wake = () => {
+        if (raf) return
+        last = performance.now()
+        raf = requestAnimationFrame(update)
+      }
+      wakeRef.current = wake
+      wake()
 
       cleanup = () => {
         cancelAnimationFrame(raf)
+        wakeRef.current = null
         ro.disconnect()
         window.removeEventListener('pointermove', onPointerMove)
         if (gl.canvas.parentNode === fx) fx.removeChild(gl.canvas)
@@ -262,6 +279,8 @@ const SpecularButton = forwardRef(({
 
     return () => cleanup()
   }, [])
+
+  useEffect(() => { wakeRef.current?.() })
 
   const Tag = href ? 'a' : 'button'
   return (

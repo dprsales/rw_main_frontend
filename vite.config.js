@@ -13,6 +13,10 @@ const cacheDir = path.join(os.homedir(), 'AppData', 'Local', 'vite-cache', 'rw-m
 export default defineConfig({
   plugins: [react(), seoPrerender(), careersRolesJson()],
   cacheDir,
+  build: {
+    // Plain file names: ad blockers stop files called SocialMedia or BrandConsulting.
+    rollupOptions: { output: { chunkFileNames: 'assets/page-[hash].js' } },
+  },
   assetsInclude: ['**/*.JPG'],
   css: {
     postcss: {

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import signature from '../assets/site/gold2.png'
-import monogram from '../assets/site/rw-logo-ccr.png'
+import monogram from '../assets/site/rw-logo-ccr.webp'
 import hydMark from '../assets/site/hyd-04.svg'
 import Footer from '../components/Footer'
 import Header from '../components/Header'

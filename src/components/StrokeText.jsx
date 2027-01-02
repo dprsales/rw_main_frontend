@@ -1,12 +1,8 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { onceInView } from '../hooks/useInView'
 
 import './StrokeText.css'
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger)
-}
 
 const DEFAULT_TEXT = 'Draw Attention'
 
@@ -159,7 +155,7 @@ const StrokeText = ({
     }
 
     let timeline = null
-    let scrollTrigger = null
+    let stopWaiting = null
     let removeHover = null
 
     if (trigger === 'hover') {
@@ -174,12 +170,7 @@ const StrokeText = ({
     } else {
       timeline = build()
       if (trigger === 'scroll') {
-        scrollTrigger = ScrollTrigger.create({
-          trigger: root,
-          start: 'top 82%',
-          once: true,
-          onEnter: () => timeline?.play(0),
-        })
+        stopWaiting = onceInView(root, () => timeline?.play(0))
       } else {
         timeline.play(0)
       }
@@ -187,7 +178,7 @@ const StrokeText = ({
 
     return () => {
       removeHover?.()
-      scrollTrigger?.kill()
+      stopWaiting?.()
       timeline?.kill()
       gsap.killTweensOf(targets)
     }

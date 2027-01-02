@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import portraitImage from '../assets/site/rw-realty-hero.png'
+import portraitImage from '../assets/site/rw-realty-hero.webp'
 import hydMark from '../assets/site/hyd-01.svg'
 import Seo from '../components/Seo'
 import hraLogo from '../assets/site/logo-hra.png'

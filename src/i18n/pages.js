@@ -1,15 +1,9 @@
 /** Home, About, Contact, Coaching, Consulting, Realty, Projects, Portfolio, Articles, FAQs, Careers, Assessment, Partner, Vendor, Start, sale forms, coaching result/purchase. Names, phones, emails, URLs, stats, and stored form values stay as stored. */
-import { te } from './pages-te'
 import servicesEn from './services-en'
-import servicesTe from './services-te'
 import contentPagesEn from './content-pages-en'
-import contentPagesTe from './content-pages-te'
 import flowPagesEn from './flow-pages-en'
-import flowPagesTe from './flow-pages-te'
 import partnerFormsEn from './partner-forms-en'
-import partnerFormsTe from './partner-forms-te'
 import coachCheckoutEn from './coach-checkout-en'
-import coachCheckoutTe from './coach-checkout-te'
 
 export const pages = {
   en: {
@@ -303,7 +297,6 @@ export const pages = {
     ...partnerFormsEn,
     ...coachCheckoutEn,
   },
-  te: { ...te, ...servicesTe, ...contentPagesTe, ...flowPagesTe, ...partnerFormsTe, ...coachCheckoutTe },
 }
 
 const ROLE_KEYS = {

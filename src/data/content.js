@@ -1,5 +1,5 @@
 import teamSridevi from '../assets/site/Sridevi.jpeg'
-import teamPriyanka from '../assets/site/panda.png'
+import teamPriyanka from '../assets/site/panda.webp'
 
 /** The /assessment page tees off to KRISAH's platform. Production join link — anyone who clicks is auto-added as a Rajiv Williams company participant on the KRISAH side. */
 export const KRISAH_ASSESSMENT_URL = 'https://app.krisah.com/in/join/org/rajiv-williams'

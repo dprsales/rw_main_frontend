@@ -28,6 +28,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import sharp from 'sharp'
+import { pageFiles } from './page-files.js'
 import {
   SITE,
   ROUTE_SEO,
@@ -139,9 +140,10 @@ function bodyFallback(page) {
   )
 }
 
-function renderPage(template, page) {
+function renderPage(template, page, files) {
   let html = stripHead(template, { replaceImage: Boolean(page.image) })
   html = html.replace(/(<meta\s+name="viewport"[^>]*>)/i, `$1\n${headTags(page)}`)
+  html = html.replace('</head>', () => `${files.map((file) => `<link rel="modulepreload" crossorigin href="/${file}">\n`).join('')}</head>`)
   html = html.replace(/<div id="root"><\/div>/, `<div id="root">${bodyFallback(page)}</div>`)
   return html
 }
@@ -379,6 +381,7 @@ export default function seoPrerender() {
   let root = process.cwd()
   let outDir = 'dist'
   let buildFailed = false
+  let filesFor = () => []
   return {
     name: 'rw-seo-prerender',
     apply: 'build',
@@ -399,6 +402,9 @@ export default function seoPrerender() {
         return html.replace(link[0], '').replace('<div id="root">', () => `${link[0].trim()}\n<div id="root">`)
       },
     },
+    async generateBundle(_options, bundle) {
+      filesFor = pageFiles(await fs.readFile(path.join(root, 'src', 'App.jsx'), 'utf8'), bundle)
+    },
     async closeBundle() {
       /* A failed build has no index.html; stay quiet so Vite shows the real error. */
       if (buildFailed) return
@@ -415,7 +421,7 @@ export default function seoPrerender() {
       const all = [...routePages(), ...projects, ...articles, ...careers]
       let written = 0
       for (const page of all) {
-        const html = renderPage(template, page)
+        const html = renderPage(template, page, filesFor(page.route))
         if (page.route === '/') {
           await fs.writeFile(templatePath, html)
         } else {

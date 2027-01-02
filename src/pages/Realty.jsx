@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import skylineImage from '../assets/site/skyline.webp'
-import priyankaImage from '../assets/site/panda.png'
-import priyankaSignature from '../assets/site/panda-sign.png'
+import priyankaImage from '../assets/site/panda.webp'
+import priyankaSignature from '../assets/site/panda-sign.webp'
 import iraLogo from '../assets/site/LOGOS/ira.svg'
 import landmarkLogo from '../assets/site/LOGOS/landmark.svg'
 import sriAdityaLogo from '../assets/site/LOGOS/sri-aditya.svg'
@@ -269,6 +269,7 @@ export default function Realty() {
                   <img
                     src={item.src}
                     alt={item.alt}
+                    loading="lazy"
                     draggable={false}
                     style={{ maxWidth: `${82 * (item.scale || 1)}%`, maxHeight: `${62 * (item.scale || 1)}%` }}
                   />

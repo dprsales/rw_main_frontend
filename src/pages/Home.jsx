@@ -2,13 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import './property-enquiry.css'
 import heroImage from '../assets/site/hero-rajiv.webp'
-import { Lottie } from 'lottie-react'
-import peopleGrowthLottie from '../utils/people-growth.json'
-import salesSystemLottie from '../utils/sales-system.json'
-import endToEndOwnershipLottie from '../utils/end-to-end-ownership.json'
 import hraLogo from '../assets/site/logo-hra.png'
 import narLogo from '../assets/site/logo-nar.png'
 import founderSignature from '../assets/site/gold2.png'
+import AnimatedDrawing from '../components/AnimatedDrawing'
 import Footer from '../components/Footer'
 import Gallery from '../components/Gallery'
 import GuidedFinder from '../components/GuidedFinder'
@@ -175,7 +172,6 @@ function HeroTitle({ lang, t, slide }) {
 }
 
 function WayMedia({ cover }) {
-  const lottieRef = useRef(null)
   const [reduced, setReduced] = useState(false)
 
   useEffect(() => {
@@ -187,39 +183,23 @@ function WayMedia({ cover }) {
     return () => mq.removeEventListener('change', sync)
   }, [cover.lottie])
 
-  useEffect(() => {
-    if (!cover.lottie || reduced) return undefined
-    const onVisibility = () => {
-      const instance = lottieRef.current
-      if (!instance) return
-      if (document.hidden) instance.pause()
-      else instance.play()
-    }
-    document.addEventListener('visibilitychange', onVisibility)
-    return () => document.removeEventListener('visibilitychange', onVisibility)
-  }, [cover.lottie, reduced])
-
   if (cover.lottie) {
     return (
       <span className="rw-way-media is-lottie">
         <span className="sr-only">{cover.alt}</span>
         {reduced ? (
-          <Lottie
-            lottieRef={lottieRef}
-            src={cover.lottie}
+          <AnimatedDrawing
+            load={cover.lottie}
             loop={false}
             autoplay={false}
             className="rw-way-lottie"
-            aria-hidden
           />
         ) : (
-          <Lottie
-            lottieRef={lottieRef}
-            src={cover.lottie}
+          <AnimatedDrawing
+            load={cover.lottie}
             loop
             autoplay
             className="rw-way-lottie"
-            aria-hidden
           />
         )}
       </span>
@@ -236,15 +216,15 @@ function WayMedia({ cover }) {
 /** Infographic covers for the three service cards, in WAYS order. */
 const WAY_COVERS = [
   {
-    lottie: peopleGrowthLottie,
+    lottie: () => import('../utils/people-growth.json'),
     alt: 'People Growth: Listen, Advise, Negotiate, Close',
   },
   {
-    lottie: salesSystemLottie,
+    lottie: () => import('../utils/sales-system.json'),
     alt: 'Sales System: Audit, Design, Implement, Scale',
   },
   {
-    lottie: endToEndOwnershipLottie,
+    lottie: () => import('../utils/end-to-end-ownership.json'),
     alt: 'End-to-End Ownership: Leads through Closure',
   },
 ]
@@ -475,6 +455,7 @@ export default function Home() {
                   <img
                     src={item.src}
                     alt={item.alt}
+                    loading="lazy"
                     draggable={false}
                     style={{ maxWidth: `${LOGO_MAX_W * (item.scale || 1)}%`, maxHeight: `${LOGO_MAX_H * (item.scale || 1)}%` }}
                   />
